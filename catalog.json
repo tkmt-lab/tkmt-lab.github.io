@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-11-25T12:08:24+00:00",
+  "generated_at": "2026-11-26T02:51:37+00:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-11-25T20:46:51+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-11-26T11:34:52+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -10322,68 +10322,68 @@
       "id": "tkmt-lab/staged-chain-unknown-order-identifiability",
       "source_revision": {
         "ref": "origin/main",
-        "commit": "5222b16e47ad75b5936b2911018c361024f41169",
+        "commit": "c722911c7b3729534458ce695f2d3f5761ffdace",
         "matches_release": true
       },
       "title": "Identifying infection stages, infectivity weights, and initial states from incidence",
       "title_tex": "Identifying infection stages, infectivity weights,\\\\and initial states from incidence",
-      "paper_version": "1.0.0",
+      "paper_version": "1.1.0",
       "authors": [
         {
           "name": "Tatsuhiko Takimoto"
         }
       ],
-      "summary": "For a single staged SIR chain with a common progression rate, complete noiseless incidence near one time and known population determine the unknown finite stage number, both rates, normalized infectivity weights and all initial states, throughout the strictly positive family. Documented checks: A prose proof is supplemented by five bounded exact algebra programs and staged AI component checks. Those component checks were cumulative and reused the reviewer's arithmetic tools. A fresh AI reading of the integrated manuscript requested two expository corrections, both applied. The finite checks do not certify the all-order analytic and valuation arguments. Limits: The result does not supply guarantees for finite samples, finite derivative data, noisy estimation, unknown population or time scale, nonpositive competitors, unequal progression rates, branched chains or epidemiological adequacy. The preceding fixed-order theorem has different true-point and competitor conditions; neither result subsumes the other. Details: Paper 16. The observation is the entire analytic incidence function on a neighborhood of one time, in the original physical time. With known N0, one chain, a common progression rate and w1=1, equality of this germ between any two finite strictly positive weighted models forces equality of stage numbers, both rates, all weights and all initial states. This is a uniqueness result for researchers studying staged infection models; the stage structure and infectivities need not be supplied in advance. Pant, Saucedo and Pogudin introduced the SInR model and fixed-order question; the same-author fixed-order article compares generic real true points with all real competitors, whereas this theorem covers all positive true points against positive competitors.",
+      "summary": "For a single staged SIR chain with a common progression rate, complete noiseless incidence near one time and known population determine the unknown finite stage number, both rates, normalized infectivity weights and all initial states, throughout the strictly positive family. Version 1.1.0 also asks how many exact derivatives at one time determine the local incidence curve when two positive compartmental models have specified numbers of infectious compartments. Documented checks: The weighted-chain theorem has a prose proof and five bounded exact algebra checks. For the derivative bounds, the package supplies proofs, lower-bound witnesses and upper-bound certificates. The five finite-jet replay jobs check the lower bounds 4, 8, 11 and 15 and the upper bound 4. The integration review used earlier global upper-bound computations. The extension records which algebraic steps were recomputed and which analytic steps were checked by reading the proofs. Limits: Sharpness for the broader model leaves the sharp orders for weighted chains with two to four competing stages open. The bounds concern local incidence curves. Recovery of arbitrary compartmental parameters and states, a uniform order over unbounded stage counts, estimation from finite or noisy samples and accuracy on real epidemic data are outside their scope. Details: Paper 16. The v1.0.0 weighted-chain theorem is unchanged. Both models share a known population N > 0 and use the same physical time. In the broader positive compartmental model, B_min is the least order B for which agreement in incidence and all its derivatives through order B at one time guarantees agreement of the local incidence curves. Each pair lists the numbers of infectious compartments in the two models. For (1,1), (1,2), (1,3) and (1,4), B_min equals 4, 8, 11 and 15 respectively. It lies between 18 and 42 for (1,5) and between 10 and 75 for (2,2), inclusive. For (2,3) the release gives only an upper bound of 278. Order 30 suffices if the two initial susceptible populations agree. For a one-stage weighted chain, order 15 therefore identifies the chain against weighted competitors of at most four stages. Pant, Saucedo and Pogudin introduced the SInR model and the fixed-order identifiability question.",
       "release": {
-        "tag": "v1.0.0",
-        "date": "2026-11-16",
-        "commit": "5222b16e47ad75b5936b2911018c361024f41169",
-        "github_release": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/releases/tag/v1.0.0",
-        "version_doi": "10.5281/zenodo.24269816",
+        "tag": "v1.1.0",
+        "date": "2026-11-26",
+        "commit": "c722911c7b3729534458ce695f2d3f5761ffdace",
+        "github_release": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/releases/tag/v1.1.0",
+        "version_doi": "10.5281/zenodo.24547649",
         "concept_doi": "10.5281/zenodo.24269815",
         "doi_status": "minted"
       },
       "repo_url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability",
       "paper_pdf": {
         "path": "paper.pdf",
-        "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/paper.pdf",
-        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/staged-chain-unknown-order-identifiability/v1.0.0/paper.pdf"
+        "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/staged-chain-unknown-order-identifiability/v1.1.0/paper.pdf"
       },
       "paper_source": {
         "path": "paper.tex",
-        "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/paper.tex"
+        "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/paper.tex"
       },
       "entry_points": {
         "agents_md": [
           {
             "path": "AGENTS.md",
-            "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/AGENTS.md"
+            "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/AGENTS.md"
           }
         ],
         "claims_json": {
           "path": "claims.json",
-          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/claims.json",
-          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/staged-chain-unknown-order-identifiability/v1.0.0/claims.json"
+          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/staged-chain-unknown-order-identifiability/v1.1.0/claims.json"
         },
         "readme": {
           "path": "README.md",
-          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/README.md"
+          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/README.md"
         },
         "citation_cff": {
           "path": "CITATION.cff",
-          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.0.0/CITATION.cff"
+          "url": "https://github.com/tkmt-lab/staged-chain-unknown-order-identifiability/blob/v1.1.0/CITATION.cff"
         }
       },
       "scope": [
         {
-          "text": "For a single staged SIR chain with a common progression rate, a complete noiseless incidence germ and known population determine the unknown finite stage number, both rates, normalized infectivity weights (w1=1) and all initial states. The true model and every finite competing model have strictly positive rates, weights and initial states and use the same physical time.",
+          "text": "Exact, noise-free incidence germ with known initial population, all positive parameter points, any N>0. Interval bounds remain intervals; the v1.0.0 identifiability theorem is unchanged.",
           "lang": "en",
           "source": "docs/releases.json"
         }
       ],
       "not_claimed": [
         {
-          "text": "The result does not supply guarantees for finite samples, finite derivative data, noisy estimation, unknown population or time scale, nonpositive competitors, unequal progression rates, branched chains or epidemiological adequacy. The preceding fixed-order theorem has different true-point and competitor conditions; neither result subsumes the other.",
+          "text": "Sharpness for the broader model leaves the sharp orders for weighted chains with two to four competing stages open. The bounds concern local incidence curves. Recovery of arbitrary compartmental parameters and states, a uniform order over unbounded stage counts, estimation from finite or noisy samples and accuracy on real epidemic data are outside their scope.",
           "lang": "en",
           "source": "llms.txt"
         }
@@ -10430,6 +10430,20 @@
           "id": "tkmt-lab/staged-chain-unknown-order-identifiability#Darboux",
           "local_id": "Darboux",
           "statement": "For equal weights and n>=2 only nonzero scalar multiples of x^k are Darboux polynomials.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/staged-chain-unknown-order-identifiability#FJ",
+          "local_id": "FJ",
+          "statement": "For every real N>0, output-germ B_N(1,m) equals 4,8,11,15 for m=1,2,3,4 in the positive Hurwitz Metzler compartment feedback class; upper bounds include nonminimal realizations and lower witnesses are minimal.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/staged-chain-unknown-order-identifiability#FJ_W",
+          "local_id": "FJ_W",
+          "statement": "For a one-stage true common-rate positive normalized weighted chain, competitors of fixed order m=1,2,3,4 are identified by exact output derivatives through 4,8,11,15 respectively; order 15 suffices over this restricted union.",
           "evidence": [],
           "evidence_kinds": []
         }
