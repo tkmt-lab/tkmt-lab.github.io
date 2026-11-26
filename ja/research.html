@@ -174,6 +174,7 @@
       <li><a href="#job-shop-repair-frontier"><span class="index-num" aria-hidden="true">T7</span><span class="index-question">機械が止まった後、いくつの作業の開始時刻を変えれば、全体の遅れを縮められるか。</span><span class="index-field">スケジューリング</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">使える乱数ビット数を決めると、差分プライバシーを保ちながら期待損失をどこまで小さくできるか。</span><span class="index-field">差分プライバシー</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">書きかけの JSON をスキーマに従って完成させるには、あと何バイト必要か。</span><span class="index-field">構造化出力</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">重みの比が同じでも、なぜ分位点の返り値が変わるのか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
@@ -2103,6 +2104,40 @@
 </svg><figcaption>123 件にはバイト列の証明書があり、別の 3 件は資源の上限に達したため判定保留です。</figcaption></figure>
     <p class="note">一般の正規表現、開いた再帰、一般の参照などは対象外です。外部の生成ツールとの比較は版と設定を固定した有限の入力例での観測です。この比較だけでは、受理する言語全体の同値性や新しい不具合の件数は分かりません。</p>
     <div class="links"><a href="https://github.com/tkmt-lab/schema-check">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24387241">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24387240">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/schema-check/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-20 · <a href="https://github.com/tkmt-lab/schema-check/commit/03ab0ae653c28fab612b5b39d9b6419f48c9648c"><code>03ab0ae653c2</code></a> · <a href="https://github.com/tkmt-lab/schema-check/blob/03ab0ae653c28fab612b5b39d9b6419f48c9648c/claims.json">主張と検証記録</a></div>
+  </div>
+
+  <div class="work" id="weighted-quantile-audit">
+    <div class="num">データと道具 T10 · 2026</div>
+    <h3 class="t">重みの尺度を変えて分位点を確かめる</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd>statsmodels 0.15.0 の <code>DescrStatsW.quantile</code> を使う人が、関数の返り値を文書の規則どおりに計算した厳密値と照合できる道具です。入力と計算過程を JSON に保存して、別の人に検算してもらえます。</dd></div>
+      <div><dt>記録した結果</dt><dd>値が 0 と 2 の2点に同じ重みを付けます。全体の重みの半分が 0 にあるので、25 パーセンタイルの厳密値は 0 です。各点の重みを 2⁻³⁵ にすると関数は 1 を、½ にすると 0 を返します。</dd></div>
+      <div><dt>確かめ方</dt><dd>別の検査コマンドが入力から厳密値を計算し直します。再生コマンドは Linux 上の CPython 3.12.14 で指定版の関数を実行し、返り値を保存記録と照合します。</dd></div>
+    </dl>
+    <p class="plain">文書の規則では、指定した確率に全体の重みを掛けた値が累積重みとちょうど一致すると、隣り合う値を平均します。各点の重みが 2⁻³⁵ の例では、この差は 2⁻³⁶ です。関数が一致とみなす固定の許容幅 1e-10 に入るため、0 と 2 の平均が返ります。</p>
+    <figure><svg viewBox="0 0 366 146" role="img" aria-label="各点の重みが 2⁻³⁵、½ の順に、厳密値は 0、0、返り値は 1、0。" style="width:100%;max-width:440px;height:auto;display:block">
+<circle cx="10" cy="14" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<text x="25" y="19" fill="var(--fg)" font-size="15" text-anchor="start">規則の厳密値</text>
+<circle cx="190" cy="14" r="4" fill="var(--link)"/>
+<text x="202" y="19" fill="var(--fg)" font-size="15" text-anchor="start">実際の返り値</text>
+<text x="0" y="59" fill="var(--fg)" font-size="15" text-anchor="start">各点の重み</text>
+<text x="146" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">0</text>
+<line x1="146" y1="66" x2="146" y2="138" stroke="var(--line)"/>
+<text x="247" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">1</text>
+<line x1="247" y1="66" x2="247" y2="138" stroke="var(--line)"/>
+<text x="348" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">2</text>
+<line x1="348" y1="66" x2="348" y2="138" stroke="var(--line)"/>
+<text x="8" y="91" fill="var(--fg)" font-size="15" text-anchor="start">2⁻³⁵</text>
+<line x1="146" y1="86" x2="348" y2="86" stroke="var(--line)"/>
+<circle cx="146" cy="86" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="247" cy="86" r="4" fill="var(--link)"/>
+<text x="8" y="130" fill="var(--fg)" font-size="15" text-anchor="start">½</text>
+<line x1="146" y1="125" x2="348" y2="125" stroke="var(--line)"/>
+<circle cx="146" cy="125" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="146" cy="125" r="4" fill="var(--link)"/>
+</svg><figcaption>同じ2点と確率 ¼ でも、重みの合計を 1 にすると返り値は 1 から 0 に変わります。</figcaption></figure>
+    <p class="note">対象は statsmodels 0.15.0 のこの関数です。ほかの分位点の定義、ライブラリや版での挙動、実務での発生頻度は、この例からは分かりません。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/weighted-quantile-audit">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24564487">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24564486">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-27 · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/commit/c6ff6677f3171fab7aa66d862946b29f082ec123"><code>c6ff6677f317</code></a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/blob/c6ff6677f3171fab7aa66d862946b29f082ec123/claims.json">主張と検証記録</a></div>
   </div>
 
   <p><a href="about.html">研究の進め方・感謝・連絡</a></p></main></body></html>
