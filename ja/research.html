@@ -163,6 +163,7 @@
 <li><a href="#staged-chain-unknown-order-identifiability"><span class="index-num" aria-hidden="true">16</span><span class="index-question">新規感染の発生数から、未知の段数と各段の感染力も見分けられるか。</span><span class="index-field">感染症モデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">有向円環の区画模型で、予想された超平面上の階数欠損はどの漏出位置で成り立つか。</span><span class="index-field">区画模型</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">奇数のトーラス盤で、先頭の何列を反転すれば印のある全マスを一巡できるか。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">一点を固定し残りを巡回する二文字オートマトンで、その一点を避ける語はどこまで短くできるか。</span><span class="index-field">オートマトン理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
@@ -1333,11 +1334,21 @@
   <div class="work" id="toroidal-tour-reversed-prefixes">
     <div class="num">論文 18 · 2026</div>
     <h3 class="t">先頭の何列を反転すればトーラス盤を一巡できるか</h3>
-    <dl class="work-summary"><div><dt>問い</dt><dd>一辺 n の正方形のトーラス盤に連続する k 本の対角線の印を付けたとき（奇数 n &gt; k ≥ 3）で、先頭の何列を反転すれば、印のある全マスを訪れてから戻る一巡になるか。</dd></div><div><dt>分かったこと</dt><dd>gcd(n,k−1) ≤ s &lt; n で指定された s の巡回数を、高々五つの整数幅から正確に求めました。k ≤ 10001 で数えた 2,368,347 基底のすべてに、一巡する先頭長があります。比較用の規則の外は 27 基底で、二中心帯が 15 件、約数規則が 12 件を覆います。</dd></div><div><dt>確かめ方</dt><dd>短い先頭長と五ブロックの構成、約数の篩、深さごとの障害、基底の数え上げを、研究側の実装を使わずに別に計算し直しました。比較用の規則の外にある 27 基底は、一マスずつ歩く検算もしています。パケットの再実行で、数え上げ・表・PDF をバイト単位で再現できます。人による査読は受けていません。</dd></div></dl>
+    <dl class="work-summary"><div><dt>問い</dt><dd>一辺 n の正方形のトーラス盤に連続する k 本の対角線の印を付けたとき（奇数 n &gt; k ≥ 3）、先頭の何列を反転すれば、印のある全マスを訪れてから戻る一巡になるか。</dd></div><div><dt>分かったこと</dt><dd>gcd(n,k−1) ≤ s &lt; n で指定された s の巡回数を、高々五つの整数幅から正確に求めました。k ≤ 10001 で数えた 2,368,347 基底のすべてに、一巡する先頭長があります。比較用の規則の外は 27 基底で、二中心帯が 15 件、約数規則が 12 件を覆います。</dd></div><div><dt>確かめ方</dt><dd>短い先頭長と五ブロックの構成、約数の篩、深さごとの障害、基底の数え上げを、研究側の実装を使わずに別に計算し直しました。比較用の規則の外にある 27 基底は、一マスずつ歩く検算もしています。パケットの再実行で、数え上げ・表・PDF をバイト単位で再現できます。人による査読は受けていません。</dd></div></dl>
     <p class="plain">盤の上に連続する巡回対角線の印を置き、全行を右向きに固定して先頭の s 列を反転します。論文はこの歩みの巡回数を正確に数え、盤のパラメータから先頭長を選びます。h = k − 1、r = n mod h、g = gcd(h,r) として、g ≥ 3 の基底 (h,r) を一つずつ数えました。Costa・Dalai・Pasotti の復帰判定と Karnauhova・Liebscher の幅の互除が出発点です。</p>
 
     <div class="links"><a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24655449">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24655448">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/commit/8bebb95a334cef697d8723fdf1d7405aa416cd77"><code>8bebb95a334c</code></a>) · 公開日 2026-11-30 · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/VERIFICATION.md">検証記録</a></div>
     <p class="note">任意の奇数 k で一つの反転先頭長が働くこと、全深さを一枚の盤で塞ぐこと、Mella と Pasotti の予想 2.3 の解決は主張しません。0 &lt; s &lt; gcd(k−1, n mod (k−1)) の巡回数にも検証済みの数え上げはありません。先取権、一般の定理の機械検証による証明、人による査読も対象外です。</p>
+  </div>
+
+  <div class="work" id="short-avoiding-words">
+    <div class="num">論文 19 · 2026</div>
+    <h3 class="t">一点を固定し残りを巡回する二文字オートマトンの短い回避語</h3>
+    <dl class="work-summary"><div><dt>問い</dt><dd>文字 b が印の状態を固定して残りの m 状態を巡回させ、文字 a が階数 n−2 で印の状態への逆像をちょうど三つ持つ二文字オートマトンで、印の状態を避ける語はどこまで短くできるか。</dd></div><div><dt>分かったこと</dt><dd>主周期の長さが 2、追加の周期にのる状態が二つ以上、長い方の入り鎖の長さが 2 以上のとき、長さ 2n−2 以下の語で印の状態を避けられます。巡回の置き方と追加周期上の置換によらず、同期性も仮定しません。強連結で同期する族 Ω では、r = 2 について二つの被覆結果があります。</dd></div><div><dt>確かめ方</dt><dd>研究側のコードを読まない点検で、原稿を版 1.1 まで確かめました。パケットの検証器は m = 6, 7, 8 の小さな写像 24,600 個と保存した大きな記録を再生し、二つの整数の検査器が 5,040 順序と 80,643 根の証明書を受理します。人による査読は受けていません。</dd></div></dl>
+    <p class="plain">n = m+1 とします。a の関数グラフは、印の状態を通る長さ r+1 の主周期、長さ l ≤ L の二本の入り鎖、e 個の状態にのる追加周期からなります。主定理は r = 1、e ≥ 2、L ≥ 2 の場合です。主周期が長い場合は具体的な十分条件を与え、Ω では r = l = 2・L ≥ 8・2L+4 ≤ m ≤ 3L−1・w ≥ 2 と、3 ≤ l ≤ L・e ≥ 2 を覆います。問いは Kisielewicz・Kowalski・Szykuła によるものです。</p>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24689016">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24689015">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/short-avoiding-words/commit/a7f7846e28750a83442051ff92cb0b904891a7c8"><code>a7f7846e2875</code></a>) · 公開日 2026-12-01 · <a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/VERIFICATION-RECORD.md">検証記録</a></div>
+    <p class="note">一般の場合と残余の族 R_new、回避語の一般の予想は主張しません。型を固定した SMT の結果、任意の大きさの証明書もありません。Lean の主張文は証明を含みません。先取権の網羅的な判定、人による査読も対象外です。</p>
   </div>
 
   <h2>データと道具</h2>

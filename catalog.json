@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-11-29T15:46:29+00:00",
+  "generated_at": "2026-11-30T15:39:56+00:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-11-30T00:42:42+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-01T00:37:22+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -11192,6 +11192,214 @@
           "id": "tkmt-lab/toroidal-tour-reversed-prefixes#P3",
           "local_id": "P3",
           "statement": "For r=231, h=28+462i lcm(1,…,462), i≥1, the width counts are 3,3,5, the half-distance family is empty, and s=9 tours. At the least residual (30145,30267) the width counts are 7,11 and the half-distance count is 5, while s=5 tours.",
+          "evidence": [],
+          "evidence_kinds": []
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/short-avoiding-words",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "a7f7846e28750a83442051ff92cb0b904891a7c8",
+        "matches_release": true
+      },
+      "title_tex": "Short avoiding words for binary automata\\\\with a fixed state and a cyclic complement",
+      "packet_version": "1.0.0",
+      "summary": "Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization. Documented checks: Checks that did not read the research code reviewed the manuscript through version 1.1. The packet verifier replays all 24,600 small maps with m = 6, 7, 8 and the saved larger records, and two integer checkers accept the certificates for 5,040 orders and 80,643 roots. Limits: The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-01",
+        "commit": "a7f7846e28750a83442051ff92cb0b904891a7c8",
+        "github_release": "https://github.com/tkmt-lab/short-avoiding-words/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.24689016",
+        "concept_doi": "10.5281/zenodo.24689015",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/short-avoiding-words",
+      "paper_pdf": {
+        "path": "packet/paper.pdf",
+        "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/packet/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/short-avoiding-words/v1.0.0/packet/paper.pdf"
+      },
+      "paper_source": {
+        "path": "packet/paper.tex",
+        "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/packet/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [
+          {
+            "path": "packet/AGENTS.md",
+            "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/packet/AGENTS.md"
+          }
+        ],
+        "claims_json": {
+          "path": "packet/claims.json",
+          "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/packet/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/short-avoiding-words/v1.0.0/packet/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/short-avoiding-words/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "For binary automata with a fixed distinguished state and a cyclic complement, a word of length at most 2n−2 avoids the distinguished state when the main cycle has length two, e ≥ 2 and L ≥ 2, without assuming synchronization; explicit sufficient contact conditions for longer main cycles; for the strongly connected synchronizing class Ω, two coverage results for r = 2 (r = l = 2, L ≥ 8, 2L+4 ≤ m ≤ 3L−1, w ≥ 2; and 3 ≤ l ≤ L), with a replay of 24,600 small maps and two integer certificates.",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "scope_flags": {
+        "states": "Q={*} disjoint union C; |C|=m, n=m+1",
+        "letters": "b fixes * and is one m-cycle on C; rank(a)=n-2; a^-1(*) is three distinct points of C",
+        "parameters": "main a-cycle length r+1; two incoming chains 1<=l<=L; e additional-cycle points; m=r+l+L+e",
+        "word_convention": "left-to-right action",
+        "canonical_residual": "TECHNICAL-SUPPLEMENT.md and inputs/frozen/next23/PARTIAL_THEOREM.md, Sections 1-6"
+      },
+      "verification": [
+        {
+          "source": "packet/VERIFY.md",
+          "working_directory": "packet",
+          "shell": "sh",
+          "script": "python3 -B verify.py",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/short-avoiding-words#MAIN-TWO-CYCLE",
+          "local_id": "MAIN-TWO-CYCLE",
+          "statement": "For every m and every automaton in the stated structural class with r=1, e>=2, L>=2, there is a word of length <=2m avoiding *. Every cyclic placement and every permutation on E is allowed; synchronization is not assumed.",
+          "status": "prose-reviewed-by-ai",
+          "evidence": [
+            {
+              "kind": "prose-proof",
+              "basis": "status=prose-reviewed-by-ai"
+            },
+            {
+              "kind": "ai-review",
+              "basis": "status=prose-reviewed-by-ai"
+            }
+          ],
+          "evidence_kinds": [
+            "ai-review",
+            "prose-proof"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#LONGER-CYCLE-CONTACTS",
+          "local_id": "LONGER-CYCLE-CONTACTS",
+          "statement": "Section 6 gives the weighted-pair and depth-contact bounds under their stated premises. With 2<=r<=l<=L, L>r and e>=2, Lemma 6.3 eliminates any subset of C of size at most two at cost at most F_E. Corollary 6.4 gives a word avoiding the star when a legal safe root contact has prefix cost j+k+1 and j+k+1+F_E<=2m.",
+          "status": "prose-proof-received",
+          "evidence": [
+            {
+              "kind": "prose-proof",
+              "basis": "status=prose-proof-received"
+            }
+          ],
+          "evidence_kinds": [
+            "prose-proof"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#COMPILED-PARTIAL",
+          "local_id": "COMPILED-PARTIAL",
+          "statement": "Under synchronization and the stated binary rank/fibre assumptions, every automaton outside the fixed R_new satisfies the 2m avoiding-* bound, using the listed technical dependencies and finite cutoff. Other states have avoiding words of length <=m.",
+          "status": "ai-reviewed-prose-argument",
+          "evidence": [
+            {
+              "kind": "prose-proof",
+              "basis": "status=ai-reviewed-prose-argument"
+            },
+            {
+              "kind": "ai-review",
+              "basis": "status=ai-reviewed-prose-argument"
+            }
+          ],
+          "evidence_kinds": [
+            "ai-review",
+            "prose-proof"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#FINITE-THROUGH-13",
+          "local_id": "FINITE-THROUGH-13",
+          "statement": "For U=Omega minus K1/K2/K3 through m=13, the seven saved complete-map rows (1,520,830,080 normalized maps) have maximum shortest avoiding length <=2m. This does not classify every map by all 51 predicates.",
+          "status": "two-implementation-exact-finite-check",
+          "evidence": [
+            {
+              "kind": "finite-computation",
+              "basis": "status=two-implementation-exact-finite-check"
+            },
+            {
+              "kind": "independent-implementation",
+              "basis": "status=two-implementation-exact-finite-check"
+            }
+          ],
+          "evidence_kinds": [
+            "finite-computation",
+            "independent-implementation"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#RESIDUAL-CUTS",
+          "local_id": "RESIDUAL-CUTS",
+          "statement": "The saved core classifications exclude R_new members at m=14 and 15, so remaining members have m>=16; the numerical eta>=0 subbranch has m>=29 after the saved numerical m=28 core exclusion.",
+          "evidence": [
+            {
+              "kind": "prose-proof",
+              "basis": "evidence_types=prose-proof"
+            },
+            {
+              "kind": "finite-computation",
+              "basis": "evidence_types=finite-exact-computation"
+            }
+          ],
+          "evidence_kinds": [
+            "finite-computation",
+            "prose-proof"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#SMALL-FORWARD-REPLAY",
+          "local_id": "SMALL-FORWARD-REPLAY",
+          "statement": "All 24,600 normalized maps of Theorem 1.1 with r=1, L>=2, e>=2, 1<=l<=L and m=6,7,8 have the saved histograms and maxima 9,10,12 (x=0, identifying chain exchange only at equal lengths, all E permutations, no synchronization filter).",
+          "status": "REPRODUCIBLE_FINITE_CHECKS",
+          "evidence": [
+            {
+              "kind": "finite-computation",
+              "basis": "status=REPRODUCIBLE_FINITE_CHECKS"
+            }
+          ],
+          "evidence_kinds": [
+            "finite-computation"
+          ]
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#MIDDLE-BAND-T8",
+          "local_id": "MIDDLE-BAND-T8",
+          "statement": "At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds.",
+          "status": "candidate",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/short-avoiding-words#TWO-LONG-CHAINS",
+          "local_id": "TWO-LONG-CHAINS",
+          "statement": "At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds.",
+          "status": "candidate",
           "evidence": [],
           "evidence_kinds": []
         }
