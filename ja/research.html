@@ -164,6 +164,7 @@
 <li><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">有向円環の区画模型で、予想された超平面上の階数欠損はどの漏出位置で成り立つか。</span><span class="index-field">区画模型</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">奇数のトーラス盤で、先頭の何列を反転すれば印のある全マスを一巡できるか。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">一点を固定し残りを巡回する二文字オートマトンで、その一点を避ける語はどこまで短くできるか。</span><span class="index-field">オートマトン理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">次数 5・6・7 の巡回グラフのうち、どれが語で表現できるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
@@ -1349,6 +1350,16 @@
 
     <div class="links"><a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24689016">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24689015">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/short-avoiding-words/commit/a7f7846e28750a83442051ff92cb0b904891a7c8"><code>a7f7846e2875</code></a>) · 公開日 2026-12-01 · <a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/short-avoiding-words/blob/a7f7846e28750a83442051ff92cb0b904891a7c8/packet/VERIFICATION-RECORD.md">検証記録</a></div>
     <p class="note">一般の場合と残余の族 R_new、回避語の一般の予想は主張しません。型を固定した SMT の結果、任意の大きさの証明書もありません。Lean の主張文は証明を含みません。先取権の網羅的な判定、人による査読も対象外です。</p>
+  </div>
+
+  <div class="work" id="circulant-word-representations">
+    <div class="num">論文 20 · 2026</div>
+    <h3 class="t">巡回グラフの語表現と次数 5・6・7 の分類</h3>
+    <dl class="work-summary"><div><dt>問い</dt><dd>語がグラフを表現するとは、異なる二文字だけを残すと交互に並ぶことと、その二頂点が隣接することが一致する場合をいいます。跳びに円周上の両方向を含めるとき、次数 5・6・7 の巡回グラフのうち、どれがそのような語を持つか。</dd></div><div><dt>分かったこと</dt><dd>単純な 5 正則巡回グラフは、非連結なものも含めてすべて語で表現でき、跳びのパラメータの定理は Lean で確かめています。連結な単純 6 正則巡回グラフでは、すべての位数を通じて、表現できない跳び集合の軌道はちょうど 6 個です。連結な単純 7 正則巡回グラフでは、位数 60 までの 3,087 軌道のうち 2,792 が表現でき、295 は表現できません。さらに、d ≥ 2・m &gt; 3d の C<sub>2m</sub>(1,d,m−d,m) と、奇数 m ≥ 7 の C<sub>2m</sub>(2,4,m−4,m) という二つの無限族は表現できません。</dd></div><div><dt>確かめ方</dt><dd>研究側のコードを読まない三つの点検で、5 正則・6 正則・7 正則の部分を確かめました。新しい Linux 環境でパケットの手順を実行し直し、有限の検査と証明書をすべて再現し、同じ PDF を作り直し、312 個のファイルすべてを目録と照合しました。公開版の CI は Lean のソースをビルドし、使われている公理を監査します。人による査読は受けていません。</dd></div></dl>
+    <p class="plain">Roy と Hariharasubramanian は、すべての 5 正則巡回グラフが語で表現できるか、次数 6・7 に表現できない例があるかを問いました。論文は、障害を一つ見つけることと、障害を尽くすことを区別します。C<sub>N</sub>(s<sub>1</sub>,…,s<sub>k</sub>) は、ℤ/N の二頂点を巡回距離が跳びのどれかに等しいときに結ぶグラフです。次数 5 では跳びは a, b, m で N = 2m です。連結成分ごとに一つの整数倍の写像が頂点を半推移的に並べ、Lean の証明はその並びから全体を表す一つの語を作るところまで含みます。次数 6 では、位数 90 までの網羅的な検査と、位数 91 以上の一般の議論がつながります。例外の 6 軌道は位数 12・13・15・16 に一つずつ、位数 20 に二つあります。軌道は、跳びの符号・並べ替え・すべての跳びへの共通の単元倍で同一視して数えます。次数 7 の第一の族は、m ≥ 7 の各位数 2m で、表現できない軌道を少なくとも ⌊(m−1)/3⌋−1 個与えます。第二の族は、五角形を輪とする車輪を誘導します。</p>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/circulant-word-representations/blob/0f63872551616297ec084063b2f8d361f99d9343/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/circulant-word-representations">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24723025">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24723024">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/circulant-word-representations/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/circulant-word-representations/commit/0f63872551616297ec084063b2f8d361f99d9343"><code>0f6387255161</code></a>) · 公開日 2026-12-02 · <a href="https://github.com/tkmt-lab/circulant-word-representations/blob/0f63872551616297ec084063b2f8d361f99d9343/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/circulant-word-representations/tree/0f63872551616297ec084063b2f8d361f99d9343/packet/reviews">検証記録</a></div>
+    <p class="note">次数 7 のすべての位数での分類、6 正則と 7 正則の結果の非連結な巡回グラフへの拡張、6 正則・7 正則の結果や論文全体の Lean による形式化は主張しません。軌道の数は、制限のないグラフ同型で数えた数ではありません。先取権、人による査読も対象外です。</p>
   </div>
 
   <h2>データと道具</h2>

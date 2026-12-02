@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-11-30T15:39:56+00:00",
+  "generated_at": "2026-12-02T09:21:09+00:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-01T00:37:22+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-02T00:36:36+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -11400,6 +11400,111 @@
           "local_id": "TWO-LONG-CHAINS",
           "statement": "At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds.",
           "status": "candidate",
+          "evidence": [],
+          "evidence_kinds": []
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/circulant-word-representations",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "0f63872551616297ec084063b2f8d361f99d9343",
+        "matches_release": true
+      },
+      "title_tex": "Word representations of circulant graphs of degrees five, six and seven",
+      "summary": "A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle. Documented checks: Three checks that did not read the research code reviewed the five-, six- and seven-regular parts. A fresh Linux run of the packet commands reproduced every finite check and certificate, rebuilt the same PDF and matched all 312 files against the manifest, and the release CI builds the Lean sources and audits their axioms. Limits: The paper does not give a classification at all orders in degree seven, does not extend the degree-six and degree-seven results to disconnected circulants, and does not include a Lean formalization of the six- or seven-regular results or of the whole paper. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-02",
+        "commit": "0f63872551616297ec084063b2f8d361f99d9343",
+        "github_release": "https://github.com/tkmt-lab/circulant-word-representations/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.24723025",
+        "concept_doi": "10.5281/zenodo.24723024",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/circulant-word-representations",
+      "paper_pdf": {
+        "path": "packet/paper.pdf",
+        "url": "https://github.com/tkmt-lab/circulant-word-representations/blob/v1.0.0/packet/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/circulant-word-representations/v1.0.0/packet/paper.pdf"
+      },
+      "paper_source": {
+        "path": "packet/paper.tex",
+        "url": "https://github.com/tkmt-lab/circulant-word-representations/blob/v1.0.0/packet/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [],
+        "claims_json": {
+          "path": "packet/claims.json",
+          "url": "https://github.com/tkmt-lab/circulant-word-representations/blob/v1.0.0/packet/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/circulant-word-representations/v1.0.0/packet/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/circulant-word-representations/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/circulant-word-representations/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "Reading a jump in either direction around the circle: every simple five-regular circulant (including disconnected ones) is word-representable, with the jump-parameter theorem checked in Lean; among connected simple six-regular circulants of all orders exactly six jump-set orbits are non-representable; for connected simple seven-regular circulants through order 60, 2,792 of 3,087 orbits are representable and 295 are not; two infinite non-representable families C_2m(1,d,m-d,m) (d>=2, m>3d) and C_2m(2,4,m-4,m) (odd m>=7).",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "The paper does not give a classification at all orders in degree seven, does not extend the degree-six and degree-seven results to disconnected circulants, and does not include a Lean formalization of the six- or seven-regular results or of the whole paper.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "verification": [
+        {
+          "source": "packet/VERIFY.md",
+          "working_directory": "packet",
+          "shell": "bash",
+          "script": "set -eu -o pipefail\nroot=$(pwd -P)\nwork=$(mktemp -d)\npython3 -B verify_manifest.py\nbash build.sh \"$work/typeset\"\ncmp tables.tex \"$work/typeset/tables.tex\"\ncmp paper.pdf \"$work/typeset/paper.pdf\"\nsha256sum paper.pdf \"$work/typeset/paper.pdf\"\ncd \"$root/evidence/six\"\npython3 -B finite.py 90 > \"$work/orbits.csv\"\ncmp orbits.csv \"$work/orbits.csv\"\npython3 -B check_finite.py > \"$work/finite-check.txt\"\ncmp finite-check.txt \"$work/finite-check.txt\"\npython3 -B moments.py > \"$work/moments.txt\"\ncmp moments.txt \"$work/moments.txt\"\npython3 -B planes.py > \"$work/planes.csv\"\ncmp planes.csv \"$work/planes.csv\"\npython3 -B four.py abstract\ncd \"$root\"\npython3 -B certificates/replay.py certificates/rows.jsonl.gz certificates/proofs.tar.gz\npython3 -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target \"$work/deps\" 'python-sat==1.9.dev25' 'six==1.17.0'\nexport PYTHONPATH=\"$work/deps\"\npython3 -B evidence/seven/audit.py evidence/seven/census.tsv\npython3 -B evidence/seven/families.py\npython3 -B verify_manifest.py",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/circulant-word-representations#thm:five",
+          "local_id": "thm:five",
+          "statement": "Every simple five-regular circulant in any cyclic numbering. For all natural m,a,b with 0<a<b<m the graph C_{2m}(a,b,m) is WR. Connected components admit multiplier orders.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/circulant-word-representations#thm:six",
+          "local_id": "thm:six",
+          "statement": "All connected simple six-regular circulants, all N. Exactly the six signed permutation/unit orbits displayed in Table 1 are non-WR.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/circulant-word-representations#thm:finite",
+          "local_id": "thm:finite",
+          "statement": "All connected simple seven-regular circulants of order at most 60. 25819 sorted triples, 3087 orbits, 2792 WR, 295 non-WR, zero undecided.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/circulant-word-representations#thm:fibres",
+          "local_id": "thm:fibres",
+          "statement": "For integers d>=2, m>3d the connected simple graph C_{2m}(1,d,m-d,m) is non-WR. At least floor((m-1)/3)-1 negative jump-set orbits at each order 2m, m>=7.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/circulant-word-representations#thm:wheel",
+          "local_id": "thm:wheel",
+          "statement": "For every odd integer m>=7 the connected simple graph C_{2m}(2,4,m-4,m) contains an induced W5 and is non-WR.",
           "evidence": [],
           "evidence_kinds": []
         }
