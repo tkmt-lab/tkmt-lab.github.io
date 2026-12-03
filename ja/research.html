@@ -166,6 +166,7 @@
 <li><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">一点を固定し残りを巡回する二文字オートマトンで、その一点を避ける語はどこまで短くできるか。</span><span class="index-field">オートマトン理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">次数 5・6・7 の巡回グラフのうち、どれが語で表現できるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">円筒格子のどれにも 6 色のスター辺彩色があるのは、周の長さがいくつ以上のときか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">外平面グラフのどの近傍にも、一度だけ現れる色や一度だけ現れる最大色を作るには、何色あれば足りるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
@@ -1371,6 +1372,16 @@
 
     <div class="links"><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24754288">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24754287">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/commit/b5c6346979619d07a3a73637e9fd432067f669aa"><code>b5c634697961</code></a>) · 公開日 2026-12-03 · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/tree/b5c6346979619d07a3a73637e9fd432067f669aa/packet/reviews">検証記録</a></div>
     <p class="note">周の長さ 19 で自由端の円筒に 6 色の彩色がなくなる最小の高さ（17 以上 163 以下にあります）、ほかの周の長さでのすべての高さにわたるトーラスの分類、予想 3 は主張しません。先取権、人による査読も対象外です。</p>
+  </div>
+
+  <div class="work" id="outerplanar-neighborhood-coloring">
+    <div class="num">論文 22 · 2026</div>
+    <h3 class="t">外平面グラフの近傍彩色に必要な色数</h3>
+    <dl class="work-summary"><div><dt>問い</dt><dd>彩色が近傍で conflict-free であるとは、その近傍に一度だけ現れる色があることをいい、一意最大であるとは、その近傍の最大色が一度だけ現れることをいいます。全頂点に色を付け、隣接頂点が同じ色を取ることを許します。開近傍は頂点に隣接する頂点からなり、閉近傍は頂点自身も含みます。Fabrici、Lužar、Rindošová、Soták の予想 9.1 の (e)・(f)・(g) について、外平面グラフのどれにも足りる最小の色数はいくつか。</dd></div><div><dt>分かったこと</dt><dd>孤立点のない外平面グラフで、どの開近傍にも一度だけ現れる色を作るのに足りる最小の色数は 3 です (e)。開近傍の一意最大彩色に足りる最小の色数は、孤立点のない外平面グラフで 4 で、孤立点のない木幅 2 以下のグラフ全体でも 4 です (f)。閉近傍の一意最大彩色に足りる最小の色数は、孤立点のあるものも含めた外平面グラフ全体で 3 です (g)。下界はいずれも既報です。(g) の上界は Sedlar と Škrekovski の補題 4 の証明と補題 5 から従い、論文は別証明を与えます。</dd></div><div><dt>確かめ方</dt><dd>上界の検算には二つの証明書の設計と三つの実装を用いました。パケットの手順は、すべてのファイルを目録と照合し、論文と三つの証明書の表をソースから作り直してバイト単位で比べ、有限の証明書と文献の件数を再生し、Lean 4.35.0 のソースをビルドします。Lean は <code>native_decide</code> で (f) の 4 色の固定表と小例を検査し、ほかの 2 表は Python で検査します。公開版の CI はこの手順を実行します。人による査読は受けていません。</dd></div></dl>
+    <p class="plain">Fabrici、Lužar、Rindošová、Soták は、この三つの値について区間 [3, 4]・[4, 5]・[3, 5] を示しており、(e)・(f)・(g) の記号は彼らの予想 9.1 によります。論文は、既報の下界に一致する上界を証明します。2 頂点以上の連結な木幅 2 以下のグラフはどれも、2 頂点の部品から直列と並列の合成で作れます。2 頂点以上の連結な外平面グラフはどれも、直列の合成と、それに二つの端子を結ぶ辺を加える合成で作れます。論文は部品を、二つの端子に外の隣接頂点が与えられたあとに許す彩色で比べます。代表の部品の有限の表が、出発の部品とすべての合成を覆うので、構成に沿った帰納で族のすべてのグラフの彩色が得られます。下界は既報のもので、(e) は三角形、(f) は Fabrici らの命題 4.2 の外平面グラフ、(g) は Fabrici らの定理 1.2(d) によります。</p>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/paper/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24789328">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24789327">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/commit/afe96bdaece6f65c6c1657025f27b527423ecd4a"><code>afe96bdaece6</code></a>) · 公開日 2026-12-04 · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/checks/README.md">検査付録</a></div>
+    <p class="note">予想 9.1(c) と平面グラフ全体の値は主張しません。新しい下界や、(g) の独自の上界も主張しません。任意のグラフを構成で覆うことと、部品を代表で置き換える帰納は紙上で証明したもので、Lean が検査するのは (f) の 4 色の固定表と小例だけです。先取権、人による査読も対象外です。</p>
   </div>
 
   <h2>データと道具</h2>

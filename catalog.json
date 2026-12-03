@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-02T15:34:16+00:00",
+  "generated_at": "2026-12-03T16:21:31+00:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-03T00:30:57+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-04T01:10:53+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -11643,6 +11643,132 @@
           "depends_on": [
             "tkmt-lab/cylinder-star-edge-coloring#nineteen-free",
             "tkmt-lab/cylinder-star-edge-coloring#cylinder-upper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/outerplanar-neighborhood-coloring",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "afe96bdaece6f65c6c1657025f27b527423ecd4a",
+        "matches_release": true
+      },
+      "title_tex": "Sharp neighborhood coloring bounds for outerplanar graphs",
+      "summary": "A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-04",
+        "commit": "afe96bdaece6f65c6c1657025f27b527423ecd4a",
+        "github_release": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.24789328",
+        "concept_doi": "10.5281/zenodo.24789327",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring",
+      "paper_pdf": {
+        "path": "packet/paper/paper.pdf",
+        "url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/v1.0.0/packet/paper/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/outerplanar-neighborhood-coloring/v1.0.0/packet/paper/paper.pdf"
+      },
+      "paper_source": {
+        "path": "packet/paper/paper.tex",
+        "url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/v1.0.0/packet/paper/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [],
+        "claims_json": {
+          "path": "packet/claims.json",
+          "url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/v1.0.0/packet/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/outerplanar-neighborhood-coloring/v1.0.0/packet/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "Least palette sizes for neighborhood colorings: 3 colors suffice and are needed for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices; 4 for unique-maximum coloring of open neighborhoods in every outerplanar graph, and in every graph of treewidth at most two, without isolated vertices; 3 for unique-maximum coloring of closed neighborhoods in every outerplanar graph. All lower bounds are previously known; the new results are the general upper bounds for open neighborhoods (the closed-neighborhood upper bound also follows from Sedlar and Škrekovski).",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "scope_flags": {
+        "quantification": "All graphs are finite, simple and undirected. Every vertex receives a color, and adjacent vertices may have the same color. A value is the least palette size sufficient for every graph of the specified family.",
+        "definitions": "Open CF asks for a color occurring once among the neighbors. Open UM asks for the largest neighbor color to occur once. Closed UM tests the neighbors together with the vertex itself.",
+        "verification": "Two certificate designs and three implementations support the upper bounds. Lean 4.35.0 uses `native_decide` for the fixed four-color table for (f) and small examples. The coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper. Python checks the other two tables.",
+        "literature": "On 29 November 2026 the OpenAlex list of works citing Fabrici, Lužar, Rindošová and Soták (FLRS) contained 63 works. We screened 54 full texts, seven abstracts and two bibliographic records or excerpts. We consulted the FLRS author manuscript v2. The journal text remained unread. Within this search we found no earlier general upper bounds for (e), (f) or the treewidth extension."
+      },
+      "verification": [
+        {
+          "source": "README.md#Reproduce",
+          "working_directory": "packet",
+          "shell": "sh",
+          "script": "python3 -B verify_manifest.py check\nwork=$(mktemp -d)\npython3 -B rebuild.py \"$work/rebuilt\"\npython3 -B \"$work/rebuilt/verify_manifest.py\" create\npython3 -B \"$work/rebuilt/verify_manifest.py\" check\ncmp paper/paper.pdf \"$work/rebuilt/paper/paper.pdf\"\ncmp checks/tables/open-um4/closure.json.gz \"$work/rebuilt/checks/tables/open-um4/closure.json.gz\"\ncmp checks/tables/open-um4/closure-dag.txt \"$work/rebuilt/checks/tables/open-um4/closure-dag.txt\"\ncmp checks/tables/open-cf3/closure.json.gz \"$work/rebuilt/checks/tables/open-cf3/closure.json.gz\"\ncmp checks/tables/open-cf3/closure-dag.txt \"$work/rebuilt/checks/tables/open-cf3/closure-dag.txt\"\ncmp checks/tables/closed-um3/closure.json.gz \"$work/rebuilt/checks/tables/closed-um3/closure.json.gz\"\ncmp checks/tables/closed-um3/closure-dag.txt \"$work/rebuilt/checks/tables/closed-um3/closure-dag.txt\"\ncmp checks/candidate.json \"$work/rebuilt/checks/candidate.json\"\ncmp MANIFEST.json \"$work/rebuilt/MANIFEST.json\"\n(cd \"$work/rebuilt/checks\" && sha256sum -c SHA256SUMS)\n(cd \"$work/rebuilt/checks\" && python3 -B check_delivery.py tables/open-um4 controls)\n(cd \"$work/rebuilt/checks\" && python3 -B verify.py tables/open-um4/closure.json.gz tables/open-um4/closure-dag.txt)\n(cd \"$work/rebuilt/checks\" && python3 -B verify.py tables/open-cf3/closure.json.gz tables/open-cf3/closure-dag.txt --mode open-cf --k 3 --grammar outer)\n(cd \"$work/rebuilt/checks\" && python3 -B verify.py tables/closed-um3/closure.json.gz tables/closed-um3/closure-dag.txt --mode closed-um --k 3 --grammar outer)\n(cd \"$work/rebuilt/checks\" && python3 -B recount.py)\ncp -R \"$work/rebuilt/checks\" \"$work/lean\"\n(cd \"$work/lean\" && LEAN_NUM_THREADS=1 lake build)",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/outerplanar-neighborhood-coloring#statementE",
+          "local_id": "statementE",
+          "statement": "Three is the least number of colors sufficient for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "The lower bound is due to FLRS, Theorem 1.2(a). A triangle witnesses it.",
+          "evidence_files": [
+            "packet/paper/paper.tex",
+            "packet/checks/tables/open-cf3/closure.json.gz"
+          ]
+        },
+        {
+          "id": "tkmt-lab/outerplanar-neighborhood-coloring#statementFOuter",
+          "local_id": "statementFOuter",
+          "statement": "Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every outerplanar graph without isolated vertices.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "FLRS Proposition 4.2 gives an outerplanar graph requiring four colors.",
+          "evidence_files": [
+            "packet/paper/paper.tex",
+            "packet/checks/PROOF.md",
+            "packet/checks/tables/open-um4/closure.json.gz"
+          ]
+        },
+        {
+          "id": "tkmt-lab/outerplanar-neighborhood-coloring#statementFWidthTwo",
+          "local_id": "statementFWidthTwo",
+          "statement": "Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every graph of treewidth at most two without isolated vertices.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "The outerplanar example of FLRS Proposition 4.2 belongs to this family and gives the same lower bound.",
+          "evidence_files": [
+            "packet/paper/paper.tex",
+            "packet/checks/PROOF.md",
+            "packet/checks/tables/open-um4/closure.json.gz"
+          ]
+        },
+        {
+          "id": "tkmt-lab/outerplanar-neighborhood-coloring#statementG",
+          "local_id": "statementG",
+          "statement": "Three is the least number of colors sufficient for unique-maximum coloring of closed neighborhoods in every outerplanar graph, including graphs with isolated vertices.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "The upper bound follows from the proof of Sedlar and Škrekovski's Lemma 4 together with Lemma 5. The paper gives another proof. FLRS Theorem 1.2(d) gives the lower bound.",
+          "evidence_files": [
+            "packet/paper/paper.tex",
+            "packet/checks/tables/closed-um3/closure.json.gz"
           ]
         }
       ]
