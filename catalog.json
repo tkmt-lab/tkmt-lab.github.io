@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-03T16:21:31+00:00",
+  "generated_at": "2026-12-07T05:20:31+09:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-04T01:10:53+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-07T05:12:18+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -11644,6 +11644,223 @@
             "tkmt-lab/cylinder-star-edge-coloring#nineteen-free",
             "tkmt-lab/cylinder-star-edge-coloring#cylinder-upper"
           ]
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/torus-star-edge-coloring",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd",
+        "matches_release": true
+      },
+      "title_tex": "The star chromatic index of every product of two cycles",
+      "summary": "A star edge-coloring is a proper edge-coloring in which every simple four-edge path and every four-cycle uses at least three colors. The paper determines, for every pair of integers w,n ≥ 3, whether the torus C_w □ C_n has a star edge-coloring with six colors; every other torus needs exactly seven. Documented checks: The packet checker matches every file against the inventory. The builder reruns the finite checks (289 ordered cells below circumference 20 with no transpose or archived-table disagreement, and 144 residue cases for circumferences at least 20 with no disagreement from the stated criterion), regenerates the tables, source ledger and inventory, and rebuilds the byte-identical PDF. Before release, the criterion for circumferences at least 20 was re-derived from answer-free inputs in two blind checks by different methods, and the width-18 classification in a further blind check. The release CI runs the packet commands in a Debian 13 container with python3 -B and python3 -OB. Limits: The classification concerns simple cycles with both axes periodic; free-ended cylinders and grids with other boundary conditions are outside it. The seam colors of the posted ProbXiv tables could not be retrieved (HTTP 402 on 2026-11-30) and are not verified. No formal proof of the classification is supplied; it rests on the written proofs and the finite computations in the packet. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-07",
+        "commit": "b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd",
+        "github_release": "https://github.com/tkmt-lab/torus-star-edge-coloring/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.24905341",
+        "concept_doi": "10.5281/zenodo.24905340",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/torus-star-edge-coloring",
+      "paper_pdf": {
+        "path": "packet/paper.pdf",
+        "url": "https://github.com/tkmt-lab/torus-star-edge-coloring/blob/v1.0.0/packet/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/torus-star-edge-coloring/v1.0.0/packet/paper.pdf"
+      },
+      "paper_source": {
+        "path": "packet/paper.tex",
+        "url": "https://github.com/tkmt-lab/torus-star-edge-coloring/blob/v1.0.0/packet/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [],
+        "claims_json": {
+          "path": "packet/claims.json",
+          "url": "https://github.com/tkmt-lab/torus-star-edge-coloring/blob/v1.0.0/packet/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/torus-star-edge-coloring/v1.0.0/packet/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/torus-star-edge-coloring/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/torus-star-edge-coloring/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "Star chromatic index of every torus C_w x C_n (w,n>=3): with a the shorter and b the longer circumference, Table 1 lists every height b with index 6 when a<20; when both are at least 20 the index is 6 exactly when both are multiples of 3, or both are even with one divisible by 4, or one is divisible by 12, and 7 otherwise; for each k>=2 the square torus C_{12k+1} x C_{12k+1} has index 7, giving counterexamples to Conjecture 3 of Holub et al.",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "The classification concerns simple cycles with both axes periodic; free-ended cylinders and grids with other boundary conditions are outside it. The seam colors of the posted ProbXiv tables could not be retrieved (HTTP 402 on 2026-11-30) and are not verified. No formal proof of the classification is supplied; it rests on the written proofs and the finite computations in the packet.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "verification": [
+        {
+          "source": "README.md#Reproduce",
+          "working_directory": "packet",
+          "shell": "bash",
+          "script": "set -eu\npython3 -B verify_manifest.py\nwork=$(mktemp -d)\npython3 -B reproduce.py \"$work/rebuilt\"\npython3 -B \"$work/rebuilt/verify_manifest.py\"\ncmp paper.pdf \"$work/rebuilt/paper.pdf\"\ncmp data.tex \"$work/rebuilt/data.tex\"\ncmp residues.tex \"$work/rebuilt/residues.tex\"\ncmp source-index.tex \"$work/rebuilt/source-index.tex\"\ncmp claims.json \"$work/rebuilt/claims.json\"\ncmp MANIFEST.json \"$work/rebuilt/MANIFEST.json\"",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w3",
+          "local_id": "short-w3",
+          "statement": "For all integers n >= 3 such that 3 does not divide n, T(3,n) admits no star edge-coloring with at most six colors. For each positive integer b, T(3,3b) admits a star edge-coloring with six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w6",
+          "local_id": "short-w6",
+          "statement": "For all integers n >= 3 such that neither 3 nor 4 divides n, T(6,n) admits no star edge-coloring with at most six colors. For each positive integer b, T(6,3b) admits a star edge-coloring with six colors. For every positive integer a, T(6,4a) is star edge-colorable with six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w5",
+          "local_id": "short-w5",
+          "statement": "For every integer t >= 3 the index of T(5,t) is seven.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w12",
+          "local_id": "short-w12",
+          "statement": "At height 5, T(12,5) has index seven. At height 7, T(12,7) has index seven. For each positive integer a, T(12,3a) admits a six-color star edge-coloring. For every integer b >= 2, T(12,2b) admits a six-color star edge-coloring. There exists a six-color star edge-coloring of T(13,12) containing a coloring of T(4,12) with the specified seam. The contained width-four coloring in the width-thirteen witness gives S(12,17). A six-color star edge-coloring of T(12,11) would restrict after transposition to a six-coloring of C_11 x P_9, contradicting A. For every integer t >= 3, T(19,t) admits no six-color star edge-coloring, in particular at t=12. For each integer m >= 20 there exists a six-color star edge-coloring of T(m,12). For all integers n >= 20, T(12,n) admits a star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w7",
+          "local_id": "short-w7",
+          "statement": "For every integer t >= 3 the index of T(7,t) is seven.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#short-w11",
+          "local_id": "short-w11",
+          "statement": "The free-ended nine-row cylinder C_11 x P_9 admits no star edge-coloring with at most six colors. For every integer n >= 3, S(11,n) would imply a six-coloring of C_11 x P_9, hence S(11,n) is false.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w4",
+          "local_id": "fixed-w4",
+          "statement": "For every integer n >= 3 divisible by 2, the simple torus C_4 x C_n admits a star edge-coloring with at most six colors. For every integer n >= 3 not divisible by 2, the simple torus C_4 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w8",
+          "local_id": "fixed-w8",
+          "statement": "For every integer n >= 3 divisible by 2, the simple torus C_8 x C_n admits a star edge-coloring with at most six colors. For fixed w = 8 and every integer n >= 3, item A1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 2, the simple torus C_8 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w9",
+          "local_id": "fixed-w9",
+          "statement": "For every integer n >= 3 divisible by 3, the simple torus C_9 x C_n admits a star edge-coloring with at most six colors. For fixed w = 9 and every integer n >= 3, item A1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 3, the simple torus C_9 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w10",
+          "local_id": "fixed-w10",
+          "statement": "For every integer n >= 3 divisible by 4, the simple torus C_10 x C_n admits a star edge-coloring with at most six colors. For fixed w = 10 and every integer n >= 3, item A1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 4, the simple torus C_10 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w13",
+          "local_id": "fixed-w13",
+          "statement": "For every integer n >= 3 divisible by 12, the simple torus C_13 x C_n admits a star edge-coloring with at most six colors. For fixed w = 13 and every integer n >= 3, item A1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 12, the simple torus C_13 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w14",
+          "local_id": "fixed-w14",
+          "statement": "For every integer n >= 3 divisible by 4, the simple torus C_14 x C_n admits a star edge-coloring with at most six colors. For fixed w = 14 and every integer n >= 3, item B1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 4, the simple torus C_14 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w15",
+          "local_id": "fixed-w15",
+          "statement": "For every integer n >= 3 divisible by 3, the simple torus C_15 x C_n admits a star edge-coloring with at most six colors. For fixed w = 15 and every integer n >= 3, item C1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 3, the simple torus C_15 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w16",
+          "local_id": "fixed-w16",
+          "statement": "For every integer n >= 3 divisible by 2, the simple torus C_16 x C_n admits a star edge-coloring with at most six colors. For fixed w = 16 and every integer n >= 3, item B2 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 2, the simple torus C_16 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w17",
+          "local_id": "fixed-w17",
+          "statement": "For every integer n >= 3 divisible by 12, the simple torus C_17 x C_n admits a star edge-coloring with at most six colors. For fixed w = 17 and every integer n >= 3, item C2 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 not divisible by 12, the simple torus C_17 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w18",
+          "local_id": "fixed-w18",
+          "statement": "For every integer n >= 3 divisible by 3 or by 4, the simple torus C_18 x C_n admits a star edge-coloring with at most six colors. For fixed w = 18 and every integer n >= 3, item P asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3 divisible by neither 3 nor 4, the simple torus C_18 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#fixed-w19",
+          "local_id": "fixed-w19",
+          "statement": "For every integer n >= 3 in the empty set of admissible heights at width 19, the sufficient implication is vacuous. D1 excludes every height. For fixed w = 19 and every integer n >= 3, item D1 asks for the admissible heights of the simple torus C_w x C_n under proper edge-colorings with at most six colors excluding bichromatic simple four-edge paths and four-cycles. For every integer n >= 3, the simple torus C_19 x C_n admits no star edge-coloring with at most six colors.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#large-q",
+          "local_id": "large-q",
+          "statement": "For all integers w,n >= 20, T(w,n) has a star edge-coloring with at most six colors whenever both lengths are multiples of three, both are even with one divisible by four, or one is divisible by twelve. For all integers w,n >= 20 outside the union of these three families (both multiples of three, both even with one divisible by four, or one divisible by twelve), T(w,n) has no star edge-coloring with at most six colors. For w,n >= 20 each permissible residue family has a cyclic construction with physically checked block seams. For all N1 and N2 dimensions w,n >= 20 the necessary periodic windows in the final catalogs are empty. For circumferences congruent to (2,6) modulo 12 no window survives. For circumferences congruent to (3,4) both physical axes must have even length, contradicting the odd one. For dimensions w,n >= 20 the Q table assigns a constructive family to 48 ordered pairs modulo 12. The physical checks in the saved rows are at the listed representatives. For dimensions w,n >= 20 the Q table assigns N1 or N2 to each of the 96 excluded ordered pairs modulo 12. For w,n >= 20, twenty ordered gcd cells admit constructions, indexed by (gcd(w,12),gcd(n,12)). For w,n >= 20, sixteen ordered gcd cells are excluded, indexed by (gcd(w,12),gcd(n,12)). The common problem asks for a classification for all unbounded integer circumferences w,n >= 20 under the physical star-edge constraints and gives neither the partition nor its entries. For all w,n >= 20, Q was derived independently by one author from the common problem statement, without a subsequent file comparison. For all w,n >= 20, Q2 was derived independently by one author from the common problem statement, without a subsequent file comparison.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#large-c3",
+          "local_id": "large-c3",
+          "statement": "Conjecture 3 asks whether there exists a threshold L such that for every pair of integers w,n >= L the star chromatic index of T(w,n) equals six. For the cited version of Conjecture 3, the locally recorded PDF of arXiv:2005.02864v2 is identified by SHA-256 44a719acc46ef3eb9df072394e26f595f6d7c96f38facfcce3778f2f38a24b40. For every threshold L and every integer k >= 2 with t=12k+1 > L, T(t,t) admits no six-color star edge-coloring. For every integer k >= 2, the Q2 cell (1,1) excludes six colors at w=n=12k+1. For every integer k >= 2, T(12k+1,12k+1) has star chromatic index seven. Infinitely many such squares exceed each proposed threshold.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#build-lower",
+          "local_id": "build-lower",
+          "statement": "For all integers w,n >= 3 the star chromatic index of T(w,n) is at least six.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/torus-star-edge-coloring#build-upper",
+          "local_id": "build-upper",
+          "statement": "For all integers w,n >= 3 the star chromatic index of T(w,n) is at most seven.",
+          "evidence": [],
+          "evidence_kinds": []
         }
       ]
     },
