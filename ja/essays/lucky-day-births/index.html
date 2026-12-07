@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本の赤ちゃんは大安より「ゾロ目」に集まる ── 629万人の出生データ</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --ink: #26221e;
+      --sub: #5c554d;
+      --accent: #c84b31;
+      --rule: #dfd9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.85;
+      font-size: 16.5px;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 40px 44px 48px;
+      border-radius: 8px;
+      box-shadow: 0 2px 14px rgba(38, 34, 30, 0.06);
+      border: 1px solid var(--rule);
+    }
+    header { margin-bottom: 28px; }
+    .kicker {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 24px;
+      line-height: 1.45;
+      margin: 0 0 20px;
+      font-weight: 700;
+      color: #1f1b17;
+    }
+    .cover { margin: 0 0 28px; border-radius: 6px; overflow: hidden; }
+    .cover svg, .chart svg { display: block; width: 100%; height: auto; }
+    h2 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 18.5px;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      color: #2c2622;
+    }
+    p { margin: 0 0 18px; text-align: justify; }
+    .chart { margin: 22px 0 26px; }
+    hr { border: none; border-top: 1px solid var(--rule); margin: 36px 0 20px; }
+    .notes {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--sub);
+      background: #f9f6f0;
+      padding: 18px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+    }
+    .notes h3 { font-size: 13.5px; margin: 0 0 10px; color: #3b352f; }
+    .notes ul { margin: 0; padding-left: 1.3em; }
+    .notes li { margin-bottom: 8px; }
+    .notes li:last-child { margin-bottom: 0; }
+    @media (max-width: 600px) {
+      article { padding: 24px 20px 32px; }
+      h1 { font-size: 20.5px; }
+      body { font-size: 15.5px; }
+    }
+  </style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/lucky-day-births/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/lucky-day-births/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/lucky-day-births/">
+  <meta name="description" content="2018〜2025年の6,291,586人の出生を時刻別に読むと、大安の上乗せは昼の+1.42%だけ、仏滅はほぼ避けられず、ゾロ目の平日がはるかに強く選ばれていた。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="日本の赤ちゃんは大安より「ゾロ目」に集まる ── 629万人の出生データ">
+  <meta property="og:description" content="2018〜2025年の6,291,586人の出生を時刻別に読むと、大安の上乗せは昼の+1.42%だけ、仏滅はほぼ避けられず、ゾロ目の平日がはるかに強く選ばれていた。">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/lucky-day-births/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/lucky-day-births/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/lucky-day-births/" hreflang="en">English</a></nav>
+  <article>
+    <header>
+      <div class="kicker">Spira Lab 科学エッセイ — 2026-11-24</div>
+      <h1>日本の赤ちゃんは大安より「ゾロ目」に集まる ── 629万人の出生データ</h1>
+      <figure class="cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" style="font-family:'Noto Sans CJK JP', sans-serif;background:#faf8f3;">
+<rect width="760" height="410" fill="#faf8f3"/>
+<text x="24" y="36" font-size="21" font-weight="700" fill="#23201c">2025年の毎日を並べると、ゾロ目の平日が飛び出す</text>
+<text x="24" y="58" font-size="13.5" fill="#5e574f">1マス＝1日（365日）。灰＝土日祝、赤＝ゾロ目の平日</text>
+<text x="56" y="100.8" text-anchor="end" font-size="12.5" fill="#5e574f">1月</text>
+<text x="56" y="122.8" text-anchor="end" font-size="12.5" fill="#5e574f">2月</text>
+<text x="56" y="144.8" text-anchor="end" font-size="12.5" fill="#5e574f">3月</text>
+<text x="56" y="166.8" text-anchor="end" font-size="12.5" fill="#5e574f">4月</text>
+<text x="56" y="188.8" text-anchor="end" font-size="12.5" fill="#5e574f">5月</text>
+<text x="56" y="210.8" text-anchor="end" font-size="12.5" fill="#5e574f">6月</text>
+<text x="56" y="232.8" text-anchor="end" font-size="12.5" fill="#5e574f">7月</text>
+<text x="56" y="254.8" text-anchor="end" font-size="12.5" fill="#5e574f">8月</text>
+<text x="56" y="276.8" text-anchor="end" font-size="12.5" fill="#5e574f">9月</text>
+<text x="56" y="298.8" text-anchor="end" font-size="12.5" fill="#5e574f">10月</text>
+<text x="56" y="320.8" text-anchor="end" font-size="12.5" fill="#5e574f">11月</text>
+<text x="56" y="342.8" text-anchor="end" font-size="12.5" fill="#5e574f">12月</text>
+<rect x="66" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="110" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="132" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="154" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="176" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="198" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="220" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="242" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="308" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="330" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="374" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="396" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="418" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="462" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="484" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="506" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="528" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="550" y="86" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="572" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="594" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="616" y="86" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="638" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="704" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="726" y="86" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="66" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="110" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="132" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="154" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="176" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="198" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="220" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="242" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="264" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="308" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="330" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="352" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="396" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="418" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="440" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="484" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="506" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="550" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="572" y="108" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="594" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="108" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="638" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="108" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="66" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="110" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="132" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="154" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="176" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="198" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="220" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="242" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="264" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="286" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="308" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="330" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="352" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="396" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="418" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="484" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="506" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="550" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="572" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="594" y="130" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="638" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="130" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="704" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="726" y="130" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="66" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="110" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="132" y="152" width="19" height="19" rx="2.5" fill="#c84b31"/>
+<rect x="154" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="176" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="198" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="220" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="242" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="308" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="330" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="396" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="418" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="440" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="462" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="484" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="506" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="550" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="572" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="594" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="638" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="660" y="152" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="152" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="704" y="152" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="66" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="88" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="110" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="132" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="154" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="176" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="198" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="220" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="242" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="264" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="286" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="308" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="330" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="352" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="396" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="418" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="440" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="462" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="484" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="506" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="528" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="550" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="572" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="594" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="616" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="638" y="174" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="660" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="704" y="174" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="726" y="174" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="66" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="110" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="132" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="154" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="176" y="196" width="19" height="19" rx="2.5" fill="#e39c8c"/>
+<rect x="198" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="220" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="242" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="286" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="308" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="330" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="352" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="374" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="396" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="418" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="462" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="484" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="506" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="528" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="550" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="572" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="594" y="196" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="638" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="682" y="196" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="704" y="196" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="66" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="88" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="110" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="132" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="154" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="176" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="198" y="218" width="19" height="19" rx="2.5" fill="#c84b31"/>
+<rect x="220" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="242" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="308" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="330" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="396" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="418" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="462" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="484" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="506" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="528" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="550" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="572" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="594" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="638" y="218" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="660" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="704" y="218" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="726" y="218" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="66" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="88" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="110" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="132" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="154" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="176" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="198" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="220" y="240" width="19" height="19" rx="2.5" fill="#c84b31"/>
+<rect x="242" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="264" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="286" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="308" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="330" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="352" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="396" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="418" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="440" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="484" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="506" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="550" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="572" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="594" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="616" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="638" y="240" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="660" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="240" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="704" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="726" y="240" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="66" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="88" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="110" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="132" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="154" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="176" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="198" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="220" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="242" y="262" width="19" height="19" rx="2.5" fill="#e39c8c"/>
+<rect x="264" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="286" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="308" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="330" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="374" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="396" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="418" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="484" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="506" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="528" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="550" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="572" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="594" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="638" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="660" y="262" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="682" y="262" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="704" y="262" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="66" y="284" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="88" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="110" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="132" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="154" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="176" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="198" y="284" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="220" y="284" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="242" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="284" width="19" height="19" rx="2.5" fill="#e39c8c"/>
+<rect x="286" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="308" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="330" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="284" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="396" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="418" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="440" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="462" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="484" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="506" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="550" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="572" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="594" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="616" y="284" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="638" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="704" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="726" y="284" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="66" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="88" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="110" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="132" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="154" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="176" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="198" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="220" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="242" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="264" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="306" width="19" height="19" rx="2.5" fill="#c84b31"/>
+<rect x="308" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="330" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="352" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="374" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="396" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="418" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="440" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="484" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="506" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="528" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="550" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="572" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="594" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="616" y="306" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="638" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="660" y="306" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="682" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="704" y="306" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="66" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="88" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="110" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="132" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="154" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="176" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="198" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="220" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="242" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="264" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="286" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="308" y="328" width="19" height="19" rx="2.5" fill="#e39c8c"/>
+<rect x="330" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="352" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="374" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="396" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="418" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="440" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="462" y="328" width="19" height="19" rx="2.5" fill="#d5cec2"/>
+<rect x="484" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="506" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="528" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="550" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="572" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="594" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="616" y="328" width="19" height="19" rx="2.5" fill="#bfb6a7"/>
+<rect x="638" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="660" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="682" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="704" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="726" y="328" width="19" height="19" rx="2.5" fill="#ebe8e1"/>
+<rect x="131" y="151" width="21" height="21" rx="3" fill="none" stroke="#23201c" stroke-width="1.8"/>
+<rect x="197" y="217" width="21" height="21" rx="3" fill="none" stroke="#23201c" stroke-width="1.8"/>
+<rect x="219" y="239" width="21" height="21" rx="3" fill="none" stroke="#23201c" stroke-width="1.8"/>
+<text x="66" y="376" font-size="13.5" font-weight="700" fill="#c84b31">2025年の突出日（前後1週の同曜日比）：4/4 +19.0%　　7/7 +26.7%　　8/8 +16.4%</text>
+<rect x="66" y="389" width="13" height="13" rx="2" fill="#d5cec2"/>
+<text x="85" y="400" font-size="12.5" fill="#5e574f">ふつうの平日</text>
+<rect x="181" y="389" width="13" height="13" rx="2" fill="#ebe8e1" stroke="#a8a095" stroke-width="0.8"/>
+<text x="200" y="400" font-size="12.5" fill="#5e574f">土日祝</text>
+<rect x="266" y="389" width="13" height="13" rx="2" fill="#c84b31"/>
+<text x="285" y="400" font-size="12.5" fill="#5e574f">ゾロ目の平日</text>
+</svg>
+
+      </figure>
+    </header>
+    <h2>1. 病院の暦が、日付選びを出生に写す</h2>
+    <p>日本の2018〜2025年の8年間（2,922日）、6,291,586人（約629万人）の日別・時刻別の出生を数え直すと、大安への偏りは昼にわずかに出るだけで、仏滅はほとんど避けられていなかった。それよりはるかに強く選ばれていたのは、7月7日や4月4日のようなゾロ目の日だった。</p>
+    <p>縁起かつぎが出生数に表れるのは、予定帝王切開や誘発分娩のように日を選べるお産があるためだ。まず病院の暦の強さを見ると、月曜と比べて土曜は-28.8%、日曜は-38.8%、平日の祝日は-36.3%、大晦日は-38.1%少ない。時間帯で分けると、日曜の落ち込みは昼（9〜15時）の-55.9%に対し、夜（19〜6時）は-12.4%にとどまる。1日の中では13時が最多（平均182人/時）で、0時（55人/時）の3.3倍に達する。もし人が暦の縁起で日を選んでいるなら、その偏りは予定を組める昼にだけ出て、自然に始まるお産の多い夜には消えるはずだ。</p>
+    <h2>2. 大安は昼だけわずかに増え、仏滅はほとんど避けられない</h2>
+    <p>年月・曜日・祝日・年末年始・お盆の影響を取り除き、全2,922日で六曜ごとの増減（6つの平均との差）を測った。大安は全日で+0.93%（標準誤差0.25%）だった。旧暦の日付をずらして作った偽の六曜106回で同じ計算をしても、ばらつきは0.25%、最大でも+0.83%で、本物の大安を超えた回は0回だった。</p>
+    <p>時間帯で分けると、大安の上乗せは昼（9〜15時）が+1.42%（標準誤差0.35%）であるのに対し、夜（19〜6時）は+0.36%（標準誤差0.21%）と誤差の範囲に収まる。予定を組める昼にだけ偏りが出るため、計画分娩で大安が選ばれているとみて筋が通る。</p>
+    <p>一方、仏滅は全日では-0.03%（標準誤差0.25%）で、避けられている様子は見えない。祝日の前後や年末年始・連休・お盆を除いた「ふつうの平日」1,636日だけに絞ると、昼の大安は+1.72%（標準誤差0.38%）に上がり、仏滅も昼に-1.03%（標準誤差0.39%）とわずかに下がる。ただし同じ平日の昼では赤口も-1.09%（標準誤差0.38%）と同程度に少なく、仏滅だけが特別に避けられているわけではない。なお、先勝の午前（+0.51%）や先負の午後（-0.44%）、赤口の正午（-0.82%）といった時刻ごとの言い伝えに沿う動きは、いずれも誤差の範囲に収まっていた。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" style="font-family:'Noto Sans CJK JP', sans-serif;background:#faf8f3;">
+<rect width="760" height="410" fill="#faf8f3"/>
+<text x="24" y="34" font-size="19" font-weight="700" fill="#23201c">大安の上乗せは昼だけ、仏滅の避けは弱い</text>
+<text x="24" y="56" font-size="13" fill="#5e574f">ふつうの平日1,636日（2018–2025年）。6つの平均との差、縦線は±1標準誤差</text>
+<rect x="72" y="66" width="14" height="14" rx="2" fill="#c84b31"/>
+<text x="92" y="78" font-size="13.5" font-weight="600" fill="#23201c">昼（9–15時）</text>
+<rect x="217" y="66" width="14" height="14" rx="2" fill="#2f4f6f"/>
+<text x="237" y="78" font-size="13.5" font-weight="600" fill="#23201c">夜（19–6時）</text>
+<line x1="72" y1="335.2" x2="728" y2="335.2" stroke="#e5e0d5" stroke-width="1.0"/>
+<text x="62" y="340.2" text-anchor="end" font-size="13.5" fill="#5e574f">-2%</text>
+<line x1="72" y1="281.1" x2="728" y2="281.1" stroke="#e5e0d5" stroke-width="1.0"/>
+<text x="62" y="286.1" text-anchor="end" font-size="13.5" fill="#5e574f">-1%</text>
+<line x1="72" y1="227.1" x2="728" y2="227.1" stroke="#a8a095" stroke-width="1.5"/>
+<text x="62" y="232.1" text-anchor="end" font-size="13.5" fill="#5e574f">0%</text>
+<line x1="72" y1="173.1" x2="728" y2="173.1" stroke="#e5e0d5" stroke-width="1.0"/>
+<text x="62" y="178.1" text-anchor="end" font-size="13.5" fill="#5e574f">+1%</text>
+<line x1="72" y1="119.0" x2="728" y2="119.0" stroke="#e5e0d5" stroke-width="1.0"/>
+<text x="62" y="124.0" text-anchor="end" font-size="13.5" fill="#5e574f">+2%</text>
+<rect x="91.1" y="134.2" width="32.8" height="93.0" rx="2" fill="#c84b31"/>
+<line x1="107.5" y1="113.6" x2="107.5" y2="154.7" stroke="#23201c" stroke-width="1.8"/>
+<rect x="129.4" y="207.7" width="32.8" height="19.5" rx="2" fill="#2f4f6f"/>
+<line x1="145.8" y1="193.6" x2="145.8" y2="221.7" stroke="#23201c" stroke-width="1.8"/>
+<text x="107.5" y="105.6" text-anchor="middle" font-size="13" font-weight="700" fill="#c84b31">+1.72%</text>
+<text x="126.7" y="372.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23201c">大安</text>
+<rect x="200.5" y="180.1" width="32.8" height="47.0" rx="2" fill="#c84b31"/>
+<line x1="216.9" y1="159.6" x2="216.9" y2="200.6" stroke="#23201c" stroke-width="1.8"/>
+<rect x="238.7" y="227.1" width="32.8" height="8.1" rx="2" fill="#2f4f6f"/>
+<line x1="255.1" y1="221.2" x2="255.1" y2="249.3" stroke="#23201c" stroke-width="1.8"/>
+<text x="236.0" y="372.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#23201c">友引</text>
+<rect x="309.8" y="219.0" width="32.8" height="8.1" rx="2" fill="#c84b31"/>
+<line x1="326.2" y1="198.5" x2="326.2" y2="239.5" stroke="#23201c" stroke-width="1.8"/>
+<rect x="348.1" y="227.1" width="32.8" height="19.5" rx="2" fill="#2f4f6f"/>
+<line x1="364.5" y1="232.5" x2="364.5" y2="260.6" stroke="#23201c" stroke-width="1.8"/>
+<text x="345.3" y="372.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#23201c">先勝</text>
+<rect x="419.1" y="227.1" width="32.8" height="33.5" rx="2" fill="#c84b31"/>
+<line x1="435.5" y1="240.1" x2="435.5" y2="281.1" stroke="#23201c" stroke-width="1.8"/>
+<rect x="457.4" y="227.1" width="32.8" height="1.1" rx="2" fill="#2f4f6f"/>
+<line x1="473.8" y1="214.1" x2="473.8" y2="242.2" stroke="#23201c" stroke-width="1.8"/>
+<text x="454.7" y="372.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#23201c">先負</text>
+<rect x="528.5" y="227.1" width="32.8" height="58.9" rx="2" fill="#c84b31"/>
+<line x1="544.9" y1="265.5" x2="544.9" y2="306.5" stroke="#23201c" stroke-width="1.8"/>
+<rect x="566.7" y="220.6" width="32.8" height="6.5" rx="2" fill="#2f4f6f"/>
+<line x1="583.1" y1="206.6" x2="583.1" y2="234.7" stroke="#23201c" stroke-width="1.8"/>
+<text x="564.0" y="372.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#23201c">赤口</text>
+<rect x="637.8" y="227.1" width="32.8" height="55.7" rx="2" fill="#c84b31"/>
+<line x1="654.2" y1="261.7" x2="654.2" y2="303.8" stroke="#23201c" stroke-width="1.8"/>
+<rect x="676.1" y="224.9" width="32.8" height="2.2" rx="2" fill="#2f4f6f"/>
+<line x1="692.5" y1="210.9" x2="692.5" y2="239.0" stroke="#23201c" stroke-width="1.8"/>
+<text x="654.2" y="321.8" text-anchor="middle" font-size="13" font-weight="700" fill="#c84b31">-1.03%</text>
+<text x="673.3" y="372.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#23201c">仏滅</text>
+</svg>
+
+    </figure>
+    <h2>3. 六曜を大きく上回るゾロ目と、伸び続ける4月4日</h2>
+    <p>同じ全2,922日の回帰で、祝日でないゾロ目の平日（2月2日〜12月12日）を並べて測ると、全日で+4.84%、昼は+7.07%、夜は+1.55%だった。同じ物差しで比べても、ゾロ目の効きは大安の約5.2倍（昼で約5.0倍）に達する。</p>
+    <p>さらに、前後1週の同じ曜日も祝日でないゾロ目の平日51日を1日ずつ前後1週の平均と比べると、平均は+6.6%で、51日中45日がプラスだった。日付ごとの平均は7月7日が+14.4%、8月8日が+13.9%、4月4日が+11.3%、11月11日が+6.8%と高く、9月9日は-1.0%だった。8年間で最も増えたのは2025年7月7日（月曜）の+26.7%である。</p>
+    <p>中でも目を引くのが4月4日だ。日本語の「4」は「死」に通じる忌み数とされるが、4月4日の平日は2018年の+2.4%から、2019年+5.2%、2022年+11.5%、2023年+14.4%、2024年+15.3%、2025年+19.0%へと毎回伸びている。ゾロ目全体の年平均も2018年の+4.3%から2025年の+10.7%へ上がった。覚えやすい誕生日を望む親が増えたのか、計画分娩の割合そのものが広がったのかは、このデータだけでは切り分けられない。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 395" width="800" height="395" style="font-family:'Noto Sans CJK JP', sans-serif;background:#faf8f3;">
+<rect width="800" height="395" fill="#faf8f3"/>
+<text x="20" y="30" font-size="18.5" font-weight="700" fill="#23201c">ゾロ目の平日は大安の約7倍増え、4/4は年々伸びている</text>
+<text x="20" y="51" font-size="12.5" fill="#5e574f">祝日・前後の週が祝日の日を除く平日51日（前後1週の同じ曜日との差）</text>
+<text x="58" y="78" font-size="13" font-weight="600" fill="#23201c">A. 日付ごとの増減（濃い色ほど新しい年）</text>
+<line x1="58" y1="317.7" x2="473" y2="317.7" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="50" y="321.7" text-anchor="end" font-size="11.5" fill="#5e574f">-5%</text>
+<line x1="58" y1="285.4" x2="473" y2="285.4" stroke="#a8a095" stroke-width="1.3"/>
+<text x="50" y="289.4" text-anchor="end" font-size="11.5" fill="#5e574f">0%</text>
+<line x1="58" y1="220.9" x2="473" y2="220.9" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="50" y="224.9" text-anchor="end" font-size="11.5" fill="#5e574f">+10%</text>
+<line x1="58" y1="156.5" x2="473" y2="156.5" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="50" y="160.5" text-anchor="end" font-size="11.5" fill="#5e574f">+20%</text>
+<line x1="58" y1="92.0" x2="473" y2="92.0" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="50" y="96.0" text-anchor="end" font-size="11.5" fill="#5e574f">+30%</text>
+<line x1="58" y1="279.4" x2="473" y2="279.4" stroke="#c84b31" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="471" y="274.4" text-anchor="end" font-size="11.5" font-weight="600" fill="#c84b31">大安（全日 +0.93%）</text>
+<circle cx="70.0" cy="272.5" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="153.0" cy="269.9" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="194.5" cy="260.3" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="277.5" cy="237.7" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="360.5" cy="220.3" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="443.5" cy="286.1" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="155.5" cy="251.9" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="197.0" cy="211.3" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="280.0" cy="206.8" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="363.0" cy="315.7" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="446.0" cy="255.8" r="3.8" fill="#b8cad8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="116.5" cy="257.7" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="241.0" cy="208.1" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="324.0" cy="300.2" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="407.0" cy="258.3" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="77.5" cy="301.5" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="119.0" cy="248.7" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="243.5" cy="211.9" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="326.5" cy="264.1" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="409.5" cy="253.2" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="80.0" cy="263.5" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="121.5" cy="243.5" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="163.0" cy="211.3" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="204.5" cy="272.5" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="246.0" cy="215.1" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="287.5" cy="193.2" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="329.0" cy="320.9" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="412.0" cy="235.1" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="453.5" cy="266.1" r="3.8" fill="#6b8ba8" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="82.5" cy="217.7" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="124.0" cy="248.7" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="165.5" cy="192.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="207.0" cy="275.8" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="248.5" cy="213.9" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="290.0" cy="172.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="373.0" cy="277.0" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="456.0" cy="253.8" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="85.0" cy="267.4" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="168.0" cy="186.8" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="209.5" cy="279.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="292.5" cy="183.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="375.5" cy="279.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="458.5" cy="288.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="170.5" cy="162.9" r="4.6" fill="#c84b31" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="212.0" cy="273.2" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="253.5" cy="113.3" r="4.6" fill="#c84b31" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="295.0" cy="179.7" r="4.6" fill="#c84b31" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="336.5" cy="282.2" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="378.0" cy="241.6" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="419.5" cy="219.0" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<circle cx="461.0" cy="259.0" r="3.8" fill="#2f4f6f" stroke="#faf8f3" stroke-width="0.8"/>
+<text x="261.5" y="117.3" font-size="11.5" font-weight="700" fill="#c84b31">2025-07-07 (+26.7%)</text>
+<text x="78.8" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">2/2</text>
+<text x="120.2" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">3/3</text>
+<text x="161.8" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">4/4</text>
+<text x="203.2" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">6/6</text>
+<text x="244.8" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">7/7</text>
+<text x="286.2" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">8/8</text>
+<text x="327.8" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">9/9</text>
+<text x="369.2" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">10/10</text>
+<text x="410.8" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">11/11</text>
+<text x="452.2" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">12/12</text>
+<text x="528" y="78" font-size="13" font-weight="600" fill="#23201c">B. 4/4の推移とゾロ目平日の年平均</text>
+<line x1="528" y1="337.0" x2="750" y2="337.0" stroke="#a8a095" stroke-width="1.3"/>
+<text x="520" y="341.0" text-anchor="end" font-size="11.5" fill="#5e574f">0%</text>
+<line x1="528" y1="281.3" x2="750" y2="281.3" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="520" y="285.3" text-anchor="end" font-size="11.5" fill="#5e574f">+5%</text>
+<line x1="528" y1="225.6" x2="750" y2="225.6" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="520" y="229.6" text-anchor="end" font-size="11.5" fill="#5e574f">+10%</text>
+<line x1="528" y1="170.0" x2="750" y2="170.0" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="520" y="174.0" text-anchor="end" font-size="11.5" fill="#5e574f">+15%</text>
+<line x1="528" y1="114.3" x2="750" y2="114.3" stroke="#e5e0d5" stroke-width="0.9"/>
+<text x="520" y="118.3" text-anchor="end" font-size="11.5" fill="#5e574f">+20%</text>
+<polyline points="540.0,289.1 563.4,272.4 586.9,286.9 610.3,285.8 633.7,270.2 657.1,243.5 680.6,271.3 704.0,217.8" fill="none" stroke="#2f4f6f" stroke-width="2.2" stroke-dasharray="5,3"/>
+<circle cx="540.0" cy="289.1" r="3.4" fill="#2f4f6f"/>
+<circle cx="563.4" cy="272.4" r="3.4" fill="#2f4f6f"/>
+<circle cx="586.9" cy="286.9" r="3.4" fill="#2f4f6f"/>
+<circle cx="610.3" cy="285.8" r="3.4" fill="#2f4f6f"/>
+<circle cx="633.7" cy="270.2" r="3.4" fill="#2f4f6f"/>
+<circle cx="657.1" cy="243.5" r="3.4" fill="#2f4f6f"/>
+<circle cx="680.6" cy="271.3" r="3.4" fill="#2f4f6f"/>
+<circle cx="704.0" cy="217.8" r="3.4" fill="#2f4f6f"/>
+<text x="711.0" y="221.8" font-size="11.5" font-weight="600" fill="#2f4f6f">ゾロ目平均</text>
+<text x="711.0" y="235.8" font-size="11" fill="#2f4f6f">+10.7%</text>
+<polyline points="540.0,310.3 563.4,279.1 633.7,208.9 657.1,176.6 680.6,166.6 704.0,125.4" fill="none" stroke="#c84b31" stroke-width="2.8"/>
+<circle cx="540.0" cy="310.3" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<circle cx="563.4" cy="279.1" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<circle cx="633.7" cy="208.9" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<circle cx="657.1" cy="176.6" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<circle cx="680.6" cy="166.6" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<circle cx="704.0" cy="125.4" r="4.5" fill="#c84b31" stroke="#faf8f3" stroke-width="1"/>
+<text x="711.0" y="129.4" font-size="12" font-weight="700" fill="#c84b31">4/4</text>
+<text x="711.0" y="143.4" font-size="11.5" font-weight="700" fill="#c84b31">+19.0%</text>
+<text x="538.0" y="301.3" font-size="11" font-weight="700" fill="#c84b31">+2.4%</text>
+<text x="540.0" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">2018</text>
+<text x="586.9" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">2020</text>
+<text x="633.7" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">2022</text>
+<text x="680.6" y="355" text-anchor="middle" font-size="11.5" fill="#23201c">2024</text>
+</svg>
+
+    </figure>
+    <h2>4. 避ける縁起から、覚えやすい日付へ</h2>
+    <p>大安の上乗せを人数に直すと、日本の昼（9〜15時）の出生は1日あたり平均約994人なので、+1.42%は1日あたり十数人から20人ほどの規模にとどまる。年ごとの大安と仏滅の差も-1.15%から+2.08%の間で揺れており、増えも減りもしていない。</p>
+    <p>予定を組める昼のお産には、昔ながらの六曜も確かに入り込んでいる。ただその効きは大安にわずかに寄る程度で、仏滅を避ける動きは弱く、時刻の言い伝えも表れない。いま日本の出生カレンダーにいちばん濃く刻まれているのは、吉凶の伝統より、7月7日や4月4日のような覚えやすい数字の並びだった。</p>
+    <hr>
+    <section class="notes">
+      <h3>注（データ・方法・留意点）</h3>
+      <ul>
+      <li>データ：政府統計の総合窓口（e-Stat）で公開されている厚生労働省「人口動態統計」確定数の保管統計表（報告書非掲載表）「出生 第7表 出生数，出生の場所・出生月・出生日・出生時別」の2018〜2025年（8年分、2,922日、計6,291,586人）。2017年以前は同形式の表が見つからなかったため対象外。国民の祝日は内閣府の祝日CSVを用いた。</li>
+      <li>六曜の計算：旧暦は Jean Meeus『Astronomical Algorithms』（25章・49章）の太陽黄経・朔の式から日本時間で自前計算し、冬至を含む月を11月、中気のない月を閏月、六曜＝（旧暦の月＋日）mod 6 とした。2018〜2026年の旧正月9回と閏月（2017年閏5月・2020年閏4月・2023年閏2月・2025年閏6月）は既知の暦と一致したが、市販の六曜表との全日程1日ずつの突き合わせは行っていない（未確認）。</li>
+      <li>回帰モデル：log(日別出生数) を、年月（96か月）・曜日・祝日（平日・土曜）・年末年始（12/28〜1/4の1日ごと）・お盆（8/13〜16）・六曜（和ゼロ制約で6つの平均との差）・特別な日で最小二乗回帰した。全日の残差標準偏差は6.11%、祝日の前後2日・年末年始・GW・お盆を除いたふつうの平日1,636日では4.97%。偽の六曜検定は、特別な日を除いた回帰で旧暦を±30〜400日ずらした106通りを比較した（特別な日を除いた本物の大安は全日+0.89%、昼+1.37%で、偽物の最大は全日+0.83%、昼+1.12%）。</li>
+      <li>場所別とその他の特別な日：大安の全日の上乗せは病院+1.04%、診療所+0.81%、助産所+2.15%（標本が小さく誤差大）。その他の特別な日（全日）は、13日の金曜-2.47±1.75%、バレンタイン+3.62±2.20%、2月22日+4.60±2.20%、いい夫婦の日（11月22日）+0.73±2.20%、うるう日（2回のみ）-7.48±4.40%。2026年の丙午を前にした2025年12月15〜31日の回帰残差は+1.0%で、2018〜2024年の範囲（-2.0%〜+4.0%）の内側だった。</li>
+      <li>留意点：1月1日や5月5日は国民の祝日のためゾロ目の平日集計には入らない。2020年・2021年の4月4日は土日のため平日の推移には含まれない。4月4日の増加に特定の語呂合わせ（「しあわせの日」等）や病院の案内が影響しているかは未確認。</li>
+      <li>出典：厚生労働省「人口動態統計」確定数 保管統計表 出生 第7表（2018〜2025年）、政府統計の総合窓口（e-Stat） <a href="https://www.e-stat.go.jp/">https://www.e-stat.go.jp/</a> （2024年表の例： <a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040320531&amp">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040320531&amp</a>;fileKind=1 ）。e-Stat の利用規約（政府標準利用規約に準拠）に基づき、同データを加工して作成した。祝日データ：内閣府「国民の祝日」CSV <a href="https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv">https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv</a> 。旧暦計算の参考文献：Jean Meeus (1998), Astronomical Algorithms, 2nd ed., Willmann-Bell（第25章・第49章）。</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>
