@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漢字の「つくり」で音読みが揃うのは、細かな音の違いを手放したからだった</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --ink: #26221e;
+      --sub: #5c554d;
+      --accent: #c8553d;
+      --rule: #dfd9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.85;
+      font-size: 16.5px;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 40px 44px 48px;
+      border-radius: 8px;
+      box-shadow: 0 2px 14px rgba(38, 34, 30, 0.06);
+      border: 1px solid var(--rule);
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 24px;
+      line-height: 1.45;
+      margin: 0 0 20px;
+      font-weight: 700;
+      color: #1f1b17;
+    }
+    .cover {
+      margin: 0 0 28px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .cover svg, .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    h2 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 18.5px;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      color: #2c2622;
+    }
+    p {
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+    .chart {
+      margin: 22px 0 26px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 36px 0 20px;
+    }
+    .notes {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--sub);
+      background: #f9f6f0;
+      padding: 18px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+    }
+    .notes h3 {
+      font-size: 13.5px;
+      margin: 0 0 10px;
+      color: #3b352f;
+    }
+    .notes ul {
+      margin: 0;
+      padding-left: 1.3em;
+    }
+    .notes li {
+      margin-bottom: 8px;
+    }
+    .notes li:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 600px) {
+      article { padding: 24px 20px 32px; }
+      h1 { font-size: 20.5px; }
+      body { font-size: 15.5px; }
+    }
+  </style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/kanji-phonetic-mergers/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/kanji-phonetic-mergers/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/kanji-phonetic-mergers/">
+  <meta name="description" content="左右に分かれる漢字1,137字で現代5言語と唐代音を比べると、日本の音読みの一致率（33.5%）は北京語（24.9%）や唐代音（16.9%）を上回る。音を無作為に減らす実験で理由を確かめた。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="漢字の「つくり」で音読みが揃うのは、細かな音の違いを手放したからだった">
+  <meta property="og:description" content="左右に分かれる漢字1,137字で現代5言語と唐代音を比べると、日本の音読みの一致率（33.5%）は北京語（24.9%）や唐代音（16.9%）を上回る。音を無作為に減らす実験で理由を確かめた。">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/kanji-phonetic-mergers/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/kanji-phonetic-mergers/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/kanji-phonetic-mergers/" hreflang="en">English</a></nav>
+  <article>
+    <header>
+      <div class="kicker">Spira Lab 科学エッセイ — 2026-11-18</div>
+      <h1>漢字の「つくり」で音読みが揃うのは、細かな音の違いを手放したからだった</h1>
+      <figure class="cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="右側が「白」の5字（伯拍柏泊珀）：唐代音3通り・北京語4通りが日本の音読みでハクの1通りにまとまる">
+<rect width="760" height="420" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="24" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="17" font-weight="bold" fill="#2b2623">右側が「白」の漢字 5 字：細かな音の違いが日本語で 1 つに重なる</text>
+<text x="74" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">漢字</text>
+<text x="74" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">（5字）</text>
+<text x="256" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">唐代音</text>
+<text x="256" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">（3通り）</text>
+<text x="456" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">現代北京語</text>
+<text x="456" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">（4通り）</text>
+<text x="654" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">日本の音読み</text>
+<text x="654" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#c8553d">（1通り）</text>
+<path d="M 102.0,132.0 C 152.6,132.0 161.4,156.5 212.0,156.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,156.5 C 353.8,156.5 363.2,132.0 417.0,132.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,132.0 C 540.5,132.0 548.5,227.0 594.0,227.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,187.5 C 152.6,187.5 161.4,239.5 212.0,239.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,239.5 C 353.8,239.5 363.2,280.0 417.0,280.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,280.0 C 540.5,280.0 548.5,235.0 594.0,235.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,243.0 C 152.6,243.0 161.4,163.5 212.0,163.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,163.5 C 353.8,163.5 363.2,206.0 417.0,206.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,206.0 C 540.5,206.0 548.5,243.0 594.0,243.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,298.5 C 152.6,298.5 161.4,326.0 212.0,326.0" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,326.0 C 353.8,326.0 363.2,350.5 417.0,350.5" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,350.5 C 540.5,350.5 548.5,251.0 594.0,251.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,354.0 C 152.6,354.0 161.4,246.5 212.0,246.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,246.5 C 353.8,246.5 363.2,357.5 417.0,357.5" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,357.5 C 540.5,357.5 548.5,259.0 594.0,259.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<rect x="46.0" y="112.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="141.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">伯</text>
+<rect x="46.0" y="167.5" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="196.5" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">拍</text>
+<rect x="46.0" y="223.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="252.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">柏</text>
+<rect x="46.0" y="278.5" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="307.5" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">泊</text>
+<rect x="46.0" y="334.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="363.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">珀</text>
+<rect x="212.0" y="142.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="165.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bæk</text>
+<rect x="212.0" y="225.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="248.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">pæk</text>
+<rect x="212.0" y="308.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="331.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bhɑk</text>
+<rect x="417.0" y="114.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="137.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bo</text>
+<rect x="417.0" y="188.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="211.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bai</text>
+<rect x="417.0" y="262.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="285.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">pai</text>
+<rect x="417.0" y="336.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="359.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">po</text>
+<rect x="594.0" y="209.0" width="120" height="68" rx="10" fill="#f7e5e0" stroke="#c8553d" stroke-width="2.6"/>
+<text x="654.0" y="251.6" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="24" font-weight="bold" fill="#c8553d">ハク</text>
+<text x="24" y="398" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">1,137字のデータより（声調を除く）。音読みの「ハク」は b / p / bh や母音の差を区別しない</text>
+</svg>
+
+      </figure>
+    </header>
+    <h2>1. 「つくり」の手がかりと、古い音の思い込み</h2>
+    <p>「伯・拍・柏・泊・珀」のように左右に分かれる漢字の多くでは、左側（へん）が意味の分類を示し、右側（つくり）が発音の手がかりを担う。同じつくりを持つ字どうしが同じ読みになる割合を数えると、漢字を生んだ中国語の現代北京語や広東語より、過去に音を借り入れた日本の音読みの方が高くなる。左右構造の漢字1,137字について現代の5言語と唐の時代の再構音を比べ直したところ、日本の音読みでよく揃う理由は古い中国語の音をそのまま残したことにあったわけではなかった。同じつくりの字どうしを分けていた細かな音の違いを、日本語が受け入れるときにまとめて手放した結果だった。</p>
+    <h2>2. 唐の時代の音は、今の音読みほど揃っていなかった</h2>
+    <p>比較には Unicode の漢字データベース（Unihan）と漢字部品データ（CJKVI IDS）から、文字全体が左右に分かれ、現代5言語（日本の音読み・韓国漢字音・広東語・北京語・ベトナム漢字音）と唐代音のすべてが記録されている1,137字を取り出した。日本の音読みと韓国漢字音には声調（音の高低や上がり下がりの区別）がないため、他の言語も声調を除いた音節にそろえる。そのうえで、同じつくりを持つ字が3字以上ある121個のグループごとに、選んだ2字が同じ読みになる割合を求めて平均した。</p>
+    <p>この物差しで測ると、日本の音読みは33.5%で最も高く、韓国漢字音（33.1%）がほぼ同率で並ぶ。これに対して広東語は25.0%、北京語は24.9%、ベトナム漢字音は13.8%だった。もし日本の音読みが当時の中国語をそのまま保存しているために高く出ているのなら、漢字音が日本へ伝わった頃の中国語そのものではさらに高く揃うはずである。ところが601年編纂の韻書『切韻』をもとに再構された唐代音で同じ121グループを測ると、一致率は16.9%にとどまり、現代の北京語や日本の音読みを下回った。唐代音そのものは今の日本の音読みほど揃っていなかった。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="図1：同じつくりの漢字が同じ読みになる割合の比較。日本の音読み33.5%と韓国漢字音33.1%が高く、唐代音は16.9%。音読みの先頭1字だけに粗くすると48.5%に上がる">
+<rect width="760" height="420" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="16" font-weight="bold" fill="#2b2623">図1　同じ「つくり」の同音率は日本と韓国が高く、唐代音は低い</text>
+<text x="28" y="55" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" fill="#5c554d">左右構造の漢字 1,137 字（3字以上あるつくり 121 個の平均・声調なし）。括弧内は区別される音の種類数</text>
+<line x1="196.0" y1="74" x2="196.0" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="196.0" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">0%</text>
+<line x1="265.1" y1="74" x2="265.1" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="265.1" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">10%</text>
+<line x1="334.2" y1="74" x2="334.2" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="334.2" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">20%</text>
+<line x1="403.3" y1="74" x2="403.3" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="403.3" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">30%</text>
+<line x1="472.4" y1="74" x2="472.4" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="472.4" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">40%</text>
+<line x1="541.5" y1="74" x2="541.5" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="541.5" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">50%</text>
+<text x="184" y="99" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">日本の音読み</text>
+<rect x="196" y="84" width="231.5" height="20" rx="2.5" fill="#c8553d"/>
+<text x="435.5" y="99" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#c8553d">33.5%（192種）</text>
+<text x="184" y="135" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">韓国漢字音</text>
+<rect x="196" y="120" width="228.7" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="432.7" y="135" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">33.1%（300種）</text>
+<text x="184" y="171" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">広東語</text>
+<rect x="196" y="156" width="172.7" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="376.7" y="171" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">25.0%（351種）</text>
+<text x="184" y="207" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">北京語</text>
+<rect x="196" y="192" width="172.0" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="376.0" y="207" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">24.9%（282種）</text>
+<text x="184" y="243" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">唐代音（再構）</text>
+<rect x="196" y="228" width="116.8" height="20" rx="2.5" fill="#687d8c"/>
+<text x="320.8" y="243" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">16.9%（578種）</text>
+<text x="184" y="279" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">ベトナム漢字音</text>
+<rect x="196" y="264" width="95.3" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="299.3" y="279" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">13.8%（540種）</text>
+<line x1="28" y1="302" x2="732" y2="302" stroke="#dfd9ce" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="196" y="321" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">わざと音を粗くした対照（情報を捨てるほど一致率は上がる）</text>
+<text x="184" y="345" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">音読みの先頭1字</text>
+<rect x="196" y="330" width="335.1" height="20" rx="2.5" fill="#9e988e"/>
+<text x="539.1" y="345" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">48.5%（21種）</text>
+<text x="184" y="381" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">北京語の頭子音</text>
+<rect x="196" y="366" width="214.9" height="20" rx="2.5" fill="#9e988e"/>
+<text x="418.9" y="381" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">31.1%（26種）</text>
+</svg>
+
+    </figure>
+    <h2>3. 音をでたらめに192種類へ減らしても追いつかない</h2>
+    <p>同じつくりの字が同じ読みになる割合には、使える音の種類が少ない言葉ほど偶然でも一致しやすいという性質がある。1,137字に現れる声調なしの読みを数えると、唐代音の578種類や北京語の282種類に対し、日本の音読みは192種類と最も少ない。試しに日本の音読みをローマ字表記の先頭1文字だけ（21種類）に切り詰めると一致率は48.5%まで上がり、北京語も語頭の子音だけ（26種類）に粗くすれば31.1%となって元の北京語（24.9%）を上回る（図1下段）。</p>
+    <p>そこで、日本の33.5%が音の種類数の少なさ（192種類）だけによる見かけのかさ上げなのかを実験で切り分けた。北京語の282種類の読みを無作為に組み合わせて日本語と同じ192種類に減らし、同じ物差しで測り直す操作を100回繰り返して平均をとる。すると北京語の一致率は24.9%から25.1%へわずかしか上がらなかった。同じ実験を他の言語に行っても、広東語は25.2%、唐代音は17.2%、ベトナム漢字音は14.1%にとどまり、日本の33.5%との差はほとんど縮まらない。また韓国漢字音は300種類の音を区別したまま33.1%に達している。音の種類の少なさだけでは、日本の音読みの一致率は説明できない。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="100%" role="img" aria-label="図2：他の言語の音の種類をでたらめに192種類へ減らした100回実験の平均。北京語は24.9%から25.1%、唐代音は16.9%から17.2%にしか上がらず、日本の音読み33.5%には届かない">
+<rect width="760" height="368" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="16" font-weight="bold" fill="#2b2623">図2　他の言語の音をでたらめに 192 種類へ減らしても、日本の音読みには届かない</text>
+<text x="28" y="55" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" fill="#5c554d">上段（薄）：元の同音率 ／ 下段（濃）：音の種類を無作為に 192 個の組へまとめた 100 回の平均</text>
+<line x1="196.0" y1="82" x2="196.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="196.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">0%</text>
+<line x1="321.0" y1="82" x2="321.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="321.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">10%</text>
+<line x1="446.0" y1="82" x2="446.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="446.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">20%</text>
+<line x1="571.0" y1="82" x2="571.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="571.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">30%</text>
+<line x1="614.8" y1="88" x2="614.8" y2="312" stroke="#c8553d" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="184" y="100" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">日本の音読み</text>
+<text x="184" y="115" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#c8553d">（192種）</text>
+<rect x="196" y="92" width="418.8" height="20" rx="2.5" fill="#c8553d"/>
+<text x="622.8" y="107" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">33.5%</text>
+<text x="184" y="152" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">広東語</text>
+<text x="184" y="167" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">（351→192種）</text>
+<rect x="196" y="140" width="312.5" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="515.5" y="151" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">25.0%</text>
+<rect x="196" y="156" width="315.0" height="13" rx="2" fill="#3d6b8c"/>
+<text x="518.0" y="167" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">25.2%</text>
+<text x="184" y="196" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">北京語</text>
+<text x="184" y="211" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">（282→192種）</text>
+<rect x="196" y="184" width="311.2" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="514.2" y="195" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">24.9%</text>
+<rect x="196" y="200" width="313.8" height="13" rx="2" fill="#3d6b8c"/>
+<text x="516.8" y="211" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">25.1%</text>
+<text x="184" y="240" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">唐代音（再構）</text>
+<text x="184" y="255" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">（578→192種）</text>
+<rect x="196" y="228" width="211.2" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="414.2" y="239" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">16.9%</text>
+<rect x="196" y="244" width="215.0" height="13" rx="2" fill="#3d6b8c"/>
+<text x="418.0" y="255" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">17.2%</text>
+<text x="184" y="284" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">ベトナム漢字音</text>
+<text x="184" y="299" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">（540→192種）</text>
+<rect x="196" y="272" width="172.5" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="375.5" y="283" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">13.8%</text>
+<rect x="196" y="288" width="176.2" height="13" rx="2" fill="#3d6b8c"/>
+<text x="379.2" y="299" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">14.1%</text>
+<text x="28" y="354" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">※音の数を 192 種類にそろえるだけでは +0.2〜+0.3 ポイントしか上がらず、どの音の違いをまとめたかが効いている。</text>
+</svg>
+
+    </figure>
+    <h2>4. 兄弟字を分けていた違いを、ちょうど手放す</h2>
+    <p>日本の音読みで一致率を引き上げていたのは、どの音の違いをまとめたかという中身だった。表紙に描いた「白」を右側に持つ5字（伯・拍・柏・泊・珀）を見ると、唐代音の時点ですでに bæk（伯・柏）・pæk（拍・珀）・bhɑk（泊）の3通りに分かれており、現代の北京語でも bo（伯）・bai（柏）・pai（拍）・po（泊・珀）の4通りに分かれている。それが日本の音読みでは5字とも「ハク」の1通りに重なる。「皮」を右側に持つ7字（坡・彼・披・波・破・被・陂）でも、唐代音（pɑ・byɛ・pyɛ・bɑ・bhyɛ）と北京語（po・bi・pi・bo・bei）がともに5通りに分かれるのに対し、日本の音読みでは「ハ」と「ヒ」の2通り（韓国漢字音でも2通り）に収まる。</p>
+    <p>同じつくりを共有する形声文字のグループが作られたのは唐代よりさらに古い時代であり、唐の頃には同じグループの字のあいだでも子音の息の強さ（b と p）や濁り（bh）、細かな母音の違いによって発音が枝分かれしていたとみられる。そのあと中国語から字音を受け入れた日本語は、こうした兄弟字どうしを分けていた細かな音韻の差をまとめて手放した。古い中国語の音がそのまま残っていたわけではない。同じつくりの字どうしの細かな音の違いを日本語が手放したことで、枝分かれしていた読みが再び同じ音に重なった結果だった。</p>
+    <hr>
+    <section class="notes">
+      <h3>注（データ・方法・留意点）</h3>
+      <ul>
+      <li>データと対象範囲：Unicode Unihan Database（Version 18.0.0、2026-07-31版）と CJKVI IDS から、文字全体が左右の2部品に分かれる漢字を抽出し、右側部品を「つくり」とみなした。現代5言語（北京語 kMandarin・広東語 kCantonese・韓国漢字音 kHangul・ベトナム漢字音 kVietnamese・日本の音読み kJapaneseOn）がすべてそろう左右構造の漢字は1,835字あり、本文と図（図1・図2および表紙）ではそのうち唐代音 kTang も記録されている1,137字（3字以上のつくり121個・計550字）を対象とした。日本の常用漢字で現代5言語がそろう730字（3字以上のつくり60個、音読み152種）で測っても順位は同じで、同音率は日本の音読み26.7%・韓国漢字音23.1%・北京語18.2%・広東語18.2%・ベトナム漢字音7.6%となる。</li>
+      <li>出典：漢字の読みと常用漢字区分は Unicode® Character Database（Unihan Database, Version 18.0.0, 2026-07-31, <a href="https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip">https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip</a> ；仕様書 Unicode Standard Annex #38, <a href="https://www.unicode.org/reports/tr38/">https://www.unicode.org/reports/tr38/</a> ）による。Copyright © 1991-2026 Unicode, Inc. Unicode License v3（<a href="https://www.unicode.org/license.txt">https://www.unicode.org/license.txt</a> ）のもとで利用。Unicode および Unicode ロゴは Unicode, Inc. の登録商標である。唐代音 kTang の原典は Hugh M. Stimson, T'ang Poetic Vocabulary（Far Eastern Publications, Yale University, 1976）で、601年編纂の『切韻』にもとづき Bernhard Karlgren らの研究を踏まえて再構された中古音である。漢字の部品構成データは CJKVI IDS（Taichi Kawabata 編、<a href="https://github.com/cjkvi/cjkvi-ids">https://github.com/cjkvi/cjkvi-ids</a> 、CHISE IDS Database <a href="https://www.chise.org/ids/">https://www.chise.org/ids/</a> 由来、GPLv2）による。</li>
+      <li>読みの正規化と同音率：各字・各言語につき Unihan の最初の読み1つを採用した。1,137字に現れる声調なしの読みの種類数は、唐代音578種・ベトナム漢字音540種・広東語351種・韓国漢字音300種・北京語282種・日本の音読み192種である。声調を含めた場合の同音率（3字以上のつくり121個の平均）は、北京語15.8%（512種）・広東語14.8%（578種）・唐代音10.3%（676種）・ベトナム漢字音5.2%（717種）となる。わざと粗くした対照では、北京語をピンインの語頭子音（zh・ch・sh は2文字、他は先頭1文字、計26種）に、日本の音読みをローマ字表記の先頭1文字（計21種）に切り詰めた。192種類への無作為統合実験（100回平均）を韓国漢字音（元300種）に行った場合は33.1%から33.3%となる。</li>
+      <li>別の物差し（全ペア通算・偶然との倍率・多数派当て）：1,137字のうち2字以上あるつくり252個（計812字）で、グループごとに平均せず全ペアを通算した同音率は、日本の音読み16.8%・韓国漢字音16.2%・広東語12.0%・北京語12.0%・唐代音8.3%・ベトナム漢字音6.7%となる（無作為に192種へ統合しても北京語12.2%・広東語12.3%・唐代音8.6%）。一方、違うつくりの字どうしが偶然同音になる割合は日本の音読みが0.83%と高く、韓国漢字音0.38%・北京語0.35%・広東語0.24%・ベトナム漢字音0.10%・唐代音0.05%を上回る。そのため「同じつくりの同音率÷違うつくりの同音率」の倍率では唐代音157.5倍・ベトナム漢字音69.7倍・広東語50.3倍・韓国漢字音42.2倍・北京語34.3倍・日本の音読み20.2倍となり、日本の音読みが最も低くなる。同じつくりの他の字で最多の読みを当てる1字抜き的中率は、韓国漢字音34.6%・日本の音読み34.2%・広東語26.0%・北京語25.9%・唐代音17.7%・ベトナム漢字音15.4%（無作為置換では日本1.0%、他は0.1〜0.5%）。</li>
+      <li>入声（語尾の -p・-t・-k）の残り方：1,137字のうち唐代音が -p・-t・-k で終わる入声字は202字ある。現代の語尾（日本の音読みがク・キ・ツ・チ・フで終わる2音節以上か、韓国漢字音の終声が ㄱ［-k］・ㄹ［-l、中古音 -t に対応］・ㅂ［-p］か、広東語が -p・-t・-k か、ベトナム漢字音が -p・-t・-c・-ch か）でこれを拾える再現率は、広東語99.0%・韓国漢字音99.0%・ベトナム漢字音96.0%に対し、日本の音読みは84.2%と4言語で最も低い（適合率はいずれも96.6〜99.0%）。日本の取りこぼし32字のうち25字は -p で終わる字であり、唐代音 -p の31字に限ると日本の音読みで拾えたのは19.4%（6字）にとどまる（韓国の ㅂ［-p］は31字すべて一致、日本の -t・-k 171字の再現率は95.9%）。「協（hep → KYOU）」「法（biæp → HOU）」「蝶（tep → CHOU）」のように、かつて「フ」で写された -p の語尾がのちに「ウ」へ変化して長音に溶けたためである（歴史的仮名遣いデータによる再集計は未実施）。</li>
+      <li>限界と未確認の点：右側部品が必ず音を表すとは限らず、「頁（19字で日本の音読み18通り）」や「攵（20字で19通り）」のように右側が意味を表す字も機械的に含めており、上下構造や囲み構造の漢字は対象外である。また各字の最初の読み1つだけを用いており、日本語の呉音・漢音・唐音の層や慣用音は分けていない。形声文字の系列が上古音から唐代音までに枝分かれした歴史的経緯は音韻史の一般的な説明に沿う推測であり、このデータセット自体には上古音を含めていない。</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>

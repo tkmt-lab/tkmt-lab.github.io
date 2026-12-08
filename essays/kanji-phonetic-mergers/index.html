@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese Readings Match a Kanji&#x27;s Right Side by Merging Subtle Sound Splits</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --ink: #26221e;
+      --sub: #5c554d;
+      --accent: #c8553d;
+      --rule: #dfd9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", "Noto Sans CJK JP", serif;
+      line-height: 1.85;
+      font-size: 16.5px;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 40px 44px 48px;
+      border-radius: 8px;
+      box-shadow: 0 2px 14px rgba(38, 34, 30, 0.06);
+      border: 1px solid var(--rule);
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 24px;
+      line-height: 1.45;
+      margin: 0 0 20px;
+      font-weight: 700;
+      color: #1f1b17;
+    }
+    .cover {
+      margin: 0 0 28px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .cover svg, .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    h2 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 18.5px;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      color: #2c2622;
+    }
+    p {
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+    .chart {
+      margin: 22px 0 26px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 36px 0 20px;
+    }
+    .notes {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--sub);
+      background: #f9f6f0;
+      padding: 18px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+    }
+    .notes h3 {
+      font-size: 13.5px;
+      margin: 0 0 10px;
+      color: #3b352f;
+    }
+    .notes ul {
+      margin: 0;
+      padding-left: 1.3em;
+    }
+    .notes li {
+      margin-bottom: 8px;
+    }
+    .notes li:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 600px) {
+      article { padding: 24px 20px 32px; }
+      h1 { font-size: 20.5px; }
+      body { font-size: 15.5px; }
+    }
+  </style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/kanji-phonetic-mergers/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/kanji-phonetic-mergers/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/kanji-phonetic-mergers/">
+  <meta name="description" content="Across 1,137 left-right kanji, Sino-Japanese on&#x27;yomi match within a phonetic series (33.5%) more often than Mandarin (24.9%) or Tang Chinese (16.9%). Random-merging tests show why.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Japanese Readings Match a Kanji&#x27;s Right Side by Merging Subtle Sound Splits">
+  <meta property="og:description" content="Across 1,137 left-right kanji, Sino-Japanese on&#x27;yomi match within a phonetic series (33.5%) more often than Mandarin (24.9%) or Tang Chinese (16.9%). Random-merging tests show why.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/kanji-phonetic-mergers/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/kanji-phonetic-mergers/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/kanji-phonetic-mergers/" hreflang="ja">日本語</a></nav>
+  <article>
+    <header>
+      <div class="kicker">Spira Lab Science Essay — 2026-11-18</div>
+      <h1>Japanese Readings Match a Kanji&#x27;s Right Side by Merging Subtle Sound Splits</h1>
+      <figure class="cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="5 kanji sharing right-hand 白 (伯拍柏泊珀): 3 Tang and 4 Mandarin syllables merge into 1 Japanese on&#x27;yomi (HAKU)">
+<rect width="760" height="420" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="24" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="17" font-weight="bold" fill="#2b2623">5 kanji with right side 白: split in Tang and Mandarin, one in Japanese</text>
+<text x="74" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">Kanji</text>
+<text x="74" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">(5 chars)</text>
+<text x="256" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">Tang</text>
+<text x="256" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">(3 sounds)</text>
+<text x="456" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#2b2623">Mandarin</text>
+<text x="456" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">(4 sounds)</text>
+<text x="654" y="78" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">On&#x27;yomi</text>
+<text x="654" y="97" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#c8553d">(1 sound)</text>
+<path d="M 102.0,132.0 C 152.6,132.0 161.4,156.5 212.0,156.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,156.5 C 353.8,156.5 363.2,132.0 417.0,132.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,132.0 C 540.5,132.0 548.5,227.0 594.0,227.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,187.5 C 152.6,187.5 161.4,239.5 212.0,239.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,239.5 C 353.8,239.5 363.2,280.0 417.0,280.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,280.0 C 540.5,280.0 548.5,235.0 594.0,235.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,243.0 C 152.6,243.0 161.4,163.5 212.0,163.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,163.5 C 353.8,163.5 363.2,206.0 417.0,206.0" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,206.0 C 540.5,206.0 548.5,243.0 594.0,243.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,298.5 C 152.6,298.5 161.4,326.0 212.0,326.0" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,326.0 C 353.8,326.0 363.2,350.5 417.0,350.5" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,350.5 C 540.5,350.5 548.5,251.0 594.0,251.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<path d="M 102.0,354.0 C 152.6,354.0 161.4,246.5 212.0,246.5" fill="none" stroke="#687d8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 300.0,246.5 C 353.8,246.5 363.2,357.5 417.0,357.5" fill="none" stroke="#3d6b8c" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+<path d="M 495.0,357.5 C 540.5,357.5 548.5,259.0 594.0,259.0" fill="none" stroke="#c8553d" stroke-width="5.3" stroke-linecap="round" opacity="0.62"/>
+<rect x="46.0" y="112.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="141.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">伯</text>
+<rect x="46.0" y="167.5" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="196.5" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">拍</text>
+<rect x="46.0" y="223.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="252.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">柏</text>
+<rect x="46.0" y="278.5" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="307.5" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">泊</text>
+<rect x="46.0" y="334.0" width="56" height="40" rx="6" fill="#fffdf9" stroke="#2b2623" stroke-width="1.4"/>
+<text x="74.0" y="363.0" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="25" font-weight="bold" fill="#2b2623">珀</text>
+<rect x="212.0" y="142.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="165.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bæk</text>
+<rect x="212.0" y="225.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="248.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">pæk</text>
+<rect x="212.0" y="308.0" width="88" height="36" rx="6" fill="#e4eaee" stroke="#687d8c" stroke-width="1.5"/>
+<text x="256.0" y="331.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bhɑk</text>
+<rect x="417.0" y="114.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="137.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bo</text>
+<rect x="417.0" y="188.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="211.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">bai</text>
+<rect x="417.0" y="262.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="285.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">pai</text>
+<rect x="417.0" y="336.0" width="78" height="36" rx="6" fill="#dce6ee" stroke="#3d6b8c" stroke-width="1.5"/>
+<text x="456.0" y="359.2" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="15" font-weight="bold" fill="#2b2623">po</text>
+<rect x="594.0" y="209.0" width="120" height="68" rx="10" fill="#f7e5e0" stroke="#c8553d" stroke-width="2.6"/>
+<text x="654.0" y="251.6" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="24" font-weight="bold" fill="#c8553d">HAKU</text>
+<text x="24" y="398" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" fill="#5c554d">From the 1,137-character dataset (toneless). Japanese HAKU merges b / p / bh and vowel splits.</text>
+</svg>
+
+      </figure>
+    </header>
+    <h2>1. Right-Hand Clues and the Fossil Assumption</h2>
+    <p>In left-right kanji (Chinese characters) such as 伯, 拍, 柏, 泊, 珀, the left side usually marks a semantic category while the right-hand component gives a clue to pronunciation. When we count how often characters sharing the same right-hand component have the exact same reading, Japanese on&#x27;yomi (Sino-Japanese readings borrowed from Chinese centuries ago, used alongside native Japanese kun&#x27;yomi readings) score higher than modern Mandarin or Cantonese in China itself. Re-measuring 1,137 left-right characters across 5 modern languages and reconstructed Tang-dynasty Chinese shows that Japanese readings align so often not because Japanese preserved ancient Chinese sounds intact. Rather, when Japanese adapted Chinese pronunciations, it merged the subtle sound distinctions that separated sibling characters sharing a component.</p>
+    <h2>2. Tang-Dynasty Chinese Matched Less Often Than Modern Japanese</h2>
+    <p>From the Unicode Unihan database and the CJKVI IDS component table, we extracted all 1,137 characters that split cleanly into left and right parts and carry readings in all 5 modern systems (Japanese on&#x27;yomi, Sino-Korean, Cantonese, Mandarin, and Sino-Vietnamese, where Sino-Korean and Sino-Vietnamese are likewise historical character readings borrowed from Chinese) as well as Tang Chinese. Because Japanese on&#x27;yomi and Sino-Korean do not mark lexical tones, we stripped tone marks from the other systems to put every syllable inventory on the same footing. Across the 121 right-hand component groups containing 3 or more characters, we computed the share of 2-character pairs with an identical reading in each group and took the mean.</p>
+    <p>By this yardstick, Japanese on&#x27;yomi rank highest at 33.5%, virtually tied with Sino-Korean (33.1%), ahead of Cantonese (25.0%), Mandarin (24.9%), and Sino-Vietnamese (13.8%). If Japanese scored high because it preserved Chinese pronunciation from the era of borrowing, Chinese from that era itself should match even more closely. Yet when the same 121 groups are measured in Tang Chinese reconstructed from the 601 AD rime dictionary Qieyun, the match rate is only 16.9%, lower than both modern Mandarin and Japanese on&#x27;yomi. Tang Chinese itself was less uniform within each group than modern Japanese on&#x27;yomi.</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" role="img" aria-label="Figure 1: Share of same-component character pairs with the same reading. Japanese on&#x27;yomi (33.5%) and Sino-Korean (33.1%) lead, Tang Chinese is 16.9%, and coarsening on&#x27;yomi to its 1st letter reaches 48.5%">
+<rect width="760" height="420" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="16" font-weight="bold" fill="#2b2623">Figure 1. Same-component match rate leads in Japanese and Korean, low in Tang</text>
+<text x="28" y="55" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" fill="#5c554d">1,137 left–right kanji (mean across 121 series of 3+ chars, toneless). Parentheses show distinct sound types</text>
+<line x1="196.0" y1="74" x2="196.0" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="196.0" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">0%</text>
+<line x1="265.1" y1="74" x2="265.1" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="265.1" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">10%</text>
+<line x1="334.2" y1="74" x2="334.2" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="334.2" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">20%</text>
+<line x1="403.3" y1="74" x2="403.3" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="403.3" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">30%</text>
+<line x1="472.4" y1="74" x2="472.4" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="472.4" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">40%</text>
+<line x1="541.5" y1="74" x2="541.5" y2="384" stroke="#e7e1d6" stroke-width="1"/>
+<text x="541.5" y="402" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">50%</text>
+<text x="184" y="99" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">Japanese on&#x27;yomi</text>
+<rect x="196" y="84" width="231.5" height="20" rx="2.5" fill="#c8553d"/>
+<text x="435.5" y="99" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#c8553d">33.5% (192 types)</text>
+<text x="184" y="135" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Sino-Korean</text>
+<rect x="196" y="120" width="228.7" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="432.7" y="135" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">33.1% (300 types)</text>
+<text x="184" y="171" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Cantonese</text>
+<rect x="196" y="156" width="172.7" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="376.7" y="171" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">25.0% (351 types)</text>
+<text x="184" y="207" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Mandarin</text>
+<rect x="196" y="192" width="172.0" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="376.0" y="207" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">24.9% (282 types)</text>
+<text x="184" y="243" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Tang Chinese</text>
+<rect x="196" y="228" width="116.8" height="20" rx="2.5" fill="#687d8c"/>
+<text x="320.8" y="243" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">16.9% (578 types)</text>
+<text x="184" y="279" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Sino-Vietnamese</text>
+<rect x="196" y="264" width="95.3" height="20" rx="2.5" fill="#3d6b8c"/>
+<text x="299.3" y="279" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">13.8% (540 types)</text>
+<line x1="28" y1="302" x2="732" y2="302" stroke="#dfd9ce" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="196" y="321" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">Deliberately coarsened controls (discarding distinctions raises the match rate)</text>
+<text x="184" y="345" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">On&#x27;yomi 1st letter</text>
+<rect x="196" y="330" width="335.1" height="20" rx="2.5" fill="#9e988e"/>
+<text x="539.1" y="345" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">48.5% (21 types)</text>
+<text x="184" y="381" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="normal" fill="#2b2623">Mandarin initial</text>
+<rect x="196" y="366" width="214.9" height="20" rx="2.5" fill="#9e988e"/>
+<text x="418.9" y="381" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="normal" fill="#2b2623">31.1% (26 types)</text>
+</svg>
+
+    </figure>
+    <h2>3. Randomly Shrinking Other Languages to 192 Sounds Does Not Close the Gap</h2>
+    <p>Same-component match rates naturally favor languages with fewer distinct sounds, where characters collide more often by chance. Counting distinct toneless readings among the 1,137 characters gives 578 types in Tang Chinese and 282 in Mandarin, compared with 192 in Japanese on&#x27;yomi, the smallest inventory of all. If we deliberately trim Japanese on&#x27;yomi down to its first romanized letter (1 letter, 21 types), the match rate jumps to 48.5%; trimming Mandarin to its initial consonant (26 types) raises it to 31.1%, beating full Mandarin (24.9%, bottom of Figure 1).</p>
+    <p>To test whether Japan&#x27;s 33.5% is merely an artifact of having only 192 sound types, we ran a random-merging experiment. We randomly grouped Mandarin&#x27;s 282 syllable types into 192 classes to match the size of the Japanese inventory and re-measured the match rate, averaging over 100 runs. Mandarin edged up only from 24.9% to 25.1%. Repeating the same test moved Cantonese only to 25.2%, Tang Chinese to 17.2%, and Sino-Vietnamese to 14.1%, leaving the gap to Japan&#x27;s 33.5% almost untouched. Sino-Korean also reaches 33.1% while keeping 300 distinct sound types. Inventory size alone cannot explain why Japanese on&#x27;yomi match so often.</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" width="100%" role="img" aria-label="Figure 2: Merging other languages&#x27; sound inventories at random down to 192 types (100-run mean). Mandarin edges from 24.9% to 25.1% and Tang from 16.9% to 17.2%, far short of Japanese on&#x27;yomi at 33.5%">
+<rect width="760" height="368" rx="6" fill="#f7f4ed" stroke="#dfd9ce" stroke-width="1"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="16" font-weight="bold" fill="#2b2623">Figure 2. Merging other languages at random to 192 sounds falls short of Japanese</text>
+<text x="28" y="55" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" fill="#5c554d">Top bar (light): original match rate / Bottom bar (dark): 100-run mean after random merging to 192 types</text>
+<line x1="196.0" y1="82" x2="196.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="196.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">0%</text>
+<line x1="321.0" y1="82" x2="321.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="321.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">10%</text>
+<line x1="446.0" y1="82" x2="446.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="446.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">20%</text>
+<line x1="571.0" y1="82" x2="571.0" y2="312" stroke="#e7e1d6" stroke-width="1"/>
+<text x="571.0" y="329" text-anchor="middle" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">30%</text>
+<line x1="614.8" y1="88" x2="614.8" y2="312" stroke="#c8553d" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="184" y="100" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">Japanese on&#x27;yomi</text>
+<text x="184" y="115" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#c8553d">(192 types)</text>
+<rect x="196" y="92" width="418.8" height="20" rx="2.5" fill="#c8553d"/>
+<text x="622.8" y="107" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#c8553d">33.5%</text>
+<text x="184" y="152" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">Cantonese</text>
+<text x="184" y="167" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">(351→192)</text>
+<rect x="196" y="140" width="312.5" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="515.5" y="151" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">25.0%</text>
+<rect x="196" y="156" width="315.0" height="13" rx="2" fill="#3d6b8c"/>
+<text x="518.0" y="167" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">25.2%</text>
+<text x="184" y="196" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">Mandarin</text>
+<text x="184" y="211" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">(282→192)</text>
+<rect x="196" y="184" width="311.2" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="514.2" y="195" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">24.9%</text>
+<rect x="196" y="200" width="313.8" height="13" rx="2" fill="#3d6b8c"/>
+<text x="516.8" y="211" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">25.1%</text>
+<text x="184" y="240" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">Tang Chinese</text>
+<text x="184" y="255" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">(578→192)</text>
+<rect x="196" y="228" width="211.2" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="414.2" y="239" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">16.9%</text>
+<rect x="196" y="244" width="215.0" height="13" rx="2" fill="#3d6b8c"/>
+<text x="418.0" y="255" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">17.2%</text>
+<text x="184" y="284" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="13" font-weight="bold" fill="#2b2623">Sino-Vietnamese</text>
+<text x="184" y="299" text-anchor="end" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="11.5" fill="#5c554d">(540→192)</text>
+<rect x="196" y="272" width="172.5" height="13" rx="2" fill="#687d8c" opacity="0.65"/>
+<text x="375.5" y="283" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">13.8%</text>
+<rect x="196" y="288" width="176.2" height="13" rx="2" fill="#3d6b8c"/>
+<text x="379.2" y="299" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#3d6b8c">14.1%</text>
+<text x="28" y="354" font-family="Noto Sans CJK JP, DejaVu Sans, Hiragino Kaku Gothic ProN, Hiragino Sans, sans-serif" font-size="12" fill="#5c554d">Matching the inventory size (192 types) adds only 0.2–0.3 percentage points; what matters is which distinctions merged.</text>
+</svg>
+
+    </figure>
+    <h2>4. Dropping the Exact Distinctions That Divided Sibling Characters</h2>
+    <p>What raised the match rate in Japanese on&#x27;yomi was which sound distinctions merged. In the 5 characters on the cover that share 白 on the right (伯, 拍, 柏, 泊, 珀), Tang Chinese already split into 3 syllables: bæk (伯, 柏), pæk (拍, 珀), and bhɑk (泊), and modern Mandarin splits into 4: bo (伯), bai (柏), pai (拍), and po (泊, 珀). In Japanese on&#x27;yomi, all 5 collapse into 1 reading, HAKU. Likewise, across the 7 characters with 皮 on the right (坡, 彼, 披, 波, 破, 被, 陂), both Tang Chinese (pɑ, byɛ, pyɛ, bɑ, bhyɛ) and Mandarin (po, bi, pi, bo, bei) split into 5 syllables, whereas Japanese on&#x27;yomi group them into 2 readings, HA and HI (and Sino-Korean likewise into 2).</p>
+    <p>Phonetic series of Chinese characters were coined well before the Tang dynasty, and by Tang times sibling characters within a series had likely already diverged in aspiration (b vs. p), voicing (bh), and vowel quality. When Japanese borrowed Chinese character readings, it dropped those fine-grained contrasts together. Ancient Chinese sounds did not simply remain intact in Japan. By letting go of the subtle sound differences between characters sharing a right-hand component, Japanese brought diverged readings back together under the same sound.</p>
+    <hr>
+    <section class="notes">
+      <h3>Data and notes</h3>
+      <ul>
+      <li>Data and scope: From the Unicode Unihan Database (Version 18.0.0, 2026-07-31) and CJKVI IDS, we extracted characters that decompose at the top level into 2 left-right components and treated the right-hand component as the candidate phonetic part. In total, 1,835 left-right characters have readings in all 5 modern systems (Mandarin kMandarin, Cantonese kCantonese, Sino-Korean kHangul, Sino-Vietnamese kVietnamese, and Japanese on'yomi kJapaneseOn); the text and figures (Figure 1, Figure 2, and the cover) examine the 1,137 of those characters that also have a Tang reading (kTang), covering 121 groups of 3+ characters (550 characters). Restricting instead to the 730 Japanese Joyo (common-use) kanji with all 5 modern readings (60 groups of 3+ characters; 152 on'yomi types) preserves the same ordering: Japanese on'yomi 26.7%, Sino-Korean 23.1%, Mandarin 18.2%, Cantonese 18.2%, and Sino-Vietnamese 7.6%.</li>
+      <li>Sources: Character readings and Joyo status come from the Unicode® Character Database (Unihan Database, Version 18.0.0, 2026-07-31, <a href="https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip">https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip</a> ; documented in Unicode Standard Annex #38, <a href="https://www.unicode.org/reports/tr38/">https://www.unicode.org/reports/tr38/</a> ). Copyright © 1991-2026 Unicode, Inc., used under the Unicode License v3 (<a href="https://www.unicode.org/license.txt">https://www.unicode.org/license.txt</a> ). Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. Tang readings (kTang) derive from Hugh M. Stimson, T'ang Poetic Vocabulary (Far Eastern Publications, Yale University, 1976), reconstructed from the Qieyun (601 AD) building on Bernhard Karlgren's work. Component decompositions come from CJKVI IDS (maintained by Taichi Kawabata, <a href="https://github.com/cjkvi/cjkvi-ids">https://github.com/cjkvi/cjkvi-ids</a> , derived from the CHISE IDS Database <a href="https://www.chise.org/ids/">https://www.chise.org/ids/</a> , GPLv2).</li>
+      <li>Reading normalization and match rate: We took the first listed Unihan reading (1 reading per character and language). Distinct toneless reading counts across the 1,137 characters are 578 in Tang Chinese, 540 in Sino-Vietnamese, 351 in Cantonese, 300 in Sino-Korean, 282 in Mandarin, and 192 in Japanese on'yomi. When tones are retained across the 121 groups of 3+ characters, the mean match rate is 15.8% in Mandarin (512 types), 14.8% in Cantonese (578 types), 10.3% in Tang Chinese (676 types), and 5.2% in Sino-Vietnamese (717 types). In the deliberately coarsened controls, Mandarin syllables were truncated to their Pinyin initial (2 letters for zh, ch, sh and 1 initial letter otherwise; 26 types) and Japanese on'yomi to their first romanized letter (1 letter; 21 types). Applying the 192-type random-merging experiment (100-run mean) to Sino-Korean (300 original types) moves it from 33.1% to 33.3%.</li>
+      <li>Alternative metrics (pooled pairs, lift over chance, leave-one-out): Pooling all character pairs across the 252 right-hand components with 2+ characters (812 characters) instead of averaging unweighted across groups gives 16.8% in Japanese on'yomi, 16.2% in Sino-Korean, 12.0% in Cantonese, 12.0% in Mandarin, 8.3% in Tang Chinese, and 6.7% in Sino-Vietnamese (after random merging to 192 types: Mandarin 12.2%, Cantonese 12.3%, Tang 8.6%). Because pairs with different right-hand components also collide most often in Japanese on'yomi (0.83%, vs. 0.38% in Sino-Korean, 0.35% in Mandarin, 0.24% in Cantonese, 0.10% in Sino-Vietnamese, and 0.05% in Tang), measuring the ratio of within-group to between-group match rates reverses the ranking: Tang 157.5x, Sino-Vietnamese 69.7x, Cantonese 50.3x, Sino-Korean 42.2x, Mandarin 34.3x, and Japanese on'yomi 20.2x. Predicting each character's reading from the most common reading among its same-component siblings (leave-one-out accuracy) gives 34.6% in Sino-Korean, 34.2% in Japanese on'yomi, 26.0% in Cantonese, 25.9% in Mandarin, 17.7% in Tang, and 15.4% in Sino-Vietnamese (vs. 1.0% in Japanese and 0.1–0.5% in the others under random permutation).</li>
+      <li>Entering-tone codas (-p, -t, -k): Among the 1,137 characters, 202 end in -p, -t, or -k in Tang Chinese. Detecting them from modern endings (multisyllabic Japanese on'yomi ending in KU, KI, TSU, CHI, or FU; Sino-Korean coda ㄱ [-k], ㄹ [-l, corresponding to Middle Chinese -t], or ㅂ [-p]; Cantonese -p, -t, or -k; Sino-Vietnamese -p, -t, -c, or -ch) yields a recall of 99.0% in Cantonese, 99.0% in Sino-Korean, and 96.0% in Sino-Vietnamese, while Japanese on'yomi rank lowest among the 4 languages at 84.2% (precision is 96.6–99.0% across all). Of the 32 Tang entering-tone characters missed by modern Japanese, 25 are -p words: among the 31 Tang -p characters, modern Japanese on'yomi catch only 19.4% (6 characters), whereas Sino-Korean ㅂ [-p] catches all 31 and Japanese recall on the 171 -t/-k characters is 95.9%. In characters such as 協 (hep → KYOU), 法 (biæp → HOU), and 蝶 (tep → CHOU), historical Japanese -fu reflexes of -p vocalized to -u and merged into long vowels (not yet re-counted against pre-reform kana tables).</li>
+      <li>Limitations and unverified points: Not every right-hand component is phonetic; semantic right-hand components such as 頁 (18 distinct Japanese readings across 19 characters) and 攵 (19 across 20) are kept as-is to avoid subjective filtering, and top-bottom or enclosing structures are excluded. Only 1 reading per character is used, without separating historical Sino-Japanese layers (Go-on, Kan-on, To-on) or customary readings. The explanation that phonetic series diverged between Old Chinese and Tang Chinese follows standard historical phonology as an interpretation, and Old Chinese reconstructions themselves were not tested in this dataset.</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>
