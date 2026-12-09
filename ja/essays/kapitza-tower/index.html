@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逆さに立つ塔は「揺らしすぎ」で倒れる ── 多段カピッツァ振り子の立つ窓</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --ink: #26221e;
+      --sub: #5c554d;
+      --accent: #c44e3a;
+      --rule: #dfd9ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.85;
+      font-size: 16.5px;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 40px 44px 48px;
+      border-radius: 8px;
+      box-shadow: 0 2px 14px rgba(38, 34, 30, 0.06);
+      border: 1px solid var(--rule);
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 24px;
+      line-height: 1.45;
+      margin: 0 0 20px;
+      font-weight: 700;
+      color: #1f1b17;
+    }
+    .cover {
+      margin: 0 0 28px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .cover svg, .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    h2 {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 18.5px;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      color: #2c2622;
+    }
+    p {
+      margin: 0 0 18px;
+      text-align: justify;
+    }
+    .chart {
+      margin: 22px 0 26px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 36px 0 20px;
+    }
+    .notes {
+      font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--sub);
+      background: #f9f6f0;
+      padding: 18px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+    }
+    .notes h3 {
+      font-size: 13.5px;
+      margin: 0 0 10px;
+      color: #3b352f;
+    }
+    .notes ul {
+      margin: 0;
+      padding-left: 1.3em;
+    }
+    .notes li {
+      margin-bottom: 8px;
+    }
+    .notes li:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 600px) {
+      article { padding: 24px 20px 32px; }
+      h1 { font-size: 20.5px; }
+      body { font-size: 15.5px; }
+    }
+  </style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/kapitza-tower/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/kapitza-tower/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/kapitza-tower/">
+  <meta name="description" content="支点を上下に揺らすと逆さに立つ振り子を、高さ30 cmのまま何段にもつなぐとどうなるか。段数を増やすほど「揺らしすぎ」で折れる上限が下がり、立つための振幅の窓が急速に狭まる。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="逆さに立つ塔は「揺らしすぎ」で倒れる ── 多段カピッツァ振り子の立つ窓">
+  <meta property="og:description" content="支点を上下に揺らすと逆さに立つ振り子を、高さ30 cmのまま何段にもつなぐとどうなるか。段数を増やすほど「揺らしすぎ」で折れる上限が下がり、立つための振幅の窓が急速に狭まる。">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/kapitza-tower/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/kapitza-tower/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/kapitza-tower/" hreflang="en">English</a></nav>
+  <article>
+    <header>
+      <div class="kicker">Spira Lab 科学エッセイ — 2026-11-22</div>
+      <h1>逆さに立つ塔は「揺らしすぎ」で倒れる ── 多段カピッツァ振り子の立つ窓</h1>
+      <figure class="cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="Noto Sans CJK JP, sans-serif">
+<rect width="100%" height="100%" fill="#f7f4ee"/>
+<text x="32" y="34" font-size="18" font-weight="700" fill="#1f2933">段を増やすほど、許される振幅の上限は落ちる</text>
+<text x="32" y="56" font-size="13" fill="#52606d">高さ30 cmの逆さ振り子（1〜5段）の最大振幅と、3段の稲妻形モード</text>
+<polygon points="64.0,286 64.0,124.0 152.0,124.0 200.0,192.9 288.0,192.9 336.0,229.6 424.0,229.6 472.0,254.5 560.0,254.5 608.0,273.1 696.0,273.1 696.0,286" fill="#79a3be" fill-opacity="0.16"/>
+<polyline points="64.0,124.0 152.0,124.0 200.0,192.9 288.0,192.9 336.0,229.6 424.0,229.6 472.0,254.5 560.0,254.5 608.0,273.1 696.0,273.1" fill="none" stroke="#376d8c" stroke-width="2.5"/>
+<line x1="32" y1="286" x2="728" y2="286" stroke="#1f2933" stroke-width="2"/>
+<rect x="64.0" y="124.0" width="88" height="162.0" fill="#376d8c" fill-opacity="0.10"/>
+<line x1="64.0" y1="124.0" x2="152.0" y2="124.0" stroke="#376d8c" stroke-width="3"/>
+<line x1="108" y1="286" x2="108" y2="86" stroke="#1f2933" stroke-width="3" stroke-linecap="round"/>
+<polygon points="108,286 101,296 115,296" fill="#1f2933"/>
+<circle cx="108" cy="86.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<text x="108" y="320" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">1段</text>
+<text x="108" y="344" font-size="12.5" text-anchor="middle" fill="#376d8c">13.5 cm</text>
+<rect x="200.0" y="192.9" width="88" height="93.1" fill="#376d8c" fill-opacity="0.10"/>
+<line x1="200.0" y1="192.9" x2="288.0" y2="192.9" stroke="#376d8c" stroke-width="3"/>
+<line x1="244" y1="286" x2="244" y2="86" stroke="#1f2933" stroke-width="3" stroke-linecap="round"/>
+<polygon points="244,286 237,296 251,296" fill="#1f2933"/>
+<circle cx="244" cy="186.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="244" cy="86.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<text x="244" y="320" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">2段</text>
+<text x="244" y="344" font-size="12.5" text-anchor="middle" fill="#376d8c">2.0 cm</text>
+<rect x="336.0" y="229.6" width="88" height="56.4" fill="#376d8c" fill-opacity="0.10"/>
+<line x1="336.0" y1="229.6" x2="424.0" y2="229.6" stroke="#376d8c" stroke-width="3"/>
+<line x1="380" y1="286" x2="380" y2="86" stroke="#52606d" stroke-width="3" stroke-linecap="round"/>
+<polygon points="380,286 373,296 387,296" fill="#1f2933"/>
+<circle cx="380" cy="219.3" r="5.5" fill="#52606d" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="380" cy="152.7" r="5.5" fill="#52606d" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="380" cy="86.0" r="5.5" fill="#52606d" stroke="#f7f4ee" stroke-width="1.5"/>
+<polyline points="380.0,286.0 365.5,220.9 389.0,158.5 377.7,92.8" fill="none" stroke="#c44e3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365.5" cy="220.9" r="6.0" fill="#c44e3a" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="389.0" cy="158.5" r="6.0" fill="#c44e3a" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="377.7" cy="92.8" r="6.0" fill="#c44e3a" stroke="#f7f4ee" stroke-width="1.5"/>
+<text x="402" y="114" font-size="12" font-weight="700" fill="#c44e3a">稲妻形に折れる</text>
+<text x="380" y="320" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">3段</text>
+<text x="380" y="344" font-size="12.5" text-anchor="middle" fill="#376d8c">7.2 mm</text>
+<rect x="472.0" y="254.5" width="88" height="31.5" fill="#376d8c" fill-opacity="0.10"/>
+<line x1="472.0" y1="254.5" x2="560.0" y2="254.5" stroke="#376d8c" stroke-width="3"/>
+<line x1="516" y1="286" x2="516" y2="86" stroke="#1f2933" stroke-width="3" stroke-linecap="round"/>
+<polygon points="516,286 509,296 523,296" fill="#1f2933"/>
+<circle cx="516" cy="236.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="516" cy="186.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="516" cy="136.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="516" cy="86.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<text x="516" y="320" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">4段</text>
+<text x="516" y="344" font-size="12.5" text-anchor="middle" fill="#376d8c">3.6 mm</text>
+<rect x="608.0" y="273.1" width="88" height="12.9" fill="#376d8c" fill-opacity="0.10"/>
+<line x1="608.0" y1="273.1" x2="696.0" y2="273.1" stroke="#376d8c" stroke-width="3"/>
+<line x1="652" y1="286" x2="652" y2="86" stroke="#1f2933" stroke-width="3" stroke-linecap="round"/>
+<polygon points="652,286 645,296 659,296" fill="#1f2933"/>
+<circle cx="652" cy="246.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="652" cy="206.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="652" cy="166.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="652" cy="126.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<circle cx="652" cy="86.0" r="5.5" fill="#376d8c" stroke="#f7f4ee" stroke-width="1.5"/>
+<text x="652" y="320" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2933">5段</text>
+<text x="652" y="344" font-size="12.5" text-anchor="middle" fill="#376d8c">2.15 mm</text>
+<text x="32" y="386" font-size="12" fill="#52606d">青帯の高さ＝立つための最大振幅（対数尺度）／ 赤＝3段で揺らしすぎたときに膨らむ速いモード</text>
+</svg>
+
+      </figure>
+    </header>
+    <h2>1. 揺らすと逆さに立つ振り子を、何段にも割る</h2>
+    <p>振り子の支点を上下に速く揺らすと、おもりが真上に立ったまま倒れなくなる（カピッツァの振り子）。1本の棒なら揺れを速くするほど安定するが、全体の高さ30 cmを保ったまま2段、3段、5段、20段と関節を増やしていったらどうなるか。摩擦のない質点模型を線形安定性解析（Floquet解析）と非線形シミュレーションで調べたところ、段数を増やすほど塔は「揺らし足りない」からではなく「揺らしすぎ」で倒れるようになり、立つために許される振幅の窓が急速に狭まっていた。</p>
+    <p>たとえば2段（各15 cm）の塔は75 Hz・振幅1.1 cmの上下振動で安定して立つ（立つ窓は0.48〜1.99 cm）。ところが同じ75 Hz・1.1 cmの揺れのまま関節を1つ足して3段にすると、塔はわずか0.05秒で倒れる。そこで振幅を0.6 cmへ弱めると、3段の塔は再び立った（75 Hzでの窓は4.6〜7.3 mm）。</p>
+    <h2>2. 下の縁は動かず、上の縁だけが下がる</h2>
+    <p>高さ30 cmの塔が立つ振動数と振幅の範囲を1段から5段まで描くと、窓の下の縁と上の縁で対照的な形が現れる。200 Hzで揺らしたときに必要な最小の振幅（下の縁）は、1段で1.94 mm、2段で1.79 mm、3段で1.73 mm、4段で1.71 mm、5段で1.68 mmと、段数を増やしてもほとんど変わらない。</p>
+    <p>反対に、これ以上大きく揺らすと暴れて倒れる最大の振幅（上の縁）は振動数にほぼよらず水平で、段数が増えるたびに急落する。1段の13.5 cm（棒の長さの0.45倍）から、2段は2.0 cm、3段は7.2 mm、4段は3.6 mm、5段は2.15 mmまで落ちる。1段では「速く揺らすほど安定する」という直感が成り立つが、多段では振動数を上げても下の縁が下がるだけで、振幅の上限は低いまま残る。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="Noto Sans CJK JP, sans-serif">
+<rect width="100%" height="100%" fill="#f7f4ee"/>
+<text x="24" y="30" font-size="17" font-weight="700" fill="#1f2933">段数を増やすと「揺らしすぎ」の上限だけが下がり、下の縁はほぼ動かない</text>
+<text x="24" y="52" font-size="12.5" fill="#52606d">高さ30 cmの塔が逆さに立つ範囲（1〜5段、線形Floquet解析）</text>
+<rect x="84" y="72" width="644" height="340" fill="#fffdf9" stroke="#c9c2b6"/>
+<defs><clipPath id="plot1"><rect x="84" y="72" width="644" height="340"/></clipPath></defs>
+<g clip-path="url(#plot1)">
+<rect x="725.7" y="411.0" width="2.8" height="2.8" fill="#ddd7cc"/>
+<rect x="716.4" y="408.8" width="12.1" height="2.8" fill="#ddd7cc"/>
+<rect x="711.8" y="406.5" width="16.7" height="2.8" fill="#ddd7cc"/>
+<rect x="707.2" y="404.2" width="21.3" height="2.8" fill="#ddd7cc"/>
+<rect x="702.5" y="402.0" width="26.0" height="2.8" fill="#ddd7cc"/>
+<rect x="697.9" y="399.7" width="30.6" height="2.8" fill="#ddd7cc"/>
+<rect x="688.6" y="397.4" width="39.9" height="2.8" fill="#ddd7cc"/>
+<rect x="684.0" y="395.2" width="44.5" height="2.8" fill="#ddd7cc"/>
+<rect x="679.4" y="392.9" width="49.1" height="2.8" fill="#ddd7cc"/>
+<rect x="674.7" y="390.7" width="53.8" height="2.8" fill="#ddd7cc"/>
+<rect x="670.1" y="388.4" width="58.4" height="2.8" fill="#ddd7cc"/>
+<rect x="660.8" y="386.1" width="67.7" height="2.8" fill="#ddd7cc"/>
+<rect x="656.2" y="383.9" width="72.3" height="2.8" fill="#ddd7cc"/>
+<rect x="651.6" y="381.6" width="76.9" height="2.8" fill="#ddd7cc"/>
+<rect x="646.9" y="379.3" width="81.6" height="2.8" fill="#ddd7cc"/>
+<rect x="642.3" y="377.1" width="86.2" height="2.8" fill="#ddd7cc"/>
+<rect x="633.0" y="374.8" width="95.5" height="2.8" fill="#ddd7cc"/>
+<rect x="628.4" y="372.5" width="100.1" height="2.8" fill="#ddd7cc"/>
+<rect x="623.8" y="370.3" width="104.7" height="2.8" fill="#ddd7cc"/>
+<rect x="619.1" y="368.0" width="109.4" height="2.8" fill="#ddd7cc"/>
+<rect x="614.5" y="365.7" width="114.0" height="2.8" fill="#ddd7cc"/>
+<rect x="605.2" y="363.5" width="123.3" height="2.8" fill="#ddd7cc"/>
+<rect x="600.6" y="361.2" width="127.9" height="2.8" fill="#ddd7cc"/>
+<rect x="596.0" y="359.0" width="132.5" height="2.8" fill="#ddd7cc"/>
+<rect x="591.3" y="356.7" width="137.2" height="2.8" fill="#ddd7cc"/>
+<rect x="582.1" y="354.4" width="146.4" height="2.8" fill="#ddd7cc"/>
+<rect x="577.4" y="352.2" width="151.1" height="2.8" fill="#ddd7cc"/>
+<rect x="572.8" y="349.9" width="155.7" height="2.8" fill="#ddd7cc"/>
+<rect x="568.2" y="347.6" width="160.3" height="2.8" fill="#ddd7cc"/>
+<rect x="563.5" y="345.4" width="165.0" height="2.8" fill="#ddd7cc"/>
+<rect x="554.3" y="343.1" width="174.2" height="2.8" fill="#ddd7cc"/>
+<rect x="549.6" y="340.8" width="178.9" height="2.8" fill="#ddd7cc"/>
+<rect x="545.0" y="338.6" width="183.5" height="2.8" fill="#ddd7cc"/>
+<rect x="540.4" y="336.3" width="188.1" height="2.8" fill="#ddd7cc"/>
+<rect x="535.7" y="334.1" width="192.8" height="2.8" fill="#ddd7cc"/>
+<rect x="526.5" y="331.8" width="202.0" height="2.8" fill="#ddd7cc"/>
+<rect x="521.8" y="329.5" width="206.7" height="2.8" fill="#ddd7cc"/>
+<rect x="517.2" y="327.3" width="211.3" height="2.8" fill="#ddd7cc"/>
+<rect x="512.6" y="325.0" width="215.9" height="2.8" fill="#ddd7cc"/>
+<rect x="507.9" y="322.7" width="220.6" height="2.8" fill="#ddd7cc"/>
+<rect x="498.7" y="320.5" width="229.8" height="2.8" fill="#ddd7cc"/>
+<rect x="494.0" y="318.2" width="234.5" height="2.8" fill="#ddd7cc"/>
+<rect x="489.4" y="315.9" width="239.1" height="2.8" fill="#ddd7cc"/>
+<rect x="484.8" y="313.7" width="243.7" height="2.8" fill="#ddd7cc"/>
+<rect x="480.1" y="311.4" width="248.4" height="2.8" fill="#ddd7cc"/>
+<rect x="470.9" y="309.2" width="257.6" height="2.8" fill="#ddd7cc"/>
+<rect x="466.2" y="306.9" width="262.3" height="2.8" fill="#ddd7cc"/>
+<rect x="461.6" y="304.6" width="266.9" height="2.8" fill="#ddd7cc"/>
+<rect x="457.0" y="302.4" width="271.5" height="2.8" fill="#ddd7cc"/>
+<rect x="452.3" y="300.1" width="276.2" height="2.8" fill="#ddd7cc"/>
+<rect x="443.1" y="297.8" width="285.4" height="2.8" fill="#ddd7cc"/>
+<rect x="438.4" y="295.6" width="290.1" height="2.8" fill="#ddd7cc"/>
+<rect x="433.8" y="293.3" width="294.7" height="2.8" fill="#ddd7cc"/>
+<rect x="429.2" y="291.0" width="299.3" height="2.8" fill="#ddd7cc"/>
+<rect x="419.9" y="288.8" width="308.6" height="2.8" fill="#ddd7cc"/>
+<rect x="415.3" y="286.5" width="313.2" height="2.8" fill="#ddd7cc"/>
+<rect x="410.6" y="284.2" width="317.9" height="2.8" fill="#ddd7cc"/>
+<rect x="406.0" y="282.0" width="322.5" height="2.8" fill="#ddd7cc"/>
+<rect x="401.4" y="279.7" width="327.1" height="2.8" fill="#ddd7cc"/>
+<rect x="392.1" y="277.5" width="336.4" height="2.8" fill="#ddd7cc"/>
+<rect x="387.5" y="275.2" width="341.0" height="2.8" fill="#ddd7cc"/>
+<rect x="382.8" y="272.9" width="345.7" height="2.8" fill="#ddd7cc"/>
+<rect x="378.2" y="270.7" width="350.3" height="2.8" fill="#ddd7cc"/>
+<rect x="373.6" y="268.4" width="354.9" height="2.8" fill="#ddd7cc"/>
+<rect x="364.3" y="266.1" width="364.2" height="2.8" fill="#ddd7cc"/>
+<rect x="359.7" y="263.9" width="368.8" height="2.8" fill="#ddd7cc"/>
+<rect x="355.0" y="261.6" width="373.5" height="2.8" fill="#ddd7cc"/>
+<rect x="350.4" y="259.3" width="378.1" height="2.8" fill="#ddd7cc"/>
+<rect x="345.8" y="257.1" width="382.7" height="2.8" fill="#ddd7cc"/>
+<rect x="336.5" y="254.8" width="392.0" height="2.8" fill="#ddd7cc"/>
+<rect x="331.9" y="252.6" width="396.6" height="2.8" fill="#ddd7cc"/>
+<rect x="327.2" y="250.3" width="401.3" height="2.8" fill="#ddd7cc"/>
+<rect x="322.6" y="248.0" width="405.9" height="2.8" fill="#ddd7cc"/>
+<rect x="318.0" y="245.8" width="410.5" height="2.8" fill="#ddd7cc"/>
+<rect x="308.7" y="243.5" width="419.8" height="2.8" fill="#ddd7cc"/>
+<rect x="304.1" y="241.2" width="424.4" height="2.8" fill="#ddd7cc"/>
+<rect x="299.4" y="239.0" width="429.1" height="2.8" fill="#ddd7cc"/>
+<rect x="294.8" y="236.7" width="433.7" height="2.8" fill="#ddd7cc"/>
+<rect x="290.2" y="234.4" width="438.3" height="2.8" fill="#ddd7cc"/>
+<rect x="280.9" y="232.2" width="447.6" height="2.8" fill="#ddd7cc"/>
+<rect x="276.3" y="229.9" width="452.2" height="2.8" fill="#ddd7cc"/>
+<rect x="271.6" y="227.7" width="456.9" height="2.8" fill="#ddd7cc"/>
+<rect x="267.0" y="225.4" width="461.5" height="2.8" fill="#ddd7cc"/>
+<rect x="262.4" y="223.1" width="466.1" height="2.8" fill="#ddd7cc"/>
+<rect x="253.1" y="220.9" width="475.4" height="2.8" fill="#ddd7cc"/>
+<rect x="248.5" y="218.6" width="480.0" height="2.8" fill="#ddd7cc"/>
+<rect x="243.8" y="216.3" width="484.7" height="2.8" fill="#ddd7cc"/>
+<rect x="239.2" y="214.1" width="489.3" height="2.8" fill="#ddd7cc"/>
+<rect x="229.9" y="211.8" width="498.6" height="2.8" fill="#ddd7cc"/>
+<rect x="225.3" y="209.5" width="503.2" height="2.8" fill="#ddd7cc"/>
+<rect x="220.7" y="207.3" width="507.8" height="2.8" fill="#ddd7cc"/>
+<rect x="216.0" y="205.0" width="512.5" height="2.8" fill="#ddd7cc"/>
+<rect x="211.4" y="202.7" width="517.1" height="2.8" fill="#ddd7cc"/>
+<rect x="202.1" y="200.5" width="526.4" height="2.8" fill="#ddd7cc"/>
+<rect x="197.5" y="198.2" width="531.0" height="2.8" fill="#ddd7cc"/>
+<rect x="192.9" y="196.0" width="535.6" height="2.8" fill="#ddd7cc"/>
+<rect x="188.2" y="193.7" width="540.3" height="2.8" fill="#ddd7cc"/>
+<rect x="183.6" y="191.4" width="544.9" height="2.8" fill="#ddd7cc"/>
+<rect x="174.3" y="189.2" width="554.2" height="2.8" fill="#ddd7cc"/>
+<rect x="169.7" y="186.9" width="558.8" height="2.8" fill="#ddd7cc"/>
+<rect x="165.1" y="184.6" width="563.4" height="2.8" fill="#ddd7cc"/>
+<rect x="160.4" y="182.4" width="568.1" height="2.8" fill="#ddd7cc"/>
+<rect x="155.8" y="180.1" width="572.7" height="2.8" fill="#ddd7cc"/>
+<rect x="146.5" y="177.8" width="582.0" height="2.8" fill="#ddd7cc"/>
+<rect x="141.9" y="175.6" width="586.6" height="2.8" fill="#ddd7cc"/>
+<rect x="137.3" y="173.3" width="591.2" height="2.8" fill="#ddd7cc"/>
+<rect x="132.6" y="171.1" width="595.9" height="2.8" fill="#ddd7cc"/>
+<rect x="128.0" y="168.8" width="600.5" height="2.8" fill="#ddd7cc"/>
+<rect x="118.7" y="166.5" width="609.8" height="2.8" fill="#ddd7cc"/>
+<rect x="114.1" y="164.3" width="614.4" height="2.8" fill="#ddd7cc"/>
+<rect x="109.5" y="162.0" width="619.0" height="2.8" fill="#ddd7cc"/>
+<rect x="104.8" y="159.7" width="623.7" height="2.8" fill="#ddd7cc"/>
+<rect x="100.2" y="157.5" width="628.3" height="2.8" fill="#ddd7cc"/>
+<rect x="90.9" y="155.2" width="637.6" height="2.8" fill="#ddd7cc"/>
+<rect x="86.3" y="152.9" width="642.2" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="150.7" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="148.4" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="146.2" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="143.9" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="141.6" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="139.4" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="137.1" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="134.8" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="132.6" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="130.3" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="128.0" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="125.8" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="123.5" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="121.2" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="119.0" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="116.7" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="114.5" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="112.2" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="109.9" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="107.7" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="105.4" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="103.1" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="100.9" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="98.6" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="96.3" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="94.1" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="91.8" width="644.5" height="2.8" fill="#ddd7cc"/>
+<rect x="84.0" y="89.6" width="118.6" height="2.8" fill="#ddd7cc"/>
+<rect x="716.4" y="411.0" width="12.1" height="2.8" fill="#c7d6e2"/>
+<rect x="707.2" y="408.8" width="21.3" height="2.8" fill="#c7d6e2"/>
+<rect x="702.5" y="406.5" width="26.0" height="2.8" fill="#c7d6e2"/>
+<rect x="697.9" y="404.2" width="30.6" height="2.8" fill="#c7d6e2"/>
+<rect x="693.3" y="402.0" width="35.2" height="2.8" fill="#c7d6e2"/>
+<rect x="688.6" y="399.7" width="39.9" height="2.8" fill="#c7d6e2"/>
+<rect x="679.4" y="397.4" width="49.1" height="2.8" fill="#c7d6e2"/>
+<rect x="674.7" y="395.2" width="53.8" height="2.8" fill="#c7d6e2"/>
+<rect x="670.1" y="392.9" width="58.4" height="2.8" fill="#c7d6e2"/>
+<rect x="665.5" y="390.7" width="63.0" height="2.8" fill="#c7d6e2"/>
+<rect x="660.8" y="388.4" width="67.7" height="2.8" fill="#c7d6e2"/>
+<rect x="651.6" y="386.1" width="76.9" height="2.8" fill="#c7d6e2"/>
+<rect x="646.9" y="383.9" width="81.6" height="2.8" fill="#c7d6e2"/>
+<rect x="642.3" y="381.6" width="86.2" height="2.8" fill="#c7d6e2"/>
+<rect x="637.7" y="379.3" width="90.8" height="2.8" fill="#c7d6e2"/>
+<rect x="628.4" y="377.1" width="100.1" height="2.8" fill="#c7d6e2"/>
+<rect x="623.8" y="374.8" width="104.7" height="2.8" fill="#c7d6e2"/>
+<rect x="619.1" y="372.5" width="109.4" height="2.8" fill="#c7d6e2"/>
+<rect x="614.5" y="370.3" width="114.0" height="2.8" fill="#c7d6e2"/>
+<rect x="609.9" y="368.0" width="118.6" height="2.8" fill="#c7d6e2"/>
+<rect x="600.6" y="365.7" width="127.9" height="2.8" fill="#c7d6e2"/>
+<rect x="596.0" y="363.5" width="132.5" height="2.8" fill="#c7d6e2"/>
+<rect x="591.3" y="361.2" width="137.2" height="2.8" fill="#c7d6e2"/>
+<rect x="586.7" y="359.0" width="141.8" height="2.8" fill="#c7d6e2"/>
+<rect x="582.1" y="356.7" width="146.4" height="2.8" fill="#c7d6e2"/>
+<rect x="572.8" y="354.4" width="155.7" height="2.8" fill="#c7d6e2"/>
+<rect x="568.2" y="352.2" width="160.3" height="2.8" fill="#c7d6e2"/>
+<rect x="563.5" y="349.9" width="165.0" height="2.8" fill="#c7d6e2"/>
+<rect x="558.9" y="347.6" width="169.6" height="2.8" fill="#c7d6e2"/>
+<rect x="554.3" y="345.4" width="174.2" height="2.8" fill="#c7d6e2"/>
+<rect x="545.0" y="343.1" width="183.5" height="2.8" fill="#c7d6e2"/>
+<rect x="540.4" y="340.8" width="188.1" height="2.8" fill="#c7d6e2"/>
+<rect x="535.7" y="338.6" width="192.8" height="2.8" fill="#c7d6e2"/>
+<rect x="531.1" y="336.3" width="197.4" height="2.8" fill="#c7d6e2"/>
+<rect x="526.5" y="334.1" width="202.0" height="2.8" fill="#c7d6e2"/>
+<rect x="517.2" y="331.8" width="211.3" height="2.8" fill="#c7d6e2"/>
+<rect x="512.6" y="329.5" width="215.9" height="2.8" fill="#c7d6e2"/>
+<rect x="507.9" y="327.3" width="220.6" height="2.8" fill="#c7d6e2"/>
+<rect x="503.3" y="325.0" width="225.2" height="2.8" fill="#c7d6e2"/>
+<rect x="498.7" y="322.7" width="229.8" height="2.8" fill="#c7d6e2"/>
+<rect x="489.4" y="320.5" width="239.1" height="2.8" fill="#c7d6e2"/>
+<rect x="484.8" y="318.2" width="243.7" height="2.8" fill="#c7d6e2"/>
+<rect x="480.1" y="315.9" width="248.4" height="2.8" fill="#c7d6e2"/>
+<rect x="475.5" y="313.7" width="253.0" height="2.8" fill="#c7d6e2"/>
+<rect x="466.2" y="311.4" width="262.3" height="2.8" fill="#c7d6e2"/>
+<rect x="461.6" y="309.2" width="266.9" height="2.8" fill="#c7d6e2"/>
+<rect x="457.0" y="306.9" width="271.5" height="2.8" fill="#c7d6e2"/>
+<rect x="452.3" y="304.6" width="276.2" height="2.8" fill="#c7d6e2"/>
+<rect x="447.7" y="302.4" width="280.8" height="2.8" fill="#c7d6e2"/>
+<rect x="438.4" y="300.1" width="290.1" height="2.8" fill="#c7d6e2"/>
+<rect x="433.8" y="297.8" width="294.7" height="2.8" fill="#c7d6e2"/>
+<rect x="429.2" y="295.6" width="299.3" height="2.8" fill="#c7d6e2"/>
+<rect x="424.5" y="293.3" width="304.0" height="2.8" fill="#c7d6e2"/>
+<rect x="419.9" y="291.0" width="308.6" height="2.8" fill="#c7d6e2"/>
+<rect x="410.6" y="288.8" width="317.9" height="2.8" fill="#c7d6e2"/>
+<rect x="406.0" y="286.5" width="322.5" height="2.8" fill="#c7d6e2"/>
+<rect x="401.4" y="284.2" width="327.1" height="2.8" fill="#c7d6e2"/>
+<rect x="396.7" y="282.0" width="331.8" height="2.8" fill="#c7d6e2"/>
+<rect x="392.1" y="279.7" width="336.4" height="2.8" fill="#c7d6e2"/>
+<rect x="382.8" y="277.5" width="345.7" height="2.8" fill="#c7d6e2"/>
+<rect x="378.2" y="275.2" width="350.3" height="2.8" fill="#c7d6e2"/>
+<rect x="373.6" y="272.9" width="354.9" height="2.8" fill="#c7d6e2"/>
+<rect x="368.9" y="270.7" width="359.6" height="2.8" fill="#c7d6e2"/>
+<rect x="364.3" y="268.4" width="364.2" height="2.8" fill="#c7d6e2"/>
+<rect x="355.0" y="266.1" width="373.5" height="2.8" fill="#c7d6e2"/>
+<rect x="350.4" y="263.9" width="378.1" height="2.8" fill="#c7d6e2"/>
+<rect x="345.8" y="261.6" width="382.7" height="2.8" fill="#c7d6e2"/>
+<rect x="341.1" y="259.3" width="387.4" height="2.8" fill="#c7d6e2"/>
+<rect x="336.5" y="257.1" width="392.0" height="2.8" fill="#c7d6e2"/>
+<rect x="327.2" y="254.8" width="401.3" height="2.8" fill="#c7d6e2"/>
+<rect x="322.6" y="252.6" width="405.9" height="2.8" fill="#c7d6e2"/>
+<rect x="318.0" y="250.3" width="410.5" height="2.8" fill="#c7d6e2"/>
+<rect x="313.3" y="248.0" width="415.2" height="2.8" fill="#c7d6e2"/>
+<rect x="304.1" y="245.8" width="424.4" height="2.8" fill="#c7d6e2"/>
+<rect x="299.4" y="243.5" width="429.1" height="2.8" fill="#c7d6e2"/>
+<rect x="294.8" y="241.2" width="433.7" height="2.8" fill="#c7d6e2"/>
+<rect x="290.2" y="239.0" width="438.3" height="2.8" fill="#c7d6e2"/>
+<rect x="285.5" y="236.7" width="443.0" height="2.8" fill="#c7d6e2"/>
+<rect x="276.3" y="234.4" width="452.2" height="2.8" fill="#c7d6e2"/>
+<rect x="271.6" y="232.2" width="456.9" height="2.8" fill="#c7d6e2"/>
+<rect x="267.0" y="229.9" width="461.5" height="2.8" fill="#c7d6e2"/>
+<rect x="262.4" y="227.7" width="466.1" height="2.8" fill="#c7d6e2"/>
+<rect x="257.7" y="225.4" width="470.8" height="2.8" fill="#c7d6e2"/>
+<rect x="248.5" y="223.1" width="480.0" height="2.8" fill="#c7d6e2"/>
+<rect x="243.8" y="220.9" width="484.7" height="2.8" fill="#c7d6e2"/>
+<rect x="239.2" y="218.6" width="489.3" height="2.8" fill="#c7d6e2"/>
+<rect x="234.6" y="216.3" width="493.9" height="2.8" fill="#c7d6e2"/>
+<rect x="229.9" y="214.1" width="498.6" height="2.8" fill="#c7d6e2"/>
+<rect x="220.7" y="211.8" width="507.8" height="2.8" fill="#c7d6e2"/>
+<rect x="216.0" y="209.5" width="512.5" height="2.8" fill="#c7d6e2"/>
+<rect x="211.4" y="207.3" width="517.1" height="2.8" fill="#c7d6e2"/>
+<rect x="206.8" y="205.0" width="521.7" height="2.8" fill="#c7d6e2"/>
+<rect x="202.1" y="202.7" width="526.4" height="2.8" fill="#c7d6e2"/>
+<rect x="192.9" y="200.5" width="535.6" height="2.8" fill="#c7d6e2"/>
+<rect x="188.2" y="198.2" width="540.3" height="2.8" fill="#c7d6e2"/>
+<rect x="183.6" y="196.0" width="544.9" height="2.8" fill="#c7d6e2"/>
+<rect x="179.0" y="193.7" width="549.5" height="2.8" fill="#c7d6e2"/>
+<rect x="174.3" y="191.4" width="554.2" height="2.8" fill="#c7d6e2"/>
+<rect x="165.1" y="189.2" width="563.4" height="2.8" fill="#c7d6e2"/>
+<rect x="160.4" y="186.9" width="568.1" height="2.8" fill="#c7d6e2"/>
+<rect x="155.8" y="184.6" width="572.7" height="2.8" fill="#c7d6e2"/>
+<rect x="151.2" y="182.4" width="32.9" height="2.8" fill="#c7d6e2"/>
+<rect x="711.8" y="411.0" width="16.7" height="2.8" fill="#79a3be"/>
+<rect x="707.2" y="408.8" width="21.3" height="2.8" fill="#79a3be"/>
+<rect x="697.9" y="406.5" width="30.6" height="2.8" fill="#79a3be"/>
+<rect x="693.3" y="404.2" width="35.2" height="2.8" fill="#79a3be"/>
+<rect x="688.6" y="402.0" width="39.9" height="2.8" fill="#79a3be"/>
+<rect x="684.0" y="399.7" width="44.5" height="2.8" fill="#79a3be"/>
+<rect x="679.4" y="397.4" width="49.1" height="2.8" fill="#79a3be"/>
+<rect x="670.1" y="395.2" width="58.4" height="2.8" fill="#79a3be"/>
+<rect x="665.5" y="392.9" width="63.0" height="2.8" fill="#79a3be"/>
+<rect x="660.8" y="390.7" width="67.7" height="2.8" fill="#79a3be"/>
+<rect x="656.2" y="388.4" width="72.3" height="2.8" fill="#79a3be"/>
+<rect x="646.9" y="386.1" width="81.6" height="2.8" fill="#79a3be"/>
+<rect x="642.3" y="383.9" width="86.2" height="2.8" fill="#79a3be"/>
+<rect x="637.7" y="381.6" width="90.8" height="2.8" fill="#79a3be"/>
+<rect x="633.0" y="379.3" width="95.5" height="2.8" fill="#79a3be"/>
+<rect x="628.4" y="377.1" width="100.1" height="2.8" fill="#79a3be"/>
+<rect x="619.1" y="374.8" width="109.4" height="2.8" fill="#79a3be"/>
+<rect x="614.5" y="372.5" width="114.0" height="2.8" fill="#79a3be"/>
+<rect x="609.9" y="370.3" width="118.6" height="2.8" fill="#79a3be"/>
+<rect x="605.2" y="368.0" width="123.3" height="2.8" fill="#79a3be"/>
+<rect x="600.6" y="365.7" width="127.9" height="2.8" fill="#79a3be"/>
+<rect x="591.3" y="363.5" width="137.2" height="2.8" fill="#79a3be"/>
+<rect x="586.7" y="361.2" width="141.8" height="2.8" fill="#79a3be"/>
+<rect x="582.1" y="359.0" width="146.4" height="2.8" fill="#79a3be"/>
+<rect x="577.4" y="356.7" width="151.1" height="2.8" fill="#79a3be"/>
+<rect x="572.8" y="354.4" width="155.7" height="2.8" fill="#79a3be"/>
+<rect x="563.5" y="352.2" width="165.0" height="2.8" fill="#79a3be"/>
+<rect x="558.9" y="349.9" width="169.6" height="2.8" fill="#79a3be"/>
+<rect x="554.3" y="347.6" width="174.2" height="2.8" fill="#79a3be"/>
+<rect x="549.6" y="345.4" width="178.9" height="2.8" fill="#79a3be"/>
+<rect x="545.0" y="343.1" width="183.5" height="2.8" fill="#79a3be"/>
+<rect x="535.7" y="340.8" width="192.8" height="2.8" fill="#79a3be"/>
+<rect x="531.1" y="338.6" width="197.4" height="2.8" fill="#79a3be"/>
+<rect x="526.5" y="336.3" width="202.0" height="2.8" fill="#79a3be"/>
+<rect x="521.8" y="334.1" width="206.7" height="2.8" fill="#79a3be"/>
+<rect x="517.2" y="331.8" width="211.3" height="2.8" fill="#79a3be"/>
+<rect x="507.9" y="329.5" width="220.6" height="2.8" fill="#79a3be"/>
+<rect x="503.3" y="327.3" width="225.2" height="2.8" fill="#79a3be"/>
+<rect x="498.7" y="325.0" width="229.8" height="2.8" fill="#79a3be"/>
+<rect x="494.0" y="322.7" width="234.5" height="2.8" fill="#79a3be"/>
+<rect x="484.8" y="320.5" width="243.7" height="2.8" fill="#79a3be"/>
+<rect x="480.1" y="318.2" width="248.4" height="2.8" fill="#79a3be"/>
+<rect x="475.5" y="315.9" width="253.0" height="2.8" fill="#79a3be"/>
+<rect x="470.9" y="313.7" width="257.6" height="2.8" fill="#79a3be"/>
+<rect x="466.2" y="311.4" width="262.3" height="2.8" fill="#79a3be"/>
+<rect x="457.0" y="309.2" width="271.5" height="2.8" fill="#79a3be"/>
+<rect x="452.3" y="306.9" width="276.2" height="2.8" fill="#79a3be"/>
+<rect x="447.7" y="304.6" width="280.8" height="2.8" fill="#79a3be"/>
+<rect x="443.1" y="302.4" width="285.4" height="2.8" fill="#79a3be"/>
+<rect x="438.4" y="300.1" width="290.1" height="2.8" fill="#79a3be"/>
+<rect x="429.2" y="297.8" width="299.3" height="2.8" fill="#79a3be"/>
+<rect x="424.5" y="295.6" width="304.0" height="2.8" fill="#79a3be"/>
+<rect x="419.9" y="293.3" width="308.6" height="2.8" fill="#79a3be"/>
+<rect x="415.3" y="291.0" width="313.2" height="2.8" fill="#79a3be"/>
+<rect x="410.6" y="288.8" width="317.9" height="2.8" fill="#79a3be"/>
+<rect x="401.4" y="286.5" width="327.1" height="2.8" fill="#79a3be"/>
+<rect x="396.7" y="284.2" width="331.8" height="2.8" fill="#79a3be"/>
+<rect x="392.1" y="282.0" width="336.4" height="2.8" fill="#79a3be"/>
+<rect x="387.5" y="279.7" width="341.0" height="2.8" fill="#79a3be"/>
+<rect x="382.8" y="277.5" width="345.7" height="2.8" fill="#79a3be"/>
+<rect x="373.6" y="275.2" width="354.9" height="2.8" fill="#79a3be"/>
+<rect x="368.9" y="272.9" width="359.6" height="2.8" fill="#79a3be"/>
+<rect x="364.3" y="270.7" width="364.2" height="2.8" fill="#79a3be"/>
+<rect x="359.7" y="268.4" width="368.8" height="2.8" fill="#79a3be"/>
+<rect x="355.0" y="266.1" width="373.5" height="2.8" fill="#79a3be"/>
+<rect x="345.8" y="263.9" width="382.7" height="2.8" fill="#79a3be"/>
+<rect x="341.1" y="261.6" width="387.4" height="2.8" fill="#79a3be"/>
+<rect x="336.5" y="259.3" width="392.0" height="2.8" fill="#79a3be"/>
+<rect x="331.9" y="257.1" width="396.6" height="2.8" fill="#79a3be"/>
+<rect x="327.2" y="254.8" width="401.3" height="2.8" fill="#79a3be"/>
+<rect x="318.0" y="252.6" width="410.5" height="2.8" fill="#79a3be"/>
+<rect x="313.3" y="250.3" width="415.2" height="2.8" fill="#79a3be"/>
+<rect x="308.7" y="248.0" width="419.8" height="2.8" fill="#79a3be"/>
+<rect x="304.1" y="245.8" width="424.4" height="2.8" fill="#79a3be"/>
+<rect x="294.8" y="243.5" width="433.7" height="2.8" fill="#79a3be"/>
+<rect x="290.2" y="241.2" width="438.3" height="2.8" fill="#79a3be"/>
+<rect x="285.5" y="239.0" width="443.0" height="2.8" fill="#79a3be"/>
+<rect x="280.9" y="236.7" width="447.6" height="2.8" fill="#79a3be"/>
+<rect x="276.3" y="234.4" width="452.2" height="2.8" fill="#79a3be"/>
+<rect x="707.2" y="411.0" width="21.3" height="2.8" fill="#376d8c"/>
+<rect x="702.5" y="408.8" width="26.0" height="2.8" fill="#376d8c"/>
+<rect x="697.9" y="406.5" width="30.6" height="2.8" fill="#376d8c"/>
+<rect x="693.3" y="404.2" width="35.2" height="2.8" fill="#376d8c"/>
+<rect x="684.0" y="402.0" width="44.5" height="2.8" fill="#376d8c"/>
+<rect x="679.4" y="399.7" width="49.1" height="2.8" fill="#376d8c"/>
+<rect x="674.7" y="397.4" width="53.8" height="2.8" fill="#376d8c"/>
+<rect x="670.1" y="395.2" width="58.4" height="2.8" fill="#376d8c"/>
+<rect x="665.5" y="392.9" width="63.0" height="2.8" fill="#376d8c"/>
+<rect x="656.2" y="390.7" width="72.3" height="2.8" fill="#376d8c"/>
+<rect x="651.6" y="388.4" width="76.9" height="2.8" fill="#376d8c"/>
+<rect x="646.9" y="386.1" width="81.6" height="2.8" fill="#376d8c"/>
+<rect x="642.3" y="383.9" width="86.2" height="2.8" fill="#376d8c"/>
+<rect x="637.7" y="381.6" width="90.8" height="2.8" fill="#376d8c"/>
+<rect x="628.4" y="379.3" width="100.1" height="2.8" fill="#376d8c"/>
+<rect x="623.8" y="377.1" width="104.7" height="2.8" fill="#376d8c"/>
+<rect x="619.1" y="374.8" width="109.4" height="2.8" fill="#376d8c"/>
+<rect x="614.5" y="372.5" width="114.0" height="2.8" fill="#376d8c"/>
+<rect x="609.9" y="370.3" width="118.6" height="2.8" fill="#376d8c"/>
+<rect x="600.6" y="368.0" width="127.9" height="2.8" fill="#376d8c"/>
+<rect x="596.0" y="365.7" width="132.5" height="2.8" fill="#376d8c"/>
+<rect x="591.3" y="363.5" width="137.2" height="2.8" fill="#376d8c"/>
+<rect x="586.7" y="361.2" width="141.8" height="2.8" fill="#376d8c"/>
+<rect x="582.1" y="359.0" width="146.4" height="2.8" fill="#376d8c"/>
+<rect x="572.8" y="356.7" width="155.7" height="2.8" fill="#376d8c"/>
+<rect x="568.2" y="354.4" width="160.3" height="2.8" fill="#376d8c"/>
+<rect x="563.5" y="352.2" width="165.0" height="2.8" fill="#376d8c"/>
+<rect x="558.9" y="349.9" width="169.6" height="2.8" fill="#376d8c"/>
+<rect x="554.3" y="347.6" width="174.2" height="2.8" fill="#376d8c"/>
+<rect x="545.0" y="345.4" width="183.5" height="2.8" fill="#376d8c"/>
+<rect x="540.4" y="343.1" width="188.1" height="2.8" fill="#376d8c"/>
+<rect x="535.7" y="340.8" width="192.8" height="2.8" fill="#376d8c"/>
+<rect x="531.1" y="338.6" width="197.4" height="2.8" fill="#376d8c"/>
+<rect x="521.8" y="336.3" width="206.7" height="2.8" fill="#376d8c"/>
+<rect x="517.2" y="334.1" width="211.3" height="2.8" fill="#376d8c"/>
+<rect x="512.6" y="331.8" width="215.9" height="2.8" fill="#376d8c"/>
+<rect x="507.9" y="329.5" width="220.6" height="2.8" fill="#376d8c"/>
+<rect x="503.3" y="327.3" width="225.2" height="2.8" fill="#376d8c"/>
+<rect x="494.0" y="325.0" width="234.5" height="2.8" fill="#376d8c"/>
+<rect x="489.4" y="322.7" width="239.1" height="2.8" fill="#376d8c"/>
+<rect x="484.8" y="320.5" width="243.7" height="2.8" fill="#376d8c"/>
+<rect x="480.1" y="318.2" width="248.4" height="2.8" fill="#376d8c"/>
+<rect x="475.5" y="315.9" width="253.0" height="2.8" fill="#376d8c"/>
+<rect x="466.2" y="313.7" width="262.3" height="2.8" fill="#376d8c"/>
+<rect x="461.6" y="311.4" width="266.9" height="2.8" fill="#376d8c"/>
+<rect x="457.0" y="309.2" width="271.5" height="2.8" fill="#376d8c"/>
+<rect x="452.3" y="306.9" width="276.2" height="2.8" fill="#376d8c"/>
+<rect x="447.7" y="304.6" width="280.8" height="2.8" fill="#376d8c"/>
+<rect x="438.4" y="302.4" width="290.1" height="2.8" fill="#376d8c"/>
+<rect x="433.8" y="300.1" width="294.7" height="2.8" fill="#376d8c"/>
+<rect x="429.2" y="297.8" width="299.3" height="2.8" fill="#376d8c"/>
+<rect x="424.5" y="295.6" width="304.0" height="2.8" fill="#376d8c"/>
+<rect x="419.9" y="293.3" width="308.6" height="2.8" fill="#376d8c"/>
+<rect x="410.6" y="291.0" width="317.9" height="2.8" fill="#376d8c"/>
+<rect x="406.0" y="288.8" width="322.5" height="2.8" fill="#376d8c"/>
+<rect x="401.4" y="286.5" width="327.1" height="2.8" fill="#376d8c"/>
+<rect x="396.7" y="284.2" width="331.8" height="2.8" fill="#376d8c"/>
+<rect x="392.1" y="282.0" width="336.4" height="2.8" fill="#376d8c"/>
+<rect x="382.8" y="279.7" width="345.7" height="2.8" fill="#376d8c"/>
+<rect x="378.2" y="277.5" width="350.3" height="2.8" fill="#376d8c"/>
+<rect x="373.6" y="275.2" width="354.9" height="2.8" fill="#376d8c"/>
+<rect x="368.9" y="272.9" width="359.6" height="2.8" fill="#376d8c"/>
+<rect x="364.3" y="270.7" width="364.2" height="2.8" fill="#376d8c"/>
+<rect x="355.0" y="268.4" width="373.5" height="2.8" fill="#376d8c"/>
+<rect x="707.2" y="411.0" width="21.3" height="2.8" fill="#1f4259"/>
+<rect x="702.5" y="408.8" width="26.0" height="2.8" fill="#1f4259"/>
+<rect x="697.9" y="406.5" width="30.6" height="2.8" fill="#1f4259"/>
+<rect x="688.6" y="404.2" width="39.9" height="2.8" fill="#1f4259"/>
+<rect x="684.0" y="402.0" width="44.5" height="2.8" fill="#1f4259"/>
+<rect x="679.4" y="399.7" width="49.1" height="2.8" fill="#1f4259"/>
+<rect x="674.7" y="397.4" width="53.8" height="2.8" fill="#1f4259"/>
+<rect x="670.1" y="395.2" width="58.4" height="2.8" fill="#1f4259"/>
+<rect x="660.8" y="392.9" width="67.7" height="2.8" fill="#1f4259"/>
+<rect x="656.2" y="390.7" width="72.3" height="2.8" fill="#1f4259"/>
+<rect x="651.6" y="388.4" width="76.9" height="2.8" fill="#1f4259"/>
+<rect x="646.9" y="386.1" width="81.6" height="2.8" fill="#1f4259"/>
+<rect x="642.3" y="383.9" width="86.2" height="2.8" fill="#1f4259"/>
+<rect x="633.0" y="381.6" width="95.5" height="2.8" fill="#1f4259"/>
+<rect x="628.4" y="379.3" width="100.1" height="2.8" fill="#1f4259"/>
+<rect x="623.8" y="377.1" width="104.7" height="2.8" fill="#1f4259"/>
+<rect x="619.1" y="374.8" width="109.4" height="2.8" fill="#1f4259"/>
+<rect x="614.5" y="372.5" width="114.0" height="2.8" fill="#1f4259"/>
+<rect x="605.2" y="370.3" width="123.3" height="2.8" fill="#1f4259"/>
+<rect x="600.6" y="368.0" width="127.9" height="2.8" fill="#1f4259"/>
+<rect x="596.0" y="365.7" width="132.5" height="2.8" fill="#1f4259"/>
+<rect x="591.3" y="363.5" width="137.2" height="2.8" fill="#1f4259"/>
+<rect x="582.1" y="361.2" width="146.4" height="2.8" fill="#1f4259"/>
+<rect x="577.4" y="359.0" width="151.1" height="2.8" fill="#1f4259"/>
+<rect x="572.8" y="356.7" width="155.7" height="2.8" fill="#1f4259"/>
+<rect x="568.2" y="354.4" width="160.3" height="2.8" fill="#1f4259"/>
+<rect x="563.5" y="352.2" width="165.0" height="2.8" fill="#1f4259"/>
+<rect x="554.3" y="349.9" width="174.2" height="2.8" fill="#1f4259"/>
+<rect x="549.6" y="347.6" width="178.9" height="2.8" fill="#1f4259"/>
+<rect x="545.0" y="345.4" width="183.5" height="2.8" fill="#1f4259"/>
+<rect x="540.4" y="343.1" width="188.1" height="2.8" fill="#1f4259"/>
+<rect x="535.7" y="340.8" width="192.8" height="2.8" fill="#1f4259"/>
+<rect x="526.5" y="338.6" width="202.0" height="2.8" fill="#1f4259"/>
+<rect x="521.8" y="336.3" width="206.7" height="2.8" fill="#1f4259"/>
+<rect x="517.2" y="334.1" width="211.3" height="2.8" fill="#1f4259"/>
+<rect x="512.6" y="331.8" width="215.9" height="2.8" fill="#1f4259"/>
+<rect x="507.9" y="329.5" width="220.6" height="2.8" fill="#1f4259"/>
+<rect x="498.7" y="327.3" width="229.8" height="2.8" fill="#1f4259"/>
+<rect x="494.0" y="325.0" width="234.5" height="2.8" fill="#1f4259"/>
+<rect x="489.4" y="322.7" width="239.1" height="2.8" fill="#1f4259"/>
+<rect x="484.8" y="320.5" width="243.7" height="2.8" fill="#1f4259"/>
+<rect x="480.1" y="318.2" width="248.4" height="2.8" fill="#1f4259"/>
+<rect x="470.9" y="315.9" width="257.6" height="2.8" fill="#1f4259"/>
+<rect x="466.2" y="313.7" width="262.3" height="2.8" fill="#1f4259"/>
+<rect x="461.6" y="311.4" width="266.9" height="2.8" fill="#1f4259"/>
+<rect x="457.0" y="309.2" width="271.5" height="2.8" fill="#1f4259"/>
+<rect x="452.3" y="306.9" width="276.2" height="2.8" fill="#1f4259"/>
+<rect x="443.1" y="304.6" width="285.4" height="2.8" fill="#1f4259"/>
+<rect x="438.4" y="302.4" width="290.1" height="2.8" fill="#1f4259"/>
+<rect x="433.8" y="300.1" width="294.7" height="2.8" fill="#1f4259"/>
+<rect x="429.2" y="297.8" width="299.3" height="2.8" fill="#1f4259"/>
+<rect x="419.9" y="295.6" width="308.6" height="2.8" fill="#1f4259"/>
+<line x1="84.0" y1="72" x2="84.0" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="168.3" y1="72" x2="168.3" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="279.6" y1="72" x2="279.6" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="363.9" y1="72" x2="363.9" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="448.1" y1="72" x2="448.1" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="559.5" y1="72" x2="559.5" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="643.7" y1="72" x2="643.7" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="728.0" y1="72" x2="728.0" y2="412" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="392.0" x2="728" y2="392.0" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="332.8" x2="728" y2="332.8" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="278.7" x2="728" y2="278.7" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="219.5" x2="728" y2="219.5" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="165.4" x2="728" y2="165.4" stroke="#1f2933" stroke-opacity="0.10"/>
+<line x1="84" y1="106.1" x2="728" y2="106.1" stroke="#1f2933" stroke-opacity="0.10"/>
+<text x="591.4" y="140.5" font-size="13" font-weight="700" fill="#1f2933">1段</text>
+<text x="591.4" y="217.6" font-size="13" font-weight="700" fill="#1f2933">2段</text>
+<text x="591.4" y="259.6" font-size="13" font-weight="700" fill="#fffdf9">3段</text>
+<text x="630.9" y="289.8" font-size="13" font-weight="700" fill="#fffdf9">4段</text>
+<text x="660.7" y="330.9" font-size="13" font-weight="700" fill="#fffdf9">5段</text>
+<line x1="328.9" y1="221.8" x2="328.9" y2="237.6" stroke="#c44e3a" stroke-width="2.5" stroke-dasharray="4,3"/>
+<circle cx="328.9" cy="214.8" r="5.5" fill="#c44e3a" stroke="#fffdf9" stroke-width="2"/>
+<circle cx="328.9" cy="244.6" r="5.5" fill="#fffdf9" stroke="#c44e3a" stroke-width="2.5"/>
+<text x="339.9" y="218.8" font-size="12" font-weight="700" fill="#c44e3a">75 Hz・1.1 cm（2段は立つが3段は倒れる）</text>
+<text x="339.9" y="248.6" font-size="12" font-weight="700" fill="#1f2933">0.6 cm に弱めると3段も立つ</text>
+<text x="190.4" y="323.8" font-size="12" fill="#52606d">下の縁（必要な最小振幅）はほぼ共通</text>
+</g>
+<text x="84.0" y="430" font-size="12" text-anchor="middle" fill="#52606d">10</text>
+<text x="168.3" y="430" font-size="12" text-anchor="middle" fill="#52606d">20</text>
+<text x="279.6" y="430" font-size="12" text-anchor="middle" fill="#52606d">50</text>
+<text x="363.9" y="430" font-size="12" text-anchor="middle" fill="#52606d">100</text>
+<text x="448.1" y="430" font-size="12" text-anchor="middle" fill="#52606d">200</text>
+<text x="559.5" y="430" font-size="12" text-anchor="middle" fill="#52606d">500</text>
+<text x="643.7" y="430" font-size="12" text-anchor="middle" fill="#52606d">1000</text>
+<text x="728.0" y="430" font-size="12" text-anchor="middle" fill="#52606d">2000</text>
+<text x="76" y="396.0" font-size="12" text-anchor="end" fill="#52606d">0.3 mm</text>
+<text x="76" y="336.8" font-size="12" text-anchor="end" fill="#52606d">1 mm</text>
+<text x="76" y="282.7" font-size="12" text-anchor="end" fill="#52606d">3 mm</text>
+<text x="76" y="223.5" font-size="12" text-anchor="end" fill="#52606d">1 cm</text>
+<text x="76" y="169.4" font-size="12" text-anchor="end" fill="#52606d">3 cm</text>
+<text x="76" y="110.1" font-size="12" text-anchor="end" fill="#52606d">10 cm</text>
+<text x="406.0" y="454" font-size="12" text-anchor="middle" fill="#1f2933">支点の振動数 f [Hz]（対数）</text>
+<text x="20" y="242.0" font-size="12" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 242.0)">支点の振幅 a（対数）</text>
+</svg>
+
+    </figure>
+    <h2>3. 遅いお辞儀と、速い稲妻形のせめぎ合い</h2>
+    <p>この非対称な形は真上に立ったN段の塔の小さな傾きをN個の独立した揺れ方（固有モード）に分けると見えてくる。窓の下の縁を決めるのは、塔全体が同じ向きにゆっくりお辞儀するいちばん遅いモードだ。このモードの固有値λ₁は1段の3.3/mから20段の4.7/mまで緩やかに増えるだけで、連続な鎖の極限値（4.82/m）に落ち着く。だから重力を支えるのに必要な最小の振幅は、段を細かく割ってもほとんど変わらない。</p>
+    <p>一方、上の縁を決めるのは、隣り合う段が互い違いに折れるいちばん速いモードだ。3段では下から（-0.61、+1.00、-0.47）という稲妻形になる。このモードの固有値λ_Nは1段の3.3/mから3段で62.9/m、5段で211/m、20段で4,435/mへと伸び続け、許される最大振幅はおよそ0.454/λ_Nに縛られる。75 Hz・1.1 cmで3段が0.05秒で倒れたのも、この稲妻形モードが揺れと共鳴して膨らんだためだった。</p>
+    <p>斜めに下がる下の縁と水平な上の縁が交わる点が、その段数を立てるのに必要な最低の振動数になる。高さ30 cmの塔では2段17 Hz、3段47 Hz、4段93 Hz、5段155 Hz、10段722 Hz、20段3,177 Hzと、段数のほぼ2乗（10段から20段の対数傾きは2.14）で増える。</p>
+    <figure class="chart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Noto Sans CJK JP, sans-serif">
+<rect width="100%" height="100%" fill="#f7f4ee"/>
+<text x="24" y="30" font-size="17" font-weight="700" fill="#1f2933">最低の振動数は段数のほぼ2乗で増え、速い稲妻形が上限を決める</text>
+<text x="24" y="52" font-size="12.5" fill="#52606d">高さ30 cmの塔を立てる最低振動数（左）と、3段の遅いモード・速いモード（右）</text>
+<rect x="80" y="72" width="418" height="302" fill="#fffdf9" stroke="#c9c2b6"/>
+<line x1="105.7" y1="72" x2="105.7" y2="374" stroke="#e5dfd5"/>
+<text x="105.7" y="392" font-size="12" text-anchor="middle" fill="#52606d">2</text>
+<line x1="169.7" y1="72" x2="169.7" y2="374" stroke="#e5dfd5"/>
+<text x="169.7" y="392" font-size="12" text-anchor="middle" fill="#52606d">3</text>
+<line x1="250.3" y1="72" x2="250.3" y2="374" stroke="#e5dfd5"/>
+<text x="250.3" y="392" font-size="12" text-anchor="middle" fill="#52606d">5</text>
+<line x1="359.8" y1="72" x2="359.8" y2="374" stroke="#e5dfd5"/>
+<text x="359.8" y="392" font-size="12" text-anchor="middle" fill="#52606d">10</text>
+<line x1="469.2" y1="72" x2="469.2" y2="374" stroke="#e5dfd5"/>
+<text x="469.2" y="392" font-size="12" text-anchor="middle" fill="#52606d">20</text>
+<line x1="80" y1="374.0" x2="498" y2="374.0" stroke="#e5dfd5"/>
+<text x="72" y="378.0" font-size="12" text-anchor="end" fill="#52606d">10</text>
+<line x1="80" y1="321.4" x2="498" y2="321.4" stroke="#e5dfd5"/>
+<text x="72" y="325.4" font-size="12" text-anchor="end" fill="#52606d">30</text>
+<line x1="80" y1="263.8" x2="498" y2="263.8" stroke="#e5dfd5"/>
+<text x="72" y="267.8" font-size="12" text-anchor="end" fill="#52606d">100</text>
+<line x1="80" y1="211.2" x2="498" y2="211.2" stroke="#e5dfd5"/>
+<text x="72" y="215.2" font-size="12" text-anchor="end" fill="#52606d">300</text>
+<line x1="80" y1="153.6" x2="498" y2="153.6" stroke="#e5dfd5"/>
+<text x="72" y="157.6" font-size="12" text-anchor="end" fill="#52606d">1,000</text>
+<line x1="80" y1="101.0" x2="498" y2="101.0" stroke="#e5dfd5"/>
+<text x="72" y="105.0" font-size="12" text-anchor="end" fill="#52606d">3,000</text>
+<rect x="80" y="288.2" width="418" height="8.7" fill="#c44e3a" fill-opacity="0.14"/>
+<text x="492" y="309.0" font-size="12" text-anchor="end" fill="#c44e3a">電源 50/60 Hz</text>
+<polyline points="97.6,328.1 113.5,318.5 129.5,308.8 145.4,299.1 161.4,289.4 177.4,279.8 193.3,270.1 209.3,260.4 225.3,250.7 241.2,241.0 257.2,231.4 273.1,221.7 289.1,212.0 305.1,202.3 321.0,192.7 337.0,183.0 352.9,173.3 368.9,163.6 384.9,154.0 400.8,144.3 416.8,134.6 432.7,124.9 448.7,115.2 464.7,105.6 480.6,95.9" fill="none" stroke="#8a96a3" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="381.8" y="120.4" font-size="12" fill="#52606d">∝ N²</text>
+<polyline points="105.7,349.3 169.7,300.2 215.1,267.2 250.3,242.7 279.1,222.8 324.5,192.3 359.8,169.2 423.8,127.5 469.2,98.3" fill="none" stroke="#376d8c" stroke-width="2.8"/>
+<circle cx="105.7" cy="349.3" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<text x="113.7" y="363.3" font-size="12" fill="#1f2933">17 Hz</text>
+<circle cx="169.7" cy="300.2" r="4.8" fill="#c44e3a" stroke="#fffdf9" stroke-width="1.5"/>
+<text x="161.7" y="291.2" font-size="12" font-weight="700" text-anchor="end" fill="#c44e3a">47 Hz</text>
+<circle cx="215.1" cy="267.2" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<circle cx="250.3" cy="242.7" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<text x="258.3" y="256.7" font-size="12" fill="#1f2933">155 Hz</text>
+<circle cx="279.1" cy="222.8" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<circle cx="324.5" cy="192.3" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<circle cx="359.8" cy="169.2" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<text x="367.8" y="183.2" font-size="12" fill="#1f2933">722 Hz</text>
+<circle cx="423.8" cy="127.5" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<circle cx="469.2" cy="98.3" r="4.8" fill="#376d8c" stroke="#fffdf9" stroke-width="1.5"/>
+<text x="461.2" y="88.3" font-size="12" font-weight="700" text-anchor="end" fill="#1f2933">3,177 Hz</text>
+<text x="289.0" y="416" font-size="12" text-anchor="middle" fill="#1f2933">段数 N（対数）</text>
+<text x="20" y="223.0" font-size="12" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 223.0)">最低振動数 [Hz]（対数）</text>
+<rect x="516" y="72" width="224" height="302" rx="6" fill="#fffdf9" stroke="#c9c2b6"/>
+<text x="530" y="96" font-size="13" font-weight="700" fill="#1f2933">3段の2つの極端なモード</text>
+<line x1="554.0" y1="224.0" x2="554.0" y2="122.0" stroke="#c9c2b6" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="526.0" y1="224.0" x2="582.0" y2="224.0" stroke="#1f2933" stroke-width="2"/>
+<polyline points="554.0,224.0 561.0,190.7 570.0,157.9 581.4,125.9" fill="none" stroke="#376d8c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="561.0" cy="190.7" r="5.2" fill="#376d8c" stroke="#fffdf9" stroke-width="1.4"/>
+<circle cx="570.0" cy="157.9" r="5.2" fill="#376d8c" stroke="#fffdf9" stroke-width="1.4"/>
+<circle cx="581.4" cy="125.9" r="5.2" fill="#376d8c" stroke="#fffdf9" stroke-width="1.4"/>
+<text x="588.0" y="146.0" font-size="13" font-weight="700" fill="#376d8c">遅いお辞儀</text>
+<text x="588.0" y="166.0" font-size="11.5" fill="#52606d">λ₁=4.16/m → 下の縁</text>
+<line x1="530" y1="240" x2="726" y2="240" stroke="#e5dfd5"/>
+<line x1="554.0" y1="358.0" x2="554.0" y2="256.0" stroke="#c9c2b6" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="526.0" y1="358.0" x2="582.0" y2="358.0" stroke="#1f2933" stroke-width="2"/>
+<polyline points="554.0,358.0 547.0,324.7 558.3,292.7 552.9,259.1" fill="none" stroke="#c44e3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="547.0" cy="324.7" r="5.2" fill="#c44e3a" stroke="#fffdf9" stroke-width="1.4"/>
+<circle cx="558.3" cy="292.7" r="5.2" fill="#c44e3a" stroke="#fffdf9" stroke-width="1.4"/>
+<circle cx="552.9" cy="259.1" r="5.2" fill="#c44e3a" stroke="#fffdf9" stroke-width="1.4"/>
+<text x="588.0" y="280.0" font-size="13" font-weight="700" fill="#c44e3a">速い稲妻形</text>
+<text x="588.0" y="300.0" font-size="11.5" fill="#52606d">λ₃=62.9/m → 上の縁</text>
+</svg>
+
+    </figure>
+    <h2>4. 家庭の電源で立つ限界と、柔らかなロープの行方</h2>
+    <p>身近な振動数として日本の家庭用電源（東日本50 Hz、西日本60 Hz）に当てはめると、高さ30 cmの塔はどちらも3段（最低47 Hz）までは立つが、4段（最低93 Hz）は立たない。3段が立つ振幅の窓は、50 Hzでは6.92〜7.38 mm（幅0.46 mm）、60 Hzでは5.77〜7.32 mm（幅1.55 mm）で、60 Hzのほうが3.4倍広い。非線形シミュレーションでも、それぞれの窓の中央の振幅（7.15 mmと6.50 mm）で3秒間立ち続けた。</p>
+    <p>今回の数値計算は20段までだが、遅いモードの固有値は有限値（4.82/m）にとどまる一方、速い稲妻形モードの固有値は段数を増やすほど際限なく大きくなる。そのため、関節を無限に細かくした曲げ剛性のない理想のロープでは、許される振幅の上限が0に縮み、どの振動数で揺らしても立たないと考えられる（推測）。揺れだけで細長い物を逆さに立てるには、速い折れ曲がりを抑える曲げの硬さが必要になる。</p>
+    <p>逆さに立つ塔の段数を増やしにくい理由は、重力を支える揺れの不足ではなかった。関節が増えるほど隣り合う段が互い違いに折れやすくなり、「揺らしすぎ」の上限が下がって立つ窓を押しつぶしていく。</p>
+    <hr>
+    <section class="notes">
+      <h3>注（データ・方法・留意点）</h3>
+      <ul>
+      <li>模型と方程式：合計高さ H = 30 cm（0.30 m）を N 本の質量のない剛体棒（各長さ H/N）に等分し、各棒の先端に等しい質点を置いた摩擦なしの平面モデル。支点は y(t) = a cos(2πft) で上下に単振動し、重力加速度 g = 9.81 m/s² とした。真上の姿勢のまわりで線形化すると、質量行列 M と重力行列 G に対する固有値問題 A = M⁻¹G の固有値 λ₁ &lt; … &lt; λ_N（単位 1/m）ごとに N 本の独立な逆さ Mathieu 方程式 ψ'' = λ(g − aΩ² cos Ωt)ψ に分解される（Ω = 2πf）。</li>
+      <li>安定判定と近似式：各モードの1周期にわたる 2×2 monodromy 行列のトレース半値 |tr|/2 がすべて 1 未満となる (f, a) を安定と判定した（Floquet 解析）。下の縁の近似式 (aΩ)² &gt; 2g/λ₁ と上の縁の近似式 a &lt; 0.454/λ_N（Mathieu 方程式の最初の不安定境界 q ≈ 0.908）の交点による最低振動数の見積もりは、Floquet 数値走査に対し 2 段で 6.7%、6 段以上で 0.25%（1% 未満）のずれに収まった。</li>
+      <li>検算：モード分解を使わない 2N 次元 monodromy 行列の最大 Floquet 乗数を 5 例で計算し、安定・不安定の判定が全件一致した。また角度制限のない非線形 N 段運動方程式を 4 次ルンゲ＝クッタ法（RK4）で 3 秒間解いた（初期傾きは ±3° 前後で互い違い）。線形で安定とした 7 例はすべて最大傾きが 3.8〜4.4° に収まり、不安定とした 6 例はすべて 0.04〜1.4 秒で 60° を超えた。3 段の遅いモードの角度比（下から）は（0.61、0.79、1.00）、速いモードは（-0.61、+1.00、-0.47）。</li>
+      <li>留意点と範囲：質点を棒の先端に集めた模型のみを扱い、一様な棒（質量が分布する棒）・段ごとの質量差・関節の摩擦や減衰は入れていない。非線形シミュレーションは初期傾き ±3° 前後の 3 秒間のみで、大きく傾けたときの引き込み領域の広さは未計測。図の振幅範囲の外（1 段で棒の長さより大きい高振幅領域）に現れる第 2 の安定島は現実の装置から外れるため省いた。</li>
+      <li>出典：本記事の数値は上記の質点模型に対する自前の数値計算（Floquet 解析および RK4 非線形積分）による。多段逆さ振り子の理論・背景文献：D. J. Acheson (1993), 'A pendulum theorem', Proc. R. Soc. Lond. A 443, 239–245, <a href="https://doi.org/10.1098/rspa.1993.0142">https://doi.org/10.1098/rspa.1993.0142</a> （N 段逆さ振り子が高速上下振動で立つ定理。本文未閲覧）；D. J. Acheson &amp; T. Mullin (1993), 'Upside-down pendulums', Nature 366, 215–216（2 段・3 段の実験。二次要約のみ参照、実験の振動数等の数値は未確認）；E. I. Butikov (2011), 'On the dynamic stabilization of an inverted pendulum', arXiv:1103.5981, <a href="https://arxiv.org/abs/1103.5981">https://arxiv.org/abs/1103.5981</a> ；Kapitza's pendulum（概要）, <a href="https://en.wikipedia.org/wiki/Kapitza%27s_pendulum">https://en.wikipedia.org/wiki/Kapitza%27s_pendulum</a> 。</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>
