@@ -182,6 +182,7 @@
       <li><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">使える乱数ビット数を決めると、差分プライバシーを保ちながら期待損失をどこまで小さくできるか。</span><span class="index-field">差分プライバシー</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">書きかけの JSON をスキーマに従って完成させるには、あと何バイト必要か。</span><span class="index-field">構造化出力</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">重みの比が同じでも、なぜ分位点の返り値が変わるのか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">ロックで conda と pip が同じ名前のパッケージを選ぶとき、共通の配置先のファイルは同じか。</span><span class="index-field">パッケージ管理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
@@ -2867,6 +2868,34 @@
 </svg><figcaption>同じ2点と確率 ¼ でも、重みの合計を 1 にすると返り値は 1 から 0 に変わります。</figcaption></figure>
     <p class="note">対象は statsmodels 0.15.0 のこの関数です。ほかの分位点の定義、ライブラリや版での挙動、実務での発生頻度は、この例からは分かりません。</p>
     <div class="links"><a href="https://github.com/tkmt-lab/weighted-quantile-audit">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24564487">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24564486">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-27 · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/commit/c6ff6677f3171fab7aa66d862946b29f082ec123"><code>c6ff6677f317</code></a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/blob/c6ff6677f3171fab7aa66d862946b29f082ec123/claims.json">主張と検証記録</a></div>
+  </div>
+
+  <div class="work" id="conda-pip-overlap">
+    <div class="num">データと道具 T11 · 2026</div>
+    <h3 class="t">conda-pip-overlap：ロックファイルで conda と pip のファイルを比べる</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd>conda-lock の unified v1 ロックを配る人が、導入の前に使えるコマンドラインの道具です。指定した platform の 1 つの prefix について、conda と pip が同じ名前で選んだパッケージの対を示します。<code>--verify-files</code> を付けると、導入せずに、共通の配置先にある通常ファイルのバイトも比べます。</dd></div>
+      <div><dt>記録した結果</dt><dd>公開された 3 例（issue #540 の onnx と torch、issue #813 の requests）では、どの対でも共通の配置先にバイトの差があります。固定した 10 本の linux-64 ロックでは、名前の検査で 14 対が見つかりました。conda-lock 4.1.0 と micromamba 2.10.0 での入れ直しでは、測定できた 8 本のうち 7 本で conda 所有のファイルが変わり、pip の RECORD で帰属できた対は 10 対でした。</dd></div>
+      <div><dt>確かめ方</dt><dd>単体試験で、合成の内容差・同一・共有なし・別 platform・別 prefix の対照を調べます。MANIFEST の SHA-256 と CI が配布物を検査し、<code>verify_originals.py</code> が公開 3 例の元のファイルを取得して照合します。linux-64 の対の件数は、盲検の入れ直しでも確かめました。</dd></div>
+    </dl>
+    <p class="plain">この問題は、<a href="https://github.com/conda/conda-lock/issues/540">conda-lock の issue #540</a> と <a href="https://github.com/conda/conda-lock/issues/813">issue #813</a> の報告者と保守者の方々によるものです。conda 名と PyPI 名の対応表には conda-forge bot data（<code>grayskull_pypi_mapping.json</code>）を、観測には conda-lock 4.1.0 と micromamba 2.10.0 を用いました。</p>
+    <figure><svg viewBox="0 0 416 161" role="img" aria-label="公開された3例それぞれで、共通の配置先のうちバイトが異なる割合。onnx は 5,630 件中 733 件、torch は 9,595 件中 1,864 件、requests は 18 件中 13 件。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="21" font-size="17" fill="var(--fg)">共通の配置先のうちバイトが異なるもの</text>
+<text x="8" y="48" font-size="16" fill="var(--fg)">onnx</text>
+<text x="408" y="48" font-size="16" fill="var(--fg)" text-anchor="end">5,630 件中 733 件</text>
+<rect x="8" y="54" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="54" width="52.078" height="9" fill="var(--fig-no)"/>
+<text x="8" y="92" font-size="16" fill="var(--fg)">torch</text>
+<text x="408" y="92" font-size="16" fill="var(--fg)" text-anchor="end">9,595 件中 1,864 件</text>
+<rect x="8" y="98" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="98" width="77.707" height="9" fill="var(--fig-no)"/>
+<text x="8" y="136" font-size="16" fill="var(--fg)">requests</text>
+<text x="408" y="136" font-size="16" fill="var(--fg)" text-anchor="end">18 件中 13 件</text>
+<rect x="8" y="142" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="142" width="288.889" height="9" fill="var(--fig-no)"/>
+</svg><figcaption>公開 3 例のどれでも、共通の配置先の一部で conda と pip のファイルのバイトが異なります。</figcaption></figure>
+    <p class="note">終了値 2 だけでは、バイトが異なる場合と、共通の配置先がない場合や同一の場合を区別できません。JSON の <code>files.status</code> で区別します。ここでは、新しい算法、ほかのロックでの重なりの頻度、アプリケーションの実行時の動作、上流のどこに責任があるかは主張しません。固定 10 本の元ロックと導入時の生ログは収録していないため、その行は配布物だけでは再現できません。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/conda-pip-overlap">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25005125">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25005124">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/releases/tag/v0.1.0">v0.1.0</a> · 2026-12-09 · <a href="https://github.com/tkmt-lab/conda-pip-overlap/commit/62e74881dba203b19befdf1a1748f6f1a5f6c011"><code>62e74881dba2</code></a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/blob/62e74881dba203b19befdf1a1748f6f1a5f6c011/claims.json">主張と検証記録</a></div>
   </div>
 
   <p><a href="about.html">研究の進め方・感謝・連絡</a></p></main></body></html>
