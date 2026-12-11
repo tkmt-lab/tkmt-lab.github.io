@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-10T19:08:06+09:00",
+  "generated_at": "2026-12-11T09:19:11+09:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-10T09:19:30+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-11T09:19:05+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -12089,6 +12089,223 @@
           "id": "tkmt-lab/conda-pip-overlap#installation",
           "local_id": "installation",
           "statement": "conda-lock 4.1.0・micromamba 2.10.0・linux-64・既定導入・通信と容量の条件内 — README.md#主張",
+          "evidence": [],
+          "evidence_kinds": []
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/ternary-abelian-square-endpoints",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc",
+        "matches_release": true
+      },
+      "title_tex": "How often must a short abelian square end\\\\in a ternary word?",
+      "summary": "Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 <= h <= 7: 0 for h <= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) >= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-11",
+        "commit": "730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc",
+        "github_release": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.25074896",
+        "concept_doi": "10.5281/zenodo.25074895",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints",
+      "paper_pdf": {
+        "path": "packet/paper.pdf",
+        "url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/v1.0.0/packet/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/ternary-abelian-square-endpoints/v1.0.0/packet/paper.pdf"
+      },
+      "paper_source": {
+        "path": "packet/paper.tex",
+        "url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/v1.0.0/packet/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [],
+        "claims_json": {
+          "path": "packet/claims.json",
+          "url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/v1.0.0/packet/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/ternary-abelian-square-endpoints/v1.0.0/packet/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "Finite linear ternary words over {0,1,2} with distinct marked right endpoints for abelian squares of half-length 1 <= k <= h and integer caps 1 <= h <= 7: proves limiting densities 0 (h=1..3), 2/13 (h=4..6, with M_4=M_5=M_6 and sharp 13 M_h(n) >= 2n - 14), and 2/9 (h=7, periodic increment +2 every 9 letters from n >= 48 and sharp 9 M_7(n) >= 2n - 23 attained at n = 25 + 9q), backed by suffix-graph integer potentials, periodic witnesses, six reproduced tables, and conditional Lean statement definitions.",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "verification": [
+        {
+          "source": "README.md#Reproduce",
+          "working_directory": "packet",
+          "shell": "sh",
+          "script": "set -eu\npython3 -B verify_manifest.py\nwork=$(mktemp -d)\npython3 -B compute.py \"$work/tables\" --check-tables tables\nfor f in density.tsv base.tsv layers.tsv density.tex small.tex large.tex\ndo\n    cmp \"tables/$f\" \"$work/tables/$f\"\ndone\ncp paper.tex \"$work/\"\n(cd \"$work\" && pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex > typeset.log)\ncmp paper.pdf \"$work/paper.pdf\"\npython3 -B verify_manifest.py",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#model",
+          "local_id": "model",
+          "statement": "Ternary finite linear words, including the empty word. Mark i exactly once if at least one abelian square ends at i wholly inside the word, with half-length 1 through h and equal counts of each letter in its two halves.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#uniform",
+          "local_id": "uniform",
+          "statement": "For each fixed integer h from 1 to 7 and every integer n >= 0, lambda*n-(2*h-1) <= M_h(n) <= floor(lambda*n). The limiting density equals lambda.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-1",
+          "local_id": "density-1",
+          "statement": "For h=1 the lower and upper coefficient is 0/1.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-2",
+          "local_id": "density-2",
+          "statement": "For h=2 the lower and upper coefficient is 0/1.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-3",
+          "local_id": "density-3",
+          "statement": "For h=3 the lower and upper coefficient is 0/1.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-4",
+          "local_id": "density-4",
+          "statement": "For h=4 the lower and upper coefficient is 2/13.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-5",
+          "local_id": "density-5",
+          "statement": "For h=5 the lower and upper coefficient is 2/13.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-6",
+          "local_id": "density-6",
+          "statement": "For h=6 the lower and upper coefficient is 2/13.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#density-7",
+          "local_id": "density-7",
+          "statement": "For h=7 the lower and upper coefficient is 2/9.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#boundary",
+          "local_id": "boundary",
+          "statement": "For h=7 and all n >= 0, 9*M_7(n) >= 2*n-23. At slope 2/9 the least integer constant is 23.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#witness",
+          "local_id": "witness",
+          "statement": "At h=7 the specified length-25 word has precisely three marked ends, at 7, 14 and 20.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#length-4",
+          "local_id": "length-4",
+          "statement": "Cap four. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 17.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#equality-4",
+          "local_id": "equality-4",
+          "statement": "For cap 4, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#length-5",
+          "local_id": "length-5",
+          "statement": "Cap five. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 19.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#equality-5",
+          "local_id": "equality-5",
+          "statement": "For cap 5, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#length-6",
+          "local_id": "length-6",
+          "statement": "Cap six. M(0)=0. For n>=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 23.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#equality-6",
+          "local_id": "equality-6",
+          "statement": "For cap 6, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#length-7",
+          "local_id": "length-7",
+          "statement": "Cap seven. For n=48+9*q+t, q>=0 and 0<=t<9, M(n)=M(48+t)+2*q. Table 3 supplies every value through length 56.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#equality-7",
+          "local_id": "equality-7",
+          "statement": "For cap 7, the sharp integer constant is 23; a word attaining the line exists precisely at lengths 25+9*q, q a nonnegative integer.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#literature",
+          "local_id": "literature",
+          "statement": "For references 1 to 3, periodization and a finite join check give all seven upper coefficients; the local lower coefficient at cap seven is 2/13.",
+          "evidence": [],
+          "evidence_kinds": []
+        },
+        {
+          "id": "tkmt-lab/ternary-abelian-square-endpoints#lean",
+          "local_id": "lean",
+          "statement": "L1: conditional finite-length bounds and the corresponding limit for any positive cap with an integer potential and an optimal labeled closed walk.",
           "evidence": [],
           "evidence_kinds": []
         }
