@@ -168,6 +168,7 @@
 <li><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">円筒格子のどれにも 6 色のスター辺彩色があるのは、周の長さがいくつ以上のときか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">外平面グラフのどの近傍にも、一度だけ現れる色や一度だけ現れる最大色を作るには、何色あれば足りるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#torus-star-edge-coloring"><span class="index-num" aria-hidden="true">23</span><span class="index-question">トーラスが 6 色のスター辺彩色を持つのは、周の長さがどの組のときで、それ以外には何色が必要か。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#ternary-abelian-square-endpoints"><span class="index-num" aria-hidden="true">24</span><span class="index-question">三文字の語で、短いアーベル平方が終わる位置は最低どのくらいの割合で必要か。また、各長さの語に印は最低いくつ必要か。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
@@ -2012,6 +2013,49 @@
 
     <div class="links"><a href="https://github.com/tkmt-lab/torus-star-edge-coloring/blob/b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/torus-star-edge-coloring">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24905341">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24905340">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/torus-star-edge-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/torus-star-edge-coloring/commit/b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd"><code>b52eb1a4d490</code></a>) · 公開日 2026-12-07 · <a href="https://github.com/tkmt-lab/torus-star-edge-coloring/blob/b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/torus-star-edge-coloring/blob/b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd/packet/VERIFY.md">検証の手順</a></div>
     <p class="note">分類が扱うのは、両方向が周期的な単純な閉路の積です。両端が自由な円筒や、ほかの境界条件の格子は対象外です。投稿された ProbXiv の表の継ぎ目の色は、取得できず（2026-11-30 に HTTP 402）、確かめていません。分類の形式的な証明はなく、パケットの紙上の証明と有限の計算に基づきます。先取権、人による査読も対象外です。</p>
+  </div>
+
+  <div class="work" id="ternary-abelian-square-endpoints">
+    <div class="num">論文 24 · 2026</div>
+    <h3 class="t">三文字の語で、短いアーベル平方はどのくらいの頻度で終わらなければならないか</h3>
+    <dl class="work-summary"><div><dt>問い</dt><dd>三つの文字からなる有限の語で、半長が h 以下のアーベル平方が終わる位置に印をつけます。アーベル平方とは、文字の個数が等しい隣り合う二つのブロックのことで、一つの位置で終わる平方が複数あっても印は一つです。上限 h が 1 から 7 のそれぞれについて、印のついた位置の漸近密度の最小値は何か。また、長さ n の語にある印の個数の厳密な最小値 M<sub>h</sub>(n) は何か。</dd></div><div><dt>分かったこと</dt><dd>h = 1, 2, 3 では印をすべて避けられるので、密度は 0 です。h = 4, 5, 6 では密度の最小値は 2/13 で、M<sub>4</sub>(n)、M<sub>5</sub>(n)、M<sub>6</sub>(n) はどの長さでも一致し、13 M<sub>h</sub>(n) ≥ 2n − 14 は最良で、等号は n = 7 + 13q のときに限り成り立ちます。h = 7 では密度の最小値は 2/9 で、n ≥ 48 のすべてで M<sub>7</sub>(n + 9) = M<sub>7</sub>(n) + 2 となり、9 M<sub>7</sub>(n) ≥ 2n − 23 は最良で、等号は n = 25 + 9q のときに限り成り立ちます。</dd></div><div><dt>確かめ方</dt><dd>パケットのマニフェスト検査は、配布されるすべてのファイルをマニフェストと照合します。VERIFY.md の手順は、各接尾辞グラフ（頂点数は 3 から 1,594,323）のすべての辺で整数ポテンシャルの条件を検査し、周期的な証拠語の印のつく位相を数え、六つの表を作り直してバイト単位で比べ、PDF を作り直します。リポジトリの CI は、Debian 13 のコンテナで <code>python3 -B</code> と <code>python3 -OB</code> によってこの手順を実行します。</dd></div></dl>
+    <p class="plain">Harju、Kärki、Nowotka は二文字の語で平方の始まる位置を数え、Simpson はアーベル平方を、異なる平方語の個数も含めて調べました。論文は、Simpson の語を改めた語を周期的にして上界を与え、接尾辞グラフの整数ポテンシャルで下界を与えます。Salo、Vukusic、Wilson が論じた長さ 8 の回避についての事実を土台に、アーベル平方を避ける長さ 7 の語の順序対 324 組を有限に調べることで、h = 7 でまず下界の係数 2/13 が得られます。より鋭い 2/9 は接尾辞グラフ全体を使います。長い平方については、Rao と Rosenfeld が、半長 6 以上のアーベル平方をすべて避ける無限の三文字の語を構成し、Fici と Puzynina のサーベイは、半長 2 以上のアーベル平方をすべて避ける無限の三文字の語があるという Mäkelä の予想を未解決として記しています。論文が扱うのは上限 7 までです。</p>
+    <figure><svg viewBox="0 0 420 270" role="img" aria-label="三文字の語で、上限 h が 1 から 7 のそれぞれについて、印のついた位置の最小の極限密度。h = 1、2、3 は 0、h = 4、5、6 は 2/13、h = 7 は 2/9。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="12" y="20" fill="var(--fg)" font-size="14">最小の密度</text>
+<rect x="12" y="30" width="14" height="14" fill="var(--fig-yes)" fill-opacity="0.55"/><text x="31" y="42" fill="var(--muted)" font-size="13">印は避けられる</text>
+<rect x="200" y="30" width="14" height="14" fill="var(--fig-no)" fill-opacity="0.55"/><text x="219" y="42" fill="var(--muted)" font-size="13">印は避けられない</text>
+<line x1="64" y1="210.0" x2="406" y2="210.0" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="214.0" fill="var(--muted)" font-size="13" text-anchor="end">0</text>
+<line x1="64" y1="113.1" x2="406" y2="113.1" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="117.1" fill="var(--muted)" font-size="13" text-anchor="end">2/13</text>
+<line x1="64" y1="70.0" x2="406" y2="70.0" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="74.0" fill="var(--muted)" font-size="13" text-anchor="end">2/9</text>
+<rect x="70" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="87.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="87.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">1</text>
+<rect x="118" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="135.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="135.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">2</text>
+<rect x="166" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="183.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="183.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">3</text>
+<rect x="214" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="231.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="231.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">4</text>
+<rect x="262" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="279.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="279.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">5</text>
+<rect x="310" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="327.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="327.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">6</text>
+<rect x="358" y="70.0" width="34" height="140.0" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="375.0" y="64.0" fill="var(--fg)" font-size="13" text-anchor="middle">2/9</text>
+<text x="375.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">7</text>
+<text x="231.0" y="250" fill="var(--fg)" font-size="14" text-anchor="middle">上限 h</text>
+</svg><figcaption>三文字の語で、上限 h が 1 から 7 のそれぞれについて、印のついた位置の最小の極限密度を、公開された表 tables/density.tsv から読んだもの（a/b は 0/1、0/1、0/1、2/13、2/13、2/13、2/9）。</figcaption></figure>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25074896">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25074895">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/commit/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc"><code>730c25b0b45b</code></a>) · 公開日 2026-12-11 · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/VERIFY.md">検証の手順</a></div>
+    <p class="note">論文は、上限 7 を超える場合や上限のない場合の数値的な密度、上限 7 の場合の末尾が始まる長さ（48）や周期（9）が最小であることを主張しません。七つの数値の例と最良の加法定数には Lean の証明項がなく、Lean のファイルは条件つきの主張の定義だけを与えます。すべての数値の行を両方向に確かめる単一の独立した検証もありません。先取権、人による査読も対象外です。</p>
   </div>
 
   <h2>データと道具</h2>
