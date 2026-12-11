@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a prefix of reversed columns for a toroidal tour — tkmt-lab</title>
+<meta name="description" content="Mark k consecutive cyclic diagonals on a square torus of side n with odd n &gt; k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s &lt; n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 &lt; s &lt; gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Choosing a prefix of reversed columns for a toroidal tour">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/30">
+<meta name="citation_doi" content="10.5281/zenodo.24655449">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Mark k consecutive cyclic diagonals on a square torus of side n with odd n \u003e k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s \u003c n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 \u003c s \u003c gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-30",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24655449"
+ },
+ "name": "Choosing a prefix of reversed columns for a toroidal tour",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24655449",
+  "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes"
+ ],
+ "url": "https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#toroidal-tour-reversed-prefixes">← Research</a></p>
+<article>
+<h1>Choosing a prefix of reversed columns for a toroidal tour</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-30</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24655449">10.5281/zenodo.24655449</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes">https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Mark k consecutive cyclic diagonals on a square torus of side n with odd n &gt; k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s &lt; n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 &lt; s &lt; gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>CUT</code> The board cycles correspond to the cycles of rank rotation by h after the first positive return of −h mod n. For s≤h the same prefix has the same count on n+λh, λ≥0.</li>
+<li><code>WIDTH</code> N=Q(v,s−v,s−b,a+b−s,s−a); return has at most three translations, composition at most four. Q(x,y,z)=gcd(x+y,y+z). For h≤s&lt;n, N=s−h+gcd(h,n−s).</li>
+<li><code>SHORT</code> The last widths are (δ,g−δ,δ). The sufficient gcd connects all cycles. Among solvable bases the least displacement s−g is unbounded at each fixed g.</li>
+<li><code>UP</code> The upper rule gives r+1. The natural-order support is the prefix of length (h+g−1)/2.</li>
+<li><code>LOW</code> N(mr+e)=gcd(A,B−2e) if A&gt;B, gcd(B,A+2e) if B&gt;A. Return the length when that gcd is one.</li>
+<li><code>SWITCH</code> Each failed displacement needs its own odd common prime divisor. M returns 21q+15. T succeeds iff gcd(w,sgn(w)(r−s)−2e)=1. The short and tail lengths are g+D−1 and h−D+1.</li>
+<li><code>BLOCK</code> The descending support tours. An intermittent support is used only in the older comparison; the prefix census uses the upper rule here.</li>
+<li><code>SIEVE</code> N=gcd(r,(L−1)bq); at L=2 the latter divisor choices give gcd(u,h−ηb). Strict exclusion bound guarantees a survivor. In the two-center band r+1 works for 3∤h−2r; a doubling trial with f=2^i, i≥2, uses 3f≤h−2r.</li>
+<li><code>THREE</code> One of r+1,r−1 tours throughout the band. Section 4 gives the six count pairs.</li>
+<li><code>TWO</code> The three Q rows in §4 determine N(r+f). For f|a it is f+gcd(c,2f) if 3|(a/f), else gcd(f,g). For 3∤g choose f=3^v₃(a); for 3|g all f|a fail. Folded divisors give gcd(f,g).</li>
+<li><code>PAIR</code> The lengths r+(u+v)(g−1)/(2z) and (z+1)r+v/2 have the indicated counts in order. At (k,n₀)=(661,945) the counts are 5 and 3.</li>
+<li><code>PROD</code> For either sign N(s) counts cycles of R_r(z)U_b(A), with local rotation supported on [0,b). At b=r the two counts are g and r respectively.</li>
+<li><code>PRIME</code> N=gcd(b,H−2ηε). Failure iff b|H−2ηε. At most ω(H²−4) eligible widths fail per sign. Divisibility by the product alone is only necessary across visit groups.</li>
+<li><code>AFFINE</code> N=gcd(|t|,ηW−r+σε). In the indicated group failure iff |w−W| divides 2(ηW−r+σε).</li>
+<li><code>SMALL</code> All 94,577 bases have a prefix. With old supports first the attribution is 78,128 old, 8,155 upper, 8,294 lower.</li>
+<li><code>CENSUS</code> All 2,368,347 bases have a prefix. Residual 27: band 15, divisor 12 at L=2,b=1 (+10,−2). No first hit from separated blocks. The 27 literal periods sum to 2,064,771,687.</li>
+<li><code>DEPTH</code> Infinitely many such bases for each depth. All specified candidates fail; (m−L−1)r+1 tours. Both an old-tail branch and an outside-baseline branch exist. No uniqueness at depth L+1.</li>
+<li><code>P1</code> N(s)=gcd(b,H−2ηq). At most ω(|H²−4ℓ²|) eligible widths fail on one board at the fixed sign and absolute step.</li>
+<li><code>P2</code> One cycle if 3min(v,b−v)&lt;b, exactly three otherwise.</li>
+<li><code>P3</code> For r=231, h=28+462i lcm(1,…,462), i≥1, the width counts are 3,3,5, the half-distance family is empty, and s=9 tours. At the least residual (30145,30267) the width counts are 7,11 and the half-distance count is 5, while s=5 tours.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Exact cycle count of the reversed-prefix walk for gcd(n,k−1) ≤ s &lt; n on odd n &gt; k ≥ 3 from at most five integer widths, a length rule from the board parameters, and a finite census of 2,368,347 bases through k = 10001 (27 outside the specified baseline, each walked cell by cell).</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 &lt; s &lt; gcd(k−1, n mod (k−1)).</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>packet</code> · shell <code>bash</code> · from packet/VERIFY.md</p>
+<pre><code>python3 -B code/manifest.py
+work=$(mktemp -d ../tour-replay.XXXXXXXX)
+bash code/replay.sh &quot;$work&quot;
+python3 -B code/manifest.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{toroidal-tour-reversed-prefixes,
+  title = {{Choosing a prefix of reversed columns for a toroidal tour}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24655449},
+  url = {https://doi.org/10.5281/zenodo.24655449}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

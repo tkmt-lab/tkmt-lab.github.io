@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-bit differential privacy tables and samplers — tkmt-lab</title>
+<meta name="description" content="Privacy researchers and engineers can use these tables and Python and C samplers to check how a fixed budget of random bits affects the minimum expected loss under pure differential privacy. On the synthetic benchmark, 52 of 54 conditions have certified minimum loss, including a corrected table for k=5,b=11. Documented checks: A separate checker reconstructed the constraints from each specification and checked rational certificates. Of the 60 saved records, 56 certify optima, three give feasible tables and one certifies infeasibility. Exhaustive tests checked 1,079,232 mappings across 108 historical Python/C sampler pairs against their saved tables. Limits: The guarantees cover only the supplied finite specifications and certificates. The saved k=7,b=5 and k=7,b=9 tables are feasible, but their optimality remains unresolved. The samplers assume a valid input index and an independent uniform b-bit word. The checks do not establish constant-time execution, side-channel resistance, a secure random source or performance on physical devices. Details: For five states and eleven random bits, the original feasible table has integer cost 16093. The corrected table has certified minimum cost 16092. Start with README.md. Run `python3 -B verify.py` with Python and clang to replay the saved checks.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/fixed-bit-dp-noise-tables/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Fixed-bit differential privacy tables and samplers">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/19">
+<meta name="citation_doi" content="10.5281/zenodo.24358121">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "Privacy researchers and engineers can use these tables and Python and C samplers to check how a fixed budget of random bits affects the minimum expected loss under pure differential privacy. On the synthetic benchmark, 52 of 54 conditions have certified minimum loss, including a corrected table for k=5,b=11. Documented checks: A separate checker reconstructed the constraints from each specification and checked rational certificates. Of the 60 saved records, 56 certify optima, three give feasible tables and one certifies infeasibility. Exhaustive tests checked 1,079,232 mappings across 108 historical Python/C sampler pairs against their saved tables. Limits: The guarantees cover only the supplied finite specifications and certificates. The saved k=7,b=5 and k=7,b=9 tables are feasible, but their optimality remains unresolved. The samplers assume a valid input index and an independent uniform b-bit word. The checks do not establish constant-time execution, side-channel resistance, a secure random source or performance on physical devices. Details: For five states and eleven random bits, the original feasible table has integer cost 16093. The corrected table has certified minimum cost 16092. Start with README.md. Run `python3 -B verify.py` with Python and clang to replay the saved checks.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-19",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24358121"
+ },
+ "name": "Fixed-bit differential privacy tables and samplers",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24358121",
+  "https://github.com/tkmt-lab/fixed-bit-dp-noise-tables"
+ ],
+ "url": "https://tkmt-lab.github.io/works/fixed-bit-dp-noise-tables/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#fixed-bit-dp-noise-tables">← Research</a></p>
+<article>
+<h1>Fixed-bit differential privacy tables and samplers</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-19</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24358121">10.5281/zenodo.24358121</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/fixed-bit-dp-noise-tables/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/fixed-bit-dp-noise-tables">https://github.com/tkmt-lab/fixed-bit-dp-noise-tables</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Privacy researchers and engineers can use these tables and Python and C samplers to check how a fixed budget of random bits affects the minimum expected loss under pure differential privacy. On the synthetic benchmark, 52 of 54 conditions have certified minimum loss, including a corrected table for k=5,b=11. Documented checks: A separate checker reconstructed the constraints from each specification and checked rational certificates. Of the 60 saved records, 56 certify optima, three give feasible tables and one certifies infeasibility. Exhaustive tests checked 1,079,232 mappings across 108 historical Python/C sampler pairs against their saved tables. Limits: The guarantees cover only the supplied finite specifications and certificates. The saved k=7,b=5 and k=7,b=9 tables are feasible, but their optimality remains unresolved. The samplers assume a valid input index and an independent uniform b-bit word. The checks do not establish constant-time execution, side-channel resistance, a secure random source or performance on physical devices. Details: For five states and eleven random bits, the original feasible table has integer cost 16093. The corrected table has certified minimum cost 16092. Start with README.md. Run `python3 -B verify.py` with Python and clang to replay the saved checks.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>benchmark-optimality</code> 52 of 54 benchmark conditions have certified optimal tables, including the corrected k=5,b=11 table <span class="muted">[not claimed: the two other optima; general optimality beyond supplied certificates]</span></li>
+<li><code>unsat-example</code> The supplied constrained example has a rational infeasibility certificate <span class="muted">[not claimed: all other instances are infeasible]</span></li>
+<li><code>mappings</code> 108 supplied historical sampler pairs implement their saved integer tables for valid indices and fair b-bit words <span class="muted">[not claimed: constant time; side channel resistance; secure randomness; hardware performance]</span></li>
+<li><code>correction</code> The original k=5,b=11 feasible table cost 16093 and the certified improved table costs 16092 <span class="muted">[not claimed: the original table was optimal]</span></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>A generator of finite integer probability tables (rows summing to 2^b, up to 12 fair random bits) with Python and C samplers, integer checks of pure differential privacy on specified adjacency edges, and replayable exact-rational optimality and infeasibility certificates. 52 of 54 benchmark conditions have certified optima (k=5,b=11 corrected from cost 16093 to 16092); 60 proof records and 108 historical Python/C sampler pairs (1,079,232 mapping calls) are checked by verify.py.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The guarantees cover only the supplied finite specifications and certificates. The saved k=7,b=5 and k=7,b=9 tables are feasible, but their optimality remains unresolved. The samplers assume a valid input index and an independent uniform b-bit word. The checks do not establish constant-time execution, side-channel resistance, a secure random source or performance on physical devices.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Try one example</p>
+<pre><code>python3 -B cli.py examples/counting.json --out ../dp-output
+python3 -B checker.py ../dp-output/result.json
+python3 -B checker.py ../dp-output/result.json --proof-only</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check the saved results</p>
+<pre><code>python3 -B verify.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{fixed-bit-dp-noise-tables,
+  title = {{Fixed-bit differential privacy tables and samplers}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24358121},
+  url = {https://doi.org/10.5281/zenodo.24358121}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

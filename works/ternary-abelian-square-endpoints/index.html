@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often must a short abelian square end in a ternary word? — tkmt-lab</title>
+<meta name="description" content="Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="How often must a short abelian square end in a ternary word?">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/11">
+<meta name="citation_doi" content="10.5281/zenodo.25074896">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 \u003c= h \u003c= 7: 0 for h \u003c= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) \u003e= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-11",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25074896"
+ },
+ "name": "How often must a short abelian square end in a ternary word?",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25074896",
+  "https://github.com/tkmt-lab/ternary-abelian-square-endpoints"
+ ],
+ "url": "https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#ternary-abelian-square-endpoints">← Research</a></p>
+<article>
+<h1>How often must a short abelian square end in a ternary word?</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-11</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25074896">10.5281/zenodo.25074896</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">https://github.com/tkmt-lab/ternary-abelian-square-endpoints</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>model</code> Ternary finite linear words, including the empty word. Mark i exactly once if at least one abelian square ends at i wholly inside the word, with half-length 1 through h and equal counts of each letter in its two halves.</li>
+<li><code>uniform</code> For each fixed integer h from 1 to 7 and every integer n &gt;= 0, lambda*n-(2*h-1) &lt;= M_h(n) &lt;= floor(lambda*n). The limiting density equals lambda.</li>
+<li><code>density-1</code> For h=1 the lower and upper coefficient is 0/1.</li>
+<li><code>density-2</code> For h=2 the lower and upper coefficient is 0/1.</li>
+<li><code>density-3</code> For h=3 the lower and upper coefficient is 0/1.</li>
+<li><code>density-4</code> For h=4 the lower and upper coefficient is 2/13.</li>
+<li><code>density-5</code> For h=5 the lower and upper coefficient is 2/13.</li>
+<li><code>density-6</code> For h=6 the lower and upper coefficient is 2/13.</li>
+<li><code>density-7</code> For h=7 the lower and upper coefficient is 2/9.</li>
+<li><code>boundary</code> For h=7 and all n &gt;= 0, 9*M_7(n) &gt;= 2*n-23. At slope 2/9 the least integer constant is 23.</li>
+<li><code>witness</code> At h=7 the specified length-25 word has precisely three marked ends, at 7, 14 and 20.</li>
+<li><code>length-4</code> Cap four. M(0)=0. For n&gt;=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 17.</li>
+<li><code>equality-4</code> For cap 4, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.</li>
+<li><code>length-5</code> Cap five. M(0)=0. For n&gt;=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 19.</li>
+<li><code>equality-5</code> For cap 5, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.</li>
+<li><code>length-6</code> Cap six. M(0)=0. For n&gt;=1, M(n)=floor((n+5)/13)+floor((n-1)/13). The least positive eventual period with integer increment is 13, with increment 2 from n=1. The earliest onset of this translation for every suffix component is 23.</li>
+<li><code>equality-6</code> For cap 6, the sharp integer constant is 14; a word attaining the line exists precisely at lengths 7+13*q, q a nonnegative integer.</li>
+<li><code>length-7</code> Cap seven. For n=48+9*q+t, q&gt;=0 and 0&lt;=t&lt;9, M(n)=M(48+t)+2*q. Table 3 supplies every value through length 56.</li>
+<li><code>equality-7</code> For cap 7, the sharp integer constant is 23; a word attaining the line exists precisely at lengths 25+9*q, q a nonnegative integer.</li>
+<li><code>literature</code> For references 1 to 3, periodization and a finite join check give all seven upper coefficients; the local lower coefficient at cap seven is 2/13.</li>
+<li><code>lean</code> L1: conditional finite-length bounds and the corresponding limit for any positive cap with an integer potential and an optimal labeled closed walk.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Finite linear ternary words over {0,1,2} with distinct marked right endpoints for abelian squares of half-length 1 &lt;= k &lt;= h and integer caps 1 &lt;= h &lt;= 7: proves limiting densities 0 (h=1..3), 2/13 (h=4..6, with M_4=M_5=M_6 and sharp 13 M_h(n) &gt;= 2n - 14), and 2/9 (h=7, periodic increment +2 every 9 letters from n &gt;= 48 and sharp 9 M_7(n) &gt;= 2n - 23 attained at n = 25 + 9q), backed by suffix-graph integer potentials, periodic witnesses, six reproduced tables, and conditional Lean statement definitions.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from README.md#Reproduce</p>
+<pre><code>set -eu
+python3 -B verify_manifest.py
+work=$(mktemp -d)
+python3 -B compute.py &quot;$work/tables&quot; --check-tables tables
+for f in density.tsv base.tsv layers.tsv density.tex small.tex large.tex
+do
+    cmp &quot;tables/$f&quot; &quot;$work/tables/$f&quot;
+done
+cp paper.tex &quot;$work/&quot;
+(cd &quot;$work&quot; &amp;&amp; pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex &gt; typeset.log)
+cmp paper.pdf &quot;$work/paper.pdf&quot;
+python3 -B verify_manifest.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{ternary-abelian-square-endpoints,
+  title = {{How often must a short abelian square end in a ternary word?}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25074896},
+  url = {https://doi.org/10.5281/zenodo.25074896}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

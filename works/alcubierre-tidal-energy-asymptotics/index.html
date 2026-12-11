@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles — tkmt-lab</title>
+<meta name="description" content="This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| &lt;= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/05">
+<meta name="citation_doi" content="10.5281/zenodo.23965866">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| \u003c= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-05",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23965866"
+ },
+ "name": "Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23965866",
+  "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics"
+ ],
+ "url": "https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#alcubierre-tidal-energy-asymptotics">← Research</a></p>
+<article>
+<h1>Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-05</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23965866">10.5281/zenodo.23965866</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics">https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| &lt;= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>primary_claim</code> Theorem 1: uniform first-order coefficient of the constrained radial energy infimum <span class="muted">[not claimed: finite-eta optimizer existence or uniqueness; optimal remainder rate; other observers; bounds on all curvature components; matter realizability; quantum inequalities; stability; energy-condition satisfaction; global novelty priority; identifying the Eulerian slice-energy integral with ADM mass; the same energy bound for nonmonotone or nonradial profiles, multicomponent shifts, or general divergence-free shifts]</span></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Fixed finite radial wall in the specified Alcubierre metric, monotone C² radial profiles matched at both boundaries, one Eulerian observer&#x27;s electric tidal norm: the first correction coefficient is 1/[3R(R-1)^3] uniformly for R in [3/2,3], with explicit bounds and error orders.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite checks</p>
+<pre><code>python3 -B check_all.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{alcubierre-tidal-energy-asymptotics,
+  title = {{Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23965866},
+  url = {https://doi.org/10.5281/zenodo.23965866}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

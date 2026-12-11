@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word representations of circulant graphs of degrees five, six and seven — tkmt-lab</title>
+<meta name="description" content="A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle; version 1.1.0 adds Theorem 6 classifying all connected simple seven-regular circulants of every even order at least 8. Documented checks: Independent verification checks reviewed the five-, six- and all-even-order seven-regular proofs (seven cells covering pair-free, odd-m and paired cases). Release CI in Debian 13 rebuilds the byte-identical PDF, replays all finite checks, SAT audits, C++17 line checks and obstruction searches against MANIFEST.json, and builds and axiom-audits the Lean 4 five-regular formalization. Limits: Orbits are unit-multiplication orbits rather than graph isomorphism classes, and the degree-six and degree-seven results do not extend to disconnected circulants; only the five-regular jump-parameter theorem is formalized in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/circulant-word-representations/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Word representations of circulant graphs of degrees five, six and seven">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/10">
+<meta name="citation_doi" content="10.5281/zenodo.25028112">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/circulant-word-representations/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle; version 1.1.0 adds Theorem 6 classifying all connected simple seven-regular circulants of every even order at least 8. Documented checks: Independent verification checks reviewed the five-, six- and all-even-order seven-regular proofs (seven cells covering pair-free, odd-m and paired cases). Release CI in Debian 13 rebuilds the byte-identical PDF, replays all finite checks, SAT audits, C++17 line checks and obstruction searches against MANIFEST.json, and builds and axiom-audits the Lean 4 five-regular formalization. Limits: Orbits are unit-multiplication orbits rather than graph isomorphism classes, and the degree-six and degree-seven results do not extend to disconnected circulants; only the five-regular jump-parameter theorem is formalized in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-10",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/circulant-word-representations/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25028112"
+ },
+ "name": "Word representations of circulant graphs of degrees five, six and seven",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25028112",
+  "https://github.com/tkmt-lab/circulant-word-representations"
+ ],
+ "url": "https://tkmt-lab.github.io/works/circulant-word-representations/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#circulant-word-representations">← Research</a></p>
+<article>
+<h1>Word representations of circulant graphs of degrees five, six and seven</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-10</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25028112">10.5281/zenodo.25028112</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/circulant-word-representations/releases/tag/v1.1.0">v1.1.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/circulant-word-representations">https://github.com/tkmt-lab/circulant-word-representations</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle; version 1.1.0 adds Theorem 6 classifying all connected simple seven-regular circulants of every even order at least 8. Documented checks: Independent verification checks reviewed the five-, six- and all-even-order seven-regular proofs (seven cells covering pair-free, odd-m and paired cases). Release CI in Debian 13 rebuilds the byte-identical PDF, replays all finite checks, SAT audits, C++17 line checks and obstruction searches against MANIFEST.json, and builds and axiom-audits the Lean 4 five-regular formalization. Limits: Orbits are unit-multiplication orbits rather than graph isomorphism classes, and the degree-six and degree-seven results do not extend to disconnected circulants; only the five-regular jump-parameter theorem is formalized in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>thm:five</code> Every simple five-regular circulant in any cyclic numbering. For all natural m,a,b with 0&lt;a&lt;b&lt;m the graph C_{2m}(a,b,m) is WR. Connected components admit multiplier orders.</li>
+<li><code>thm:six</code> All connected simple six-regular circulants, all N. Exactly the six signed permutation/unit orbits displayed in Table 1 are non-WR.</li>
+<li><code>thm:finite</code> All connected simple seven-regular circulants of order at most 60. 25819 sorted triples, 3087 orbits, 2792 WR, 295 non-WR, zero undecided.</li>
+<li><code>thm:fibres</code> For integers d&gt;=2, m&gt;3d the connected simple graph C_{2m}(1,d,m-d,m) is non-WR. At least floor((m-1)/3)-1 negative jump-set orbits at each order 2m, m&gt;=7.</li>
+<li><code>thm:wheel</code> For every odd integer m&gt;=7 the connected simple graph C_{2m}(2,4,m-4,m) contains an induced W5 and is non-WR.</li>
+<li><code>thm:decision</code> Every connected simple seven-regular circulant on N=2m &gt;= 8 with three distinct short jumps and the antipodal jump. The seven cases of Theorem 6 decide word-representability in both directions.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Adds Theorem 6 deciding word-representability for connected simple seven-regular circulant graphs at every even order &gt;= 8 (10 non-representable jump-set orbits without a complementary pair; six arithmetic conditions with a complementary pair), with bidirectional agreement across all 3,087 unit-multiplication orbits through order 60 (2,792 representable, 295 non-representable). Theorems 1-5 (all simple 5-regular circulants including Lean jump-parameter theorem, all connected simple 6-regular circulants, and the degree-7 census/infinite families) retain their v1.0.0 statements.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Orbits are unit-multiplication orbits rather than graph isomorphism classes, and the degree-six and degree-seven results do not extend to disconnected circulants; only the five-regular jump-parameter theorem is formalized in Lean.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>packet</code> · shell <code>bash</code> · from packet/VERIFY.md</p>
+<pre><code>set -eu -o pipefail
+root=$(pwd -P)
+work=$(mktemp -d)
+python3 -B verify_manifest.py
+bash build.sh &quot;$work/typeset&quot;
+cmp tables.tex &quot;$work/typeset/tables.tex&quot;
+cmp paper.pdf &quot;$work/typeset/paper.pdf&quot;
+sha256sum paper.pdf &quot;$work/typeset/paper.pdf&quot;
+cd &quot;$root/evidence/six&quot;
+python3 -B finite.py 90 &gt; &quot;$work/orbits.csv&quot;
+cmp orbits.csv &quot;$work/orbits.csv&quot;
+python3 -B check_finite.py &gt; &quot;$work/finite-check.txt&quot;
+cmp finite-check.txt &quot;$work/finite-check.txt&quot;
+python3 -B moments.py &gt; &quot;$work/moments.txt&quot;
+cmp moments.txt &quot;$work/moments.txt&quot;
+python3 -B planes.py &gt; &quot;$work/planes.csv&quot;
+cmp planes.csv &quot;$work/planes.csv&quot;
+python3 -B four.py abstract
+cd &quot;$root&quot;
+python3 -B certificates/replay.py certificates/rows.jsonl.gz certificates/proofs.tar.gz
+python3 -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target &quot;$work/deps&quot; &#x27;python-sat==1.9.dev25&#x27; &#x27;six==1.17.0&#x27;
+export PYTHONPATH=&quot;$work/deps&quot;
+python3 -B evidence/seven/audit.py evidence/seven/census.tsv
+python3 -B evidence/seven/families.py
+python3 -B evidence/seven/short_orders.py
+python3 -B evidence/seven/check_cases.py
+python3 -B evidence/seven/cover/verify.py &gt; &quot;$work/cover.txt&quot;
+cmp evidence/seven/cover/reference.txt &quot;$work/cover.txt&quot;
+python3 -B make_manifest.py &gt; &quot;$work/MANIFEST.json&quot;
+cmp MANIFEST.json &quot;$work/MANIFEST.json&quot;
+python3 -B verify_manifest.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{circulant-word-representations,
+  title = {{Word representations of circulant graphs of degrees five, six and seven}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25028112},
+  url = {https://doi.org/10.5281/zenodo.25028112}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

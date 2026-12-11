@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum rival covers for 108 RNA-Undesign motifs — tkmt-lab</title>
+<meta name="description" content="Researchers studying RNA undesignability can use these upper-cover and lower-witness certificates to check the minimum number of rival structures for 108 fixed RNA-Undesign motif instances. Documented checks: A separately written certificate checker verified all 108 minima and upper coverage over 300,119,040 sequences, with the claimed optima and certificates known and the ViennaRNA 2.7.2 backend shared. The package checker also has a stored complete run; it shares the research-side candidate grammar. Its default smoke check recomputes all 108 lower bounds and three upper covers over 539,136 sequences, while --full recomputes every upper cover. Checking the stored record hashes does not repeat that calculation. Limits: The optima apply to the fixed candidate and sequence spaces, boundaries and energy settings. They do not establish minima over unconstrained rivals or arbitrary motifs, robustness to other boundary interiors or parameters, or results for pseudoknots or experimental molecules. The sum 310 is the sum of instance-specific minima, not one cover shared by all motifs; witness-set cardinalities and certificate byte sizes are not claimed to be minimum. Details: This is a data-and-tools package. With fixed outer and boundary pairs, AAA boundary interiors and the specified candidate grammar, minimum rival counts 1 through 6 occur in 10, 31, 40, 19, 6 and 2 instances. The energy settings are ViennaRNA 2.7.2, Turner 2004, 37 C and dangles=2, with the remaining settings fixed in README.md. A rival covers a target-compatible sequence when it is compatible with that sequence and has energy no greater than the target. Upper certificates cover every sequence; finite lower witnesses exclude every cover with fewer rivals from the specified candidate set. The instances and rival-based framework come from the RNA-Undesign work of Tianshuo Zhou, Wei Yu Tang, Apoorv Malik, David H. Mathews and Liang Huang. The original CSV and its motif strings are not redistributed: users fetch the pinned source separately, and the checker verifies its SHA-256 before reconstructing motifs by row number. No redistribution grant was identified; laboratory licenses apply only to rights the laboratory holds and grant no rights in third-party source material. Start with README.md and SOURCE-PERMISSIONS.md. After installing the pinned dependency and running tools/fetch_source.py, check with `python3 -B checkers/verify.py`; use --full for the complete enumeration.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/rna-undesign-minimum-rivals/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Minimum rival covers for 108 RNA-Undesign motifs">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/12">
+<meta name="citation_doi" content="10.5281/zenodo.24151121">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "Researchers studying RNA undesignability can use these upper-cover and lower-witness certificates to check the minimum number of rival structures for 108 fixed RNA-Undesign motif instances. Documented checks: A separately written certificate checker verified all 108 minima and upper coverage over 300,119,040 sequences, with the claimed optima and certificates known and the ViennaRNA 2.7.2 backend shared. The package checker also has a stored complete run; it shares the research-side candidate grammar. Its default smoke check recomputes all 108 lower bounds and three upper covers over 539,136 sequences, while --full recomputes every upper cover. Checking the stored record hashes does not repeat that calculation. Limits: The optima apply to the fixed candidate and sequence spaces, boundaries and energy settings. They do not establish minima over unconstrained rivals or arbitrary motifs, robustness to other boundary interiors or parameters, or results for pseudoknots or experimental molecules. The sum 310 is the sum of instance-specific minima, not one cover shared by all motifs; witness-set cardinalities and certificate byte sizes are not claimed to be minimum. Details: This is a data-and-tools package. With fixed outer and boundary pairs, AAA boundary interiors and the specified candidate grammar, minimum rival counts 1 through 6 occur in 10, 31, 40, 19, 6 and 2 instances. The energy settings are ViennaRNA 2.7.2, Turner 2004, 37 C and dangles=2, with the remaining settings fixed in README.md. A rival covers a target-compatible sequence when it is compatible with that sequence and has energy no greater than the target. Upper certificates cover every sequence; finite lower witnesses exclude every cover with fewer rivals from the specified candidate set. The instances and rival-based framework come from the RNA-Undesign work of Tianshuo Zhou, Wei Yu Tang, Apoorv Malik, David H. Mathews and Liang Huang. The original CSV and its motif strings are not redistributed: users fetch the pinned source separately, and the checker verifies its SHA-256 before reconstructing motifs by row number. No redistribution grant was identified; laboratory licenses apply only to rights the laboratory holds and grant no rights in third-party source material. Start with README.md and SOURCE-PERMISSIONS.md. After installing the pinned dependency and running tools/fetch_source.py, check with `python3 -B checkers/verify.py`; use --full for the complete enumeration.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-12",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24151121"
+ },
+ "name": "Minimum rival covers for 108 RNA-Undesign motifs",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24151121",
+  "https://github.com/tkmt-lab/rna-undesign-minimum-rivals"
+ ],
+ "url": "https://tkmt-lab.github.io/works/rna-undesign-minimum-rivals/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#rna-undesign-minimum-rivals">← Research</a></p>
+<article>
+<h1>Minimum rival covers for 108 RNA-Undesign motifs</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-12</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24151121">10.5281/zenodo.24151121</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/rna-undesign-minimum-rivals/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/rna-undesign-minimum-rivals">https://github.com/tkmt-lab/rna-undesign-minimum-rivals</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Researchers studying RNA undesignability can use these upper-cover and lower-witness certificates to check the minimum number of rival structures for 108 fixed RNA-Undesign motif instances. Documented checks: A separately written certificate checker verified all 108 minima and upper coverage over 300,119,040 sequences, with the claimed optima and certificates known and the ViennaRNA 2.7.2 backend shared. The package checker also has a stored complete run; it shares the research-side candidate grammar. Its default smoke check recomputes all 108 lower bounds and three upper covers over 539,136 sequences, while --full recomputes every upper cover. Checking the stored record hashes does not repeat that calculation. Limits: The optima apply to the fixed candidate and sequence spaces, boundaries and energy settings. They do not establish minima over unconstrained rivals or arbitrary motifs, robustness to other boundary interiors or parameters, or results for pseudoknots or experimental molecules. The sum 310 is the sum of instance-specific minima, not one cover shared by all motifs; witness-set cardinalities and certificate byte sizes are not claimed to be minimum. Details: This is a data-and-tools package. With fixed outer and boundary pairs, AAA boundary interiors and the specified candidate grammar, minimum rival counts 1 through 6 occur in 10, 31, 40, 19, 6 and 2 instances. The energy settings are ViennaRNA 2.7.2, Turner 2004, 37 C and dangles=2, with the remaining settings fixed in README.md. A rival covers a target-compatible sequence when it is compatible with that sequence and has energy no greater than the target. Upper certificates cover every sequence; finite lower witnesses exclude every cover with fewer rivals from the specified candidate set. The instances and rival-based framework come from the RNA-Undesign work of Tianshuo Zhou, Wei Yu Tang, Apoorv Malik, David H. Mathews and Liang Huang. The original CSV and its motif strings are not redistributed: users fetch the pinned source separately, and the checker verifies its SHA-256 before reconstructing motifs by row number. No redistribution grant was identified; laboratory licenses apply only to rights the laboratory holds and grant no rights in third-party source material. Start with README.md and SOURCE-PERMISSIONS.md. After installing the pinned dependency and running tools/fetch_source.py, check with `python3 -B checkers/verify.py`; use --full for the complete enumeration.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>m0025</code></li>
+<li><code>m0039</code></li>
+<li><code>m0044</code></li>
+<li><code>m0081</code></li>
+<li><code>m0137</code></li>
+<li><code>m0139</code></li>
+<li><code>m0144</code></li>
+<li><code>m0155</code></li>
+<li><code>m0208</code></li>
+<li><code>m0215</code></li>
+<li><code>m0232</code></li>
+<li><code>m0237</code></li>
+<li><code>m0254</code></li>
+<li><code>m0265</code></li>
+<li><code>m0295</code></li>
+<li><code>m0314</code></li>
+<li><code>m0317</code></li>
+<li><code>m0335</code></li>
+<li><code>m0353</code></li>
+<li><code>m0401</code></li>
+<li><code>m0420</code></li>
+<li><code>m0470</code></li>
+<li><code>m0489</code></li>
+<li><code>m0501</code></li>
+<li><code>m0525</code></li>
+<li><code>m0562</code></li>
+<li><code>m0564</code></li>
+<li><code>m0569</code></li>
+<li><code>m0571</code></li>
+<li><code>m0618</code></li>
+<li><code>m0624</code></li>
+<li><code>m0630</code></li>
+<li><code>m0641</code></li>
+<li><code>m0653</code></li>
+<li><code>m0656</code></li>
+<li><code>m0664</code></li>
+<li><code>m0682</code></li>
+<li><code>m0692</code></li>
+<li><code>m0695</code></li>
+<li><code>m0716</code></li>
+<li><code>m0717</code></li>
+<li><code>m0719</code></li>
+<li><code>m0732</code></li>
+<li><code>m0756</code></li>
+<li><code>m0779</code></li>
+<li><code>m0812</code></li>
+<li><code>m0820</code></li>
+<li><code>m0839</code></li>
+<li><code>m0855</code></li>
+<li><code>m0857</code></li>
+<li><code>m0866</code></li>
+<li><code>m0885</code></li>
+<li><code>m0916</code></li>
+<li><code>m0920</code></li>
+<li><code>m0941</code></li>
+<li><code>m0968</code></li>
+<li><code>m0973</code></li>
+<li><code>m0998</code></li>
+<li><code>m1006</code></li>
+<li><code>m1016</code></li>
+<li><code>m1022</code></li>
+<li><code>m1053</code></li>
+<li><code>m1056</code></li>
+<li><code>m1067</code></li>
+<li><code>m1075</code></li>
+<li><code>m1082</code></li>
+<li><code>m1086</code></li>
+<li><code>m1099</code></li>
+<li><code>m1142</code></li>
+<li><code>m1180</code></li>
+<li><code>m1208</code></li>
+<li><code>m1213</code></li>
+<li><code>m1218</code></li>
+<li><code>m1220</code></li>
+<li><code>m1230</code></li>
+<li><code>m1271</code></li>
+<li><code>m1293</code></li>
+<li><code>m1385</code></li>
+<li><code>m1401</code></li>
+<li><code>m1419</code></li>
+<li><code>m1448</code></li>
+<li><code>m1473</code></li>
+<li><code>m1491</code></li>
+<li><code>m1495</code></li>
+<li><code>m1508</code></li>
+<li><code>m1522</code></li>
+<li><code>m1528</code></li>
+<li><code>m1602</code></li>
+<li><code>m1616</code></li>
+<li><code>m1619</code></li>
+<li><code>m1626</code></li>
+<li><code>m1629</code></li>
+<li><code>m1647</code></li>
+<li><code>m1662</code></li>
+<li><code>m1663</code></li>
+<li><code>m1664</code></li>
+<li><code>m1668</code></li>
+<li><code>m1680</code></li>
+<li><code>m1702</code></li>
+<li><code>m1704</code></li>
+<li><code>m1718</code></li>
+<li><code>m1740</code></li>
+<li><code>m1760</code></li>
+<li><code>m1780</code></li>
+<li><code>m1791</code></li>
+<li><code>m1797</code></li>
+<li><code>m1802</code></li>
+<li><code>m1803</code></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>These are finite optima for the specified candidate and sequence spaces, fixed outer and boundary pairs, AAA boundary interiors and energy settings.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The optima apply to the fixed candidate and sequence spaces, boundaries and energy settings. They do not establish minima over unconstrained rivals or arbitrary motifs, robustness to other boundary interiors or parameters, or results for pseudoknots or experimental molecules. The sum 310 is the sum of instance-specific minima, not one cover shared by all motifs; witness-set cardinalities and certificate byte sizes are not claimed to be minimum.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#First check</p>
+<pre><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B tools/manifest.py
+python -B tools/fetch_source.py
+python -B checkers/verify.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
+<pre><code>python -B checkers/negative_controls.py
+python -B checkers/check_full_record.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
+<pre><code>python -B tools/fetch_source.py --from-file work/source/results.uniq.csv</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{rna-undesign-minimum-rivals,
+  title = {{Minimum rival covers for 108 RNA-Undesign motifs}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24151121},
+  url = {https://doi.org/10.5281/zenodo.24151121}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

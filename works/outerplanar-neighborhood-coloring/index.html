@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp neighborhood coloring bounds for outerplanar graphs — tkmt-lab</title>
+<meta name="description" content="A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/outerplanar-neighborhood-coloring/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Sharp neighborhood coloring bounds for outerplanar graphs">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/04">
+<meta name="citation_doi" content="10.5281/zenodo.24789328">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/outerplanar-neighborhood-coloring/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-04",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/outerplanar-neighborhood-coloring/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24789328"
+ },
+ "name": "Sharp neighborhood coloring bounds for outerplanar graphs",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24789328",
+  "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring"
+ ],
+ "url": "https://tkmt-lab.github.io/works/outerplanar-neighborhood-coloring/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#outerplanar-neighborhood-coloring">← Research</a></p>
+<article>
+<h1>Sharp neighborhood coloring bounds for outerplanar graphs</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-04</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24789328">10.5281/zenodo.24789328</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring">https://github.com/tkmt-lab/outerplanar-neighborhood-coloring</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>statementE</code> Three is the least number of colors sufficient for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices.</li>
+<li><code>statementFOuter</code> Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every outerplanar graph without isolated vertices.</li>
+<li><code>statementFWidthTwo</code> Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every graph of treewidth at most two without isolated vertices.</li>
+<li><code>statementG</code> Three is the least number of colors sufficient for unique-maximum coloring of closed neighborhoods in every outerplanar graph, including graphs with isolated vertices.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Least palette sizes for neighborhood colorings: 3 colors suffice and are needed for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices; 4 for unique-maximum coloring of open neighborhoods in every outerplanar graph, and in every graph of treewidth at most two, without isolated vertices; 3 for unique-maximum coloring of closed neighborhoods in every outerplanar graph. All lower bounds are previously known; the new results are the general upper bounds for open neighborhoods (the closed-neighborhood upper bound also follows from Sedlar and Škrekovski).</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from README.md#Reproduce</p>
+<pre><code>python3 -B verify_manifest.py check
+work=$(mktemp -d)
+python3 -B rebuild.py &quot;$work/rebuilt&quot;
+python3 -B &quot;$work/rebuilt/verify_manifest.py&quot; create
+python3 -B &quot;$work/rebuilt/verify_manifest.py&quot; check
+cmp paper/paper.pdf &quot;$work/rebuilt/paper/paper.pdf&quot;
+cmp checks/tables/open-um4/closure.json.gz &quot;$work/rebuilt/checks/tables/open-um4/closure.json.gz&quot;
+cmp checks/tables/open-um4/closure-dag.txt &quot;$work/rebuilt/checks/tables/open-um4/closure-dag.txt&quot;
+cmp checks/tables/open-cf3/closure.json.gz &quot;$work/rebuilt/checks/tables/open-cf3/closure.json.gz&quot;
+cmp checks/tables/open-cf3/closure-dag.txt &quot;$work/rebuilt/checks/tables/open-cf3/closure-dag.txt&quot;
+cmp checks/tables/closed-um3/closure.json.gz &quot;$work/rebuilt/checks/tables/closed-um3/closure.json.gz&quot;
+cmp checks/tables/closed-um3/closure-dag.txt &quot;$work/rebuilt/checks/tables/closed-um3/closure-dag.txt&quot;
+cmp checks/candidate.json &quot;$work/rebuilt/checks/candidate.json&quot;
+cmp MANIFEST.json &quot;$work/rebuilt/MANIFEST.json&quot;
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; sha256sum -c SHA256SUMS)
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; python3 -B check_delivery.py tables/open-um4 controls)
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; python3 -B verify.py tables/open-um4/closure.json.gz tables/open-um4/closure-dag.txt)
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; python3 -B verify.py tables/open-cf3/closure.json.gz tables/open-cf3/closure-dag.txt --mode open-cf --k 3 --grammar outer)
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; python3 -B verify.py tables/closed-um3/closure.json.gz tables/closed-um3/closure-dag.txt --mode closed-um --k 3 --grammar outer)
+(cd &quot;$work/rebuilt/checks&quot; &amp;&amp; python3 -B recount.py)
+cp -R &quot;$work/rebuilt/checks&quot; &quot;$work/lean&quot;
+(cd &quot;$work/lean&quot; &amp;&amp; LEAN_NUM_THREADS=1 lake build)</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{outerplanar-neighborhood-coloring,
+  title = {{Sharp neighborhood coloring bounds for outerplanar graphs}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24789328},
+  url = {https://doi.org/10.5281/zenodo.24789328}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

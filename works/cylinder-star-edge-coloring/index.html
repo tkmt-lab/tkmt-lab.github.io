@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids — tkmt-lab</title>
+<meta name="description" content="A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/03">
+<meta name="citation_doi" content="10.5281/zenodo.24754288">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-03",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24754288"
+ },
+ "name": "The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24754288",
+  "https://github.com/tkmt-lab/cylinder-star-edge-coloring"
+ ],
+ "url": "https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#cylinder-star-edge-coloring">← Research</a></p>
+<article>
+<h1>The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-03</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24754288">10.5281/zenodo.24754288</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring">https://github.com/tkmt-lab/cylinder-star-edge-coloring</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>torus-twelve</code> For every m ≥ 20, χ′st(C_m □ C_12) = 6. Conjecture 2 admits K=20 and a common existential height 12.</li>
+<li><code>cylinder-upper</code> For all m ≥ 20 and n ≥ 3, χ′st(C_m □ P_n) = 6. Thus (20,3) suffices in Conjecture 1.</li>
+<li><code>fixed-widths</code> For m ∈ {13,17,23,31,35} and every n ≥ 3, χ′st(C_m □ P_n) = 6.</li>
+<li><code>eleven</code> At circumference 11 the index is 6 for heights 3–8 and 7 for every height from 9 onward.</li>
+<li><code>nineteen-short</code> At circumference 19 the cylinder has index 6 for every height from 3 through 16.</li>
+<li><code>nineteen-periodic</code> For every integer n ≥ 3, C19 □ C_n has no star edge-coloring with at most six colors and its index is 7.</li>
+<li><code>nineteen-free</code> There exists an integer N₀ ≥ 3 such that for every N ≥ N₀ the free cylinder C19 □ P_N has no six-coloring and has index 7.</li>
+<li><code>optimal-threshold</code> For each fixed finite integer K₂ ≥ 3, the least nonnegative integer K₁ in Conjecture 1 is 20.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Star chromatic index of cylindrical grids with six colours: for every m&gt;=20 the torus C_m x C_12 and every cylinder C_m x P_n (n&gt;=3) have index 6, so (20,3) suffices in Conjecture 1 and K=20 with common height 12 in Conjecture 2; index 6 for every height n&gt;=3 at circumferences 13, 17, 23, 31 and 35; at circumference 11 the index is 6 for heights 3-8 and 7 from height 9; at circumference 19 the cylinder has index 6 for heights 3 through 16, every torus C_19 x C_n (n&gt;=3) has index 7, and the free cylinder C_19 x P_N has index 7 for all large N; for each fixed finite K_2&gt;=3 the least K_1 in Conjecture 1 is 20.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>packet</code> · shell <code>bash</code> · from README.md#Reproduce</p>
+<pre><code>set -eu
+python3 -B verify_manifest.py
+work=$(mktemp -d)
+cp -R . &quot;$work/regenerated&quot;
+python3 -B &quot;$work/regenerated/tables.py&quot; --write
+cmp paper.tex &quot;$work/regenerated/paper.tex&quot;
+sh &quot;$work/regenerated/build.sh&quot; &quot;$work/typeset&quot;
+cmp paper.pdf &quot;$work/typeset/paper.pdf&quot;
+python3 -B replay.py
+python3 -B windows/enumerate.py
+python3 -B stars/enumerate.py
+python3 -B stars/replay.py
+python3 -B formal/verify_receipt.py
+python3 -B verify_manifest.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{cylinder-star-edge-coloring,
+  title = {{The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24754288},
+  url = {https://doi.org/10.5281/zenodo.24754288}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted quantile audit — tkmt-lab</title>
+<meta name="description" content="Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/weighted-quantile-audit/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Weighted quantile audit">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/27">
+<meta name="citation_doi" content="10.5281/zenodo.24564487">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-27",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24564487"
+ },
+ "name": "Weighted quantile audit",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24564487",
+  "https://github.com/tkmt-lab/weighted-quantile-audit"
+ ],
+ "url": "https://tkmt-lab.github.io/works/weighted-quantile-audit/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#weighted-quantile-audit">← Research</a></p>
+<article>
+<h1>Weighted quantile audit</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-27</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24564487">10.5281/zenodo.24564487</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0">v0.1.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/weighted-quantile-audit">https://github.com/tkmt-lab/weighted-quantile-audit</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>two-point-scale</code> For values 0 and 2 at p = 1/4, statsmodels 0.15.0 returns 1 with equal weights 2^-35 and 0 after normalization. The exact boundary-average answer is 0 at both scales.</li>
+<li><code>witness-check</code> The checker verifies the two definitions on both the nominal and binary inputs. Replay also compares saved observations with fresh output from the pinned library.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>One library function and version: statsmodels 0.15.0 DescrStatsW.quantile against its documented boundary-average rule, on CPython 3.12.14 / Linux for the bundled replay. The bundled witness shows that the fixed absolute tolerance 1e-10 makes the result depend on the scale of the weights.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Try a two-point sample</p>
+<pre><code>python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -B audit.py examples/two_point_tiny.json &gt; witness.json
+python3 -B checker.py witness.json
+.venv/bin/python -B replay.py witness.json</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Try a two-point sample</p>
+<pre><code>python3 -B checker.py evidence/two_point_tiny.json</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the fixed observations</p>
+<pre><code>bash reproduce.sh --install</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{weighted-quantile-audit,
+  title = {{Weighted quantile audit}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24564487},
+  url = {https://doi.org/10.5281/zenodo.24564487}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

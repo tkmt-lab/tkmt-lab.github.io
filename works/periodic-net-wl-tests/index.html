@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooted periodic-net identification tests (RCSR, 1-WL) — tkmt-lab</title>
+<meta name="description" content="This package contains 99 rooted periodic-net test cases comparing exact ball isomorphism with stable one-dimensional Weisfeiler–Leman refinement. Documented checks: Exact root-preserving isomorphism witnesses and non-isomorphism certificates; a checker separate from the generator; a second implementation for six core cases. The other 93 cases have the package checker only. Limits: These are selected bare-graph cases, not a database-wide maximum or a result about GNNs in general, geometric features or neural-network layer counts. RCSR source data are fetched by the user rather than redistributed. The source models do not certify the RCSR authors&#x27; intended structures beyond those models. Agreement of balls up to a finite radius does not identify the whole nets. The package supplies tests rather than a new isomorphism algorithm; no GNN model was trained or tested. The other 93 cases have the package checker only. Earlier-table comparison did not cover the Blatov-Proserpio 2009 supplementary files, ToposPro TTD collections and later literature in full. Details: 99 test cases built from a pinned RCSR-content commit, each a pair of nets with a root vertex in each. Each case records r_min, the smallest radius at which the two rooted balls (all vertices within r edges of the root and the edges between them) are not isomorphic, and r_WL, the smallest radius at which stable 1-WL colour refinement, with initial colours (distance from root, degree in ball), separates them. In 97 cases r_WL &gt; r_min; the largest gap is 4 (tsa V1 / tsg V3: r_min = 4, r_WL = 8). A checker separate from the generator verifies a complete root-preserving isomorphism at r_min − 1 and a non-isomorphism certificate at r_min; the 6 core cases were also computed by a separately written implementation, the other 93 only by this package&#x27;s checker. Bare graphs only: nothing is claimed about methods that use species, coordinates, distances or angles, about GNNs in general, about radii as numbers of layers, or about a maximum over RCSR (the cases are a selection). No RCSR data is redistributed; the code downloads it and checks its SHA-256. This is a data-and-tools package.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/periodic-net-wl-tests/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Rooted periodic-net identification tests (RCSR, 1-WL)">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/10/23">
+<meta name="citation_doi" content="10.5281/zenodo.23587478">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "This package contains 99 rooted periodic-net test cases comparing exact ball isomorphism with stable one-dimensional Weisfeiler–Leman refinement. Documented checks: Exact root-preserving isomorphism witnesses and non-isomorphism certificates; a checker separate from the generator; a second implementation for six core cases. The other 93 cases have the package checker only. Limits: These are selected bare-graph cases, not a database-wide maximum or a result about GNNs in general, geometric features or neural-network layer counts. RCSR source data are fetched by the user rather than redistributed. The source models do not certify the RCSR authors' intended structures beyond those models. Agreement of balls up to a finite radius does not identify the whole nets. The package supplies tests rather than a new isomorphism algorithm; no GNN model was trained or tested. The other 93 cases have the package checker only. Earlier-table comparison did not cover the Blatov-Proserpio 2009 supplementary files, ToposPro TTD collections and later literature in full. Details: 99 test cases built from a pinned RCSR-content commit, each a pair of nets with a root vertex in each. Each case records r_min, the smallest radius at which the two rooted balls (all vertices within r edges of the root and the edges between them) are not isomorphic, and r_WL, the smallest radius at which stable 1-WL colour refinement, with initial colours (distance from root, degree in ball), separates them. In 97 cases r_WL \u003e r_min; the largest gap is 4 (tsa V1 / tsg V3: r_min = 4, r_WL = 8). A checker separate from the generator verifies a complete root-preserving isomorphism at r_min − 1 and a non-isomorphism certificate at r_min; the 6 core cases were also computed by a separately written implementation, the other 93 only by this package's checker. Bare graphs only: nothing is claimed about methods that use species, coordinates, distances or angles, about GNNs in general, about radii as numbers of layers, or about a maximum over RCSR (the cases are a selection). No RCSR data is redistributed; the code downloads it and checks its SHA-256. This is a data-and-tools package.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-23",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23587478"
+ },
+ "name": "Rooted periodic-net identification tests (RCSR, 1-WL)",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23587478",
+  "https://github.com/tkmt-lab/periodic-net-wl-tests"
+ ],
+ "url": "https://tkmt-lab.github.io/works/periodic-net-wl-tests/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#periodic-net-wl-tests">← Research</a></p>
+<article>
+<h1>Rooted periodic-net identification tests (RCSR, 1-WL)</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-10-23</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23587478">10.5281/zenodo.23587478</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/periodic-net-wl-tests/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/periodic-net-wl-tests">https://github.com/tkmt-lab/periodic-net-wl-tests</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This package contains 99 rooted periodic-net test cases comparing exact ball isomorphism with stable one-dimensional Weisfeiler–Leman refinement. Documented checks: Exact root-preserving isomorphism witnesses and non-isomorphism certificates; a checker separate from the generator; a second implementation for six core cases. The other 93 cases have the package checker only. Limits: These are selected bare-graph cases, not a database-wide maximum or a result about GNNs in general, geometric features or neural-network layer counts. RCSR source data are fetched by the user rather than redistributed. The source models do not certify the RCSR authors&#x27; intended structures beyond those models. Agreement of balls up to a finite radius does not identify the whole nets. The package supplies tests rather than a new isomorphism algorithm; no GNN model was trained or tested. The other 93 cases have the package checker only. Earlier-table comparison did not cover the Blatov-Proserpio 2009 supplementary files, ToposPro TTD collections and later literature in full. Details: 99 test cases built from a pinned RCSR-content commit, each a pair of nets with a root vertex in each. Each case records r_min, the smallest radius at which the two rooted balls (all vertices within r edges of the root and the edges between them) are not isomorphic, and r_WL, the smallest radius at which stable 1-WL colour refinement, with initial colours (distance from root, degree in ball), separates them. In 97 cases r_WL &gt; r_min; the largest gap is 4 (tsa V1 / tsg V3: r_min = 4, r_WL = 8). A checker separate from the generator verifies a complete root-preserving isomorphism at r_min − 1 and a non-isomorphism certificate at r_min; the 6 core cases were also computed by a separately written implementation, the other 93 only by this package&#x27;s checker. Bare graphs only: nothing is claimed about methods that use species, coordinates, distances or angles, about GNNs in general, about radii as numbers of layers, or about a maximum over RCSR (the cases are a selection). No RCSR data is redistributed; the code downloads it and checks its SHA-256. This is a data-and-tools package.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>core-values-independent</code> For the six core cases of expected.json, a separately written implementation (Gemmi 0.7.5, NetworkX 3.7, Python standard library) computed the same r_min and r_WL from the same pinned 3dall.txt, and for fly V1 / ylf V1 the same trace(A^10) of the radius-4 balls (closed walks of length 10 summed over all vertices of the ball: 2,816,008 and 2,816,168).</li>
+<li><code>main-values</code> For each case in scope main, on the graphs built from the pinned 3dall.txt under the stated source models: the rooted balls of radius r_min - 1 are isomorphic (complete root-preserving map checked), the balls of radius r_min are not (certificate checked), and stable 1-WL with initial colours (distance from root, degree in ball) first separates the balls at radius r_WL (recomputed at every radius from 1 to r_WL).</li>
+<li><code>all-values</code> The same statement as main-values holds for all 99 cases of expected.json when the optional RCSRnets.arc is supplied for nets whose coordinates do not give a graph under the source models. In 97 cases r_WL &gt; r_min; the largest difference r_WL - r_min among the 99 is 4 (tsa V1 / tsg V3, r_min = 4, r_WL = 8).</li>
+<li><code>checker-rejects-corruption</code> selftest.py runs 15 tests against a verified core work folder. Twelve are rejection tests: corrupted input bytes, graph, isomorphism, walk count, WL sequence, schema and expected values, a removed certificate, a missing branch of a refutation tree (on two small hand-made graphs), a time limit, a simulated memory error, and a report path that would overwrite the input are each rejected with the documented exit code. Three runs must pass: a re-check of the core folder, a run without network from a local file, and a run of scope main from a copy of only the manifest files.</li>
+<li><code>wl-initial-colours</code> On a rooted ball, 1-WL started from (distance from root, degree in ball) and 1-WL started with only the root coloured reach the same stable partition, so the independent check (root only) and this package measure the same r_WL.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>99 rooted test cases from a pinned RCSR version: r_min and stable 1-WL radius with evidence; bare graphs; RCSR data fetched by the user</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>These are selected bare-graph cases, not a database-wide maximum or a result about GNNs in general, geometric features or neural-network layer counts. RCSR source data are fetched by the user rather than redistributed. The source models do not certify the RCSR authors&#x27; intended structures beyond those models. Agreement of balls up to a finite radius does not identify the whole nets. The package supplies tests rather than a new isomorphism algorithm; no GNN model was trained or tested. The other 93 cases have the package checker only. Earlier-table comparison did not cover the Blatov-Proserpio 2009 supplementary files, ToposPro TTD collections and later literature in full.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Quick start</p>
+<pre><code>python3 -B suite.py run --work work/core --scope core   # 6 cases, about 1 s plus the 4.5 MB download
+python3 -B suite.py run --work work/main --scope main   # 76 cases, about 20 s
+python3 -B selftest.py --verified-work work/core --out work/selftest   # 15 tests, about 25 s</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{periodic-net-wl-tests,
+  title = {{Rooted periodic-net identification tests (RCSR, 1-WL)}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23587478},
+  url = {https://doi.org/10.5281/zenodo.23587478}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

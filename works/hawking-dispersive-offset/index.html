@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering — tkmt-lab</title>
+<meta name="description" content="This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/hawking-dispersive-offset/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/10/22">
+<meta name="citation_doi" content="10.5281/zenodo.23553203">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/hawking-dispersive-offset/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-22",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/hawking-dispersive-offset/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23553203"
+ },
+ "name": "Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23553203",
+  "https://github.com/tkmt-lab/hawking-dispersive-offset"
+ ],
+ "url": "https://tkmt-lab.github.io/works/hawking-dispersive-offset/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#hawking-dispersive-offset">← Research</a></p>
+<article>
+<h1>Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-10-22</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23553203">10.5281/zenodo.23553203</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset">https://github.com/tkmt-lab/hawking-dispersive-offset</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>zero-frequency-reduction</code> <span class="muted">(eq:T0)</span> Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda.</li>
+<li><code>b0-formula</code> <span class="muted">(eq:b0)</span> T(0)/T_H - 1 = b0 kappa^2/Lambda^2 + O(Lambda^-4), b0 = g&#x27;&#x27;&#x27;(0)/(12 kappa), as a formal expansion.</li>
+<li><code>b0-stagewise-checks</code> <span class="muted">(sec:checks)</span> Seven profiles: extrapolated b0 from scattering agrees with Eq. (19) within 1.2e-6 except M4, B2 (Table 1).</li>
+<li><code>b0-prediction-first</code> <span class="muted">(sec:blind)</span> For B3, B4 the predictions recorded before any calculation meet the three pre-set criteria.</li>
+<li><code>b0-independent-numerical</code> <span class="muted">(sec:computed)</span> A separately written scattering code reproduces the predicted b0 for T05, B4, N1, N2.</li>
+<li><code>b1-formula</code> <span class="muted">(app:b1)</span> The Lambda^-4 coefficient b1 as an 18-term polynomial in the g-coefficients (formal).</li>
+<li><code>curvature-phase-integral</code> <span class="muted">(sec:curvature)</span> The extrapolated omega^2/Lambda^2 coefficient agrees with the phase-integral expression Eq. (16) within 1.3e-3 for 19 smooth profiles.</li>
+<li><code>two-method-scattering</code> <span class="muted">(sec:discussion)</span> Two separately developed scattering methods agree on the symmetric tanh comparison set at the recorded precision.</li>
+<li><code>effective-horizon-comparison</code> <span class="muted">(eq:cefh)</span> The measured curvature differs from the coefficient of Del Porro-Liberati-Schneider Eq. (133) applied directly; no error in their analysis is claimed.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Formal asymptotic calculation under stated assumptions A1-A3; numerical evidence incl. preregistered predictions and a separately written scattering code</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B reproduce.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B -c &quot;
+import json, sys; sys.path[:0] = [&#x27;b0&#x27;, &#x27;src&#x27;]
+import check_steps as cs
+from zero_mode import zero_mode
+p = json.load(open(&#x27;b0/blind_predictions.json&#x27;))[&#x27;blind_tcub&#x27;]
+for L in (20.0, 40.0, 80.0):
+    z = zero_mode(cs.PROFILES[&#x27;blind_tcub&#x27;](), L)
+    print(f\&quot;{L:4.0f}  {L**2*(z[&#x27;T0_over_TH&#x27;]-1):.7f}  {p[&#x27;b0&#x27;] + p[&#x27;b1&#x27;]/L**2:.7f}\&quot;)
+&quot;</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{hawking-dispersive-offset,
+  title = {{Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23553203},
+  url = {https://doi.org/10.5281/zenodo.23553203}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

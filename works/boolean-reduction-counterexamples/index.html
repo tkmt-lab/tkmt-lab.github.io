@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterexamples for Boolean-network variable elimination — tkmt-lab</title>
+<meta name="description" content="This package provides regression inputs for implementations of asynchronous Boolean-network variable elimination. Documented checks: Exact recomputation of finite dynamics; self-tests including a second algorithm; saved separate earlier enumeration records. The earlier enumeration was not blinded to the three-variable counts. Limits: The conditions are exploratory; no safety theorem, edge minimality, biological conclusion, exhaustive classification or general result for five or more variables follows. The package does not rerun the earlier enumeration. Minimality of E3 is not established, and saved enumeration records are not a new proof of enumeration coverage. The examples do not contradict Tonello-Pauleve Theorem 3.3. The earlier independent implementation knew the n=3 counts. Cited-author endorsement is not implied. Details: regression inputs for implementations of asynchronous Boolean-network reduction. Three counterexamples (E1, E2, E3) in which eliminating one variable without an essential self-dependency creates a motif-avoidant attractor (MAA): E1 and E3 delete a variable on no directed cycle, and all three satisfy an exploratory mediator-and-monotonicity condition informed by Tonello–Paulevé (arXiv:2406.02304); plus a coordinate-transformed copy of E1 and Examples 7 and 8 of Pastva et al. (arXiv:2410.03976) as controls. Each case has formulas and fixed expected finite dynamics (transitions, attractors, trap spaces, MAAs); the Python checker (standard library) recomputes them exactly, and 16 self-tests include a second algorithm. Saved records of earlier exhaustive enumerations (also with a separate implementation, not blinded to n=3 counts) found no counterexample on 1–3 variables, giving minimum variable count four for each condition; the enumeration is not rerun. The general fact that elimination can create or remove MAAs is known; the conditions are this study&#x27;s exploratory candidates, not theorems of the cited authors. No safety theorem, edge-minimality or biological claim follows.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/boolean-reduction-counterexamples/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Counterexamples for Boolean-network variable elimination">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/10/25">
+<meta name="citation_doi" content="10.5281/zenodo.23636196">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "This package provides regression inputs for implementations of asynchronous Boolean-network variable elimination. Documented checks: Exact recomputation of finite dynamics; self-tests including a second algorithm; saved separate earlier enumeration records. The earlier enumeration was not blinded to the three-variable counts. Limits: The conditions are exploratory; no safety theorem, edge minimality, biological conclusion, exhaustive classification or general result for five or more variables follows. The package does not rerun the earlier enumeration. Minimality of E3 is not established, and saved enumeration records are not a new proof of enumeration coverage. The examples do not contradict Tonello-Pauleve Theorem 3.3. The earlier independent implementation knew the n=3 counts. Cited-author endorsement is not implied. Details: regression inputs for implementations of asynchronous Boolean-network reduction. Three counterexamples (E1, E2, E3) in which eliminating one variable without an essential self-dependency creates a motif-avoidant attractor (MAA): E1 and E3 delete a variable on no directed cycle, and all three satisfy an exploratory mediator-and-monotonicity condition informed by Tonello–Paulevé (arXiv:2406.02304); plus a coordinate-transformed copy of E1 and Examples 7 and 8 of Pastva et al. (arXiv:2410.03976) as controls. Each case has formulas and fixed expected finite dynamics (transitions, attractors, trap spaces, MAAs); the Python checker (standard library) recomputes them exactly, and 16 self-tests include a second algorithm. Saved records of earlier exhaustive enumerations (also with a separate implementation, not blinded to n=3 counts) found no counterexample on 1–3 variables, giving minimum variable count four for each condition; the enumeration is not rerun. The general fact that elimination can create or remove MAAs is known; the conditions are this study's exploratory candidates, not theorems of the cited authors. No safety theorem, edge-minimality or biological claim follows.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-25",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23636196"
+ },
+ "name": "Counterexamples for Boolean-network variable elimination",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23636196",
+  "https://github.com/tkmt-lab/boolean-reduction-counterexamples"
+ ],
+ "url": "https://tkmt-lab.github.io/works/boolean-reduction-counterexamples/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#boolean-reduction-counterexamples">← Research</a></p>
+<article>
+<h1>Counterexamples for Boolean-network variable elimination</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-10-25</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23636196">10.5281/zenodo.23636196</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples">https://github.com/tkmt-lab/boolean-reduction-counterexamples</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This package provides regression inputs for implementations of asynchronous Boolean-network variable elimination. Documented checks: Exact recomputation of finite dynamics; self-tests including a second algorithm; saved separate earlier enumeration records. The earlier enumeration was not blinded to the three-variable counts. Limits: The conditions are exploratory; no safety theorem, edge minimality, biological conclusion, exhaustive classification or general result for five or more variables follows. The package does not rerun the earlier enumeration. Minimality of E3 is not established, and saved enumeration records are not a new proof of enumeration coverage. The examples do not contradict Tonello-Pauleve Theorem 3.3. The earlier independent implementation knew the n=3 counts. Cited-author endorsement is not implied. Details: regression inputs for implementations of asynchronous Boolean-network reduction. Three counterexamples (E1, E2, E3) in which eliminating one variable without an essential self-dependency creates a motif-avoidant attractor (MAA): E1 and E3 delete a variable on no directed cycle, and all three satisfy an exploratory mediator-and-monotonicity condition informed by Tonello–Paulevé (arXiv:2406.02304); plus a coordinate-transformed copy of E1 and Examples 7 and 8 of Pastva et al. (arXiv:2410.03976) as controls. Each case has formulas and fixed expected finite dynamics (transitions, attractors, trap spaces, MAAs); the Python checker (standard library) recomputes them exactly, and 16 self-tests include a second algorithm. Saved records of earlier exhaustive enumerations (also with a separate implementation, not blinded to n=3 counts) found no counterexample on 1–3 variables, giving minimum variable count four for each condition; the enumeration is not rerun. The general fact that elimination can create or remove MAAs is known; the conditions are this study&#x27;s exploratory candidates, not theorems of the cited authors. No safety theorem, edge-minimality or biological claim follows.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>finite-fixtures</code> All six supplied fixtures match their fixed expected truth tables, transitions, attractors, trap spaces, minimal trap spaces, MAAs, interaction conditions, projected original MAAs, and D1/D2.</li>
+<li><code>counterexample-scope</code> E1 and its transformed copy satisfy C1 and C2; E2 satisfies C2; E3 satisfies C1 and C2. Each has no original MAA and one reduced MAA after eliminating a.</li>
+<li><code>minimum-variable-count</code> For C1 and for C2, the minimum original variable count of a D2 counterexample is four, according to the earlier exhaustive n &lt;= 3 calculations together with E1 and E2.</li>
+<li><code>verification-independence</code> The earlier verifier used separately written algorithms for the examples and n &lt;= 3 enumeration, but saw aggregate n=3 counts when extracting definitions.</li>
+<li><code>regression-tests</code> Sixteen tests include a second algorithm for all twelve original/reduced profiles and deliberate damage to expected values and formulas.</li>
+<li><code>dagdown-scope</code> Requiring the deleted variable and every descendant to lie on no directed cycle is a post hoc condition close to known downstream-output pruning. No novelty or general theorem for it is claimed.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Three Boolean-network counterexamples (plus a transformed copy and two published controls) where eliminating a variable creates a motif-avoidant attractor despite acyclicity or a mediator/monotonicity condition, with expected dynamics and a checker; minimum four variables</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The conditions are exploratory; no safety theorem, edge minimality, biological conclusion, exhaustive classification or general result for five or more variables follows. The package does not rerun the earlier enumeration. Minimality of E3 is not established, and saved enumeration records are not a new proof of enumeration coverage. The examples do not contradict Tonello-Pauleve Theorem 3.3. The earlier independent implementation knew the n=3 counts. Cited-author endorsement is not implied.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
+<pre><code>python3 -I -B check.py
+python3 -I -B selftest.py
+python3 -I -B check_packet.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{boolean-reduction-counterexamples,
+  title = {{Counterexamples for Boolean-network variable elimination}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23636196},
+  url = {https://doi.org/10.5281/zenodo.23636196}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

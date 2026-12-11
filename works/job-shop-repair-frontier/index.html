@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job-shop repair frontier — tkmt-lab</title>
+<meta name="description" content="Scheduling researchers can use these data and command-line tools to see how many operations must change start time to finish earlier after a machine outage. The repair tool minimizes completion time under a cap K on the number of changes. The frontier tool lists the trade-offs between changed start times R and completion time M. Documented checks: Two solver-free integer checkers verified feasibility, changed start counts and completion times for all 153 saved schedules. The primary OR-Tools CP-SAT model reported complete frontiers for all 20 events. A separate HiGHS MILP model checked 24 points. It reproduced complete frontiers only for ft06 (four events, ten points). For 14 selected ft10 and abz5 points, it found no schedule that improved either metric without worsening the other. These floating-point MILP judgments provide no exact infeasibility certificates. Optimality for the remaining 129 points rests on the primary model. Limits: The release claims no new scheduling algorithm. The 20 synthetic events were reused during development. They do not establish speed gains or performance on real equipment or logs. The model excludes interrupted operations, machine reassignment and uncertain recovery times. Details: For ft06-q25-d1, the original plan finishes at time 55. After the outage, changing three operation start times gives a finish time of 62 and changing six gives 58, in integer benchmark units. Start with README.md. Run `python -B frontier.py --saved-result data/frontiers/ft06-q25-d1.json` to view the saved frontier and `python -S -B verify_data.py` to check the stored schedules, metrics, hashes and evidence labels. Neither command reruns the historical optimizations.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/job-shop-repair-frontier/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Job-shop repair frontier">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/18">
+<meta name="citation_doi" content="10.5281/zenodo.24335378">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "Scheduling researchers can use these data and command-line tools to see how many operations must change start time to finish earlier after a machine outage. The repair tool minimizes completion time under a cap K on the number of changes. The frontier tool lists the trade-offs between changed start times R and completion time M. Documented checks: Two solver-free integer checkers verified feasibility, changed start counts and completion times for all 153 saved schedules. The primary OR-Tools CP-SAT model reported complete frontiers for all 20 events. A separate HiGHS MILP model checked 24 points. It reproduced complete frontiers only for ft06 (four events, ten points). For 14 selected ft10 and abz5 points, it found no schedule that improved either metric without worsening the other. These floating-point MILP judgments provide no exact infeasibility certificates. Optimality for the remaining 129 points rests on the primary model. Limits: The release claims no new scheduling algorithm. The 20 synthetic events were reused during development. They do not establish speed gains or performance on real equipment or logs. The model excludes interrupted operations, machine reassignment and uncertain recovery times. Details: For ft06-q25-d1, the original plan finishes at time 55. After the outage, changing three operation start times gives a finish time of 62 and changing six gives 58, in integer benchmark units. Start with README.md. Run `python -B frontier.py --saved-result data/frontiers/ft06-q25-d1.json` to view the saved frontier and `python -S -B verify_data.py` to check the stored schedules, metrics, hashes and evidence labels. Neither command reruns the historical optimizations.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-18",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24335378"
+ },
+ "name": "Job-shop repair frontier",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24335378",
+  "https://github.com/tkmt-lab/job-shop-repair-frontier"
+ ],
+ "url": "https://tkmt-lab.github.io/works/job-shop-repair-frontier/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#job-shop-repair-frontier">← Research</a></p>
+<article>
+<h1>Job-shop repair frontier</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-18</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24335378">10.5281/zenodo.24335378</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/job-shop-repair-frontier/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/job-shop-repair-frontier">https://github.com/tkmt-lab/job-shop-repair-frontier</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Scheduling researchers can use these data and command-line tools to see how many operations must change start time to finish earlier after a machine outage. The repair tool minimizes completion time under a cap K on the number of changes. The frontier tool lists the trade-offs between changed start times R and completion time M. Documented checks: Two solver-free integer checkers verified feasibility, changed start counts and completion times for all 153 saved schedules. The primary OR-Tools CP-SAT model reported complete frontiers for all 20 events. A separate HiGHS MILP model checked 24 points. It reproduced complete frontiers only for ft06 (four events, ten points). For 14 selected ft10 and abz5 points, it found no schedule that improved either metric without worsening the other. These floating-point MILP judgments provide no exact infeasibility certificates. Optimality for the remaining 129 points rests on the primary model. Limits: The release claims no new scheduling algorithm. The 20 synthetic events were reused during development. They do not establish speed gains or performance on real equipment or logs. The model excludes interrupted operations, machine reassignment and uncertain recovery times. Details: For ft06-q25-d1, the original plan finishes at time 55. After the outage, changing three operation start times gives a finish time of 62 and changing six gives 58, in integer benchmark units. Start with README.md. Run `python -B frontier.py --saved-result data/frontiers/ft06-q25-d1.json` to view the saved frontier and `python -S -B verify_data.py` to check the stored schedules, metrics, hashes and evidence labels. Neither command reruns the historical optimizations.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>k-bounded-repair</code> Returned repair schedules satisfy the fixed-machine integer contract and R &lt;= input K.</li>
+<li><code>recorded-frontiers</code> The recorded primary CP-SAT model completed 20 event frontiers containing 153 points.</li>
+<li><code>additional-optimality-checks</code> HiGHS MILP reproduced all four ft06 frontiers (10 points) and ruled out domination for 14 selected ft10/abz5 points.</li>
+<li><code>primary-only-points</code> The other 129 points have integer feasibility checks but no additional HiGHS optimality check.</li>
+<li><code>reviewed-tool-observation</code> As of 2026-10-31, no free repair tool returning an R/M frontier with hard K was found within the reviewed tools/APIs listed in README.md.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>A CLI for fixed-machine, nonpreemptive job-shop repair under a hard change cap K and for enumerating the frontier between changed start times R and completion time M. The primary CP-SAT model completed frontiers for 20 synthetic outage events (153 points); every saved schedule and its reported R/M values pass solver-free integer feasibility checks. HiGHS MILP additionally checked 24 points (all four ft06 frontiers and 14 selected ft10/abz5 points).</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The release claims no new scheduling algorithm. The 20 synthetic events were reused during development. They do not establish speed gains or performance on real equipment or logs. The model excludes interrupted operations, machine reassignment and uncertain recovery times.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Try the recorded example</p>
+<pre><code>python -B frontier.py --saved-result data/frontiers/ft06-q25-d1.json
+python -S -B verify_data.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Compute a repair or frontier</p>
+<pre><code>python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -B repair.py data/events/ft06-q25-d1.json &gt; repair-result.json
+python -B checker.py data/events/ft06-q25-d1.json repair-result.json
+python -B frontier.py data/events/ft06-q25-d1.json --budget-seconds 30 --json
+python -B -m unittest discover -s tests -v</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{job-shop-repair-frontier,
+  title = {{Job-shop repair frontier}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24335378},
+  url = {https://doi.org/10.5281/zenodo.24335378}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

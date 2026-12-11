@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A quantifier refinement for singular hyperplanes in directed-cycle compartmental models — tkmt-lab</title>
+<meta name="description" content="For generically locally identifiable directed-cycle compartmental models, the hyperplane inclusion in Ahmed et al.&#x27;s Conjecture 4.6 holds when the leak lies strictly before the output, for every cycle size n ≥ 3 and every real point on the hyperplane. A positive three-compartment counterexample disproves the universal inclusion at the output endpoint. Documented checks: An all-n prose proof uses a polynomial kernel identity and a separate equal-column argument when the displayed vector vanishes. Three exact-arithmetic programs check finite examples, including eight reviewer cases and an endpoint minor of -12. Earlier staged AI checks had advance hints; a later AI manuscript review requested two expository corrections, both applied. The finite programs do not verify the all-n proof. Limits: The result does not classify the whole singular locus, infer pointwise global nonidentifiability from rank loss, address other theorems of the source article, or give finite- or noisy-data guarantees. The endpoint example does not imply regularity at every endpoint point. Details: Paper 17. This note specifies the leak-position condition for using a proposed singular-hyperplane inclusion in identifiability analysis. The comparison is to Conjecture 4.6 of Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grimsley, Lopez Garcia, Neri and Shiu, arXiv:2412.05283v3; the coefficient formula is credited there to Gerberding, Obatake and Shiu. For input 1, output p, a in [p-1] minus L and ell in L intersect [p-1], the entire real hyperplane r_a = r_ell + lambda_ell is singular under the generic local identifiability assumption. The Jacobian uses all independent edge and leak rates before imposing this relation. At ell = p, the positive n = 3, p = 2, L = {2} point (r1, r2, r3, lambda2) = (2, 1, 3, 1) lies on that hyperplane but has coefficient-Jacobian rank 4 and a maximal minor -12. The final SIAM journal full text and the Dai–Shao primary full text remain unread; the latter&#x27;s relevance to this inclusion has not been established.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/cycle-singular-hyperplane-refinement/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="A quantifier refinement for singular hyperplanes in directed-cycle compartmental models">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/17">
+<meta name="citation_doi" content="10.5281/zenodo.24293964">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/cycle-singular-hyperplane-refinement/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "For generically locally identifiable directed-cycle compartmental models, the hyperplane inclusion in Ahmed et al.'s Conjecture 4.6 holds when the leak lies strictly before the output, for every cycle size n ≥ 3 and every real point on the hyperplane. A positive three-compartment counterexample disproves the universal inclusion at the output endpoint. Documented checks: An all-n prose proof uses a polynomial kernel identity and a separate equal-column argument when the displayed vector vanishes. Three exact-arithmetic programs check finite examples, including eight reviewer cases and an endpoint minor of -12. Earlier staged AI checks had advance hints; a later AI manuscript review requested two expository corrections, both applied. The finite programs do not verify the all-n proof. Limits: The result does not classify the whole singular locus, infer pointwise global nonidentifiability from rank loss, address other theorems of the source article, or give finite- or noisy-data guarantees. The endpoint example does not imply regularity at every endpoint point. Details: Paper 17. This note specifies the leak-position condition for using a proposed singular-hyperplane inclusion in identifiability analysis. The comparison is to Conjecture 4.6 of Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grimsley, Lopez Garcia, Neri and Shiu, arXiv:2412.05283v3; the coefficient formula is credited there to Gerberding, Obatake and Shiu. For input 1, output p, a in [p-1] minus L and ell in L intersect [p-1], the entire real hyperplane r_a = r_ell + lambda_ell is singular under the generic local identifiability assumption. The Jacobian uses all independent edge and leak rates before imposing this relation. At ell = p, the positive n = 3, p = 2, L = {2} point (r1, r2, r3, lambda2) = (2, 1, 3, 1) lies on that hyperplane but has coefficient-Jacobian rank 4 and a maximal minor -12. The final SIAM journal full text and the Dai–Shao primary full text remain unread; the latter's relevance to this inclusion has not been established.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-17",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/cycle-singular-hyperplane-refinement/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24293964"
+ },
+ "name": "A quantifier refinement for singular hyperplanes in directed-cycle compartmental models",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24293964",
+  "https://github.com/tkmt-lab/cycle-singular-hyperplane-refinement"
+ ],
+ "url": "https://tkmt-lab.github.io/works/cycle-singular-hyperplane-refinement/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#cycle-singular-hyperplane-refinement">← Research</a></p>
+<article>
+<h1>A quantifier refinement for singular hyperplanes in directed-cycle compartmental models</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-17</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24293964">10.5281/zenodo.24293964</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/cycle-singular-hyperplane-refinement/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/cycle-singular-hyperplane-refinement">https://github.com/tkmt-lab/cycle-singular-hyperplane-refinement</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>For generically locally identifiable directed-cycle compartmental models, the hyperplane inclusion in Ahmed et al.&#x27;s Conjecture 4.6 holds when the leak lies strictly before the output, for every cycle size n ≥ 3 and every real point on the hyperplane. A positive three-compartment counterexample disproves the universal inclusion at the output endpoint. Documented checks: An all-n prose proof uses a polynomial kernel identity and a separate equal-column argument when the displayed vector vanishes. Three exact-arithmetic programs check finite examples, including eight reviewer cases and an endpoint minor of -12. Earlier staged AI checks had advance hints; a later AI manuscript review requested two expository corrections, both applied. The finite programs do not verify the all-n proof. Limits: The result does not classify the whole singular locus, infer pointwise global nonidentifiability from rank loss, address other theorems of the source article, or give finite- or noisy-data guarantees. The endpoint example does not imply regularity at every endpoint point. Details: Paper 17. This note specifies the leak-position condition for using a proposed singular-hyperplane inclusion in identifiability analysis. The comparison is to Conjecture 4.6 of Ahmed, Crepeau, Dessauer, Edozie, Garcia-Lopez, Grimsley, Lopez Garcia, Neri and Shiu, arXiv:2412.05283v3; the coefficient formula is credited there to Gerberding, Obatake and Shiu. For input 1, output p, a in [p-1] minus L and ell in L intersect [p-1], the entire real hyperplane r_a = r_ell + lambda_ell is singular under the generic local identifiability assumption. The Jacobian uses all independent edge and leak rates before imposing this relation. At ell = p, the positive n = 3, p = 2, L = {2} point (r1, r2, r3, lambda2) = (2, 1, 3, 1) lies on that hyperplane but has coefficient-Jacobian rank 4 and a maximal minor -12. The final SIAM journal full text and the Dai–Shao primary full text remain unread; the latter&#x27;s relevance to this inclusion has not been established.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>interior-hyperplane</code> For all n&gt;=3, a in [p-1] minus L and ell in L intersect [p-1], the real hyperplane r_ell+lambda_ell=r_a lies in the coefficient-Jacobian rank-defect set of a generically locally identifiable cycle.</li>
+<li><code>endpoint-counterexample</code> The positive n=3,p=2,L={2} point (2,1,3,1) lies on r2+lambda2=r1 but its 5x4 coefficient Jacobian has rank 4, with selected minor -12.</li>
+<li><code>endpoint-mechanism</code> At ell=p, the same polynomial direction gives V(kappa)=kappa, so it is not a kernel direction at positive rates.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>For a generically locally identifiable directed-cycle linear compartmental model with input at vertex 1 and output at vertex p, every real hyperplane r_a = r_l + lambda_l of Conjecture 4.6 of Ahmed et al. (arXiv:2412.05283v3) with a in [p-1] minus L and leak index l in L with l &lt; p lies in the rank-defect set of the coefficient Jacobian, for every cycle size n &gt;= 3, including zero and negative rates. At the output endpoint l = p the inclusion fails: a positive three-compartment example on the hyperplane has a full-column-rank coefficient Jacobian.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The result does not classify the whole singular locus, infer pointwise global nonidentifiability from rank loss, address other theorems of the source article, or give finite- or noisy-data guarantees. The endpoint example does not imply regularity at every endpoint point.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce</p>
+<pre><code>python3 -B reproduce.py
+python3 -B check_packet.py
+python3 -B publication_privacy.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{cycle-singular-hyperplane-refinement,
+  title = {{A quantifier refinement for singular hyperplanes in directed-cycle compartmental models}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24293964},
+  url = {https://doi.org/10.5281/zenodo.24293964}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

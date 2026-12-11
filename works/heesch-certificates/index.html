@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding — tkmt-lab</title>
+<meta name="description" content="This package certifies the reported Heesch numbers for a fixed selection of 3,964 polyforms from C. S. Kaplan’s tables. Documented checks: Two geometric witness checkers; drat-trim checks; Lean soundness of the encoding and a finite CNF correspondence check; separate corona-count implementations. DRAT checking is outside Lean. Limits: Only the listed shapes are certified. The larger-shape search is restricted rather than exhaustive, and the outer-layer counts have no certificates. The DRAT traces are checked outside Lean, and the CNF-to-encoding match is a finite computational comparison. Details: for a fixed selection of 3,964 polyominoes, polyhexes and polyiamonds from C. S. Kaplan&#x27;s tables, every Heesch number (hole-free Hc and outer-holes Hh) equals Kaplan&#x27;s value and comes with checkable evidence: 6,574 corona witnesses accepted by two geometric checkers (lower bounds) and 5,019 unsatisfiability proofs accepted by drat-trim (upper bounds). Soundness of the SAT encoding on the square, hexagonal and triangular grids is proved in Lean 4 (standard axioms only; Comparator, six kernel runs); the checked CNFs equal the Lean encoding up to renaming by a recorded finite comparison. Also: maximal-corona counts for 22 shapes by two separately written implementations, and a restricted search of 3,442 polyominoes with 20-28 cells that found no finite Hh = 4. The DRAT proofs are checked outside Lean; outer-layer counts have no certificate; the search is not exhaustive; only the listed shapes are covered.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/heesch-certificates/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/09">
+<meta name="citation_doi" content="10.5281/zenodo.24082652">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/heesch-certificates/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This package certifies the reported Heesch numbers for a fixed selection of 3,964 polyforms from C. S. Kaplan’s tables. Documented checks: Two geometric witness checkers; drat-trim checks; Lean soundness of the encoding and a finite CNF correspondence check; separate corona-count implementations. DRAT checking is outside Lean. Limits: Only the listed shapes are certified. The larger-shape search is restricted rather than exhaustive, and the outer-layer counts have no certificates. The DRAT traces are checked outside Lean, and the CNF-to-encoding match is a finite computational comparison. Details: for a fixed selection of 3,964 polyominoes, polyhexes and polyiamonds from C. S. Kaplan's tables, every Heesch number (hole-free Hc and outer-holes Hh) equals Kaplan's value and comes with checkable evidence: 6,574 corona witnesses accepted by two geometric checkers (lower bounds) and 5,019 unsatisfiability proofs accepted by drat-trim (upper bounds). Soundness of the SAT encoding on the square, hexagonal and triangular grids is proved in Lean 4 (standard axioms only; Comparator, six kernel runs); the checked CNFs equal the Lean encoding up to renaming by a recorded finite comparison. Also: maximal-corona counts for 22 shapes by two separately written implementations, and a restricted search of 3,442 polyominoes with 20-28 cells that found no finite Hh = 4. The DRAT proofs are checked outside Lean; outer-layer counts have no certificate; the search is not exhaustive; only the listed shapes are covered.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-09",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/heesch-certificates/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24082652"
+ },
+ "name": "Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24082652",
+  "https://github.com/tkmt-lab/heesch-certificates"
+ ],
+ "url": "https://tkmt-lab.github.io/works/heesch-certificates/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#heesch-certificates">← Research</a></p>
+<article>
+<h1>Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-09</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24082652">10.5281/zenodo.24082652</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/heesch-certificates/releases/tag/v1.0.1">v1.0.1</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/heesch-certificates">https://github.com/tkmt-lab/heesch-certificates</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This package certifies the reported Heesch numbers for a fixed selection of 3,964 polyforms from C. S. Kaplan’s tables. Documented checks: Two geometric witness checkers; drat-trim checks; Lean soundness of the encoding and a finite CNF correspondence check; separate corona-count implementations. DRAT checking is outside Lean. Limits: Only the listed shapes are certified. The larger-shape search is restricted rather than exhaustive, and the outer-layer counts have no certificates. The DRAT traces are checked outside Lean, and the CNF-to-encoding match is a finite computational comparison. Details: for a fixed selection of 3,964 polyominoes, polyhexes and polyiamonds from C. S. Kaplan&#x27;s tables, every Heesch number (hole-free Hc and outer-holes Hh) equals Kaplan&#x27;s value and comes with checkable evidence: 6,574 corona witnesses accepted by two geometric checkers (lower bounds) and 5,019 unsatisfiability proofs accepted by drat-trim (upper bounds). Soundness of the SAT encoding on the square, hexagonal and triangular grids is proved in Lean 4 (standard axioms only; Comparator, six kernel runs); the checked CNFs equal the Lean encoding up to renaming by a recorded finite comparison. Also: maximal-corona counts for 22 shapes by two separately written implementations, and a restricted search of 3,442 polyominoes with 20-28 cells that found no finite Hh = 4. The DRAT proofs are checked outside Lean; outer-layer counts have no certificate; the search is not exhaustive; only the listed shapes are covered.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>encoding-soundness</code> <span class="muted">(thm:sound)</span> For the square, hexagonal and triangular grids, every finite S, K &gt;= 1, every permutation order of the at-most-one counter inputs and every list of hole blocks valid for level K-1 (resp. K): if cnfOrd G ord S K blocks is unsatisfiable, S has no Hh-corona (resp. Hc-corona) with K layers.</li>
+<li><code>square-instance-equals-earlier-definition</code> <span class="muted">(sec:lean)</span> cnfOrd squareGrid ord S K blocks equals the earlier square-only cnfOrd for all arguments.</li>
+<li><code>lower-bounds</code> <span class="muted">(sec:certificates)</span> 6,574 corona witnesses for the 3,964 selected shapes (Table 3) satisfy (P0)-(P3), congruence and the disc conditions for the claimed Hc and Hh; two separately written geometric checkers accept all.</li>
+<li><code>upper-bounds</code> <span class="muted">(sec:certificates)</span> For every selected shape, the CNF for K = Hh+1 (mode Hh, no blocks) and, if Hc &lt; Hh, for K = Hc+1 (mode Hc, with hole blocks) is unsatisfiable: 5,019 DRAT/DRUP proofs accepted by drat-trim.</li>
+<li><code>file-comparison</code> <span class="muted">(sec:bridge)</span> Each of the 5,019 checked CNF files is equivalent up to renaming of variables (and reordering of clauses and literals) to the Lean cnfOrd for the recorded grid, shape, K, blocks and the counter order recovered from the file; all blocks are valid.</li>
+<li><code>values-agree-second-encoding</code> <span class="muted">(sec:certificates)</span> A second encoding, written from the mathematical description without the first implementation, agrees with the first and with Kaplan on (Hc, Hh) for all 3,964 shapes; all 5,019 upper-bound instances are UNSAT there and all witnesses satisfy its clauses.</li>
+<li><code>maximal-corona-counts</code> <span class="muted">(tab:counts)</span> Table 6: prefix counts N_1..N_k and totals N_k of maximal Hh- and Hc-coronas for 22 shapes (30 shape-variant combinations); two separate counting implementations agree in 28 combinations (prefix sets in cell coordinates, every per-inner-part completion count, totals); for 15-hex #315 the prefix sets agree and the totals come from the second implementation only.</li>
+<li><code>forced-inner-parts</code> <span class="muted">(sec:counts)</span> In the 28 fully compared combinations no outer layer is forced (minimum completion count 2); exactly six Hh and four Hc combinations have a unique inner part.</li>
+<li><code>restricted-search</code> <span class="muted">(sec:search)</span> Of the fixed collection of 3,442 polyominoes with 20-28 cells, 1,515 are K=1 UNSAT, 1,351 K=3 UNSAT and 576 have explicit periodic tilings; no finite-Hh=4 example is obtained.</li>
+<li><code>prose-steps</code> <span class="muted">(sec:status)</span> Lemma 1 (truncation, Hh-1 &lt;= Hc &lt;= Hh), Proposition 6 (minimality), the disc criteria used in counting, and the consequence that empty-block UNSAT excludes every (P0)-(P3) patch.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Finite certificates and Lean soundness of the encoding; corona counts by two independent implementations; bounded search record</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Only the listed shapes are certified. The larger-shape search is restricted rather than exhaustive, and the outer-layer counts have no certificates. The DRAT traces are checked outside Lean, and the CNF-to-encoding match is a finite computational comparison.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B check_packet.py              # file list, hashes, claims, records cross-checked, privacy (seconds)
+python3 -B checkers/check_all_witnesses.py   # both geometric checkers on all 6,574 witnesses (~10 s)</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B ci/test_recheck_certificates.py   # proof-checker success and failure controls
+sh tools/build_drat_trim.sh                  # clones drat-trim at the pinned commit and compiles it
+python3 -B recheck_certificates.py --name omino_10omino_0up_0000_0</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{heesch-certificates,
+  title = {{Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24082652},
+  url = {https://doi.org/10.5281/zenodo.24082652}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

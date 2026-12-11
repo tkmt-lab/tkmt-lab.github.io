@@ -1,7 +1,7 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-11T18:15:12+09:00",
+  "generated_at": "2026-12-11T19:18:23+09:00",
   "sources": {
     "releases": "docs/releases.json (lab research repository, updated 2026-12-11T09:19:05+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
@@ -6707,6 +6707,12 @@
       "work_type": "data-tool",
       "title": "Rooted periodic-net identification tests (RCSR, 1-WL)",
       "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto",
+          "affiliation": "Independent researcher"
+        }
+      ],
       "summary": "This package contains 99 rooted periodic-net test cases comparing exact ball isomorphism with stable one-dimensional Weisfeiler–Leman refinement. Documented checks: Exact root-preserving isomorphism witnesses and non-isomorphism certificates; a checker separate from the generator; a second implementation for six core cases. The other 93 cases have the package checker only. Limits: These are selected bare-graph cases, not a database-wide maximum or a result about GNNs in general, geometric features or neural-network layer counts. RCSR source data are fetched by the user rather than redistributed. The source models do not certify the RCSR authors' intended structures beyond those models. Agreement of balls up to a finite radius does not identify the whole nets. The package supplies tests rather than a new isomorphism algorithm; no GNN model was trained or tested. The other 93 cases have the package checker only. Earlier-table comparison did not cover the Blatov-Proserpio 2009 supplementary files, ToposPro TTD collections and later literature in full. Details: 99 test cases built from a pinned RCSR-content commit, each a pair of nets with a root vertex in each. Each case records r_min, the smallest radius at which the two rooted balls (all vertices within r edges of the root and the edges between them) are not isomorphic, and r_WL, the smallest radius at which stable 1-WL colour refinement, with initial colours (distance from root, degree in ball), separates them. In 97 cases r_WL > r_min; the largest gap is 4 (tsa V1 / tsg V3: r_min = 4, r_WL = 8). A checker separate from the generator verifies a complete root-preserving isomorphism at r_min − 1 and a non-isomorphism certificate at r_min; the 6 core cases were also computed by a separately written implementation, the other 93 only by this package's checker. Bare graphs only: nothing is claimed about methods that use species, coordinates, distances or angles, about GNNs in general, about radii as numbers of layers, or about a maximum over RCSR (the cases are a selection). No RCSR data is redistributed; the code downloads it and checks its SHA-256. This is a data-and-tools package.",
       "release": {
         "tag": "v1.0.0",
@@ -8788,6 +8794,11 @@
       },
       "work_type": "data-tool",
       "title": "Maximal matchings in the associahedron A7: witnesses and certificates",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "The A7 graph and maximal-matching witnesses and certificates record 134 ≤ M(A7) ≤ 143; 144 is the minimum under all nine rotations. Documented checks: The lower bound 134 is an LRAT certificate (CaDiCaL, cake_lpr) for the supplied CNF; Argon (Gemini) produced the 143-edge construction, checked by the laboratory; the C9 result uses a finite integer certificate with an ordinary Python checker. Limits: The exact unrestricted value of M(A7) remains open; the graph-to-CNF correspondence is a written argument, not formalized; no claim of best prior bounds in the literature. Details: This is a data-and-tools package.",
       "release": {
         "tag": "v1.0.0",
@@ -8918,6 +8929,11 @@
       "work_type": "data-tool",
       "title": "Fourteen observation bits for a fixed Boolean release protocol",
       "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard. Documented checks: A certificate consumer replays saved finite lower witnesses and UNSAT proof trees; a separate ROBDD implementation checks reachable states, all-path safety and fair eventual release. Of 108 size-14 hitting candidates, 107 fail and one passes. The ROBDD reviewer had read the earlier protocol proof and saw a brief revised certificate synopsis, so this was not fully proof-blind derivation. Limits: The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set. Details: A finite model-specific benchmark for releasing fixed controls. The guard releases all four clamps at the first E1 state whose current values on the chosen observation set agree with the reference state. Fourteen disjoint nonempty witness difference sets exclude costs at most 13; an explicit 14-bit set meets prefix safety, eventual release on fair paths and E1 persistence after release. Uniqueness is recomputed by the ROBDD route; individual violating paths for the 107 exclusions are not bundled. The CC0 BioModels input and converter support the fixed model rather than constituting the observation result.",
       "release": {
         "tag": "v1.0.0",
@@ -10562,6 +10578,11 @@
       "work_type": "data-tool",
       "title": "Job-shop repair frontier",
       "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "Scheduling researchers can use these data and command-line tools to see how many operations must change start time to finish earlier after a machine outage. The repair tool minimizes completion time under a cap K on the number of changes. The frontier tool lists the trade-offs between changed start times R and completion time M. Documented checks: Two solver-free integer checkers verified feasibility, changed start counts and completion times for all 153 saved schedules. The primary OR-Tools CP-SAT model reported complete frontiers for all 20 events. A separate HiGHS MILP model checked 24 points. It reproduced complete frontiers only for ft06 (four events, ten points). For 14 selected ft10 and abz5 points, it found no schedule that improved either metric without worsening the other. These floating-point MILP judgments provide no exact infeasibility certificates. Optimality for the remaining 129 points rests on the primary model. Limits: The release claims no new scheduling algorithm. The 20 synthetic events were reused during development. They do not establish speed gains or performance on real equipment or logs. The model excludes interrupted operations, machine reassignment and uncertain recovery times. Details: For ft06-q25-d1, the original plan finishes at time 55. After the outage, changing three operation start times gives a finish time of 62 and changing six gives 58, in integer benchmark units. Start with README.md. Run `python -B frontier.py --saved-result data/frontiers/ft06-q25-d1.json` to view the saved frontier and `python -S -B verify_data.py` to check the stored schedules, metrics, hashes and evidence labels. Neither command reruns the historical optimizations.",
       "release": {
         "tag": "v1.0.0",
@@ -10676,6 +10697,11 @@
       "work_type": "data-tool",
       "title": "Fixed-bit differential privacy tables and samplers",
       "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "Privacy researchers and engineers can use these tables and Python and C samplers to check how a fixed budget of random bits affects the minimum expected loss under pure differential privacy. On the synthetic benchmark, 52 of 54 conditions have certified minimum loss, including a corrected table for k=5,b=11. Documented checks: A separate checker reconstructed the constraints from each specification and checked rational certificates. Of the 60 saved records, 56 certify optima, three give feasible tables and one certifies infeasibility. Exhaustive tests checked 1,079,232 mappings across 108 historical Python/C sampler pairs against their saved tables. Limits: The guarantees cover only the supplied finite specifications and certificates. The saved k=7,b=5 and k=7,b=9 tables are feasible, but their optimality remains unresolved. The samplers assume a valid input index and an independent uniform b-bit word. The checks do not establish constant-time execution, side-channel resistance, a secure random source or performance on physical devices. Details: For five states and eleven random bits, the original feasible table has integer cost 16093. The corrected table has certified minimum cost 16092. Start with README.md. Run `python3 -B verify.py` with Python and clang to replay the saved checks.",
       "release": {
         "tag": "v1.0.0",
@@ -10795,6 +10821,11 @@
       "work_type": "data-tool",
       "title": "schema-check: certificates for canonical JSON completion",
       "packet_version": "0.1.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "Developers building structured-output generators can use schema-check to ask whether a supported schema admits any canonical JSON value and whether a given sequence of bytes can be completed to one. When a completion exists, the tool returns a shortest suffix in UTF-8 bytes. Documented checks: A separate verification entry checks the byte certificates. The frozen v2 corpus contains 123 supported records, 88 UNSUPPORTED and 3 UNKNOWN. Only the 123 supported records carry certificates. The offline replay also checks 83 token certificates for each of the three pinned vocabularies. It verifies the saved external observations by hash without rerunning the backends. Limits: The byte guarantees assume the shared semantic routines and cover only supported schemas and their canonical UTF-8 serializations. Full JSON Schema, open recursion, general references and general regular expressions are outside the supported fragment. Finite probes at fixed backend versions and settings cannot establish whole-language equivalence or a count of new bugs. Details: In the bundled object example, the prefix `{\"modifier\":` needs just three more bytes: `\"\"}`. On the same 123 supported schemas, the saved probes recorded invalid acceptances in 0 cases for llguidance 1.9.1, 58 for XGrammar 0.2.8 and 17 for outlines-core 0.2.14. The project reported two observations on 2026-11-02 (xgrammar#1029 and outlines-core#277). The XGrammar report used a supplemental witness outside the original probe set. Start with README.md. Run `python3 -B verify.py` to replay the frozen checks offline.",
       "release": {
         "tag": "v0.1.0",
@@ -10906,6 +10937,11 @@
       },
       "work_type": "data-tool",
       "title": "Weighted quantile audit",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.",
       "release": {
         "tag": "v0.1.0",
@@ -10994,7 +11030,14 @@
         "commit": "8bebb95a334cef697d8723fdf1d7405aa416cd77",
         "matches_release": true
       },
+      "title": "Choosing a prefix of reversed columns for a toroidal tour",
       "title_tex": "Choosing a prefix of reversed columns\\\\for a toroidal tour",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto",
+          "affiliation": "Independent researcher"
+        }
+      ],
       "summary": "Mark k consecutive cyclic diagonals on a square torus of side n with odd n > k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s < n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 < s < gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",
@@ -11204,8 +11247,15 @@
         "commit": "a7f7846e28750a83442051ff92cb0b904891a7c8",
         "matches_release": true
       },
+      "title": "Short avoiding words for binary automata with a fixed state and a cyclic complement",
       "title_tex": "Short avoiding words for binary automata\\\\with a fixed state and a cyclic complement",
       "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto",
+          "affiliation": "Independent researcher"
+        }
+      ],
       "summary": "Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization. Documented checks: Checks that did not read the research code reviewed the manuscript through version 1.1. The packet verifier replays all 24,600 small maps with m = 6, 7, 8 and the saved larger records, and two integer checkers accept the certificates for 5,040 orders and 80,643 roots. Limits: The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",
@@ -11412,7 +11462,14 @@
         "commit": "442a0c2d9c231179c0bfb684b89ce0c08e45453d",
         "matches_release": true
       },
+      "title": "Word representations of circulant graphs of degrees five, six and seven",
       "title_tex": "Word representations of circulant graphs of degrees five, six and seven",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto",
+          "affiliation": "Independent researcher"
+        }
+      ],
       "summary": "A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle; version 1.1.0 adds Theorem 6 classifying all connected simple seven-regular circulants of every even order at least 8. Documented checks: Independent verification checks reviewed the five-, six- and all-even-order seven-regular proofs (seven cells covering pair-free, odd-m and paired cases). Release CI in Debian 13 rebuilds the byte-identical PDF, replays all finite checks, SAT audits, C++17 line checks and obstruction searches against MANIFEST.json, and builds and axiom-audits the Lean 4 five-regular formalization. Limits: Orbits are unit-multiplication orbits rather than graph isomorphism classes, and the degree-six and degree-seven results do not extend to disconnected circulants; only the five-regular jump-parameter theorem is formalized in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.1.0",
@@ -11524,7 +11581,13 @@
         "commit": "b5c6346979619d07a3a73637e9fd432067f669aa",
         "matches_release": true
       },
+      "title": "The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids",
       "title_tex": "The sharp circumference threshold for six-colour\\\\star edge-colourings of cylindrical grids",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",
@@ -11661,7 +11724,13 @@
         "commit": "b52eb1a4d490f354c08c47f024ee7c1a6e3ed8cd",
         "matches_release": true
       },
+      "title": "The star chromatic index of every product of two cycles",
       "title_tex": "The star chromatic index of every product of two cycles",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "A star edge-coloring is a proper edge-coloring in which every simple four-edge path and every four-cycle uses at least three colors. The paper determines, for every pair of integers w,n ≥ 3, whether the torus C_w □ C_n has a star edge-coloring with six colors; every other torus needs exactly seven. Documented checks: The packet checker matches every file against the inventory. The builder reruns the finite checks (289 ordered cells below circumference 20 with no transpose or archived-table disagreement, and 144 residue cases for circumferences at least 20 with no disagreement from the stated criterion), regenerates the tables, source ledger and inventory, and rebuilds the byte-identical PDF. Before release, the criterion for circumferences at least 20 was re-derived from answer-free inputs in two blind checks by different methods, and the width-18 classification in a further blind check. The release CI runs the packet commands in a Debian 13 container with python3 -B and python3 -OB. Limits: The classification concerns simple cycles with both axes periodic; free-ended cylinders and grids with other boundary conditions are outside it. The seam colors of the posted ProbXiv tables could not be retrieved (HTTP 402 on 2026-11-30) and are not verified. No formal proof of the classification is supplied; it rests on the written proofs and the finite computations in the packet. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",
@@ -11878,7 +11947,13 @@
         "commit": "afe96bdaece6f65c6c1657025f27b527423ecd4a",
         "matches_release": true
       },
+      "title": "Sharp neighborhood coloring bounds for outerplanar graphs",
       "title_tex": "Sharp neighborhood coloring bounds for outerplanar graphs",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",
@@ -12006,6 +12081,11 @@
       },
       "work_type": "data-tool",
       "title": "conda-pip-overlap: conda and pip file comparison for unified locks",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data & tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.",
       "release": {
         "tag": "v0.1.0",
@@ -12101,7 +12181,13 @@
         "commit": "730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc",
         "matches_release": true
       },
+      "title": "How often must a short abelian square end in a ternary word?",
       "title_tex": "How often must a short abelian square end\\\\in a ternary word?",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
       "summary": "Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 <= h <= 7: 0 for h <= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) >= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.",
       "release": {
         "tag": "v1.0.0",

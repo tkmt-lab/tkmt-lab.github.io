@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean statements from published papers — tkmt-lab</title>
+<meta name="description" content="This supporting collection can be used to inspect assumptions, import individual Lean statements or locate fixed-commit proofs from three published repositories. Documented checks: Recorded comparisons of original and local theorem types and metadata inspection; statement correspondence rather than proof checking. Limits: Elaborating sorry statements does not establish their truth or rerun the linked proofs. The collection is not part of formal-conjectures and has not been contributed to it; compatibility with upstream Lean 4.33.1 and its full linter suite is unverified. Details: Supporting material for the a3-gsw-classification, gsw-ray-periodicity and heesch-certificates papers, not a separate mathematical result. Nine Lean files contain 18 theorem statements with preserved definitions, hypotheses and types; each formal_proof attribute points to a fixed public proof commit. Files with repeated namespaces must be used separately. Version 1.0.1 fixes checker setup, memory bounds and CI; statements and correspondence records are unchanged.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/lean-statements/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Lean statements from published papers">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/09">
+<meta name="citation_doi" content="10.5281/zenodo.24082547">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "This supporting collection can be used to inspect assumptions, import individual Lean statements or locate fixed-commit proofs from three published repositories. Documented checks: Recorded comparisons of original and local theorem types and metadata inspection; statement correspondence rather than proof checking. Limits: Elaborating sorry statements does not establish their truth or rerun the linked proofs. The collection is not part of formal-conjectures and has not been contributed to it; compatibility with upstream Lean 4.33.1 and its full linter suite is unverified. Details: Supporting material for the a3-gsw-classification, gsw-ray-periodicity and heesch-certificates papers, not a separate mathematical result. Nine Lean files contain 18 theorem statements with preserved definitions, hypotheses and types; each formal_proof attribute points to a fixed public proof commit. Files with repeated namespaces must be used separately. Version 1.0.1 fixes checker setup, memory bounds and CI; statements and correspondence records are unchanged.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-09",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24082547"
+ },
+ "name": "Lean statements from published papers",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24082547",
+  "https://github.com/tkmt-lab/lean-statements"
+ ],
+ "url": "https://tkmt-lab.github.io/works/lean-statements/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#lean-statements">← Research</a></p>
+<article>
+<h1>Lean statements from published papers</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-09</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24082547">10.5281/zenodo.24082547</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/lean-statements/releases/tag/v1.0.2">v1.0.2</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/lean-statements">https://github.com/tkmt-lab/lean-statements</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This supporting collection can be used to inspect assumptions, import individual Lean statements or locate fixed-commit proofs from three published repositories. Documented checks: Recorded comparisons of original and local theorem types and metadata inspection; statement correspondence rather than proof checking. Limits: Elaborating sorry statements does not establish their truth or rerun the linked proofs. The collection is not part of formal-conjectures and has not been contributed to it; compatibility with upstream Lean 4.33.1 and its full linter suite is unverified. Details: Supporting material for the a3-gsw-classification, gsw-ray-periodicity and heesch-certificates papers, not a separate mathematical result. Nine Lean files contain 18 theorem statements with preserved definitions, hypotheses and types; each formal_proof attribute points to a fixed public proof commit. Files with repeated namespaces must be used separately. Version 1.0.1 fixes checker setup, memory bounds and CI; statements and correspondence records are unchanged.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>A3.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (k l : ℕ) (hl : 0 &lt; l) (hlk : l &lt; k) :
+    (∃ n p, LiteralPath (gcGraph k l) n p) ↔ criterion k l</code></pre></li>
+<li><code>AffineRays.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (S : Sig) (t₁ : ℕ) (hval : ∀ t, t₁ ≤ t → Valid S t ∧ TrianglesInCharts S t) :
+    ∃ t₀ P : ℕ, 0 &lt; P ∧ ∀ t, t₀ ≤ t → (PathExists S t ↔ PathExists S (t + P))</code></pre></li>
+<li><code>K3.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :
+    ∃ t₀ P : ℕ, 0 &lt; P ∧ ∀ t : ℕ, t₀ ≤ t →
+      (PathExists (r₀ + a * t) (s₀ + b * t) ↔
+        PathExists (r₀ + a * (t + P)) (s₀ + b * (t + P)))</code></pre></li>
+<li><code>C1.classification</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem classification (r s : ℕ) (hr : 1 ≤ r) (hs : 1 ≤ s) : PathExists r s ↔ s = 1</code></pre></li>
+<li><code>C1.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :
+    ∃ t₀ P : ℕ, 0 &lt; P ∧ ∀ t : ℕ, t₀ ≤ t →
+      (PathExists (r₀ + a * t) (s₀ + b * t) ↔
+        PathExists (r₀ + a * (t + P)) (s₀ + b * (t + P)))</code></pre></li>
+<li><code>O2.classification</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem classification (t d : ℕ) (ht : 2 ≤ t) (hd : 2 ≤ d) : ¬ PathExists t d</code></pre></li>
+<li><code>O2.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (t₀ d₀ a b : ℕ) (ht : 1 ≤ t₀) (hd : 1 ≤ d₀) :
+    ∃ n₀ P : ℕ, 0 &lt; P ∧ ∀ n : ℕ, n₀ ≤ n →
+      (PathExists (t₀ + a * n) (d₀ + b * n) ↔
+        PathExists (t₀ + a * (n + P)) (d₀ + b * (n + P)))</code></pre></li>
+<li><code>D14.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :
+    ∃ n₀ P : ℕ, 0 &lt; P ∧ ∀ n : ℕ, n₀ ≤ n →
+      (PathExists (r₀ + a * n) (s₀ + b * n) ↔
+        PathExists (r₀ + a * (n + P)) (s₀ + b * (n + P)))</code></pre></li>
+<li><code>E10.classification</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem classification (p r s : ℕ) (hp : 1 ≤ p) (hr : 2 ≤ r) (hs : 1 ≤ s) :
+    PathExists p r s ↔
+      ∃ d : ℤ, (d = 0 ∨ d = r ∨ d = r + s) ∧
+        ((p : ℤ) ≡ d + 1 [ZMOD 2 * r + s] ∨ (p : ℤ) ≡ d - 1 [ZMOD 2 * r + s])</code></pre></li>
+<li><code>E10.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (p₀ r₀ s₀ a b c : ℕ) (hp : 1 ≤ p₀) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :
+    ∃ n₀ P : ℕ, 0 &lt; P ∧ ∀ n : ℕ, n₀ ≤ n →
+      (PathExists (p₀ + a * n) (r₀ + b * n) (s₀ + c * n) ↔
+        PathExists (p₀ + a * (n + P)) (r₀ + b * (n + P)) (s₀ + c * (n + P)))</code></pre></li>
+<li><code>Heesch.hh_sound_square</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hh_sound_square (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid squareGrid (K - 1))
+    (hunsat : ¬ Satisfiable (cnfOrd squareGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHh squareGrid S.toFinset K tiles</code></pre></li>
+<li><code>Heesch.hc_sound_square</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hc_sound_square (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid squareGrid K)
+    (hunsat : ¬ Satisfiable (cnfOrd squareGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHc squareGrid S.toFinset K tiles</code></pre></li>
+<li><code>Heesch.hh_sound_hex</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hh_sound_hex (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid hexGrid (K - 1))
+    (hunsat : ¬ Satisfiable (cnfOrd hexGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHh hexGrid S.toFinset K tiles</code></pre></li>
+<li><code>Heesch.hc_sound_hex</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hc_sound_hex (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid hexGrid K)
+    (hunsat : ¬ Satisfiable (cnfOrd hexGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHc hexGrid S.toFinset K tiles</code></pre></li>
+<li><code>Heesch.hh_sound_tri</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hh_sound_tri (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid triGrid (K - 1))
+    (hunsat : ¬ Satisfiable (cnfOrd triGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHh triGrid S.toFinset K tiles</code></pre></li>
+<li><code>Heesch.hc_sound_tri</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem hc_sound_tri (ord : Cell → List ℤ → List ℤ) (hord : ∀ c g, (ord c g).Perm g)
+    (S : List Cell) (K : ℕ) (hK : 1 ≤ K) (blocks : List HoleBlock)
+    (hblocks : ∀ b ∈ blocks, b.Valid triGrid K)
+    (hunsat : ¬ Satisfiable (cnfOrd triGrid ord S K blocks)) :
+    ¬ ∃ tiles : Tiles, IsCoronaHc triGrid S.toFinset K tiles</code></pre></li>
+<li><code>D12.classification</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem classification (r s : ℕ) (hr : 1 ≤ r) (hs : 1 ≤ s) :
+    PathExists r s ↔
+      ((r : ℤ) ∣ (s : ℤ) - 1 ∨ (r : ℤ) ∣ (s : ℤ) + 1 ∨ |(r : ℤ) - 3 * (s : ℤ)| = 1)</code></pre></li>
+<li><code>D12.main</code> <span class="muted">[statement body: by sorry (intentional statement placeholder)]</span><pre><code>theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :
+    ∃ n₀ P : ℕ, 0 &lt; P ∧ ∀ n : ℕ, n₀ ≤ n →
+      (PathExists (r₀ + a * n) (s₀ + b * n) ↔
+        PathExists (r₀ + a * (n + P)) (s₀ + b * (n + P)))</code></pre></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>18 Lean theorem statements (statements only) from three published repositories, each linked to its public proof at a fixed commit; v1.0.1 fixes the statement checker (prepared setup file, higher memory bounds) and its CI.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Elaborating sorry statements does not establish their truth or rerun the linked proofs. The collection is not part of formal-conjectures and has not been contributed to it; compatibility with upstream Lean 4.33.1 and its full linter suite is unverified.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Build a checkout</p>
+<pre><code>python3 -B tools/check.py --static-only
+python3 -B tools/check_claims.py
+lake exe cache get
+lake build</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Build a checkout</p>
+<pre><code>python3 -B tools/build.py --evidence .build/build-check</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check correspondence with the source</p>
+<pre><code>python3 -B tools/prepare_setup.py --evidence .build/setup-prep</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check correspondence with the source</p>
+<pre><code>python3 -B tools/check.py --problem D12 --evidence .build/d12-check</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check correspondence with the source</p>
+<pre><code>python3 -B tools/prepare_setup.py --evidence .build/setup-prep
+python3 -B tools/check.py --lean-memory-mib 11264 --rss-limit-mib 12288</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{lean-statements,
+  title = {{Lean statements from published papers}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24082547},
+  url = {https://doi.org/10.5281/zenodo.24082547}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conda-pip-overlap: conda and pip file comparison for unified locks — tkmt-lab</title>
+<meta name="description" content="A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data &amp; tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/conda-pip-overlap/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="conda-pip-overlap: conda and pip file comparison for unified locks">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_doi" content="10.5281/zenodo.25005125">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data \u0026 tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-09",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25005125"
+ },
+ "name": "conda-pip-overlap: conda and pip file comparison for unified locks",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25005125",
+  "https://github.com/tkmt-lab/conda-pip-overlap"
+ ],
+ "url": "https://tkmt-lab.github.io/works/conda-pip-overlap/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#conda-pip-overlap">← Research</a></p>
+<article>
+<h1>conda-pip-overlap: conda and pip file comparison for unified locks</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-09</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25005125">10.5281/zenodo.25005125</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/conda-pip-overlap/releases/tag/v0.1.0">v0.1.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/conda-pip-overlap">https://github.com/tkmt-lab/conda-pip-overlap</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data &amp; tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>names-1</code> 初回 — README.md#主張</li>
+<li><code>names-2</code> 開示3束・全宣言可読の固有ロック — README.md#主張</li>
+<li><code>names-3</code> 固定ロック・linux-64 — README.md#主張</li>
+<li><code>issue-examples</code> #540 本文と添付、#813 本文の linux-64 — 各対の共通配置先にバイト差</li>
+<li><code>installation</code> conda-lock 4.1.0・micromamba 2.10.0・linux-64・既定導入・通信と容量の条件内 — README.md#主張</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Static pre-install CLI (conda_pip_overlap.py) reading conda-lock unified v1 lockfiles to report same-prefix conda/pip overlapping package pairs and (--verify-files) compare regular-file bytes at shared paths without installing, together with observed counts and blind-reinstall-verified linux-64 observations (conda-lock 4.1.0, micromamba 2.10.0; 7 of 8 measurable locks changed, 10 pip-RECORD-attributed pairs; 14 pairs across 10 fixed locks) and public issue replay (#540, #813).</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#自分のロックを読む</p>
+<pre><code>python3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64
+python3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64 --verify-files</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{conda-pip-overlap,
+  title = {{conda-pip-overlap: conda and pip file comparison for unified locks}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25005125},
+  url = {https://doi.org/10.5281/zenodo.25005125}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

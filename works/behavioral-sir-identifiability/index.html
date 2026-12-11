@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global identifiability of a behavioral SIR model with an unknown positive saturation exponent — tkmt-lab</title>
+<meta name="description" content="This work proves when an exact infection curve identifies the exponent, rates and hidden populations of a behavioral SIR model at every positive true point. Documented checks: Prose proofs and exact algebra certificates; statement-first checks 9–11 retained prior-session background. Article review MINOR, MAJOR 0; author-corrected metadata was not separately re-refereed. Limits: The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims. Details: For known N0&gt;0, the exact analytic germ of I(t) identifies the exponent, all three rates and all initial states at every positive true point with true 0&lt;k&lt;1 or 1&lt;k&lt;2 compared against any real k_star&gt;=0, and true k&gt;=2 compared against real k_star&gt;=2. Neither point must be generic. This is an ideal-observation identifiability theorem, not an estimator for finite or noisy observations. Source proofs, finite certificates and historical AI checks are distinct evidence.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/behavioral-sir-identifiability/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Global identifiability of a behavioral SIR model with an unknown positive saturation exponent">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/11/06">
+<meta name="citation_doi" content="10.5281/zenodo.23989257">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/behavioral-sir-identifiability/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work proves when an exact infection curve identifies the exponent, rates and hidden populations of a behavioral SIR model at every positive true point. Documented checks: Prose proofs and exact algebra certificates; statement-first checks 9–11 retained prior-session background. Article review MINOR, MAJOR 0; author-corrected metadata was not separately re-refereed. Limits: The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims. Details: For known N0\u003e0, the exact analytic germ of I(t) identifies the exponent, all three rates and all initial states at every positive true point with true 0\u003ck\u003c1 or 1\u003ck\u003c2 compared against any real k_star\u003e=0, and true k\u003e=2 compared against real k_star\u003e=2. Neither point must be generic. This is an ideal-observation identifiability theorem, not an estimator for finite or noisy observations. Source proofs, finite certificates and historical AI checks are distinct evidence.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-06",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/behavioral-sir-identifiability/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23989257"
+ },
+ "name": "Global identifiability of a behavioral SIR model with an unknown positive saturation exponent",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23989257",
+  "https://github.com/tkmt-lab/behavioral-sir-identifiability"
+ ],
+ "url": "https://tkmt-lab.github.io/works/behavioral-sir-identifiability/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#behavioral-sir-identifiability">← Research</a></p>
+<article>
+<h1>Global identifiability of a behavioral SIR model with an unknown positive saturation exponent</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-11-06</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23989257">10.5281/zenodo.23989257</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/releases/tag/v3.4.0">v3.4.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/behavioral-sir-identifiability">https://github.com/tkmt-lab/behavioral-sir-identifiability</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>This work proves when an exact infection curve identifies the exponent, rates and hidden populations of a behavioral SIR model at every positive true point. Documented checks: Prose proofs and exact algebra certificates; statement-first checks 9–11 retained prior-session background. Article review MINOR, MAJOR 0; author-corrected metadata was not separately re-refereed. Limits: The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims. Details: For known N0&gt;0, the exact analytic germ of I(t) identifies the exponent, all three rates and all initial states at every positive true point with true 0&lt;k&lt;1 or 1&lt;k&lt;2 compared against any real k_star&gt;=0, and true k&gt;=2 compared against real k_star&gt;=2. Neither point must be generic. This is an ideal-observation identifiability theorem, not an estimator for finite or noisy observations. Source proofs, finite certificates and historical AI checks are distinct evidence.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>thm:positive-map</code> <span class="muted">(thm:positive-map)</span> Every positive true point with real k&gt;0, k!=1 and known N0 is identified against the piecewise competitor domains stated in scope.competitor_domains.</li>
+<li><code>thm:between</code> <span class="muted">(thm:between)</span> Every positive true point with 1&lt;k&lt;2 and known N0 is identified against every positive real k_star&gt;=0 competitor.</li>
+<li><code>thm:below</code> <span class="muted">(thm:below)</span> Every positive true point with 0&lt;k&lt;1 and known N0 is identified against every positive real k_star&gt;=0 competitor, including true k=1/2 and initial infection peaks.</li>
+<li><code>thm:all-positive</code> <span class="muted">(thm:all-positive)</span> For known N0&gt;0, all positive true and competing points with real k,k_star&gt;=2 and the same analytic I germ have identical exponent, rates and initial states. No genericity assumption.</li>
+<li><code>thm:main</code> <span class="muted">(thm:main)</span> For each fixed known real k&gt;=2 and known N0, an open dense set of positive true points is identified against every positive competitor at the same k.</li>
+<li><code>lem:constants</code> <span class="muted">(lem:constants)</span> The two-state rational cover has only parameter-field constants.</li>
+<li><code>lem:minimal</code> <span class="muted">(lem:minimal)</span> The rational minimal equation has order two and highest-derivative degree q.</li>
+<li><code>prop:characteristic</code> <span class="muted">(prop:characteristic)</span> Q is a monic characteristic presentation under the cited definition.</li>
+<li><code>prop:coefficients</code> <span class="muted">(prop:coefficients)</span> Rational coefficients recover alpha,gamma,beta^q; q=1 uses distinct integer formulas.</li>
+<li><code>sec:identification</code> <span class="muted">(sec:identification)</span> For each fixed known rational k&gt;=2 and the same known N0&gt;0, the positive-branch argument identifies beta and all initial states against every positive competitor at that same exponent; the true point satisfies the stated genericity condition.</li>
+<li><code>lem:irrconstants</code> <span class="muted">(lem:irrconstants)</span> The three-state rational field has constants C(alpha,gamma) for every fixed irrational k&gt;=2.</li>
+<li><code>lem:irrminimal</code> <span class="muted">(lem:irrminimal)</span> The three-state minimal equation has order three, degree one, and coefficients recovering alpha,gamma; primitive for k!=0,1.</li>
+<li><code>sec:wronskian</code> <span class="muted">(sec:wronskian)</span> For each fixed irrational k&gt;=2 and known N0&gt;0, a nonzero rational Wronskian at the true point forces equality with every positive competitor at that same exponent and the same known N0; analytic initial-value inversion recovers beta and all initial states.</li>
+<li><code>sec:checks</code> <span class="muted">(sec:checks)</span> 22 rational records at 19 exponents, 14 matrices, eight other identity checks; four irrational exponent witnesses, with three sqrt(7) initial points.</li>
+<li><code>sec:scope</code> <span class="muted">(sec:scope)</span> Known N0&gt;0, positive rates/states, true k&gt;0 except 1, and piecewise competing-exponent domains: k_star&gt;=0 below two, k_star&gt;=2 at and above two. No unknown-N0, finite/noisy-data or uniform-order claim.</li>
+<li><code>cor:unknown</code> <span class="muted">(cor:unknown)</span> For each known N0&gt;0, a relatively open dense set in the full positive parameter space including unknown k&gt;=2 is identified against every positive competitor with real k_star&gt;=2 and the same known N0, including different exponents. This corollary alone states full-space genericity; the separate theorem thm:slice-unknown supplies the guarantee on every fixed true-k&gt;=2 slice.</li>
+<li><code>eq:unknown-recovery</code> <span class="muted">(eq:unknown-recovery)</span> With [y^2 v x]P=1, k=2+[y^2 v^2 w]P/[y^3 v x]P; denominator 2 alpha&gt;0.</li>
+<li><code>eq:k2-dependence</code> <span class="muted">(eq:k2-dependence)</span> The universal 24-column Wronskian vanishes identically on the positive k=2 slice by an eight-monomial constant relation. This does not disprove unknown-k identifiability there; fixed-known-k=2 is already covered by v1.</li>
+<li><code>thm:k2</code> <span class="muted">(thm:k2)</span> Generic true-k=2 points are identified against all positive real-k_star&gt;=2 competitors.</li>
+<li><code>thm:W-exceptions</code> <span class="muted">(thm:W-exceptions)</span> For real k&gt;=2 the old W is identically zero on exactly the slice k=2.</li>
+<li><code>thm:slice-unknown</code> <span class="muted">(thm:slice-unknown)</span> For every fixed real k&gt;=2, an open dense set in that positive slice is identified against all positive competitors with any real k_star&gt;=2.</li>
+<li><code>prop:low-exponents</code> <span class="muted">(prop:low-exponents)</span> True 4/3 and 3/2 slices have a generic guarantee against all positive k_star&gt;=0 competitors; 0 and 1 have same-curve ambiguity families.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Known N0&gt;0; exact analytic germ of I(t); every positive true point for 0&lt;k&lt;1 and 1&lt;k&lt;2 against any real k_star&gt;=0, and for k&gt;=2 against any real k_star&gt;=2; all three rates and all initial states.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce offline</p>
+<pre><code>python3 -B check_packet.py
+python3 -B verify.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce offline</p>
+<pre><code>python3 -B verify.py --with-sympy
+python3 -B check_packet.py --pdf</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{behavioral-sir-identifiability,
+  title = {{Global identifiability of a behavioral SIR model with an unknown positive saturation exponent}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23989257},
+  url = {https://doi.org/10.5281/zenodo.23989257}
+}
+</code></pre>
+</article>
+</main></body>
+</html>
