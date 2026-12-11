@@ -1,7 +1,7 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-11T14:15:11+09:00",
+  "generated_at": "2026-12-11T18:15:12+09:00",
   "sources": {
     "releases": "docs/releases.json (lab research repository, updated 2026-12-11T09:19:05+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
