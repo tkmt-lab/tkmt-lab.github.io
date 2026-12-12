@@ -1,0 +1,217 @@
+{
+  "id": "tkmt-lab/toroidal-tour-reversed-prefixes",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "8bebb95a334cef697d8723fdf1d7405aa416cd77",
+    "matches_release": true
+  },
+  "title": "Choosing a prefix of reversed columns for a toroidal tour",
+  "title_tex": "Choosing a prefix of reversed columns\\\\for a toroidal tour",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "Mark k consecutive cyclic diagonals on a square torus of side n with odd n > k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s < n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 < s < gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-11-30",
+    "commit": "8bebb95a334cef697d8723fdf1d7405aa416cd77",
+    "github_release": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.24655449",
+    "concept_doi": "10.5281/zenodo.24655448",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes",
+  "paper_pdf": {
+    "path": "packet/paper.pdf",
+    "url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/v1.0.0/packet/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/toroidal-tour-reversed-prefixes/v1.0.0/packet/paper.pdf"
+  },
+  "paper_source": {
+    "path": "packet/paper.tex",
+    "url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/v1.0.0/packet/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "packet/claims.json",
+      "url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/v1.0.0/packet/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/toroidal-tour-reversed-prefixes/v1.0.0/packet/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Exact cycle count of the reversed-prefix walk for gcd(n,k−1) ≤ s < n on odd n > k ≥ 3 from at most five integer widths, a length rule from the board parameters, and a finite census of 2,368,347 bases through k = 10001 (27 outside the specified baseline, each walked cell by cell).",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 < s < gcd(k−1, n mod (k−1)).",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "packet/VERIFY.md",
+      "working_directory": "packet",
+      "shell": "bash",
+      "script": "python3 -B code/manifest.py\nwork=$(mktemp -d ../tour-replay.XXXXXXXX)\nbash code/replay.sh \"$work\"\npython3 -B code/manifest.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#CUT",
+      "local_id": "CUT",
+      "statement": "The board cycles correspond to the cycles of rank rotation by h after the first positive return of −h mod n. For s≤h the same prefix has the same count on n+λh, λ≥0.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#WIDTH",
+      "local_id": "WIDTH",
+      "statement": "N=Q(v,s−v,s−b,a+b−s,s−a); return has at most three translations, composition at most four. Q(x,y,z)=gcd(x+y,y+z). For h≤s<n, N=s−h+gcd(h,n−s).",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#SHORT",
+      "local_id": "SHORT",
+      "statement": "The last widths are (δ,g−δ,δ). The sufficient gcd connects all cycles. Among solvable bases the least displacement s−g is unbounded at each fixed g.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#UP",
+      "local_id": "UP",
+      "statement": "The upper rule gives r+1. The natural-order support is the prefix of length (h+g−1)/2.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#LOW",
+      "local_id": "LOW",
+      "statement": "N(mr+e)=gcd(A,B−2e) if A>B, gcd(B,A+2e) if B>A. Return the length when that gcd is one.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#SWITCH",
+      "local_id": "SWITCH",
+      "statement": "Each failed displacement needs its own odd common prime divisor. M returns 21q+15. T succeeds iff gcd(w,sgn(w)(r−s)−2e)=1. The short and tail lengths are g+D−1 and h−D+1.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#BLOCK",
+      "local_id": "BLOCK",
+      "statement": "The descending support tours. An intermittent support is used only in the older comparison; the prefix census uses the upper rule here.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#SIEVE",
+      "local_id": "SIEVE",
+      "statement": "N=gcd(r,(L−1)bq); at L=2 the latter divisor choices give gcd(u,h−ηb). Strict exclusion bound guarantees a survivor. In the two-center band r+1 works for 3∤h−2r; a doubling trial with f=2^i, i≥2, uses 3f≤h−2r.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#THREE",
+      "local_id": "THREE",
+      "statement": "One of r+1,r−1 tours throughout the band. Section 4 gives the six count pairs.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#TWO",
+      "local_id": "TWO",
+      "statement": "The three Q rows in §4 determine N(r+f). For f|a it is f+gcd(c,2f) if 3|(a/f), else gcd(f,g). For 3∤g choose f=3^v₃(a); for 3|g all f|a fail. Folded divisors give gcd(f,g).",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#PAIR",
+      "local_id": "PAIR",
+      "statement": "The lengths r+(u+v)(g−1)/(2z) and (z+1)r+v/2 have the indicated counts in order. At (k,n₀)=(661,945) the counts are 5 and 3.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#PROD",
+      "local_id": "PROD",
+      "statement": "For either sign N(s) counts cycles of R_r(z)U_b(A), with local rotation supported on [0,b). At b=r the two counts are g and r respectively.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#PRIME",
+      "local_id": "PRIME",
+      "statement": "N=gcd(b,H−2ηε). Failure iff b|H−2ηε. At most ω(H²−4) eligible widths fail per sign. Divisibility by the product alone is only necessary across visit groups.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#AFFINE",
+      "local_id": "AFFINE",
+      "statement": "N=gcd(|t|,ηW−r+σε). In the indicated group failure iff |w−W| divides 2(ηW−r+σε).",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#SMALL",
+      "local_id": "SMALL",
+      "statement": "All 94,577 bases have a prefix. With old supports first the attribution is 78,128 old, 8,155 upper, 8,294 lower.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#CENSUS",
+      "local_id": "CENSUS",
+      "statement": "All 2,368,347 bases have a prefix. Residual 27: band 15, divisor 12 at L=2,b=1 (+10,−2). No first hit from separated blocks. The 27 literal periods sum to 2,064,771,687.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#DEPTH",
+      "local_id": "DEPTH",
+      "statement": "Infinitely many such bases for each depth. All specified candidates fail; (m−L−1)r+1 tours. Both an old-tail branch and an outside-baseline branch exist. No uniqueness at depth L+1.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#P1",
+      "local_id": "P1",
+      "statement": "N(s)=gcd(b,H−2ηq). At most ω(|H²−4ℓ²|) eligible widths fail on one board at the fixed sign and absolute step.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#P2",
+      "local_id": "P2",
+      "statement": "One cycle if 3min(v,b−v)<b, exactly three otherwise.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/toroidal-tour-reversed-prefixes#P3",
+      "local_id": "P3",
+      "statement": "For r=231, h=28+462i lcm(1,…,462), i≥1, the width counts are 3,3,5, the half-distance family is empty, and s=9 tours. At the least residual (30145,30267) the width counts are 7,11 and the half-distance count is 5, while s=5 tours.",
+      "evidence": [],
+      "evidence_kinds": []
+    }
+  ]
+}

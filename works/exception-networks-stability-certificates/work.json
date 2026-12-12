@@ -1,0 +1,168 @@
+{
+  "id": "tkmt-lab/exception-networks-stability-certificates",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "1981c553152bae7fe76f23704fda5c06fd354a7e",
+    "matches_release": true
+  },
+  "work_type": "data-tool",
+  "title": "Stability certificates for two exceptional reaction networks",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4. Documented checks: Two prose derivations; two implementations of fixed root-isolation and stability certificate checks. The separate testing was not blind. Limits: The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied. Details: Data and tools for steady-state and stability calculations on the two Tang–Zhang Example 4 networks. Three fixed rational rate vectors have nine certified positive equilibria, three exponentially stable in total. Two written derivations give the all-positive-rate bounds; two implementations recompute the fixed certificates. The two-network certificates are not a general-purpose solver; the separate testing was not blind.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-10-26",
+    "commit": "1981c553152bae7fe76f23704fda5c06fd354a7e",
+    "github_release": "https://github.com/tkmt-lab/exception-networks-stability-certificates/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.23659209",
+    "concept_doi": "10.5281/zenodo.23659208",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/exception-networks-stability-certificates",
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/exception-networks-stability-certificates/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Tang–Zhang Example 4の例外二網について、全6速度定数が正の質量作用系の正平衡点の上限と指数安定性の二つの文章の導出、および固定した有理速度3組・正平衡点9点の根分離区間とRouth–Hurwitz符号を再計算するデータと検査器。",
+      "lang": "ja",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Run the checks",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B verify.py",
+      "expected_output": "PASS: 2 networks, 3 samples, 9 equilibria; both implementations agree",
+      "expected_output_status": "documented-example"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/exception-networks-stability-certificates#positive-bound",
+      "local_id": "positive-bound",
+      "kind": "written-proof-with-symbolic-identity-checks",
+      "statement": "For each of the two networks and every strictly positive rate vector, there are at most three distinct positive equilibria.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "evidence_files": [
+        "docs/ratio-y-derivation.md",
+        "docs/z-derivation.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/exception-networks-stability-certificates#three-implies-one",
+      "local_id": "three-implies-one",
+      "kind": "written-proof-with-symbolic-identity-checks",
+      "statement": "For each network, if there are three distinct positive equilibria, all three are nondegenerate and exactly one is exponentially stable.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "evidence_files": [
+        "docs/ratio-y-derivation.md",
+        "docs/z-derivation.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/exception-networks-stability-certificates#stable-bound",
+      "local_id": "stable-bound",
+      "kind": "written-proof-with-symbolic-identity-checks",
+      "statement": "For each network and every strictly positive rate vector, at most one positive equilibrium is exponentially stable, including when other positive equilibria are degenerate.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "kind=written-proof-with-symbolic-identity-checks"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "evidence_files": [
+        "docs/ratio-y-derivation.md",
+        "docs/z-derivation.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/exception-networks-stability-certificates#fixed-certificates",
+      "local_id": "fixed-certificates",
+      "kind": "recomputed-finite-certificates",
+      "statement": "Each of the three fixed rational samples has three nondegenerate positive equilibria and one exponentially stable positive equilibrium. Every archived rational interval and Hurwitz sign is recomputed and compared.",
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "kind=recomputed-finite-certificates"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation"
+      ],
+      "evidence_files": [
+        "certificates/pilot-exact.json",
+        "certificates/independent-samples.json",
+        "certificates/certificate-recheck.json",
+        "verify.py"
+      ]
+    }
+  ]
+}

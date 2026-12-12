@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/sinr-incidence-identifiability/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="Global identifiability for the staged-infection SIR model">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,12 +72,16 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability">https://github.com/tkmt-lab/sinr-incidence-identifiability</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span></dd>
+<dt>Claim status</dt><dd><span class="ev" title="status">PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>This work proves that, for each known number of infection stages n ≥ 1 and known total population, exact incidence near one time determines both rates and all initial states of the staged-infection SIR model for a generic true real point, against every real competitor. Documented checks: Prose proof supported by a two-stage AI mathematical audit, whose first stage did not independently complete the all-n bridges; exact finite controls for n = 1 through 6. Limits: Unknown n or unknown total population, finitely sampled or noisy observations, stable estimation and disease-model adequacy are outside the result; generic true points may exclude exceptional cases. The finite controls for n = 1 to 6 do not prove the all-n statement. Details: for S&#x27; = −βS(I₁ + … + Iₙ), I₁&#x27; = βS(I₁ + … + Iₙ) − ζI₁, Iⱼ&#x27; = ζIⱼ₋₁ − ζIⱼ (j = 2..n), R&#x27; = ζIₙ, observed through incidence y = βS(I₁ + … + Iₙ) with known n and total population, β, ζ and all initial states are generically globally identifiable against every real competitor — Conjecture 1 of Pant, Saucedo and Pogudin.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>all-n-identifiability</code> For each known n &gt;= 1 and known N0, generic real true points are identifiable against all real competitors from the analytic incidence germ <span class="muted">[status: PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT]</span></li>
-<li><code>finite-controls</code> Exact finite controls at n=1 through 6 <span class="muted">[status: REPRODUCIBLE_FINITE_CHECKS]</span></li>
+<li><code>all-n-identifiability</code> For each known n &gt;= 1 and known N0, generic real true points are identifiable against all real competitors from the analytic incidence germ <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT</span></li>
+<li><code>finite-controls</code> Exact finite controls at n=1 through 6 <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

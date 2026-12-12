@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/multistationarity-375-networks-bound/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="A certified three-equilibrium bound for 375 fixed quadratic zero-one reaction networks">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,14 +72,17 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound">https://github.com/tkmt-lab/multistationarity-375-networks-bound</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">prose-proof</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>This work proves a bound of three distinct positive equilibria for every network in Tang–Zhang’s fixed 375-network list at every strictly positive rate vector. Documented checks: Exact Cramer certificates; a historical separate resultant derivation checked by explicit Sylvester determinants; the article’s prose proof. Packaging did not add a new blind verification. Limits: The original enumeration, all existence witnesses and the reported 373-network stability classification are not reverified. The post-selected structural observation is finite evidence, not a general stability theorem or a result about global or boundary dynamics. Nonlinear stability of degenerate equilibria is outside the bound. Packaging adds no new blind review. Details: For each network in Tang–Zhang’s fixed 375-network list, at most three distinct positive equilibria at every strictly positive rate vector, including degenerate equilibria. Three species, six reactions, quadratic zero-one complexes and rank three. Exact Cramer certificates (272 cubic, 103 quartic residuals), a historical independent resultant derivation checked by explicit Sylvester determinants, and the article’s proof support the bound. Also includes a post-selected finite structural observation and one seven-reaction family, not general classifications. The list, original upper-bound claim and reported 373/2 stability classification are Tang and Zhang’s; enumeration, all existence witnesses and the 373-network stability classification are not reverified here. Packaging did not add a new blind verification.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>B2</code> Each of the fixed 375 networks has at most three distinct positive equilibria for every strictly positive rate vector, including degenerate equilibria.</li>
-<li><code>B1</code> Within the fixed list, no inflow and an acyclic unimolecular net-production graph select exactly networks 33449 and 239089.</li>
-<li><code>B3-family</code> Network 33449 with added X3 -&gt; 0 at positive rate h has at most three distinct positive equilibria and at most one exponentially stable positive equilibrium for all seven positive rates.</li>
-<li><code>B3-witness</code> At the bundled rational rates, the seven-reaction family has exactly three simple positive equilibria; one is exponentially stable and two are unstable.</li>
+<li><code>B2</code> Each of the fixed 375 networks has at most three distinct positive equilibria for every strictly positive rate vector, including degenerate equilibria. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>B1</code> Within the fixed list, no inflow and an acyclic unimolecular net-production graph select exactly networks 33449 and 239089. <span class="ev" title="evidence kind">finite-computation</span></li>
+<li><code>B3-family</code> Network 33449 with added X3 -&gt; 0 at positive rate h has at most three distinct positive equilibria and at most one exponentially stable positive equilibrium for all seven positive rates. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>B3-witness</code> At the bundled rational rates, the seven-reaction family has exactly three simple positive equilibria; one is exponentially stable and two are unstable. <span class="ev" title="evidence kind">finite-computation</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

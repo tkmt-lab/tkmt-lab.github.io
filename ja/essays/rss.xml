@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>何重まで囲めるか、計算機の答えを実物と証明で裏付けた</title>
+<link>https://tkmt-lab.github.io/ja/essays/paper-heesch-certificates/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/paper-heesch-certificates/</guid>
+<description>床を隙間なく敷き詰められない3,964個の格子図形について、tkmt-lab の論文が「これ以上は囲めない」という計算機の答えを、実物の配置と検算できる証明で裏付けた。全件がカプランの表と一致した。</description>
+<pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>文化の日はなぜ晴れなくなったのか ── 86年の天気と「特異日製造機」</title>
 <link>https://tkmt-lab.github.io/ja/essays/culture-day-singularity/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/culture-day-singularity/</guid>

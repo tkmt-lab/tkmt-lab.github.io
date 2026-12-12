@@ -1,0 +1,95 @@
+{
+  "id": "tkmt-lab/weighted-quantile-audit",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "c6ff6677f3171fab7aa66d862946b29f082ec123",
+    "matches_release": true
+  },
+  "work_type": "data-tool",
+  "title": "Weighted quantile audit",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.",
+  "release": {
+    "tag": "v0.1.0",
+    "date": "2026-11-27",
+    "commit": "c6ff6677f3171fab7aa66d862946b29f082ec123",
+    "github_release": "https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0",
+    "version_doi": "10.5281/zenodo.24564487",
+    "concept_doi": "10.5281/zenodo.24564486",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/weighted-quantile-audit",
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/weighted-quantile-audit/blob/v0.1.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/weighted-quantile-audit/v0.1.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/weighted-quantile-audit/blob/v0.1.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/weighted-quantile-audit/blob/v0.1.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "One library function and version: statsmodels 0.15.0 DescrStatsW.quantile against its documented boundary-average rule, on CPython 3.12.14 / Linux for the bundled replay. The bundled witness shows that the fixed absolute tolerance 1e-10 makes the result depend on the scale of the weights.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Try a two-point sample",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3.12 -m venv .venv\n.venv/bin/python -m pip install -r requirements.lock\n.venv/bin/python -B audit.py examples/two_point_tiny.json > witness.json\npython3 -B checker.py witness.json\n.venv/bin/python -B replay.py witness.json",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Try a two-point sample",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B checker.py evidence/two_point_tiny.json",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Reproduce the fixed observations",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "bash reproduce.sh --install",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/weighted-quantile-audit#two-point-scale",
+      "local_id": "two-point-scale",
+      "statement": "For values 0 and 2 at p = 1/4, statsmodels 0.15.0 returns 1 with equal weights 2^-35 and 0 after normalization. The exact boundary-average answer is 0 at both scales.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/weighted-quantile-audit#witness-check",
+      "local_id": "witness-check",
+      "statement": "The checker verifies the two definitions on both the nominal and binary inputs. Replay also compares saved observations with fresh output from the pinned library.",
+      "evidence": [],
+      "evidence_kinds": []
+    }
+  ]
+}

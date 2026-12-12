@@ -1,0 +1,254 @@
+{
+  "id": "tkmt-lab/bell-facet-certificates",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "cd1e141455cf3f5fe05a739782271201cdefe7e8",
+    "matches_release": true
+  },
+  "title": "Rational two-qubit certificates for two published Bell-facet lists",
+  "title_tex": "Rational two-qubit certificates for two published Bell-facet lists",
+  "paper_version": "1.0",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel. Documented checks: Two separately written exact verifiers accept every listed row; full large-list certificates are release attachments. Limits: The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill's question on the two identified lists. Details: for the two fixed published lists of C. Staufenbiel — (4,5,2,2) with 49,358 rows and (4,6,2,2) with 4,327,233 rows — every row is a facet of the local polytope, and every row except the single positivity representative of each list is strictly violated by a two-qubit pure state with binary projective measurements given by rational numbers. Two separately written exact verifiers accept every row. Finite evidence concerning Gill's question; the fixed input lists are not proved complete, and optimal quantum values are outside the result. Full (4,6,2,2) certificates are release attachments.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-10-22",
+    "commit": "cd1e141455cf3f5fe05a739782271201cdefe7e8",
+    "github_release": "https://github.com/tkmt-lab/bell-facet-certificates/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.23538697",
+    "concept_doi": "10.5281/zenodo.23538696",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/bell-facet-certificates",
+  "paper_pdf": {
+    "path": "paper-bell-v1-en.pdf",
+    "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/paper-bell-v1-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/bell-facet-certificates/v1.0.0/paper-bell-v1-en.pdf"
+  },
+  "paper_source": {
+    "path": "paper-bell-v1-en.tex",
+    "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/paper-bell-v1-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/bell-facet-certificates/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/bell-facet-certificates/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "C. Staufenbiel が公開した二つのリスト（(4,5,2,2) の 49,358 行と (4,6,2,2) の 4,327,233 行）の各行が局所多面体の facet であり、各リストの正値性の代表 1 行を除くすべての行が、有理数で与えた二量子ビットの純粋状態と二値の射影測定で厳密に破られることを、別々に書いた二つの厳密な検査器で確かめた有限の証拠。",
+      "lang": "ja",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill's question on the two identified lists.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "scope_flags": {
+    "fixed_input_lists_only": true,
+    "enumeration_completeness": false,
+    "quantum_optimality": false,
+    "general_Gill_solution": false,
+    "Lean_proof": false,
+    "human_proof_peer_review": false,
+    "priority_established": false
+  },
+  "verification": [
+    {
+      "source": "README.md#Check one certificate in a minute",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B fetch_inputs.py --directory inputs\nmkdir -p verification-output\ngzip -dc certificates/4522.jsonl.gz | sed -n '981p' > verification-output/4522-index-980.jsonl\npython3 -B verify.py --engine independent --scenario 4522 --data inputs/4522_ncutoff100_finished.out.xz --certificates verification-output/4522-index-980.jsonl --range 980:981\npython3 -B verify.py --engine matrix --scenario 4522 --data inputs/4522_ncutoff100_finished.out.xz --certificates verification-output/4522-index-980.jsonl --range 980:981",
+      "expected_output": "{\"bell\": 1, \"checked\": 1, \"engine\": \"independent\", \"exact_values_sha256\": \"24a817b05f9c7c0e76a64e472780717241063f701bb643653b49aaf54eaa165b\", \"positivity\": 0, \"ranges\": [[980, 981]], \"scenario\": \"4522\", \"seconds\": ..., \"source_sha256\": \"1cb3ace462e6cfce0030418db759610583e452109ea45e87f308ca16423a9efa\", \"status\": \"PASS\"}\n{\"bell\": 1, \"checked\": 1, \"engine\": \"matrix\", \"exact_values_sha256\": \"24a817b05f9c7c0e76a64e472780717241063f701bb643653b49aaf54eaa165b\", \"positivity\": 0, \"ranges\": [[980, 981]], \"scenario\": \"4522\", \"seconds\": ..., \"source_sha256\": \"1cb3ace462e6cfce0030418db759610583e452109ea45e87f308ca16423a9efa\", \"status\": \"PASS\"}",
+      "expected_output_status": "documented-example"
+    },
+    {
+      "source": "README.md#Check the evidence",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_packet.py\npython3 -B fetch_inputs.py --directory inputs\npython3 -B ci_check.py --inputs inputs --output verification-output --timeout 3000\npython3 -B negative_controls.py --inputs inputs --output verification-output/negative-controls.json",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/bell-facet-certificates#facet-criterion",
+      "local_id": "facet-criterion",
+      "paper_label": "lem:facet",
+      "status": "elementary-prose-argument",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=elementary-prose-argument"
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "evidence_files": [
+        "evidence/results.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#witness-criterion",
+      "local_id": "witness-criterion",
+      "paper_label": "prop:accept",
+      "status": "elementary-prose-argument",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=elementary-prose-argument"
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "evidence_files": [
+        "evidence/results.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#main-4522",
+      "local_id": "main-4522",
+      "paper_label": "thm:main",
+      "status": "two-implementation-exact-finite-check",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=two-implementation-exact-finite-check"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "status=two-implementation-exact-finite-check"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "independent-implementation"
+      ],
+      "evidence_files": [
+        "evidence/results.json",
+        "evidence/receipts-supplement.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#main-4622",
+      "local_id": "main-4622",
+      "paper_label": "thm:main",
+      "status": "two-implementation-exact-finite-check",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=two-implementation-exact-finite-check"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "status=two-implementation-exact-finite-check"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "independent-implementation"
+      ],
+      "evidence_files": [
+        "evidence/results.json",
+        "evidence/receipts-supplement.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#reference-4422",
+      "local_id": "reference-4422",
+      "paper_label": "sec:results",
+      "status": "two-implementation-exact-finite-check",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=two-implementation-exact-finite-check"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "status=two-implementation-exact-finite-check"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "independent-implementation"
+      ],
+      "evidence_files": [
+        "evidence/results.json",
+        "evidence/receipts-supplement.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#lifting",
+      "local_id": "lifting",
+      "paper_label": "sec:results",
+      "status": "exact-coefficient-analysis-with-64-row-audit",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=exact-coefficient-analysis-with-64-row-audit"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation"
+      ],
+      "evidence_files": [
+        "evidence/results.json",
+        "evidence/lifting-audit-64.json",
+        "evidence/receipts-supplement.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/bell-facet-certificates#table-comparison",
+      "local_id": "table-comparison",
+      "paper_label": "sec:results",
+      "status": "finite-numerical-comparison",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "status=finite-numerical-comparison"
+        }
+      ],
+      "evidence_kinds": [
+        "numerical-evidence"
+      ],
+      "evidence_files": [
+        "evidence/results.json"
+      ]
+    }
+  ]
+}

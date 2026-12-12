@@ -1,0 +1,756 @@
+{
+  "id": "tkmt-lab/behavioral-sir-identifiability",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "aaffbd233dca9bca9db0874280578a5d9f0d5417",
+    "matches_release": true
+  },
+  "title": "Global identifiability of a behavioral SIR model with an unknown positive saturation exponent",
+  "title_tex": "Global identifiability of a behavioral SIR model\\newline\nwith an unknown positive saturation exponent",
+  "paper_version": "3.4",
+  "packet_version": "3.4.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This work proves when an exact infection curve identifies the exponent, rates and hidden populations of a behavioral SIR model at every positive true point. Documented checks: Prose proofs and exact algebra certificates; statement-first checks 9–11 retained prior-session background. Article review MINOR, MAJOR 0; author-corrected metadata was not separately re-refereed. Limits: The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims. Details: For known N0>0, the exact analytic germ of I(t) identifies the exponent, all three rates and all initial states at every positive true point with true 0<k<1 or 1<k<2 compared against any real k_star>=0, and true k>=2 compared against real k_star>=2. Neither point must be generic. This is an ideal-observation identifiability theorem, not an estimator for finite or noisy observations. Source proofs, finite certificates and historical AI checks are distinct evidence.",
+  "release": {
+    "tag": "v3.4.0",
+    "date": "2026-11-06",
+    "commit": "aaffbd233dca9bca9db0874280578a5d9f0d5417",
+    "github_release": "https://github.com/tkmt-lab/behavioral-sir-identifiability/releases/tag/v3.4.0",
+    "version_doi": "10.5281/zenodo.23989257",
+    "concept_doi": "10.5281/zenodo.23553806",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/behavioral-sir-identifiability",
+  "paper_pdf": {
+    "path": "paper-behavioral-sir-v3.4-en.pdf",
+    "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/paper-behavioral-sir-v3.4-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/behavioral-sir-identifiability/v3.4.0/paper-behavioral-sir-v3.4-en.pdf"
+  },
+  "paper_source": {
+    "path": "paper-behavioral-sir-v3.4-en.tex",
+    "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/paper-behavioral-sir-v3.4-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/behavioral-sir-identifiability/v3.4.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/v3.4.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Known N0>0; exact analytic germ of I(t); every positive true point for 0<k<1 and 1<k<2 against any real k_star>=0, and for k>=2 against any real k_star>=2; all three rates and all initial states.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The ambiguity at k=1 remains; k=0 is excluded. Unknown total population, finite observations, noisy-data stability and a uniform derivative-order bound are outside these claims.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "scope_flags": {
+    "prose_proof": true,
+    "fixed_known_real_k_ge_2": true,
+    "positive_real_branch": true,
+    "positive_parameters_and_states": true,
+    "known_N0": true,
+    "generic_true_points": false,
+    "all_admissible_competitors": true,
+    "irrational_k": true,
+    "unknown_N0": false,
+    "noisy_or_discrete_data": false,
+    "all_initial_points": true,
+    "original_coordinates_Zariski_open": false,
+    "common_generic_set_all_k": true,
+    "formal_proof": false,
+    "human_peer_review": false,
+    "priority_established": false,
+    "unknown_k_corollary": true,
+    "joint_generic_unknown_k": true,
+    "unknown_k_all_fixed_slices": true,
+    "all_initial_points_domain": "positive rates and states; fixed known N0 > 0; real k > 0, k != 1; piecewise competitor domains",
+    "true_exponent_domain": "real k > 0, k != 1",
+    "competitor_domains": [
+      {
+        "true": "0 < k < 1",
+        "competitor": "real k_star >= 0"
+      },
+      {
+        "true": "1 < k < 2",
+        "competitor": "real k_star >= 0"
+      },
+      {
+        "true": "k >= 2",
+        "competitor": "real k_star >= 2"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "source": "README.md#Reproduce offline",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_packet.py\npython3 -B verify.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Reproduce offline",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B verify.py --with-sympy\npython3 -B check_packet.py --pdf",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:positive-map",
+      "local_id": "thm:positive-map",
+      "paper_label": "thm:positive-map",
+      "statement": "Every positive true point with real k>0, k!=1 and known N0 is identified against the piecewise competitor domains stated in scope.competitor_domains.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/0/assurance",
+          "meaning": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:between",
+      "local_id": "thm:between",
+      "paper_label": "thm:between",
+      "statement": "Every positive true point with 1<k<2 and known N0 is identified against every positive real k_star>=0 competitor.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/1/assurance",
+          "meaning": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/1/assurance",
+          "meaning": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+          "source_file": "low-exponent/minor-3_2.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "low-exponent/minor-3_2.json",
+        "low-exponent/minor-exact-check.json",
+        "low-exponent/bridge-check.json",
+        "independent-check-10/exact-result.json",
+        "independent-check-10/REPORT.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:below",
+      "local_id": "thm:below",
+      "paper_label": "thm:below",
+      "statement": "Every positive true point with 0<k<1 and known N0 is identified against every positive real k_star>=0 competitor, including true k=1/2 and initial infection peaks.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/2/assurance",
+          "meaning": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/2/assurance",
+          "meaning": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+          "source_file": "below-one/identities.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof with exact certificates and prior-session checking reservations; article 3.4 review MINOR, MAJOR 0; required metadata correction addressed by the author, not re-refereed; not formalized.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "below-one/identities.json",
+        "below-one/rational-check.json",
+        "independent-check-11/verification.json",
+        "independent-check-11/REPORT.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:all-positive",
+      "local_id": "thm:all-positive",
+      "paper_label": "thm:all-positive",
+      "statement": "For known N0>0, all positive true and competing points with real k,k_star>=2 and the same analytic I germ have identical exponent, rates and initial states. No genericity assumption.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/3/assurance",
+          "meaning": "General Puiseux and Darboux prose lemmas; all-rate symbolic minors; time translation; supported by check-9 with documented prior background. Not formalized.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/3/assurance",
+          "meaning": "General Puiseux and Darboux prose lemmas; all-rate symbolic minors; time translation; supported by check-9 with documented prior background. Not formalized.",
+          "source_file": "all-positive/parameter-minors.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "General Puiseux and Darboux prose lemmas; all-rate symbolic minors; time translation; supported by check-9 with documented prior background. Not formalized.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "all-positive/parameter-minors.json",
+        "independent-all-positive/algebra-result.json",
+        "independent-all-positive/endpoints-result.json",
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:main",
+      "local_id": "thm:main",
+      "paper_label": "thm:main",
+      "statement": "For each fixed known real k>=2 and known N0, an open dense set of positive true points is identified against every positive competitor at the same k.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/4/assurance",
+          "meaning": "Prose argument with inherited proof checks and exact certificates. Current manuscript review status is recorded in VERIFICATION-RECORD.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Prose argument with inherited proof checks and exact certificates. Current manuscript review status is recorded in VERIFICATION-RECORD.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#lem:constants",
+      "local_id": "lem:constants",
+      "paper_label": "lem:constants",
+      "statement": "The two-state rational cover has only parameter-field constants.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/5/assurance",
+          "meaning": "Laurent leading-term proof, not finite extrapolation.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Laurent leading-term proof, not finite extrapolation.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#lem:minimal",
+      "local_id": "lem:minimal",
+      "paper_label": "lem:minimal",
+      "statement": "The rational minimal equation has order two and highest-derivative degree q.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/6/assurance",
+          "meaning": "Field-extension and primitivity proof, with finite identity checks.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/6/assurance",
+          "meaning": "Field-extension and primitivity proof, with finite identity checks.",
+          "source_file": "producer/output-rational/symbolic.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Field-extension and primitivity proof, with finite identity checks.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "producer/output-rational/symbolic.json",
+        "independent-rational/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#prop:characteristic",
+      "local_id": "prop:characteristic",
+      "paper_label": "prop:characteristic",
+      "statement": "Q is a monic characteristic presentation under the cited definition.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/7/assurance",
+          "meaning": "Prose verification of OPT hypotheses.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Prose verification of OPT hypotheses.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#prop:coefficients",
+      "local_id": "prop:coefficients",
+      "paper_label": "prop:coefficients",
+      "statement": "Rational coefficients recover alpha,gamma,beta^q; q=1 uses distinct integer formulas.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/8/assurance",
+          "meaning": "Uniform coefficient formulas and exact checks.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/8/assurance",
+          "meaning": "Uniform coefficient formulas and exact checks.",
+          "source_file": "producer/output-rational/symbolic.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Uniform coefficient formulas and exact checks.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "producer/output-rational/symbolic.json",
+        "independent-rational/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#sec:identification",
+      "local_id": "sec:identification",
+      "paper_label": "sec:identification",
+      "statement": "For each fixed known rational k>=2 and the same known N0>0, the positive-branch argument identifies beta and all initial states against every positive competitor at that same exponent; the true point satisfies the stated genericity condition.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/9/assurance",
+          "meaning": "OPT quantifiers explicitly retained from referee correction.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "OPT quantifiers explicitly retained from referee correction.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#lem:irrconstants",
+      "local_id": "lem:irrconstants",
+      "paper_label": "lem:irrconstants",
+      "statement": "The three-state rational field has constants C(alpha,gamma) for every fixed irrational k>=2.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/10/assurance",
+          "meaning": "Two Laurent valuations and irrational Euler weights; 27 monomials are finite consistency checks.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/10/assurance",
+          "meaning": "Two Laurent valuations and irrational Euler weights; 27 monomials are finite consistency checks.",
+          "source_file": "producer-irrational/exact-checks.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Two Laurent valuations and irrational Euler weights; 27 monomials are finite consistency checks.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "producer-irrational/exact-checks.json",
+        "independent-irrational/reproduced-actions.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#lem:irrminimal",
+      "local_id": "lem:irrminimal",
+      "paper_label": "lem:irrminimal",
+      "statement": "The three-state minimal equation has order three, degree one, and coefficients recovering alpha,gamma; primitive for k!=0,1.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/11/assurance",
+          "meaning": "Birational observation field, Gauss lemma and three content evaluations.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/11/assurance",
+          "meaning": "Birational observation field, Gauss lemma and three content evaluations.",
+          "source_file": "producer-irrational/observation-exact.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Birational observation field, Gauss lemma and three content evaluations.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "producer-irrational/observation-exact.json",
+        "producer-irrational/observation-sympy.json",
+        "independent-irrational/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#sec:wronskian",
+      "local_id": "sec:wronskian",
+      "paper_label": "sec:wronskian",
+      "statement": "For each fixed irrational k>=2 and known N0>0, a nonzero rational Wronskian at the true point forces equality with every positive competitor at that same exponent and the same known N0; analytic initial-value inversion recovers beta and all initial states.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/12/assurance",
+          "meaning": "Prose Wronskian criterion and degree argument; no numerical general-Wronskian calculation.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Prose Wronskian criterion and degree argument; no numerical general-Wronskian calculation.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#sec:checks",
+      "local_id": "sec:checks",
+      "paper_label": "sec:checks",
+      "statement": "22 rational records at 19 exponents, 14 matrices, eight other identity checks; four irrational exponent witnesses, with three sqrt(7) initial points.",
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/13/assurance",
+          "meaning": "Finite exact evidence; not universal proof.",
+          "source_file": "cases.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation"
+      ],
+      "scope": "Finite exact evidence; not universal proof.",
+      "evidence_files": [
+        "cases.json",
+        "irrational-cases.json",
+        "producer-irrational/specializations.json",
+        "producer-irrational/observation-exact.json",
+        "producer-irrational/observation-sympy.json",
+        "independent-irrational/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#sec:scope",
+      "local_id": "sec:scope",
+      "paper_label": "sec:scope",
+      "statement": "Known N0>0, positive rates/states, true k>0 except 1, and piecewise competing-exponent domains: k_star>=0 below two, k_star>=2 at and above two. No unknown-N0, finite/noisy-data or uniform-order claim.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Explicit theorem boundary.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "README.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#cor:unknown",
+      "local_id": "cor:unknown",
+      "paper_label": "cor:unknown",
+      "statement": "For each known N0>0, a relatively open dense set in the full positive parameter space including unknown k>=2 is identified against every positive competitor with real k_star>=2 and the same known N0, including different exponents. This corollary alone states full-space genericity; the separate theorem thm:slice-unknown supplies the guarantee on every fixed true-k>=2 slice.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/15/assurance",
+          "meaning": "Prose argument with inherited proof checks and exact certificates. Current manuscript review status is recorded in VERIFICATION-RECORD.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/15/assurance",
+          "meaning": "Prose argument with inherited proof checks and exact certificates. Current manuscript review status is recorded in VERIFICATION-RECORD.md.",
+          "source_file": "unknown-k-cases.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose argument with inherited proof checks and exact certificates. Current manuscript review status is recorded in VERIFICATION-RECORD.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "VERIFICATION-RECORD.md",
+        "unknown-k-cases.json",
+        "unknown-k/output/symbolic.json",
+        "unknown-k/output/jets.json",
+        "independent-unknown/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#eq:unknown-recovery",
+      "local_id": "eq:unknown-recovery",
+      "paper_label": "eq:unknown-recovery",
+      "statement": "With [y^2 v x]P=1, k=2+[y^2 v^2 w]P/[y^3 v x]P; denominator 2 alpha>0.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/16/assurance",
+          "meaning": "Exact symbolic identities and separately generated coefficient systems.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/16/assurance",
+          "meaning": "Exact symbolic identities and separately generated coefficient systems.",
+          "source_file": "unknown-k/output/symbolic.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Exact symbolic identities and separately generated coefficient systems.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "unknown-k/output/symbolic.json",
+        "independent-unknown/exact-checks.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#eq:k2-dependence",
+      "local_id": "eq:k2-dependence",
+      "paper_label": "eq:k2-dependence",
+      "statement": "The universal 24-column Wronskian vanishes identically on the positive k=2 slice by an eight-monomial constant relation. This does not disprove unknown-k identifiability there; fixed-known-k=2 is already covered by v1.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/17/assurance",
+          "meaning": "Referee-suggested proof, author-checked by exact expansion and substitution in the auxiliary vector field.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "Referee-suggested proof, author-checked by exact expansion and substitution in the auxiliary vector field.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:k2",
+      "local_id": "thm:k2",
+      "paper_label": "thm:k2",
+      "statement": "Generic true-k=2 points are identified against all positive real-k_star>=2 competitors.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/18/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/18/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "k2-slice/algebra-check.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "k2-slice/algebra-check.json",
+        "k2-slice/exact-check.json",
+        "independent-k2/stage2-result.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:W-exceptions",
+      "local_id": "thm:W-exceptions",
+      "paper_label": "thm:W-exceptions",
+      "statement": "For real k>=2 the old W is identically zero on exactly the slice k=2.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/19/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/19/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "exception-map/coverage-check.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "exception-map/coverage-check.json",
+        "exception-map/cross-check.json",
+        "independent-map/matrix-result.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#thm:slice-unknown",
+      "local_id": "thm:slice-unknown",
+      "paper_label": "thm:slice-unknown",
+      "statement": "For every fixed real k>=2, an open dense set in that positive slice is identified against all positive competitors with any real k_star>=2.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/20/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/20/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "exception-map/coverage-check.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "exception-map/coverage-check.json",
+        "independent-map/matrix-result.json",
+        "independent-k2/stage2-result.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-identifiability#prop:low-exponents",
+      "local_id": "prop:low-exponents",
+      "paper_label": "prop:low-exponents",
+      "statement": "True 4/3 and 3/2 slices have a generic guarantee against all positive k_star>=0 competitors; 0 and 1 have same-curve ambiguity families.",
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "claims.json:/claims/21/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "paper-behavioral-sir-v3.4-en.tex",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        },
+        {
+          "kind": "finite-computation",
+          "basis": "claims.json:/claims/21/assurance",
+          "meaning": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+          "source_file": "exception-map/coverage-check.json",
+          "detail": "Source-reported evidence; catalog checks file integrity, not the proof or computation."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "prose-proof"
+      ],
+      "scope": "Prose proof and exact certificates with historical proof checks through article 3.2. The fresh article 3.3 review returned MINOR, MAJOR 0, requiring only current hash/size bindings; see verification-history-through-v3.3.md and review-response-v3.3.md. The article 3.4 review returned MINOR, MAJOR 0; see ARTICLE-REVIEW.md and REVIEW-RESPONSE.md.",
+      "evidence_files": [
+        "paper-behavioral-sir-v3.4-en.tex",
+        "exception-map/coverage-check.json",
+        "exception-map/counterexamples-check.json",
+        "independent-map/stage1-result.json"
+      ]
+    }
+  ]
+}

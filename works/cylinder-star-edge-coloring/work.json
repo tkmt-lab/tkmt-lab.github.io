@@ -1,0 +1,143 @@
+{
+  "id": "tkmt-lab/cylinder-star-edge-coloring",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "b5c6346979619d07a3a73637e9fd432067f669aa",
+    "matches_release": true
+  },
+  "title": "The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids",
+  "title_tex": "The sharp circumference threshold for six-colour\\\\star edge-colourings of cylindrical grids",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-12-03",
+    "commit": "b5c6346979619d07a3a73637e9fd432067f669aa",
+    "github_release": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.24754288",
+    "concept_doi": "10.5281/zenodo.24754287",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring",
+  "paper_pdf": {
+    "path": "packet/paper.pdf",
+    "url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/v1.0.0/packet/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/cylinder-star-edge-coloring/v1.0.0/packet/paper.pdf"
+  },
+  "paper_source": {
+    "path": "packet/paper.tex",
+    "url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/v1.0.0/packet/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "packet/claims.json",
+      "url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/v1.0.0/packet/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/cylinder-star-edge-coloring/v1.0.0/packet/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Star chromatic index of cylindrical grids with six colours: for every m>=20 the torus C_m x C_12 and every cylinder C_m x P_n (n>=3) have index 6, so (20,3) suffices in Conjecture 1 and K=20 with common height 12 in Conjecture 2; index 6 for every height n>=3 at circumferences 13, 17, 23, 31 and 35; at circumference 11 the index is 6 for heights 3-8 and 7 from height 9; at circumference 19 the cylinder has index 6 for heights 3 through 16, every torus C_19 x C_n (n>=3) has index 7, and the free cylinder C_19 x P_N has index 7 for all large N; for each fixed finite K_2>=3 the least K_1 in Conjecture 1 is 20.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Reproduce",
+      "working_directory": "packet",
+      "shell": "bash",
+      "script": "set -eu\npython3 -B verify_manifest.py\nwork=$(mktemp -d)\ncp -R . \"$work/regenerated\"\npython3 -B \"$work/regenerated/tables.py\" --write\ncmp paper.tex \"$work/regenerated/paper.tex\"\nsh \"$work/regenerated/build.sh\" \"$work/typeset\"\ncmp paper.pdf \"$work/typeset/paper.pdf\"\npython3 -B replay.py\npython3 -B windows/enumerate.py\npython3 -B stars/enumerate.py\npython3 -B stars/replay.py\npython3 -B formal/verify_receipt.py\npython3 -B verify_manifest.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#torus-twelve",
+      "local_id": "torus-twelve",
+      "statement": "For every m ≥ 20, χ′st(C_m □ C_12) = 6. Conjecture 2 admits K=20 and a common existential height 12.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#cylinder-upper",
+      "local_id": "cylinder-upper",
+      "statement": "For all m ≥ 20 and n ≥ 3, χ′st(C_m □ P_n) = 6. Thus (20,3) suffices in Conjecture 1.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "depends_on": [
+        "tkmt-lab/cylinder-star-edge-coloring#torus-twelve"
+      ]
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#fixed-widths",
+      "local_id": "fixed-widths",
+      "statement": "For m ∈ {13,17,23,31,35} and every n ≥ 3, χ′st(C_m □ P_n) = 6.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#eleven",
+      "local_id": "eleven",
+      "statement": "At circumference 11 the index is 6 for heights 3–8 and 7 for every height from 9 onward.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#nineteen-short",
+      "local_id": "nineteen-short",
+      "statement": "At circumference 19 the cylinder has index 6 for every height from 3 through 16.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#nineteen-periodic",
+      "local_id": "nineteen-periodic",
+      "statement": "For every integer n ≥ 3, C19 □ C_n has no star edge-coloring with at most six colors and its index is 7.",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#nineteen-free",
+      "local_id": "nineteen-free",
+      "statement": "There exists an integer N₀ ≥ 3 such that for every N ≥ N₀ the free cylinder C19 □ P_N has no six-coloring and has index 7.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "depends_on": [
+        "tkmt-lab/cylinder-star-edge-coloring#nineteen-periodic",
+        "tkmt-lab/cylinder-star-edge-coloring#nineteen-short"
+      ]
+    },
+    {
+      "id": "tkmt-lab/cylinder-star-edge-coloring#optimal-threshold",
+      "local_id": "optimal-threshold",
+      "statement": "For each fixed finite integer K₂ ≥ 3, the least nonnegative integer K₁ in Conjecture 1 is 20.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "depends_on": [
+        "tkmt-lab/cylinder-star-edge-coloring#nineteen-free",
+        "tkmt-lab/cylinder-star-edge-coloring#cylinder-upper"
+      ]
+    }
+  ]
+}

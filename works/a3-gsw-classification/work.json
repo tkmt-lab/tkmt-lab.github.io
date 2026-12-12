@@ -1,0 +1,2599 @@
+{
+  "id": "tkmt-lab/a3-gsw-classification",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "58124b20fa4a3b19aaa62e734c2036210f7bdcf8",
+    "matches_release": true
+  },
+  "title": "A two-stage classification of linear generalized Stone-Wales paths in Goldberg-Coxeter images of the dodecahedron",
+  "title_tex": "A two-stage classification of linear generalized Stone--Wales paths in Goldberg--Coxeter images of the dodecahedron",
+  "paper_version": "9.0",
+  "packet_version": "1.1.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This work classifies when a literal linear generalized Stone–Wales path exists in Goldberg–Coxeter images of the dodecahedron. Documented checks: Lean 4 proof with standard axioms; Comparator comparison with an independently written statement. Limits: The classification concerns literal linear paths in the stated graph model. A certified algorithm for ray thresholds and periods and a proof of the density statement are not supplied. The density-one statement remains a prose draft outside the formal proof and without a complete separate check. Details: GC(k,l)[C20] has a literal linear generalized Stone-Wales path iff an explicit two-stage residue criterion holds. Proved in Lean 4 (standard axioms only), checked with Comparator against an independent statement.",
+  "release": {
+    "tag": "v1.1.0",
+    "date": "2026-10-21",
+    "commit": "58124b20fa4a3b19aaa62e734c2036210f7bdcf8",
+    "github_release": "https://github.com/tkmt-lab/a3-gsw-classification/releases/tag/v1.1.0",
+    "version_doi": "10.5281/zenodo.23515012",
+    "concept_doi": "10.5281/zenodo.23491202",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/a3-gsw-classification",
+  "paper_pdf": {
+    "path": "paper/paper-A3-en.pdf",
+    "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/paper/paper-A3-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/a3-gsw-classification/v1.1.0/paper/paper-A3-en.pdf"
+  },
+  "paper_source": {
+    "path": "packet/paper-A3-v9.0-en.tex",
+    "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/packet/paper-A3-v9.0-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/AGENTS.md"
+      },
+      {
+        "path": "packet/AGENTS.md",
+        "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/packet/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "packet/claims.json",
+      "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/packet/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/a3-gsw-classification/v1.1.0/packet/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/a3-gsw-classification/blob/v1.1.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "論文1 v9.0：数学と Lean は v1.0.5 と同じで、本文を数学と現在の保証の範囲に絞り、工程の記録を packet/VERIFICATION-RECORD.md へ移した版。",
+      "lang": "ja",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The classification concerns literal linear paths in the stated graph model. A certified algorithm for ray thresholds and periods and a proof of the density statement are not supplied. The density-one statement remains a prose draft outside the formal proof and without a complete separate check.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "status_semantics": "lean-proved records the exact stated formal graph theorem, not human semantic review, peer review or novelty. Complete classification and primitive minimum are proved. Ray existence only is proved; effective threshold/period computation is not certified. Two independent prose derivations are received, not blind; one AI coordinator review is not human review. P006-15 separately records the owner-reported meaning check of the classification challenge statement; human_review continues to mean human proof review and remains false. The claims depends_on relation is the manuscript's expository/prose dependency graph, not Lean's checked import or proof-term dependency graph. The theorem is Lean-proved by a separate route: sufficiency uses ClaudePos.criterion_sufficient (Claude's Lean following R004's construction); necessity uses R002.GCClosed.criterion_necessary (the research team's Lean). Open sec:positive/sec:negative entries concern their particular prose coordinate bridges, whose human semantic and proof review remains outstanding; they are not admitted hypotheses or unchecked proof terms of ClaudeMain.main_full.",
+  "verification": [
+    {
+      "source": "README.md#Re-checking the Lean proof",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "cd packet/formal\nlake exe cache get          # download the prebuilt mathlib\nlake build                  # build the formalization\nlake env lean Formal/A3ReleaseCheck.lean   # print axioms; fails on any non-standard axiom",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "packet/AGENTS.md",
+      "working_directory": "packet",
+      "shell": "sh",
+      "script": "python3 -B check_closure.py\npython3 -B check_claims.py\npython3 -B check_paper.py\npython3 -B check_certificates.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:unit_endpoint",
+      "local_id": "lean:unit_endpoint",
+      "paper_label": "lean:unit_endpoint",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem unit_endpoint (q l eps : ℤ) :\n    let k := q*l+eps\n    let Q := q*(k+l)+l\n    k*Q = q*norm k l+eps*l ∧ l*Q = norm k l-eps*(k+l). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "q,l,\\varepsilon\\in\\mathbb Z;\\ k=ql+\\varepsilon,\\ Q=q(k+l)+l\\ \\Longrightarrow\\ kQ=qT+\\varepsilon l\\ \\land\\ lQ=T-\\varepsilon(k+l)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.unit_endpoint"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.unit_endpoint",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext"
+          ],
+          "type_signature": "theorem unit_endpoint (q l eps : ℤ) :\n    let k := q*l+eps\n    let Q := q*(k+l)+l\n    k*Q = q*norm k l+eps*l ∧ l*Q = norm k l-eps*(k+l)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:second_plus",
+      "local_id": "lean:second_plus",
+      "paper_label": "lean:second_plus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem second_plus (s r : ℤ) :\n    let l := s*r+1; let k := 2*l+r; let Q := s*(3*k+l)+k\n    r*Q+(3*k+l) = norm k l ∧ gc k l (3*s+1) (-s) = (Q,1). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,r\\in\\mathbb Z;\\ l=sr+1,\\ k=2l+r,\\ Q=s(3k+l)+k\\ \\Longrightarrow\\ rQ+3k+l=T\\ \\land\\ G(3s+1,-s)=(Q,1)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.second_plus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.second_plus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem second_plus (s r : ℤ) :\n    let l := s*r+1; let k := 2*l+r; let Q := s*(3*k+l)+k\n    r*Q+(3*k+l) = norm k l ∧ gc k l (3*s+1) (-s) = (Q,1)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:second_minus",
+      "local_id": "lean:second_minus",
+      "paper_label": "lean:second_minus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem second_minus (s r : ℤ) :\n    let l := s*r-1; let k := 2*l+r; let Q := s*(2*k+3*l)+(k+l)\n    r*Q-(2*k+3*l) = norm k l ∧ gc k l s (2*s+1) = (1,Q). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,r\\in\\mathbb Z;\\ l=sr-1,\\ k=2l+r,\\ Q=s(2k+3l)+k+l\\ \\Longrightarrow\\ rQ-2k-3l=T\\ \\land\\ G(s,2s+1)=(1,Q)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.second_minus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.second_minus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem second_minus (s r : ℤ) :\n    let l := s*r-1; let k := 2*l+r; let Q := s*(2*k+3*l)+(k+l)\n    r*Q-(2*k+3*l) = norm k l ∧ gc k l s (2*s+1) = (1,Q)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:diagonal_plus",
+      "local_id": "lean:diagonal_plus",
+      "paper_label": "lean:diagonal_plus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem diagonal_plus (s w : ℤ) :\n    let l := s*w+1; let k := l+w; let Q := s*(2*k+l)+k\n    w*Q+(2*k+l) = norm k l ∧ gc k l (2*s+1) (-s) = (Q,1). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,w\\in\\mathbb Z;\\ l=sw+1,\\ k=l+w,\\ Q=s(2k+l)+k\\ \\Longrightarrow\\ wQ+2k+l=T\\ \\land\\ G(2s+1,-s)=(Q,1)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.diagonal_plus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.diagonal_plus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem diagonal_plus (s w : ℤ) :\n    let l := s*w+1; let k := l+w; let Q := s*(2*k+l)+k\n    w*Q+(2*k+l) = norm k l ∧ gc k l (2*s+1) (-s) = (Q,1)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:diagonal_minus",
+      "local_id": "lean:diagonal_minus",
+      "paper_label": "lean:diagonal_minus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem diagonal_minus (s w : ℤ) :\n    let l := s*w-1; let k := l+w; let Q := s*(k+2*l)+(k+l)\n    w*Q-(k+2*l) = norm k l ∧ gc k l s (s+1) = (1,Q). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,w\\in\\mathbb Z;\\ l=sw-1,\\ k=l+w,\\ Q=s(k+2l)+k+l\\ \\Longrightarrow\\ wQ-k-2l=T\\ \\land\\ G(s,s+1)=(1,Q)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.diagonal_minus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.diagonal_minus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem diagonal_minus (s w : ℤ) :\n    let l := s*w-1; let k := l+w; let Q := s*(k+2*l)+(k+l)\n    w*Q-(k+2*l) = norm k l ∧ gc k l s (s+1) = (1,Q)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:folded_second_plus",
+      "local_id": "lean:folded_second_plus",
+      "paper_label": "lean:folded_second_plus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem folded_second_plus (s w : ℤ) :\n    let l := s*w+1; let k := 2*l-w; let Q := s*(2*k+3*l)-(k+l)\n    w*Q+(2*k+3*l) = norm k l ∧ gc k l s (2*s-1) = (1,Q). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,w\\in\\mathbb Z;\\ l=sw+1,\\ k=2l-w,\\ Q=s(2k+3l)-k-l\\ \\Longrightarrow\\ wQ+2k+3l=T\\ \\land\\ G(s,2s-1)=(1,Q)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.folded_second_plus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.folded_second_plus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem folded_second_plus (s w : ℤ) :\n    let l := s*w+1; let k := 2*l-w; let Q := s*(2*k+3*l)-(k+l)\n    w*Q+(2*k+3*l) = norm k l ∧ gc k l s (2*s-1) = (1,Q)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:folded_second_minus",
+      "local_id": "lean:folded_second_minus",
+      "paper_label": "lean:folded_second_minus",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem folded_second_minus (s w : ℤ) :\n    let l := s*w-1; let k := 2*l-w; let Q := s*(3*k+l)-k\n    w*Q-(3*k+l) = norm k l ∧ gc k l (3*s-1) (-s) = (Q,1). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,w\\in\\mathbb Z;\\ l=sw-1,\\ k=2l-w,\\ Q=s(3k+l)-k\\ \\Longrightarrow\\ wQ-3k-l=T\\ \\land\\ G(3s-1,-s)=(Q,1)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.folded_second_minus"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.folded_second_minus",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem folded_second_minus (s w : ℤ) :\n    let l := s*w-1; let k := 2*l-w; let Q := s*(3*k+l)-k\n    w*Q-(3*k+l) = norm k l ∧ gc k l (3*s-1) (-s) = (Q,1)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:outer_collisions",
+      "local_id": "lean:outer_collisions",
+      "paper_label": "lean:outer_collisions",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem outer_collisions (q k l : ℤ) :\n    let a := (q-4)*k+(q+2)*l-1; let b := (q+2)*k+6*l-1\n    (1,a) = rotate60 (0,b) + gc k l (q+2) (-6) ∧\n    (a,0) = rotate60 (b,1) + gc k l (q-4) (-(q+2)). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "q,k,l\\in\\mathbb Z;\\ a=(q-4)k+(q+2)l-1,\\ b=(q+2)k+6l-1\\ \\Longrightarrow\\ (1,a)=R(0,b)+G(q+2,-6)\\ \\land\\ (a,0)=R(b,1)+G(q-4,-q-2)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.outer_collisions"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.outer_collisions",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem outer_collisions (q k l : ℤ) :\n    let a := (q-4)*k+(q+2)*l-1; let b := (q+2)*k+6*l-1\n    (1,a) = rotate60 (0,b) + gc k l (q+2) (-6) ∧\n    (a,0) = rotate60 (b,1) + gc k l (q-4) (-(q+2))"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:positive_fan_collisions",
+      "local_id": "lean:positive_fan_collisions",
+      "paper_label": "lean:positive_fan_collisions",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem positive_fan_collisions (c s k l : ℤ) :\n    let a := (c+1)*s*k+(s-5)*l-1; let b := (c*s+5)*k+(c+1)*s*l-1\n    (0,a) = invRotate (1,b) + gc k l (-(c*s+5)) ((c+1)*s) ∧\n    (a,1) = invRotate (b,0) + gc k l (s-5) (c*s+5). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "c,s,k,l\\in\\mathbb Z;\\ a=(c+1)sk+(s-5)l-1,\\ b=(cs+5)k+(c+1)sl-1\\ \\Longrightarrow\\ (0,a)=R^{-1}(1,b)+G(-cs-5,(c+1)s)\\ \\land\\ (a,1)=R^{-1}(b,0)+G(s-5,cs+5)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.positive_fan_collisions"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.positive_fan_collisions",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem positive_fan_collisions (c s k l : ℤ) :\n    let a := (c+1)*s*k+(s-5)*l-1; let b := (c*s+5)*k+(c+1)*s*l-1\n    (0,a) = invRotate (1,b) + gc k l (-(c*s+5)) ((c+1)*s) ∧\n    (a,1) = invRotate (b,0) + gc k l (s-5) (c*s+5)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:negative_fan_collisions",
+      "local_id": "lean:negative_fan_collisions",
+      "paper_label": "lean:negative_fan_collisions",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem negative_fan_collisions (s k l : ℤ) :\n    let a := (2*s-5)*k+3*s*l-1; let b := 3*s*k+(s+5)*l-1\n    (1,a) = rotate60 (0,b) + gc k l (3*s) (-(s+5)) ∧\n    (a,0) = rotate60 (b,1) + gc k l (2*s-5) (-3*s). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "s,k,l\\in\\mathbb Z;\\ a=(2s-5)k+3sl-1,\\ b=3sk+(s+5)l-1\\ \\Longrightarrow\\ (1,a)=R(0,b)+G(3s,-s-5)\\ \\land\\ (a,0)=R(b,1)+G(2s-5,-3s)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.negative_fan_collisions"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.negative_fan_collisions",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem negative_fan_collisions (s k l : ℤ) :\n    let a := (2*s-5)*k+3*s*l-1; let b := 3*s*k+(s+5)*l-1\n    (1,a) = rotate60 (0,b) + gc k l (3*s) (-(s+5)) ∧\n    (a,0) = rotate60 (b,1) + gc k l (2*s-5) (-3*s)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:no_small_multiple",
+      "local_id": "lean:no_small_multiple",
+      "paper_label": "lean:no_small_multiple",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem no_small_multiple (l r z : ℤ) (hl : 0 < l) (hr : 0 < r) (hrl : r < l) :\n    r ≠ l*z. The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "l,r,z\\in\\mathbb Z,\\quad 0<r<l\\ \\Longrightarrow\\ r\\ne lz",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.no_small_multiple"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.no_small_multiple",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem no_small_multiple (l r z : ℤ) (hl : 0 < l) (hr : 0 < r) (hrl : r < l) :\n    r ≠ l*z"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:outer_u_bound",
+      "local_id": "lean:outer_u_bound",
+      "paper_label": "lean:outer_u_bound",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem outer_u_bound (q l r u v : ℤ) (hl : 0 < l)\n    (hr : 2 ≤ r) (hrl : r ≤ l-2) (hu : 1 ≤ u)\n    (hx : (q*l+r)*u-l*v = 1) : 2 ≤ u. The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "q,l,r,u,v\\in\\mathbb Z;\\ l>0,\\ 2\\le r\\le l-2,\\ u\\ge1,\\ (ql+r)u-lv=1\\ \\Longrightarrow\\ u\\ge2",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.outer_u_bound"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.outer_u_bound",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem outer_u_bound (q l r u v : ℤ) (hl : 0 < l)\n    (hr : 2 ≤ r) (hrl : r ≤ l-2) (hu : 1 ≤ u)\n    (hx : (q*l+r)*u-l*v = 1) : 2 ≤ u"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#lean:no_small_multiple"
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:outer_v_bound",
+      "local_id": "lean:outer_v_bound",
+      "paper_label": "lean:outer_v_bound",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem outer_v_bound (q l r u v : ℤ) (hl : 2 ≤ l)\n    (hr : 2 ≤ r) (hrl : r ≤ l-2) (hv : v < 1)\n    (hy : l*u+(q*l+r+l)*v = 1) : v ≤ -2. The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "q,l,r,u,v\\in\\mathbb Z;\\ l\\ge2,\\ 2\\le r\\le l-2,\\ v<1,\\ lu+(ql+r+l)v=1\\ \\Longrightarrow\\ v\\le-2",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.outer_v_bound"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.outer_v_bound",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem outer_v_bound (q l r u v : ℤ) (hl : 2 ≤ l)\n    (hr : 2 ≤ r) (hrl : r ≤ l-2) (hv : v < 1)\n    (hy : l*u+(q*l+r+l)*v = 1) : v ≤ -2"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#lean:no_small_multiple"
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:candidate_order",
+      "local_id": "lean:candidate_order",
+      "paper_label": "lean:candidate_order",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem candidate_order (N k l b h t u v J : ℤ)\n    (hN : 0 ≤ N) (hk : 0 ≤ k) (hl : 0 < l)\n    (hu : J ≤ u) (hv : v ≤ -J)\n    (ha : N*u = k+l+l*h) (hb : N*(-v) = l*t-k)\n    (hgap : 0 < J*N-k-l-l*b) :\n    b < h ∧ b < t ∧ 2*b < 2*h+1 ∧ 2*b+1 < 2*t+1. The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "N,k,l,b,h,t,u,v,J\\in\\mathbb Z;\\ N,k\\ge0,\\ l>0,\\ u\\ge J,\\ v\\le-J,\\ Nu=k+l+lh,\\ -Nv=lt-k,\\ JN-k-l-lb>0\\ \\Longrightarrow\\ b<h\\land b<t\\land 2b<2h+1\\land 2b+1<2t+1",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.candidate_order"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.candidate_order",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem candidate_order (N k l b h t u v J : ℤ)\n    (hN : 0 ≤ N) (hk : 0 ≤ k) (hl : 0 < l)\n    (hu : J ≤ u) (hv : v ≤ -J)\n    (ha : N*u = k+l+l*h) (hb : N*(-v) = l*t-k)\n    (hgap : 0 < J*N-k-l-l*b) :\n    b < h ∧ b < t ∧ 2*b < 2*h+1 ∧ 2*b+1 < 2*t+1"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:outer_endpoint_order",
+      "local_id": "lean:outer_endpoint_order",
+      "paper_label": "lean:outer_endpoint_order",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem outer_endpoint_order (q l r h t u v uB vA b : ℤ)\n    (hl : 2 ≤ l) (hr : 2 ≤ r) (hrl : r ≤ l-2)\n    (hu : 1 ≤ u) (hv : v < 1)\n    (hx : (q*l+r)*u-l*vA = 1) (hy : l*uB+(q*l+r+l)*v = 1)\n    (hk : 0 ≤ q*l+r) (hN : 0 ≤ norm (q*l+r) l)\n    (ha : norm (q*l+r) l*u = (q*l+r)+l+l*h)\n    (hb : norm (q*l+r) l*(-v) = l*t-(q*l+r))\n    (hgap : 0 < 2*norm (q*l+r) l-(q*l+r)-l-l*b)\n    (hbn : b < norm (q*l+r) l) :\n    b < h ∧ b < t ∧ 2*b < 2*h+1 ∧ 2*b+1 < 2*t+1 ∧\n      2*b+1 < 2*norm (q*l+r) l. The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "q,l,r,h,t,u,v,u_B,v_A,b\\in\\mathbb Z;\\ l\\ge2,\\ 2\\le r\\le l-2,\\ k=ql+r\\ge0,\\ N=k^2+kl+l^2\\ge0,\\ u\\ge1,\\ v<1,\\ ku-lv_A=1,\\ lu_B+(k+l)v=1,\\ Nu=k+l+lh,\\ -Nv=lt-k,\\ 2N-k-l-lb>0,\\ b<N\\ \\Longrightarrow\\ b<h\\land b<t\\land 2b<2h+1\\land 2b+1<2t+1\\land 2b+1<2N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.outer_endpoint_order"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.outer_endpoint_order",
+          "source_file": "packet/formal/Formal/A3Arithmetic.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem outer_endpoint_order (q l r h t u v uB vA b : ℤ)\n    (hl : 2 ≤ l) (hr : 2 ≤ r) (hrl : r ≤ l-2)\n    (hu : 1 ≤ u) (hv : v < 1)\n    (hx : (q*l+r)*u-l*vA = 1) (hy : l*uB+(q*l+r+l)*v = 1)\n    (hk : 0 ≤ q*l+r) (hN : 0 ≤ norm (q*l+r) l)\n    (ha : norm (q*l+r) l*u = (q*l+r)+l+l*h)\n    (hb : norm (q*l+r) l*(-v) = l*t-(q*l+r))\n    (hgap : 0 < 2*norm (q*l+r) l-(q*l+r)-l-l*b)\n    (hbn : b < norm (q*l+r) l) :\n    b < h ∧ b < t ∧ 2*b < 2*h+1 ∧ 2*b+1 < 2*t+1 ∧\n      2*b+1 < 2*norm (q*l+r) l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#lean:outer_u_bound",
+        "tkmt-lab/a3-gsw-classification#lean:outer_v_bound",
+        "tkmt-lab/a3-gsw-classification#lean:candidate_order"
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3Arithmetic.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_a_pos",
+      "local_id": "lean:au_c1_a_pos",
+      "paper_label": "lean:au_c1_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_b_minus_a_pos",
+      "local_id": "lean:au_c1_b_minus_a_pos",
+      "paper_label": "lean:au_c1_b_minus_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < b-a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < b-a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_b_minus_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_b_minus_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_b_minus_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < b-a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_N_minus_b_pos",
+      "local_id": "lean:au_c1_N_minus_b_pos",
+      "paper_label": "lean:au_c1_N_minus_b_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < N-b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < N-b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_N_minus_b_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_N_minus_b_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_N_minus_b_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < N-b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_v_upper_pos",
+      "local_id": "lean:au_c1_v_upper_pos",
+      "paper_label": "lean:au_c1_v_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < (1*s+1+2)*N-k*b-k-l. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (1\\cdot s+1+2)\\cdot N-k\\cdot b-k-l",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_v_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_v_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_v_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < (1*s+1+2)*N-k*b-k-l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_sum_upper_pos",
+      "local_id": "lean:au_c1_sum_upper_pos",
+      "paper_label": "lean:au_c1_sum_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < ((1+1)*s+1+3)*N-(k+l)*b-k. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < ((1+1)\\cdot s+1+3)\\cdot N-(k+l)\\cdot b-k",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_sum_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_sum_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_sum_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < ((1+1)*s+1+3)*N-(k+l)*b-k"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_v_late_lower_pos",
+      "local_id": "lean:au_c1_v_late_lower_pos",
+      "paper_label": "lean:au_c1_v_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < k*b-l-(1*s+1+1)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < k\\cdot b-l-(1\\cdot s+1+1)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_v_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_v_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_v_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < k*b-l-(1*s+1+1)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_sum_late_lower_pos",
+      "local_id": "lean:au_c1_sum_late_lower_pos",
+      "paper_label": "lean:au_c1_sum_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < (k+l)*b-((1+1)*s+1+2)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (k+l)\\cdot b-((1+1)\\cdot s+1+2)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_sum_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_sum_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_sum_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < (k+l)*b-((1+1)*s+1+2)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_early_inside_pos",
+      "local_id": "lean:au_c1_early_inside_pos",
+      "paper_label": "lean:au_c1_early_inside_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < N-w*a-(1+1)*k-l. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < N-w\\cdot a-(1+1)\\cdot k-l",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_early_inside_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_early_inside_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_early_inside_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < N-w*a-(1+1)*k-l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c1_endpoint_bound_pos",
+      "local_id": "lean:au_c1_endpoint_bound_pos",
+      "paper_label": "lean:au_c1_endpoint_bound_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=1*l+w, N=norm k l, a=(1+1)*s*k+(s-5)*l-1, b=(1*s+5)*k+(1+1)*s*l-1. Then 0 < (s+2)*N-k-l-l*b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=1\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(1+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(1\\cdot s+5)\\cdot k+(1+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (s+2)\\cdot N-k-l-l\\cdot b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c1_endpoint_bound_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c1_endpoint_bound_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c1_endpoint_bound_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 1*l+w;\n    let N := norm k l;\n    let a := (1+1)*s*k+(s-5)*l-1;\n    let b := (1*s+5)*k+(1+1)*s*l-1;\n    0 < (s+2)*N-k-l-l*b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_a_pos",
+      "local_id": "lean:au_c2_a_pos",
+      "paper_label": "lean:au_c2_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_b_minus_a_pos",
+      "local_id": "lean:au_c2_b_minus_a_pos",
+      "paper_label": "lean:au_c2_b_minus_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < b-a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < b-a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_b_minus_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_b_minus_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_b_minus_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < b-a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_N_minus_b_pos",
+      "local_id": "lean:au_c2_N_minus_b_pos",
+      "paper_label": "lean:au_c2_N_minus_b_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < N-b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < N-b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_N_minus_b_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_N_minus_b_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_N_minus_b_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < N-b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_v_upper_pos",
+      "local_id": "lean:au_c2_v_upper_pos",
+      "paper_label": "lean:au_c2_v_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < (2*s+2+2)*N-k*b-k-l. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (2\\cdot s+2+2)\\cdot N-k\\cdot b-k-l",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_v_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_v_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_v_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < (2*s+2+2)*N-k*b-k-l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_sum_upper_pos",
+      "local_id": "lean:au_c2_sum_upper_pos",
+      "paper_label": "lean:au_c2_sum_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < ((2+1)*s+2+3)*N-(k+l)*b-k. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < ((2+1)\\cdot s+2+3)\\cdot N-(k+l)\\cdot b-k",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_sum_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_sum_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_sum_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < ((2+1)*s+2+3)*N-(k+l)*b-k"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_v_late_lower_pos",
+      "local_id": "lean:au_c2_v_late_lower_pos",
+      "paper_label": "lean:au_c2_v_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < k*b-l-(2*s+2+1)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < k\\cdot b-l-(2\\cdot s+2+1)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_v_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_v_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_v_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < k*b-l-(2*s+2+1)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_sum_late_lower_pos",
+      "local_id": "lean:au_c2_sum_late_lower_pos",
+      "paper_label": "lean:au_c2_sum_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < (k+l)*b-((2+1)*s+2+2)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (k+l)\\cdot b-((2+1)\\cdot s+2+2)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_sum_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_sum_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_sum_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < (k+l)*b-((2+1)*s+2+2)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_early_inside_pos",
+      "local_id": "lean:au_c2_early_inside_pos",
+      "paper_label": "lean:au_c2_early_inside_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < N-w*a-(2+1)*k-l. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < N-w\\cdot a-(2+1)\\cdot k-l",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_early_inside_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_early_inside_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_early_inside_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < N-w*a-(2+1)*k-l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_c2_endpoint_bound_pos",
+      "local_id": "lean:au_c2_endpoint_bound_pos",
+      "paper_label": "lean:au_c2_endpoint_bound_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 1, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l+w, N=norm k l, a=(2+1)*s*k+(s-5)*l-1, b=(2*s+5)*k+(2+1)*s*l-1. Then 0 < (s+2)*N-k-l-l*b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 1,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l+w,\\ N=k^2+kl+l^2,\\ a=(2+1)\\cdot s\\cdot k+(s-5)\\cdot l-1,\\ b=(2\\cdot s+5)\\cdot k+(2+1)\\cdot s\\cdot l-1\\ \\Longrightarrow\\ 0 < (s+2)\\cdot N-k-l-l\\cdot b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_c2_endpoint_bound_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_c2_endpoint_bound_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_c2_endpoint_bound_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 1;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l+w;\n    let N := norm k l;\n    let a := (2+1)*s*k+(s-5)*l-1;\n    let b := (2*s+5)*k+(2+1)*s*l-1;\n    0 < (s+2)*N-k-l-l*b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_a_pos",
+      "local_id": "lean:au_neg_a_pos",
+      "paper_label": "lean:au_neg_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_b_minus_a_pos",
+      "local_id": "lean:au_neg_b_minus_a_pos",
+      "paper_label": "lean:au_neg_b_minus_a_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < b-a. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < b-a",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_b_minus_a_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_b_minus_a_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_b_minus_a_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < b-a"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_N_minus_b_pos",
+      "local_id": "lean:au_neg_N_minus_b_pos",
+      "paper_label": "lean:au_neg_N_minus_b_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < N-b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < N-b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_N_minus_b_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_N_minus_b_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_N_minus_b_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < N-b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_u_upper_pos",
+      "local_id": "lean:au_neg_u_upper_pos",
+      "paper_label": "lean:au_neg_u_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < (s+2)*N-k-l-l*b. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < (s+2)\\cdot N-k-l-l\\cdot b",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_u_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_u_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_u_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < (s+2)*N-k-l-l*b"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_sum_upper_pos",
+      "local_id": "lean:au_neg_sum_upper_pos",
+      "paper_label": "lean:au_neg_sum_upper_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < (3*s+3)*N-(k+l)*b-k. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < (3\\cdot s+3)\\cdot N-(k+l)\\cdot b-k",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_sum_upper_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_sum_upper_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_sum_upper_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < (3*s+3)*N-(k+l)*b-k"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_u_late_lower_pos",
+      "local_id": "lean:au_neg_u_late_lower_pos",
+      "paper_label": "lean:au_neg_u_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < l*b-k-(s+1)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < l\\cdot b-k-(s+1)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_u_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_u_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_u_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < l*b-k-(s+1)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_sum_late_lower_pos",
+      "local_id": "lean:au_neg_sum_late_lower_pos",
+      "paper_label": "lean:au_neg_sum_late_lower_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < (k+l)*b-(3*s+2)*N. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < (k+l)\\cdot b-(3\\cdot s+2)\\cdot N",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_sum_late_lower_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_sum_late_lower_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_sum_late_lower_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < (k+l)*b-(3*s+2)*N"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:au_neg_early_inside_pos",
+      "local_id": "lean:au_neg_early_inside_pos",
+      "paper_label": "lean:au_neg_early_inside_pos",
+      "kind": "formal-lemma",
+      "statement": "For nonnegative integers S,D,E, define s=S + 2, w=D + E + 4, d=D + 2, l=s*w+d, k=2*l-w, N=norm k l, a=(2*s-5)*k+3*s*l-1, b=3*s*k+(s+5)*l-1. Then 0 < N-w*a-2*k-3*l. This proves an integer inequality, not geometric containment.",
+      "statement_latex": "S,D,E\\in\\mathbb Z_{\\ge0};\\ s=S + 2,\\ w=D + E + 4,\\ d=D + 2,\\ l=s\\cdot w+d,\\ k=2\\cdot l-w,\\ N=k^2+kl+l^2,\\ a=(2\\cdot s-5)\\cdot k+3\\cdot s\\cdot l-1,\\ b=3\\cdot s\\cdot k+(s+5)\\cdot l-1\\ \\Longrightarrow\\ 0 < N-w\\cdot a-2\\cdot k-3\\cdot l",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.A3.au_neg_early_inside_pos"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.A3.au_neg_early_inside_pos",
+          "source_file": "packet/formal/Formal/A3PolynomialBounds.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem au_neg_early_inside_pos (S D E : ℤ) (hS : 0 ≤ S) (hD : 0 ≤ D) (hE : 0 ≤ E) :\n    let s := S + 2;\n    let w := D + E + 4;\n    let d := D + 2;\n    let l := s*w+d;\n    let k := 2*l-w;\n    let N := norm k l;\n    let a := (2*s-5)*k+3*s*l-1;\n    let b := 3*s*k+(s+5)*l-1;\n    0 < N-w*a-2*k-3*l"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Connect hypotheses to actual GC surface when used geometrically."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/A3PolynomialBounds.lean",
+        "packet/evidence-cddcf9bb79-stdout.txt",
+        "packet/evidence-289b04b8f7-T0738.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:finite_literal_path_decision",
+      "local_id": "lean:finite_literal_path_decision",
+      "paper_label": "lean:finite_literal_path_decision",
+      "kind": "formal-lemma",
+      "statement": "For every input satisfying the binders below, the exact Lean declaration states: theorem finite_literal_path_decision [Fintype V] (G : SimpleGraph V)\n    (hG : TwoCommonNeighbors G) (cone : V → Prop) (t : OrderedTriangle G)\n    (hc : cone t.a) (hb : ¬ cone t.b) :\n    ∃ r ≤ Fintype.card V, FirstRepeat (forcedWalk G hG t) r ∧\n      ((∃ n p, LiteralPathFrom G cone t p n) ↔\n        ∃ e < r, LegalConeEndpoint cone (forcedWalk G hG t) e). The surface interpretation is not part of this arithmetic/conditional theorem.",
+      "statement_latex": "V\\text{ finite},\\ G\\text{ a simple graph},\\ \\operatorname{TwoCommonNeighbors}(G),\\ t\\text{ an ordered triangle},\\ \\operatorname{cone}(t.a),\\ \\neg\\operatorname{cone}(t.b)\\ \\Longrightarrow\\ \\exists r\\le|V|,\\ \\operatorname{FirstRepeat}(\\operatorname{forcedWalk}(G,t),r)\\land[(\\exists n,p,\\operatorname{LiteralPathFrom}(G,\\operatorname{cone},t,p,n))\\leftrightarrow(\\exists e<r,\\operatorname{LegalConeEndpoint}(\\operatorname{cone},\\operatorname{forcedWalk}(G,t),e))]",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.finite_literal_path_decision"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.finite_literal_path_decision",
+          "source_file": "packet/formal/Formal/FiniteLiteralPath.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem finite_literal_path_decision [Fintype V] (G : SimpleGraph V)\n    (hG : TwoCommonNeighbors G) (cone : V → Prop) (t : OrderedTriangle G)\n    (hc : cone t.a) (hb : ¬ cone t.b) :\n    ∃ r ≤ Fintype.card V, FirstRepeat (forcedWalk G hG t) r ∧\n      ((∃ n p, LiteralPathFrom G cone t p n) ↔\n        ∃ e < r, LegalConeEndpoint cone (forcedWalk G hG t) e)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact saved Lean type only; not the prose surface connection.",
+      "not_claimed": [
+        "Human semantic/specification review of this exact type. Later concrete graph connections are supplied separately under thm:classification, not added as conclusions of this historical declaration."
+      ],
+      "independent_verification": "No additional independent verification claimed.",
+      "evidence_files": [
+        "packet/formal/Formal/FiniteLiteralPath.lean",
+        "packet/evidence-f27446a97f-stdout.txt",
+        "packet/evidence-eb108d11fc-T0520.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#sec:inflation",
+      "local_id": "sec:inflation",
+      "paper_label": "sec:inflation",
+      "kind": "proof-bridge",
+      "statement": "Nonprimitive A3 parameters admit no literal path.",
+      "statement_latex": "\\gcd(k,l)>1\\Longrightarrow\\neg\\operatorname{LiteralPath}(A3(k,l))",
+      "status": "prose-reviewed-by-ai",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 general integer-GC absence and gcd reduction proofs received byte-identically with the whole-classification proof map. Not full formalization or human review."
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Status applies to this stated bridge only; unresolved dependencies remain visible. P006-14 proves the full graph classification by concrete graph modules; this prose bridge retains its particular coordinate conventions.",
+      "not_claimed": [
+        "Human semantic review of these particular prose formulas against the formal graph proof; novelty and human peer review."
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#sec:starts",
+      "local_id": "sec:starts",
+      "paper_label": "sec:starts",
+      "kind": "proof-bridge",
+      "statement": "All admissible starts reduce to the two orientations A and B; the stated first parent-lattice candidate formulas hold before a cone.",
+      "statement_latex": "\\#\\mathrm{Starts}=120=60+60;\\ E_A=2h+1,\\ E_B=2(T-h-1)+1",
+      "status": "prose-reviewed-by-ai",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 general negative proof independently reduces 120 starts to two rotation orbits of 60. It uses its own row/endpoint conventions, not an independent rederivation of every candidate formula in this statement."
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Status applies to this stated bridge only; unresolved dependencies remain visible. P006-14 proves the full graph classification by concrete graph modules; this prose bridge retains its particular coordinate conventions.",
+      "not_claimed": [
+        "Human semantic review of these particular prose formulas against the formal graph proof; novelty and human peer review."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#lean:finite_literal_path_decision"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#app:B",
+      "local_id": "app:B",
+      "paper_label": "app:B",
+      "kind": "proof-bridge",
+      "statement": "The three negative B regions have the coordinate containment, cut avoidance, gluing and period identifications stated in Appendix B.",
+      "statement_latex": "\\text{Every B triangle piece up to the specified collision has the face owner in Appendix B.}",
+      "status": "prose-reviewed-by-ai",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independent general derivation received for all nonprimitive, all primitive negative and all primitive positive cases (reports 12/13, commits 751f8ed5/1ed190fd, plus earlier GC/belt proofs). Claim known, not blind; main proof/construction/code not read. One AI coordinator reviewed both and reported no gap. This is neither human peer review nor formalization. Alternate geometry does not independently verify every main-team Appendix B/C coordinate convention."
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Coordinator AI prose review of Japanese v4 (49430e1c) and the c1b27f1d addendum. At the earlier v6.2/v6.4 checkpoint the English transcription was received; it is retained in the current English v8.1 manuscript and packet 1.0.5. P006-13 adds an independent alternative proof of the whole classification, not an identity check of these particular coordinate tables. Human semantic and proof review of this specific prose argument remains outstanding.",
+      "not_claimed": [
+        "Full formalization and human peer review of this specific geometric argument; Japanese-to-English semantic equivalence is not formally proved."
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-32ea43dc98-claude-v4-BC-review-49430e1c.txt",
+        "packet/evidence-5c07751536-next-62-2026-10-19.md",
+        "packet/evidence-f281bc9230-claude-prose-review-c1b27f1d.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#app:C",
+      "local_id": "app:C",
+      "paper_label": "app:C",
+      "kind": "proof-bridge",
+      "statement": "The four positive cap types are covered by the stated reflected pieces, with their central/additional face assignments.",
+      "statement_latex": "J_W(z)=W-z;\\ J_WU(i,j)=D(W_u-i-1,W_v-j-1)",
+      "status": "prose-reviewed-by-ai",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independent general derivation received for all nonprimitive, all primitive negative and all primitive positive cases (reports 12/13, commits 751f8ed5/1ed190fd, plus earlier GC/belt proofs). Claim known, not blind; main proof/construction/code not read. One AI coordinator reviewed both and reported no gap. This is neither human peer review nor formalization. Alternate geometry does not independently verify every main-team Appendix B/C coordinate convention."
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Coordinator AI prose review of Japanese v4 (49430e1c) and the c1b27f1d addendum. At the earlier v6.2/v6.4 checkpoint the English transcription was received; it is retained in the current English v8.1 manuscript and packet 1.0.5. P006-13 adds an independent alternative proof of the whole classification, not an identity check of these particular coordinate tables. Human semantic and proof review of this specific prose argument remains outstanding.",
+      "not_claimed": [
+        "Full formalization and human peer review of this specific geometric argument; Japanese-to-English semantic equivalence is not formally proved."
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-32ea43dc98-claude-v4-BC-review-49430e1c.txt",
+        "packet/evidence-5c07751536-next-62-2026-10-19.md",
+        "packet/evidence-f281bc9230-claude-prose-review-c1b27f1d.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#sec:positive",
+      "local_id": "sec:positive",
+      "paper_label": "sec:positive",
+      "kind": "proof-bridge",
+      "statement": "All positive branches have the explicit simple path with legal endpoint degrees.",
+      "statement_latex": "\\text{Each positive branch of (2) has a simple literal path with the endpoint in Section 5.3.}",
+      "status": "open",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independent general derivation received for all nonprimitive, all primitive negative and all primitive positive cases (reports 12/13, commits 751f8ed5/1ed190fd, plus earlier GC/belt proofs). Claim known, not blind; main proof/construction/code not read. One AI coordinator reviewed both and reported no gap. This is neither human peer review nor formalization. The alternate proof establishes the conclusion; it does not certify every coordinate formula of this particular main-team bridge."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "This entry concerns the manuscript coordinate bridge. It remains open for human semantic and proof review of those particular prose formulas; the classification itself is already Lean-proved through a separate route. The claims depends_on relation is the manuscript's expository/prose dependency graph, not Lean's checked import or proof-term dependency graph. The theorem is Lean-proved by a separate route: sufficiency uses ClaudePos.criterion_sufficient (Claude's Lean following R004's construction); necessity uses R002.GCClosed.criterion_necessary (the research team's Lean). Open sec:positive/sec:negative entries concern their particular prose coordinate bridges, whose human semantic and proof review remains outstanding; they are not admitted hypotheses or unchecked proof terms of ClaudeMain.main_full.",
+      "not_claimed": [
+        "Human semantic review of these particular prose formulas against the formal graph proof; novelty and human peer review."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#app:C",
+        "tkmt-lab/a3-gsw-classification#lean:unit_endpoint",
+        "tkmt-lab/a3-gsw-classification#lean:second_plus",
+        "tkmt-lab/a3-gsw-classification#lean:second_minus",
+        "tkmt-lab/a3-gsw-classification#lean:diagonal_plus",
+        "tkmt-lab/a3-gsw-classification#lean:diagonal_minus",
+        "tkmt-lab/a3-gsw-classification#lean:folded_second_plus",
+        "tkmt-lab/a3-gsw-classification#lean:folded_second_minus"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-32ea43dc98-claude-v4-BC-review-49430e1c.txt",
+        "packet/evidence-5c07751536-next-62-2026-10-19.md",
+        "packet/evidence-f281bc9230-claude-prose-review-c1b27f1d.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#sec:negative",
+      "local_id": "sec:negative",
+      "paper_label": "sec:negative",
+      "kind": "proof-bridge",
+      "statement": "The negative-region formulas are actual quotient-vertex collisions, with every triangle piece carried by the stated development.",
+      "statement_latex": "\\text{Both A and B revisit at the indices in (7), (9), (11).}",
+      "status": "open",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independent general derivation received for all nonprimitive, all primitive negative and all primitive positive cases (reports 12/13, commits 751f8ed5/1ed190fd, plus earlier GC/belt proofs). Claim known, not blind; main proof/construction/code not read. One AI coordinator reviewed both and reported no gap. This is neither human peer review nor formalization. The alternate proof establishes the conclusion; it does not certify every coordinate formula of this particular main-team bridge."
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "This entry concerns the manuscript coordinate bridge. It remains open for human semantic and proof review of those particular prose formulas; the classification itself is already Lean-proved through a separate route. The claims depends_on relation is the manuscript's expository/prose dependency graph, not Lean's checked import or proof-term dependency graph. The theorem is Lean-proved by a separate route: sufficiency uses ClaudePos.criterion_sufficient (Claude's Lean following R004's construction); necessity uses R002.GCClosed.criterion_necessary (the research team's Lean). Open sec:positive/sec:negative entries concern their particular prose coordinate bridges, whose human semantic and proof review remains outstanding; they are not admitted hypotheses or unchecked proof terms of ClaudeMain.main_full.",
+      "not_claimed": [
+        "Human semantic review of these particular prose formulas against the formal graph proof; novelty and human peer review."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#app:B",
+        "tkmt-lab/a3-gsw-classification#lean:outer_collisions",
+        "tkmt-lab/a3-gsw-classification#lean:positive_fan_collisions",
+        "tkmt-lab/a3-gsw-classification#lean:negative_fan_collisions",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_b_minus_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_N_minus_b_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_v_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_sum_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_v_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_sum_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_early_inside_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c1_endpoint_bound_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_b_minus_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_N_minus_b_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_v_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_sum_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_v_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_sum_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_early_inside_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_c2_endpoint_bound_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_b_minus_a_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_N_minus_b_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_u_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_sum_upper_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_u_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_sum_late_lower_pos",
+        "tkmt-lab/a3-gsw-classification#lean:au_neg_early_inside_pos"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-32ea43dc98-claude-v4-BC-review-49430e1c.txt",
+        "packet/evidence-5c07751536-next-62-2026-10-19.md",
+        "packet/evidence-f281bc9230-claude-prose-review-c1b27f1d.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md",
+        "packet/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/report-next28-stage1-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#sec:ordering",
+      "local_id": "sec:ordering",
+      "paper_label": "sec:ordering",
+      "kind": "proof-bridge",
+      "statement": "In each negative region the specified collision precedes every possible legal endpoint; combined with the two starts this excludes all paths.",
+      "statement_latex": "h>b\\ \\land\\ t_B>b\\ \\land\\ T>b",
+      "status": "prose-reviewed-by-ai",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=prose-reviewed-by-ai"
+        },
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 proves a repeat before any legal endpoint for both start orbits in all negative sectors. Its explicit indices are in its own coordinates, not a separate verification of every index in the present bridge."
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Status applies to this stated bridge only; unresolved dependencies remain visible. P006-14 proves the full graph classification by concrete graph modules; this prose bridge retains its particular coordinate conventions.",
+      "not_claimed": [
+        "Human semantic review of these particular prose formulas against the formal graph proof; novelty and human peer review."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#sec:starts",
+        "tkmt-lab/a3-gsw-classification#sec:negative",
+        "tkmt-lab/a3-gsw-classification#lean:candidate_order",
+        "tkmt-lab/a3-gsw-classification#lean:outer_endpoint_order"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#thm:classification",
+      "local_id": "thm:classification",
+      "paper_label": "thm:classification",
+      "kind": "theorem",
+      "statement": "For integers k>l>0 a literal path exists iff gcd(k,l)=1 and, with m=min(l,k-l), either m=1, or m>=2 and floor(k/m)>=3 and k is congruent to +1 or -1 modulo m, or m>=2 and floor(k/m)=2 and r=k-2m and (r=1 or m is congruent to +1 or -1 modulo r). In that last branch, 0<r<m follows from the stated primitive hypotheses, as explained immediately after the theorem.",
+      "statement_latex": "Let $k>l>0$ and $d=\\gcd(k,l)$. If $d>1$, then $A3(k,l)$ is negative.\nIf $d=1$, put $m=\\min(l,k-l)$. The graph is positive if and only if\none of the following holds:\n\\begin{equation}\\label{eq:2}\n\\begin{aligned}\n &m=1;\\\\\n &m\\ge2,\\quad q=\\lfloor k/m\\rfloor\\ge3,\\quad k\\equiv\\pm1\\pmod m;\\\\\n &m\\ge2,\\quad q=2,\\quad r=k-2m,\\quad\n       [\\,r=1\\ \\text{or}\\ m\\equiv\\pm1\\pmod r\\,].\n\\end{aligned}\\tag{2}\n\\end{equation}",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeMain.main_full"
+      ],
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independent general derivation received for all nonprimitive, all primitive negative and all primitive positive cases (reports 12/13, commits 751f8ed5/1ed190fd, plus earlier GC/belt proofs). Claim known, not blind; main proof/construction/code not read. One AI coordinator reviewed both and reported no gap. These R004 receipts are independent prose derivations. The later formal proof is supplied separately."
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeMain.main_full",
+          "source_file": "packet/formal/Formal/ClaudeMainFull.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main_full (k l : ℕ) (hl : 0 < l) (hlk : l < k) :\n    (∃ n p, ClaudeChallenge.LiteralPath (ClaudeChallenge.gcGraph k l) n p) ↔\n      ClaudeChallenge.criterion k l",
+          "statement_file": "packet/formal/Formal/ComparatorChallengeMain.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeMain.main_full",
+          "statement_file": "packet/formal/Formal/ComparatorChallengeMain.lean",
+          "statement_declaration": "ClaudeChallenge.main",
+          "kernels": 6
+        }
+      ],
+      "evidence_kinds": [
+        "comparator",
+        "lean-proof",
+        "prose-proof"
+      ],
+      "scope": "Exact theorem on ClaudeChallenge.gcGraph, with actual degrees and the literal-path definition. Human interpretation of the specification is not machine-certified. Owner-reported confirmation of the independent challenge statement meaning: 2026-10-19, not proof peer review. The claims depends_on relation is the manuscript's expository/prose dependency graph, not Lean's checked import or proof-term dependency graph. The theorem is Lean-proved by a separate route: sufficiency uses ClaudePos.criterion_sufficient (Claude's Lean following R004's construction); necessity uses R002.GCClosed.criterion_necessary (the research team's Lean). Open sec:positive/sec:negative entries concern their particular prose coordinate bridges, whose human semantic and proof review remains outstanding; they are not admitted hypotheses or unchecked proof terms of ClaudeMain.main_full.",
+      "not_claimed": [
+        "Human peer review of the proof.",
+        "Novelty unresolved: compare the full position-mapping and intersection theory against the all-A3 two-residue reduction of first legal pentagonal endpoint arrival versus first original-face revisit. Counts/lengths/contact sequences alone do not decide it; the T1099 type-I/type-II signatures differ. The DDF2004 full twelve-page body has been read by the stored R005 review and the same classification was not located there; the 2015 book sections 2.5-2.6 and 7.1-7.6 remain unread; a short derivation has not been excluded."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#sec:inflation",
+        "tkmt-lab/a3-gsw-classification#sec:starts",
+        "tkmt-lab/a3-gsw-classification#sec:positive",
+        "tkmt-lab/a3-gsw-classification#sec:negative",
+        "tkmt-lab/a3-gsw-classification#sec:ordering"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-edb7bec909-R004-report-010.txt",
+        "packet/evidence-770bb61bc1-R004-a3-belt-proof-df84a3d2.txt",
+        "packet/evidence-02f0500fdb-lean-full-formalization-estimate-v2.md",
+        "packet/evidence-e09c147c30-claude-en-v5-review-f88d1b6a.txt",
+        "packet/evidence-d83366c738-A3-v6.2-R004-domain-recount.json",
+        "packet/evidence-32ea43dc98-claude-v4-BC-review-49430e1c.txt",
+        "packet/evidence-5c07751536-next-62-2026-10-19.md",
+        "packet/evidence-f281bc9230-claude-prose-review-c1b27f1d.txt",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md",
+        "packet/formal/Formal/ClaudeMainFull.lean",
+        "packet/T1192-formal-gate.original.log",
+        "packet/formal/Formal/A3ReleaseCheck.lean",
+        "packet/owner-challenge-original.lean.original.log",
+        "packet/owner-reading-guide-ja.original.log",
+        "packet/owner-statement-confirmation.json.original.log",
+        "packet/R005-novelty-A3-deep-2026-10-19.md.original.log",
+        "packet/R005-owner-novelty-A3-deep-2026-10-19.md.original.log",
+        "packet/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/report-next28-stage1-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#cor:minimum",
+      "local_id": "cor:minimum",
+      "paper_label": "cor:minimum",
+      "kind": "corollary",
+      "statement": "The smallest primitive negative interior A3 parameter is (17,5), T=399, carbon order 7980.",
+      "statement_latex": "Among primitive parameters $k>l>0$, the smallest negative A3 example\nis $(17,5)$, with $T=399$ and $20T=7980$.",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeCor.minimum_at"
+      ],
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 independently derives the general primitive minimum from its full classification and sector bounds; expected claim known. Human peer review absent."
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeCor.minimum_at",
+          "source_file": "packet/formal/Formal/ClaudeCorMinimum.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem minimum_at (k l : ℕ) (hl : 0 < l) (hlk : l < k) (hp : Nat.gcd k l = 1)\n    (hT : k ^ 2 + k * l + l ^ 2 ≤ 399) :\n    (¬ ∃ n p, LiteralPath (gcGraph k l) n p) ↔ (k, l) = (17, 5)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof",
+        "prose-proof"
+      ],
+      "scope": "Exact theorem on ClaudeChallenge.gcGraph, with actual degrees and the literal-path definition. Human interpretation of the specification is not machine-certified.",
+      "not_claimed": [
+        "Human semantic review of the independent graph specification and its match to the manuscript; human peer review.",
+        "Novelty unresolved: compare the full position-mapping and intersection theory against the all-A3 two-residue reduction of first legal pentagonal endpoint arrival versus first original-face revisit. Counts/lengths/contact sequences alone do not decide it; the T1099 type-I/type-II signatures differ. The DDF2004 full twelve-page body has been read by the stored R005 review and the same classification was not located there; the 2015 book sections 2.5-2.6 and 7.1-7.6 remain unread; a short derivation has not been excluded."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#thm:classification"
+      ],
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-edb7bec909-R004-report-010.txt",
+        "packet/evidence-02f0500fdb-lean-full-formalization-estimate-v2.md",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md",
+        "packet/formal/Formal/ClaudeCorMinimum.lean",
+        "packet/T1192-formal-gate.original.log",
+        "packet/formal/Formal/A3ReleaseCheck.lean",
+        "packet/R005-novelty-A3-deep-2026-10-19.md.original.log",
+        "packet/R005-owner-novelty-A3-deep-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#cor:density",
+      "local_id": "cor:density",
+      "paper_label": "cor:density",
+      "kind": "corollary",
+      "statement": "D(X)=X/(pi sqrt(3))+O(sqrt(X) log X), P(X)=Theta(sqrt(X) log X), and Z(X)/D(X)=1-Theta(log X/sqrt(X)) tends to one.",
+      "statement_latex": "Let $D(X)$ count primitive pairs $k>l>0$ with $T\\le X$, and let\n$P(X),Z(X)$ count the positive and negative pairs. Then\n\\begin{equation}\\label{eq:12}\n\\begin{aligned}\nD(X)&=\\frac{X}{\\pi\\sqrt3}+O(\\sqrt X\\log X),\\\\\nP(X)&=\\Theta(\\sqrt X\\log X),\\\\\n\\frac{Z(X)}{D(X)}&=1-\\Theta(\\log X/\\sqrt X)\\longrightarrow1.\n\\end{aligned}\\tag{12}\n\\end{equation}",
+      "status": "open",
+      "human_review": false,
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "General counting proof draft; arithmetic counts at four fixed cutoffs are finite evidence only.",
+      "not_claimed": [
+        "Full general counting/prose review remains. Formalization is intentionally excluded, not claimed complete."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#thm:classification"
+      ],
+      "independent_verification": "No complete independent proof of this A3 corollary received.",
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-3b6fdebe5b-A3-density-AV.md",
+        "packet/evidence-02f0500fdb-lean-full-formalization-estimate-v2.md"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#cor:rays",
+      "local_id": "cor:rays",
+      "paper_label": "cor:rays",
+      "kind": "corollary",
+      "statement": "Along every integer affine ray eventually in the interior domain, existence is eventually periodic, with an arithmetically computable threshold and period.",
+      "statement_latex": "Let $k(t)=at+b$, $l(t)=ct+d$ have integer coefficients and satisfy\n$k(t)>l(t)>0$ for all sufficiently large integer $t$. The existence\nsequence is eventually periodic, with an arithmetically computable\nthreshold and period.",
+      "status": "open",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeCor.criterion_ray"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeCor.criterion_ray",
+          "source_file": "packet/formal/Formal/ClaudeCorRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem criterion_ray (a b c d : ℤ)\n    (h : Ev (fun t : ℕ => 0 < c * t + d ∧ c * t + d < a * t + b)) :\n    EvPer (fun t : ℕ => criterion (a * t + b).toNat (c * t + d).toNat)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Formal existence of threshold/period for all integer affine rays and graph path existence is proved; the complete statement also asserts effective computation, not yet formalized. No separate novelty claim.",
+      "not_claimed": [
+        "A certified algorithm computing the threshold and period; human semantic review and human peer review."
+      ],
+      "depends_on": [
+        "tkmt-lab/a3-gsw-classification#thm:classification"
+      ],
+      "independent_verification": "No complete independent proof of this A3 corollary received.",
+      "evidence_files": [
+        "packet/evidence-01827b8089-paper-A3-v4.md",
+        "packet/evidence-6e522d930a-claude-prose-review-9fedf3fc.txt",
+        "packet/evidence-97b0dc1410-A3-ray-theorem-AU.md",
+        "packet/evidence-02f0500fdb-lean-full-formalization-estimate-v2.md",
+        "packet/R004-gc-proof.md",
+        "packet/R004-a3-necessity-proof.md",
+        "packet/R004-report-013.md",
+        "packet/R004-a3-belt-proof.md",
+        "packet/R004-report-012.md",
+        "packet/R004-a3-gcd-proof.md",
+        "packet/R004-coordinator-review-a3-positive-2026-10-19.md",
+        "packet/R004-coordinator-review-a3-necessity-2026-10-19.md",
+        "packet/R004-a3-positive-remaining-proof.md",
+        "packet/Claude-2026-10-19-R004-necessity-review.md",
+        "packet/Claude-2026-10-19-R004-positive-review.md",
+        "packet/R004-a3-claim13-proof-map.md",
+        "packet/R004-a3-remaining-necessity-proof.md",
+        "packet/formal/Formal/ClaudeCorRays.lean",
+        "packet/formal/Formal/A3ReleaseCheck.lean",
+        "packet/T1192-formal-gate.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#app:census",
+      "local_id": "app:census",
+      "paper_label": "app:census",
+      "kind": "finite-result",
+      "statement": "The saved IPR census at the 71 even carbon orders 60 through 200 has 120,622,224 outputs per generator and 816 negative classes, with the disjoint saved taxonomy 812 GC2,1 GC3,2 C1,1 O2.",
+      "statement_latex": "\\sum_N c_N=120622224\\ \\text{per generator};\\ \\sum_N z_N=816",
+      "status": "computationally-verified",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=computationally-verified"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "independent_verification",
+          "independent": true,
+          "detail": "R004 complete-code-set agreement through C186 only: 64 sizes, 43,636,843 outputs per generator and 346 negatives; C188-C200 remains main-team-only."
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation",
+        "independent-implementation"
+      ],
+      "scope": "Finite saved main-team census C60-C200: 120,622,224 outputs per generator and 816 negatives. Independent complete-code-set comparison is received through C186 only (64 sizes, 43,636,843 outputs per generator, 346 negatives); C188-C200 remains main-team-only. The package recheck covers the 816 supplied negatives and 97,920 starts.",
+      "not_claimed": [
+        "Generator completeness is not formally proved; the main team did not compare complete positive code sets. C188-C200 is outside R004 independent census scope, not pending a coordinator check."
+      ],
+      "evidence_files": [
+        "packet/evidence-353885262f-manifest.json",
+        "packet/evidence-fc7883732d-validation.json",
+        "packet/evidence-dcab360cfb-next-51-2026-10-19.md",
+        "packet/R004-C186-sizes.csv.original.log",
+        "packet/R004-report-011.original.log",
+        "packet/coordinator-C186-check.original.log",
+        "packet/C186-recount.json.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:unit_width_path",
+      "local_id": "lean:unit_width_path",
+      "paper_label": "lean:unit_width_path",
+      "kind": "formal-lemma",
+      "statement": "Every k>=2 has a degree-based literal path of 2k+2 vertices in the explicit unit-width patch graph. This is not a theorem for an independently formalized general GC surface.",
+      "statement_latex": "k\\in\\mathbb N,\\ k\\ge2\\Longrightarrow\\exists p:\\operatorname{DegreeLiteralPath}(\\operatorname{graph}(k-1),p,2k+1)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.GCUnit.unit_width_path"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.GCUnit.unit_width_path",
+          "source_file": "packet/formal/Formal/GCUnitPath.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem unit_width_path (k : ℕ) (hk : 2 ≤ k) :\n    ∃ p : ℕ → Vertex (k-1), DegreeLiteralPath (graph (k-1)) p (2*k+1)"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact Lean model statement only; no general GC construction equivalence or complete classification is implied.",
+      "not_claimed": [
+        "Human semantic/specification review of this exact type. Later concrete graph connections are supplied separately under thm:classification, not added as conclusions of this historical declaration."
+      ],
+      "independent_verification": "Implemented and kernel-checked by the main agent. No independent agent/specification review or second-kernel audit. T0914 is a finite comparison with an older constructor, not a general theorem.",
+      "evidence_files": [
+        "packet/formal/Formal/GCUnitPath.lean",
+        "packet/evidence-17c790e030-stdout.txt",
+        "packet/evidence-b1cfe2a38b-T0924.json",
+        "packet/evidence-938d76622b-formalization-unit-prototype.md",
+        "packet/evidence-34651f6ff9-prototype-l1-measurements.json",
+        "packet/formal/Formal/GCUnitAxiomCheck.lean",
+        "packet/formal/Formal/StandardAxiomGate.lean"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:chartAdj_iff",
+      "local_id": "lean:chartAdj_iff",
+      "paper_label": "lean:chartAdj_iff",
+      "kind": "formal-lemma",
+      "statement": "The Cartesian unit-difference chart adjacency equals the triangular-array adjacency for every pair of model vertices.",
+      "statement_latex": "\\forall n,u,v,\\ \\operatorname{ChartAdj}(u,v)\\iff\\operatorname{graph}(n).\\operatorname{Adj}(u,v)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.GCUnit.Geometry.chartAdj_iff"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.GCUnit.Geometry.chartAdj_iff",
+          "source_file": "packet/formal/Formal/GCUnitGeometry.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem chartAdj_iff {n : ℕ} (u v : Vertex n) : ChartAdj u v ↔ (graph n).Adj u v"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact Lean model statement only; no general GC construction equivalence or complete classification is implied.",
+      "not_claimed": [
+        "Human semantic/specification review of this exact type. Later concrete graph connections are supplied separately under thm:classification, not added as conclusions of this historical declaration."
+      ],
+      "independent_verification": "Implemented and kernel-checked by the main agent. No independent agent/specification review or second-kernel audit. T0914 is a finite comparison with an older constructor, not a general theorem.",
+      "evidence_files": [
+        "packet/formal/Formal/GCUnitGeometry.lean",
+        "packet/evidence-17c790e030-stdout.txt",
+        "packet/evidence-b1cfe2a38b-T0924.json",
+        "packet/evidence-938d76622b-formalization-unit-prototype.md",
+        "packet/evidence-34651f6ff9-prototype-l1-measurements.json",
+        "packet/formal/Formal/GCUnitAxiomCheck.lean",
+        "packet/formal/Formal/StandardAxiomGate.lean"
+      ]
+    },
+    {
+      "id": "tkmt-lab/a3-gsw-classification#lean:faces_connected",
+      "local_id": "lean:faces_connected",
+      "paper_label": "lean:faces_connected",
+      "kind": "formal-lemma",
+      "statement": "Every face of the fixed explicit parent table is connected to face zero by edge gluings; this does not assert a sphere-classification theorem.",
+      "statement_latex": "\\forall f\\in\\operatorname{Fin}(20),\\ \\operatorname{FaceAdjacent}^{*}(f,0)",
+      "status": "lean-proved",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.Icosahedron.faces_connected"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.Icosahedron.faces_connected",
+          "source_file": "packet/formal/Formal/IcosahedronGluing.lean",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem faces_connected (f : Face) : Relation.ReflTransGen FaceAdjacent f 0"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact Lean model statement only; no general GC construction equivalence or complete classification is implied.",
+      "not_claimed": [
+        "Human semantic/specification review of this exact type. Later concrete graph connections are supplied separately under thm:classification, not added as conclusions of this historical declaration."
+      ],
+      "independent_verification": "Implemented and kernel-checked by the main agent. No independent agent/specification review or second-kernel audit. T0914 is a finite comparison with an older constructor, not a general theorem.",
+      "evidence_files": [
+        "packet/formal/Formal/IcosahedronGluing.lean",
+        "packet/evidence-17c790e030-stdout.txt",
+        "packet/evidence-b1cfe2a38b-T0924.json",
+        "packet/evidence-938d76622b-formalization-unit-prototype.md",
+        "packet/evidence-34651f6ff9-prototype-l1-measurements.json",
+        "packet/formal/Formal/GCUnitAxiomCheck.lean",
+        "packet/formal/Formal/StandardAxiomGate.lean"
+      ]
+    }
+  ]
+}

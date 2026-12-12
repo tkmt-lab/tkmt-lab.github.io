@@ -1,0 +1,394 @@
+{
+  "id": "tkmt-lab/hawking-dispersive-offset",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "00f229f7afd38ebd67be3daa27f89dcb78436aaf",
+    "matches_release": true
+  },
+  "title": "Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering",
+  "title_tex": "Finite-dispersion temperature corrections in stationary\\newline\nquartic-superluminal Hawking scattering",
+  "paper_version": "1.2",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-10-22",
+    "commit": "00f229f7afd38ebd67be3daa27f89dcb78436aaf",
+    "github_release": "https://github.com/tkmt-lab/hawking-dispersive-offset/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.23553203",
+    "concept_doi": "10.5281/zenodo.23553202",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/hawking-dispersive-offset",
+  "paper_pdf": {
+    "path": "paper-hawking-b0-v1.2-en.pdf",
+    "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/paper-hawking-b0-v1.2-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/hawking-dispersive-offset/v1.0.0/paper-hawking-b0-v1.2-en.pdf"
+  },
+  "paper_source": {
+    "path": "paper-hawking-b0-v1.2-en.tex",
+    "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/paper-hawking-b0-v1.2-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/hawking-dispersive-offset/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/hawking-dispersive-offset/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Formal asymptotic calculation under stated assumptions A1-A3; numerical evidence incl. preregistered predictions and a separately written scattering code",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "scope_flags": {
+    "formal_asymptotic_calculation": true,
+    "assumptions_A1_A3_proved": false,
+    "remainder_bound": false,
+    "Lean_proof": false,
+    "human_expert_review": false,
+    "priority_established": false,
+    "independent_numerical_check_profiles": 4,
+    "claims_error_in_prior_work": false
+  },
+  "evidence_type_meaning": {
+    "formal-derivation-under-assumptions-A1-A3": "formal asymptotic calculation; holds if A1-A3 of Sec. 7.1 hold; no remainder bound",
+    "formal-consequence-of-known-phase-integral": "short formal consequence of a published formula",
+    "numerical": "computed with the main code base (src/, b0/)",
+    "independent-numerical": "computed by separately written code that shares no code with the main code base",
+    "ai-review": "read and partly re-derived by AI sessions not involved in writing; not human peer review"
+  },
+  "verification": [
+    {
+      "source": "README.md#Check in a minute",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B reproduce.py",
+      "expected_output": "{\"status\": \"PASS\", \"seconds\": ..., \"steps\": [\"1-exact-local-expansion\", \"2-zero-frequency-formula\", \"3-scattering-spot-check\", \"4-analyses-on-stored-scans\", \"5-tables-and-figures\", \"6-independent-check\"]}",
+      "expected_output_status": "documented-example"
+    },
+    {
+      "source": "README.md#Check in a minute",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B -c \"\nimport json, sys; sys.path[:0] = ['b0', 'src']\nimport check_steps as cs\nfrom zero_mode import zero_mode\np = json.load(open('b0/blind_predictions.json'))['blind_tcub']\nfor L in (20.0, 40.0, 80.0):\n    z = zero_mode(cs.PROFILES['blind_tcub'](), L)\n    print(f\\\"{L:4.0f}  {L**2*(z['T0_over_TH']-1):.7f}  {p['b0'] + p['b1']/L**2:.7f}\\\")\n\"",
+      "expected_output": "  20  1.1350693  1.1350356\n  40  1.1339624  1.1339602\n  80  1.1336915  1.1336914",
+      "expected_output_status": "documented-example"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#zero-frequency-reduction",
+      "local_id": "zero-frequency-reduction",
+      "paper_label": "eq:T0",
+      "statement": "Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "formal-derivation",
+          "basis": "evidence_types=formal-derivation-under-assumptions-A1-A3",
+          "meaning": "formal asymptotic calculation; holds if A1-A3 of Sec. 7.1 hold; no remainder bound"
+        },
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "evidence_types=ai-review",
+          "meaning": "read and partly re-derived by AI sessions not involved in writing; not human peer review"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "formal-derivation",
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py step 2 (formula), step 3 (two scattering limits)",
+      "numbers": "agrees with extrapolated omega->0 scattering limits within 1.3e-10 in 28 cases",
+      "evidence_files": [
+        "b0/check_known.json",
+        "b0/check_blind.json",
+        "b0/zero_mode.py"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#b0-formula",
+      "local_id": "b0-formula",
+      "paper_label": "eq:b0",
+      "statement": "T(0)/T_H - 1 = b0 kappa^2/Lambda^2 + O(Lambda^-4), b0 = g'''(0)/(12 kappa), as a formal expansion.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "formal-derivation",
+          "basis": "evidence_types=formal-derivation-under-assumptions-A1-A3",
+          "meaning": "formal asymptotic calculation; holds if A1-A3 of Sec. 7.1 hold; no remainder bound"
+        },
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        },
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "evidence_types=ai-review",
+          "meaning": "read and partly re-derived by AI sessions not involved in writing; not human peer review"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "formal-derivation",
+        "independent-implementation",
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py steps 1 (exact algebra), 2, 6",
+      "numbers": "exact rational coefficients; AI readers reproduced the algebra through eps^6",
+      "evidence_files": [
+        "b0/local_expansion.py",
+        "b0/local_expansion_out_order6.json",
+        "b0/g_form_out.json",
+        "b0/b0_summary.json",
+        "independent/analysis.json",
+        "independent/predictions-sealed.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#b0-stagewise-checks",
+      "local_id": "b0-stagewise-checks",
+      "paper_label": "sec:checks",
+      "statement": "Seven profiles: extrapolated b0 from scattering agrees with Eq. (19) within 1.2e-6 except M4, B2 (Table 1).",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        }
+      ],
+      "evidence_kinds": [
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py steps 4, 5",
+      "numbers": "see Table 1",
+      "evidence_files": [
+        "b0/b0_summary.json",
+        "b0/check_known.json",
+        "b0/b1_check.json",
+        "exhibits/b0-table.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#b0-prediction-first",
+      "local_id": "b0-prediction-first",
+      "paper_label": "sec:blind",
+      "statement": "For B3, B4 the predictions recorded before any calculation meet the three pre-set criteria.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        }
+      ],
+      "evidence_kinds": [
+        "numerical-evidence"
+      ],
+      "scope": "prediction-first test by the same investigators, not a blinded experiment",
+      "reproduce": "reproduce.py step 4",
+      "numbers": "b0 differences +1.0e-7 (B3), -1.4e-8 (B4)",
+      "evidence_files": [
+        "b0/blind_predictions.json",
+        "b0/check_blind.json",
+        "b0/b0_summary.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#b0-independent-numerical",
+      "local_id": "b0-independent-numerical",
+      "paper_label": "sec:computed",
+      "statement": "A separately written scattering code reproduces the predicted b0 for T05, B4, N1, N2.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        }
+      ],
+      "evidence_kinds": [
+        "independent-implementation",
+        "numerical-evidence"
+      ],
+      "scope": "numerical agreement on four flows; 42-condition ranges are sensitivities, T05 range misses 0 by 5.7e-9; not a proof of A1-A3",
+      "reproduce": "reproduce.py step 6",
+      "numbers": "differences -4.1e-8, -5.8e-9, +3.1e-8, -1.1e-7",
+      "evidence_files": [
+        "independent/analysis.json",
+        "independent/refined.json",
+        "independent/predictions-sealed.json",
+        "independent/scatter.py"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#b1-formula",
+      "local_id": "b1-formula",
+      "paper_label": "app:b1",
+      "statement": "The Lambda^-4 coefficient b1 as an 18-term polynomial in the g-coefficients (formal).",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "formal-derivation",
+          "basis": "evidence_types=formal-derivation-under-assumptions-A1-A3",
+          "meaning": "formal asymptotic calculation; holds if A1-A3 of Sec. 7.1 hold; no remainder bound"
+        },
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "evidence_types=ai-review",
+          "meaning": "read and partly re-derived by AI sessions not involved in writing; not human peer review"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "formal-derivation",
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py steps 1, 5",
+      "numbers": "fits at Lambda = 28-80 agree within 0.15% for seven profiles",
+      "evidence_files": [
+        "b0/g_form_out.json",
+        "b0/b1_check.json",
+        "exhibits/b1-polynomial.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#curvature-phase-integral",
+      "local_id": "curvature-phase-integral",
+      "paper_label": "sec:curvature",
+      "statement": "The extrapolated omega^2/Lambda^2 coefficient agrees with the phase-integral expression Eq. (16) within 1.3e-3 for 19 smooth profiles.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "formal-derivation",
+          "basis": "evidence_types=formal-consequence-of-known-phase-integral",
+          "meaning": "short formal consequence of a published formula"
+        },
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        }
+      ],
+      "evidence_kinds": [
+        "formal-derivation",
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py steps 4, 5",
+      "numbers": "max |c_ext - c_phase| = 0.001269",
+      "evidence_files": [
+        "results/c_final.json",
+        "results/c_summary.json",
+        "exhibits/curvature-table.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#two-method-scattering",
+      "local_id": "two-method-scattering",
+      "paper_label": "sec:discussion",
+      "statement": "Two separately developed scattering methods agree on the symmetric tanh comparison set at the recorded precision.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        },
+        {
+          "kind": "independent-implementation",
+          "basis": "evidence_types=independent-numerical",
+          "meaning": "computed by separately written code that shares no code with the main code base"
+        }
+      ],
+      "evidence_kinds": [
+        "independent-implementation",
+        "numerical-evidence"
+      ],
+      "reproduce": "stored comparison only; the first method is not distributed",
+      "numbers": "79 of 93 numerical entries within the printed half-unit; remaining excess below 9.4e-11",
+      "evidence_files": [
+        "results/compare_first_impl.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/hawking-dispersive-offset#effective-horizon-comparison",
+      "local_id": "effective-horizon-comparison",
+      "paper_label": "eq:cefh",
+      "statement": "The measured curvature differs from the coefficient of Del Porro-Liberati-Schneider Eq. (133) applied directly; no error in their analysis is claimed.",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "numerical-evidence",
+          "basis": "evidence_types=numerical",
+          "meaning": "computed with the main code base (src/, b0/)"
+        }
+      ],
+      "evidence_kinds": [
+        "numerical-evidence"
+      ],
+      "reproduce": "reproduce.py step 4",
+      "numbers": "see Fig. 1",
+      "evidence_files": [
+        "results/c_final.json"
+      ]
+    }
+  ]
+}

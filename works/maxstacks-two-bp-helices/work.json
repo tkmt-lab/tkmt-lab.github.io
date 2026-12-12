@@ -1,0 +1,121 @@
+{
+  "id": "tkmt-lab/maxstacks-two-bp-helices",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "2d7c1c611af3356a32b4a7090fe26f42eb440839",
+    "matches_release": true
+  },
+  "title": "Twelve two-base-pair helices: an exact designability bound for a fixed family in the maxStacks model",
+  "title_tex": "Twelve two-base-pair helices: an exact designability bound\\protect\\\\\nfor a fixed family in the maxStacks model",
+  "paper_version": "1.4",
+  "packet_version": "1.1.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "How many two-base-pair helices can an RNA sequence uniquely favor in the maxStacks model? In the fixed target family with one-base hairpins and one-base separators, the maximum is 12. Removing the separators gives a different family whose maximum is 25. Documented checks: Dynamic programming checks that each supplied design has exactly one optimum and recovers its target. The upper bound of 12 uses prose arguments and finite CNF checks. The LRAT certificates establish unsatisfiability of the parsed formulas, while the correspondence to RNA relies on prose and finite checks. For the zero-separator maximum of 25, the upper bound uses a prose argument and exhaustive exclusion of 86,156 state-set pairs. Limits: The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA. Details: Paper 8, article Version 1.4. The supplement also gives designs for three-base hairpins at 16 helices with one-base separators (a) and 21 with no separators (b). The count includes the enclosing helix in each family. The model allows GU pairs and forbids isolated pairs. In a and b every allowed pair, including those in competing structures, satisfies j − i ≥ 4.",
+  "release": {
+    "tag": "v1.1.0",
+    "date": "2026-11-25",
+    "commit": "2d7c1c611af3356a32b4a7090fe26f42eb440839",
+    "github_release": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/releases/tag/v1.1.0",
+    "version_doi": "10.5281/zenodo.24530698",
+    "concept_doi": "10.5281/zenodo.23679267",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices",
+  "paper_pdf": {
+    "path": "paper/paper-v1.4.pdf",
+    "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/paper/paper-v1.4.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/maxstacks-two-bp-helices/v1.1.0/paper/paper-v1.4.pdf"
+  },
+  "paper_source": {
+    "path": "paper/paper-v1.4.tex",
+    "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/paper/paper-v1.4.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/maxstacks-two-bp-helices/v1.1.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/v1.1.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For T_D = '((.' + '((.)).'*(D-1) + '))', T_12 has a unique maxStacks design and every D >= 13 has no such design (D_2 = 12, unchanged). Supplement: for '((' + '((.))'*(D-1) + '))' the maximum designable D is 25. Three-base-hairpin designs a-D16 and b-D21 are lower bounds only.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Run the light checks",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "nice -n 10 python3 -B checkers/verify.py",
+      "expected_output_status": "not-documented-in-extracted-section",
+      "acceptance_notes": "Success is exit 0 and `work/checks/verification.json` with `\"status\": \"PASS\"`.\nDo not use `python -O` or `PYTHONOPTIMIZE`: the programs refuse optimized\nPython because assertions perform mathematical checks. Output is written to\nignored `work/`. The programs reconstruct, rather than trust stored verdicts:"
+    },
+    {
+      "source": "README.md#Check all 34 U14 LRATs",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "nice -n 10 python3 -B tools/build_cake.py\nnice -n 10 python3 -B checkers/verify_lrat.py \\\n  --checker work/cake_lpr/cake_lpr --scope U14",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Check D13 with the separate large files",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "nice -n 10 python3 -B checkers/verify_lrat.py \\\n  --checker work/cake_lpr/cake_lpr --scope D13 \\\n  --large-dir ../maxstacks-two-bp-helices-large",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Check D13 with the separate large files",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "set -o pipefail\nnice -n 10 gzip -dc ../maxstacks-two-bp-helices-large/D13.lratb.gz |\n  nice -n 10 work/cake_lpr/cake_lpr --CML_HEAP_SIZE=4096 --CML_STACK_SIZE=128 \\\n    work/checks/D13-rebuilt.cnf /dev/stdin",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/maxstacks-two-bp-helices#claim",
+      "local_id": "claim",
+      "statement": "For T_D = '((.' + '((.)).'*(D-1) + '))', T_12 has a unique maxStacks design and every D >= 13 has no such design. Thus D_2 = 12 in this fixed family.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "not_claimed": [
+        "Designability of every D <= 12",
+        "A result for arbitrary RNA trees",
+        "A maximum or complete classification for the j-i>=4 families; only explicit a-D16 and b-D21 lower designs are added separately.",
+        "The Turner energy model or experimental RNA",
+        "Priority or human peer review",
+        "A proof-assistant verification of the RNA-to-CNF correspondence"
+      ]
+    }
+  ]
+}

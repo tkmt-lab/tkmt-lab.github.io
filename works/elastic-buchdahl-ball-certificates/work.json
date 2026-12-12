@@ -1,0 +1,118 @@
+{
+  "id": "tkmt-lab/elastic-buchdahl-ball-certificates",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "9fc9731a504e0b476ec112528fa2fd51cf870abf",
+    "matches_release": true
+  },
+  "title": "An interval certificate for a relativistic elastic ball beyond the Buchdahl compactness value",
+  "title_tex": "An interval certificate for a relativistic elastic ball\\\\beyond the Buchdahl compactness value",
+  "paper_version": "1.0.0",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "For one fixed material and central value δc = 8, interval certificates establish a regular finite elastic ball with 0.91089951 < 2M/R < 0.91180552, above 8/9; physical material viability and stability are outside the claim. Documented checks: Two interval certificates, with 465 and 1592 tubes, replayed through a shared integer interval engine. Limits: The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement. Details: Paper 14. One anisotropic elastic ball is certified from its regular center to its first finite surface, with surface compactness above 8/9. For the specified Alho–Natário–Pani–Raposo material and central value δc = 8, both pressures are nonnegative, the dominant energy condition holds, and all five principal-direction squared wave speeds lie in [0,1] throughout the ball. The certificates can be used to check this fixed example globally; the numerical exceedance in this family was already established by the original authors.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-11-09",
+    "commit": "9fc9731a504e0b476ec112528fa2fd51cf870abf",
+    "github_release": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.24083491",
+    "concept_doi": "10.5281/zenodo.24083490",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates",
+  "paper_pdf": {
+    "path": "paper.pdf",
+    "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/elastic-buchdahl-ball-certificates/v1.0.0/paper.pdf"
+  },
+  "paper_source": {
+    "path": "paper.tex",
+    "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/elastic-buchdahl-ball-certificates/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For one Alho–Natário–Pani–Raposo material and central value δc=8, interval certificates establish a regular finite static ball with nonnegative pressures, the dominant energy condition and five principal-direction squared wave speeds in [0,1].\nIts surface compactness satisfies **0.91089951 < 2M/R < 0.91180552**, exceeding 8/9.\nThe certificates give a global rigorous check of one anisotropic elastic example in a family whose numerical exceedance was established by those authors; Buchdahl's perfect-fluid assumptions differ from this model.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -I -B verify.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/elastic-buchdahl-ball-certificates#existence",
+      "local_id": "existence",
+      "statement": "Regular finite static spherical ball with first transverse zero of radial pressure",
+      "evidence": [],
+      "evidence_kinds": [],
+      "evidence_files": [
+        "paper.tex",
+        "certificates/check_own_tubes.py",
+        "certificates/replay_producer.py"
+      ]
+    },
+    {
+      "id": "tkmt-lab/elastic-buchdahl-ball-certificates#continuous-conditions",
+      "local_id": "continuous-conditions",
+      "statement": "Nonnegative pressures, full DEC, five principal squared speeds in [0,1] on the entire ball",
+      "evidence": [],
+      "evidence_kinds": [],
+      "evidence_files": [
+        "spec.json",
+        "certificates/independent.py",
+        "certificates/check_own_tubes.py",
+        "certificates/replay_producer.py"
+      ]
+    },
+    {
+      "id": "tkmt-lab/elastic-buchdahl-ball-certificates#surface-bounds",
+      "local_id": "surface-bounds",
+      "evidence": [],
+      "evidence_kinds": [],
+      "evidence_files": [
+        "certificates/own-tubes-checked.json",
+        "verify.py"
+      ]
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ]
+}

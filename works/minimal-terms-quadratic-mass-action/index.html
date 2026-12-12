@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/minimal-terms-quadratic-mass-action/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="Term-minimal realizations of nine line-type configurations in quadratic mass-action systems">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,15 +72,18 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action">https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems. Documented checks: Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation. Limits: Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials. Details: Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>nine-minima</code> The nine listed minima hold over all admissible real nonnegative parameters in the stated domain.</li>
-<li><code>nine-attained-witnesses</code> Nine rational witnesses attain the listed counts, have nonzero resultant and realize the stated line-type multisets.</li>
-<li><code>lower-bound-supports</code> All 49 supports with both components nonzero are counted. Exactly eight have fewer than eight terms; three are excluded by zero resultant and five reduce to three positive-parameter families.</li>
-<li><code>separate-verification</code> A separate verification, with its own witnesses and support derivation, obtained the same nine minima; its standard-library checker is included and rerun.</li>
-<li><code>comparison-with-pinned-source</code> Five counts decrease and four prior attained counts are proved optimal relative to Yeung and Erban arXiv:2610.06130v1 Table 1 and its Section 4 six-term example.</li>
+<li><code>nine-minima</code> The nine listed minima hold over all admissible real nonnegative parameters in the stated domain. <span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>nine-attained-witnesses</code> Nine rational witnesses attain the listed counts, have nonzero resultant and realize the stated line-type multisets. <span class="ev" title="evidence kind">finite-computation</span></li>
+<li><code>lower-bound-supports</code> All 49 supports with both components nonzero are counted. Exactly eight have fewer than eight terms; three are excluded by zero resultant and five reduce to three positive-parameter families. <span class="ev" title="evidence kind">finite-computation</span></li>
+<li><code>separate-verification</code> A separate verification, with its own witnesses and support derivation, obtained the same nine minima; its standard-library checker is included and rerun. <span class="ev" title="evidence kind">independent-implementation</span></li>
+<li><code>comparison-with-pinned-source</code> Five counts decrease and four prior attained counts are proved optimal relative to Yeung and Erban arXiv:2610.06130v1 Table 1 and its Section 4 six-term example. <span class="ev" title="evidence kind">finite-computation</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

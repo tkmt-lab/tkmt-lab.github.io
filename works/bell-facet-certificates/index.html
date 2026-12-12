@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/bell-facet-certificates/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="Rational two-qubit certificates for two published Bell-facet lists">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,17 +72,21 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/bell-facet-certificates">https://github.com/tkmt-lab/bell-facet-certificates</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></dd>
+<dt>Claim status</dt><dd><span class="ev" title="status">elementary-prose-argument</span><span class="ev" title="status">two-implementation-exact-finite-check</span><span class="ev" title="status">exact-coefficient-analysis-with-64-row-audit</span><span class="ev" title="status">finite-numerical-comparison</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel. Documented checks: Two separately written exact verifiers accept every listed row; full large-list certificates are release attachments. Limits: The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill&#x27;s question on the two identified lists. Details: for the two fixed published lists of C. Staufenbiel — (4,5,2,2) with 49,358 rows and (4,6,2,2) with 4,327,233 rows — every row is a facet of the local polytope, and every row except the single positivity representative of each list is strictly violated by a two-qubit pure state with binary projective measurements given by rational numbers. Two separately written exact verifiers accept every row. Finite evidence concerning Gill&#x27;s question; the fixed input lists are not proved complete, and optimal quantum values are outside the result. Full (4,6,2,2) certificates are release attachments.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>facet-criterion</code> <span class="muted">(lem:facet)</span> <span class="muted">[status: elementary-prose-argument]</span></li>
-<li><code>witness-criterion</code> <span class="muted">(prop:accept)</span> <span class="muted">[status: elementary-prose-argument]</span></li>
-<li><code>main-4522</code> <span class="muted">(thm:main)</span> <span class="muted">[status: two-implementation-exact-finite-check]</span></li>
-<li><code>main-4622</code> <span class="muted">(thm:main)</span> <span class="muted">[status: two-implementation-exact-finite-check]</span></li>
-<li><code>reference-4422</code> <span class="muted">(sec:results)</span> <span class="muted">[status: two-implementation-exact-finite-check]</span></li>
-<li><code>lifting</code> <span class="muted">(sec:results)</span> <span class="muted">[status: exact-coefficient-analysis-with-64-row-audit]</span></li>
-<li><code>table-comparison</code> <span class="muted">(sec:results)</span> <span class="muted">[status: finite-numerical-comparison]</span></li>
+<li><code>facet-criterion</code> <span class="muted">(lem:facet)</span> <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">elementary-prose-argument</span></li>
+<li><code>witness-criterion</code> <span class="muted">(prop:accept)</span> <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">elementary-prose-argument</span></li>
+<li><code>main-4522</code> <span class="muted">(thm:main)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>main-4622</code> <span class="muted">(thm:main)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>reference-4422</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>lifting</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">exact-coefficient-analysis-with-64-row-audit</span></li>
+<li><code>table-comparison</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="status">finite-numerical-comparison</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

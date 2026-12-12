@@ -1,0 +1,197 @@
+{
+  "id": "tkmt-lab/behavioral-sir-minimal-jets",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "47498e99f9ba4c37947d4fb2fc775ed306c54a70",
+    "matches_release": true
+  },
+  "title": "Minimal jet orders in a positive behavioral SIR model",
+  "title_tex": "Minimal jet orders in a positive behavioral SIR model",
+  "paper_version": "1.0",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "For each fixed known k = 2, 3, 5/2 and known N0 > 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points. Documented checks: Prose proof, supported by exact positive-branch certificates for the three exponents. The certificates were checked by two algebraic implementations. Limits: The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability. Details: Paper 15. In the positive behavioral SIR model, four exact derivatives of the infectious population, together with its value at one time, suffice locally; five are needed globally, for generic true points. Here k is fixed and known, separately at 2, 3 or 5/2, and the total population N0 > 0 is known. Generic means an open dense set in the positive domain; global comparison includes every positive competitor with the same k and N0. Distinct regular positive points sharing the same fourth-order jet yield a nonempty open set of ambiguity. The certificates can be used to compare local identifiability with uniqueness throughout the positive domain.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-11-10",
+    "commit": "47498e99f9ba4c37947d4fb2fc775ed306c54a70",
+    "github_release": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.24095239",
+    "concept_doi": "10.5281/zenodo.24095238",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets",
+  "paper_pdf": {
+    "path": "paper-sir-minimal-jets-v1-en.pdf",
+    "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/paper-sir-minimal-jets-v1-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/behavioral-sir-minimal-jets/v1.0.0/paper-sir-minimal-jets-v1-en.pdf"
+  },
+  "paper_source": {
+    "path": "paper-sir-minimal-jets-v1-en.tex",
+    "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/paper-sir-minimal-jets-v1-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/behavioral-sir-minimal-jets/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For each fixed, known **k = 2, 3, 5/2** and known **N0 > 0**, the infectious population I(t) and its exact derivatives at one time identify positive rates and states at minimal jet order **four locally and five globally**, for generic true points.\nGlobal comparison includes **every positive competitor with the same k and N0**.\nThe positive fourth-order ambiguity certificates help researchers distinguish local identifiability from uniqueness throughout the positive domain.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "scope_flags": {
+    "fixed_known_k": [
+      "2",
+      "3",
+      "5/2"
+    ],
+    "known_N0": true,
+    "positive_real_domain": true,
+    "positive_rates_and_states": true,
+    "genericity": "Euclidean open dense true set",
+    "all_positive_same_k_competitors": true,
+    "local_minimum": 4,
+    "global_minimum": 5,
+    "fourth_order_ambiguity_on_nonempty_open_set": true,
+    "all_points_ambiguous_at_order_four": false,
+    "all_k_classified": false,
+    "unknown_k": false,
+    "unknown_N0": false,
+    "noisy_data": false,
+    "expanded_J5_inverse": false,
+    "formal_proof": false,
+    "human_peer_review": false,
+    "external_package_comparison_executed": false
+  },
+  "verification": [
+    {
+      "source": "README.md",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B verify.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#thm:main",
+      "local_id": "thm:main",
+      "paper_label": "thm:main",
+      "statement": "For each fixed known k=2,3,5/2 and each known N0>0, generic local minimal jet order is 4 and generic global minimal order against all positive same-k competitors is 5.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Cited upper bound; exact regular-pair certificates; inverse/constant rank theorems and positive scaling.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex",
+        "VERIFICATION-RECORD.md",
+        "producer/output/certificate.json",
+        "independent/source-certificate-check.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#prop:upper",
+      "local_id": "prop:upper",
+      "paper_label": "prop:upper",
+      "statement": "The observation field on the rational cover is generated by J5; its observable quantities recover all positive rates and states against every same-jet competitor at generic true points.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "DPR order-five bound, also proved by separant argument; cover observability proved in Lemma 3 / Appendix B with direct Wronskian recovery. Companion argument and precise locations retained.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex",
+        "companion/paper-behavioral-sir-v3.0-en.tex",
+        "companion/paper-behavioral-sir-v3.0-en.pdf",
+        "VERIFICATION-RECORD.md",
+        "check_observability.py",
+        "observability-check.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#lem:certificate",
+      "local_id": "lem:certificate",
+      "paper_label": "lem:certificate",
+      "statement": "Three positive same-J4 pairs have different fifth derivatives and nonzero full J4 Jacobians at both points.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Two separately written algebraic checks plus rational interval checks; exact fractions, not approximate root equality.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex",
+        "producer/output/certificate.json",
+        "producer/output/certificate-check.json",
+        "independent/source-certificate-check.json",
+        "article-cases.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#lem:two-branches",
+      "local_id": "lem:two-branches",
+      "paper_label": "lem:two-branches",
+      "statement": "Two disjoint regular inverse branches with a common fourth-order jet imply a nonempty open set of ambiguous true points.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Inverse function theorem; does not classify all fibers or all exceptional points.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#sec:minimal",
+      "local_id": "sec:minimal",
+      "paper_label": "sec:minimal",
+      "statement": "Dimension and constant rank exclude generic local identification below order four; positive scaling preserves the result at every N0>0.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Prose argument with nonzero full Jacobian certificates.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex",
+        "producer/output/certificate-check.json"
+      ]
+    },
+    {
+      "id": "tkmt-lab/behavioral-sir-minimal-jets#sec:scope",
+      "local_id": "sec:scope",
+      "paper_label": "sec:scope",
+      "statement": "Additional interval certificates include k=7/2 and 1+sqrt(2), with a changed initial point; the main theorem is not extended to those exponents.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Strict contraction and exact rational interval replay, uniform for an enclosure of the irrational exponent.",
+      "evidence_files": [
+        "paper-sir-minimal-jets-v1-en.tex",
+        "independent/stage1-certified-pairs.json",
+        "independent/extra-pairs.json",
+        "verify_intervals.py",
+        "EVIDENCE.md"
+      ]
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ]
+}

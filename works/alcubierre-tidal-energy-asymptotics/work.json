@@ -1,0 +1,103 @@
+{
+  "id": "tkmt-lab/alcubierre-tidal-energy-asymptotics",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "7a6656b21d528c0309733aa9ed6a69a4b269de74",
+    "matches_release": true
+  },
+  "title": "Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles",
+  "title_tex": "Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles",
+  "paper_version": "1.2",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| <= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-11-05",
+    "commit": "7a6656b21d528c0309733aa9ed6a69a4b269de74",
+    "github_release": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.23965866",
+    "concept_doi": "10.5281/zenodo.23965865",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics",
+  "paper_pdf": {
+    "path": "paper.pdf",
+    "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/v1.0.0/paper.pdf"
+  },
+  "paper_source": {
+    "path": "paper.tex",
+    "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Fixed finite radial wall in the specified Alcubierre metric, monotone C² radial profiles matched at both boundaries, one Eulerian observer's electric tidal norm: the first correction coefficient is 1/[3R(R-1)^3] uniformly for R in [3/2,3], with explicit bounds and error orders.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Reproduce the finite checks",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_all.py",
+      "expected_output_status": "not-documented-in-extracted-section",
+      "acceptance_notes": "Success is exit code 0 and `status: PASS`. It checks the distribution manifest, input/export provenance, PDF version and text, claim metadata, and saved citation records. It regenerates **18 exact rational enclosures**, the numerical table, the bibliography, and **15 exact arithmetic checks** of the constant bounds in temporary directories. Negative controls require rejection of a changed table cell, a missing row, a changed rational bound, and optimized Python. The numerical checker compares against regeneration without consulting the file-hash manifest."
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/alcubierre-tidal-energy-asymptotics#primary_claim",
+      "local_id": "primary_claim",
+      "statement": "Theorem 1: uniform first-order coefficient of the constrained radial energy infimum",
+      "evidence": [],
+      "evidence_kinds": [],
+      "not_claimed": [
+        "finite-eta optimizer existence or uniqueness",
+        "optimal remainder rate",
+        "other observers",
+        "bounds on all curvature components",
+        "matter realizability",
+        "quantum inequalities",
+        "stability",
+        "energy-condition satisfaction",
+        "global novelty priority",
+        "identifying the Eulerian slice-energy integral with ADM mass",
+        "the same energy bound for nonmonotone or nonradial profiles, multicomponent shifts, or general divergence-free shifts"
+      ]
+    }
+  ]
+}

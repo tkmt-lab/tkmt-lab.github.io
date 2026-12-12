@@ -1,0 +1,102 @@
+{
+  "id": "tkmt-lab/conda-pip-overlap",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "62e74881dba203b19befdf1a1748f6f1a5f6c011",
+    "matches_release": true
+  },
+  "work_type": "data-tool",
+  "title": "conda-pip-overlap: conda and pip file comparison for unified locks",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data & tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.",
+  "release": {
+    "tag": "v0.1.0",
+    "date": "2026-12-09",
+    "commit": "62e74881dba203b19befdf1a1748f6f1a5f6c011",
+    "github_release": "https://github.com/tkmt-lab/conda-pip-overlap/releases/tag/v0.1.0",
+    "version_doi": "10.5281/zenodo.25005125",
+    "concept_doi": "10.5281/zenodo.25005124",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/conda-pip-overlap",
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/conda-pip-overlap/blob/v0.1.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/conda-pip-overlap/v0.1.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/conda-pip-overlap/blob/v0.1.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/conda-pip-overlap/blob/v0.1.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Static pre-install CLI (conda_pip_overlap.py) reading conda-lock unified v1 lockfiles to report same-prefix conda/pip overlapping package pairs and (--verify-files) compare regular-file bytes at shared paths without installing, together with observed counts and blind-reinstall-verified linux-64 observations (conda-lock 4.1.0, micromamba 2.10.0; 7 of 8 measurable locks changed, 10 pip-RECORD-attributed pairs; 14 pairs across 10 fixed locks) and public issue replay (#540, #813).",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#自分のロックを読む",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64\npython3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64 --verify-files",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/conda-pip-overlap#names-1",
+      "local_id": "names-1",
+      "statement": "初回 — README.md#主張",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/conda-pip-overlap#names-2",
+      "local_id": "names-2",
+      "statement": "開示3束・全宣言可読の固有ロック — README.md#主張",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/conda-pip-overlap#names-3",
+      "local_id": "names-3",
+      "statement": "固定ロック・linux-64 — README.md#主張",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/conda-pip-overlap#issue-examples",
+      "local_id": "issue-examples",
+      "statement": "#540 本文と添付、#813 本文の linux-64 — 各対の共通配置先にバイト差",
+      "evidence": [],
+      "evidence_kinds": []
+    },
+    {
+      "id": "tkmt-lab/conda-pip-overlap#installation",
+      "local_id": "installation",
+      "statement": "conda-lock 4.1.0・micromamba 2.10.0・linux-64・既定導入・通信と容量の条件内 — README.md#主張",
+      "evidence": [],
+      "evidence_kinds": []
+    }
+  ]
+}

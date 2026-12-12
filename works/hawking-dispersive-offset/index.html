@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/hawking-dispersive-offset/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,19 +72,23 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset">https://github.com/tkmt-lab/hawking-dispersive-offset</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
+<dt>Evidence types</dt><dd><span class="ev" title="evidence type">ai-review</span><span class="ev" title="evidence type">formal-consequence-of-known-phase-integral</span><span class="ev" title="evidence type">formal-derivation-under-assumptions-A1-A3</span><span class="ev" title="evidence type">independent-numerical</span><span class="ev" title="evidence type">numerical</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>zero-frequency-reduction</code> <span class="muted">(eq:T0)</span> Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda.</li>
-<li><code>b0-formula</code> <span class="muted">(eq:b0)</span> T(0)/T_H - 1 = b0 kappa^2/Lambda^2 + O(Lambda^-4), b0 = g&#x27;&#x27;&#x27;(0)/(12 kappa), as a formal expansion.</li>
-<li><code>b0-stagewise-checks</code> <span class="muted">(sec:checks)</span> Seven profiles: extrapolated b0 from scattering agrees with Eq. (19) within 1.2e-6 except M4, B2 (Table 1).</li>
-<li><code>b0-prediction-first</code> <span class="muted">(sec:blind)</span> For B3, B4 the predictions recorded before any calculation meet the three pre-set criteria.</li>
-<li><code>b0-independent-numerical</code> <span class="muted">(sec:computed)</span> A separately written scattering code reproduces the predicted b0 for T05, B4, N1, N2.</li>
-<li><code>b1-formula</code> <span class="muted">(app:b1)</span> The Lambda^-4 coefficient b1 as an 18-term polynomial in the g-coefficients (formal).</li>
-<li><code>curvature-phase-integral</code> <span class="muted">(sec:curvature)</span> The extrapolated omega^2/Lambda^2 coefficient agrees with the phase-integral expression Eq. (16) within 1.3e-3 for 19 smooth profiles.</li>
-<li><code>two-method-scattering</code> <span class="muted">(sec:discussion)</span> Two separately developed scattering methods agree on the symmetric tanh comparison set at the recorded precision.</li>
-<li><code>effective-horizon-comparison</code> <span class="muted">(eq:cefh)</span> The measured curvature differs from the coefficient of Del Porro-Liberati-Schneider Eq. (133) applied directly; no error in their analysis is claimed.</li>
+<li><code>zero-frequency-reduction</code> <span class="muted">(eq:T0)</span> Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-formula</code> <span class="muted">(eq:b0)</span> T(0)/T_H - 1 = b0 kappa^2/Lambda^2 + O(Lambda^-4), b0 = g&#x27;&#x27;&#x27;(0)/(12 kappa), as a formal expansion. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-stagewise-checks</code> <span class="muted">(sec:checks)</span> Seven profiles: extrapolated b0 from scattering agrees with Eq. (19) within 1.2e-6 except M4, B2 (Table 1). <span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-prediction-first</code> <span class="muted">(sec:blind)</span> For B3, B4 the predictions recorded before any calculation meet the three pre-set criteria. <span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-independent-numerical</code> <span class="muted">(sec:computed)</span> A separately written scattering code reproduces the predicted b0 for T05, B4, N1, N2. <span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b1-formula</code> <span class="muted">(app:b1)</span> The Lambda^-4 coefficient b1 as an 18-term polynomial in the g-coefficients (formal). <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>curvature-phase-integral</code> <span class="muted">(sec:curvature)</span> The extrapolated omega^2/Lambda^2 coefficient agrees with the phase-integral expression Eq. (16) within 1.3e-3 for 19 smooth profiles. <span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>two-method-scattering</code> <span class="muted">(sec:discussion)</span> Two separately developed scattering methods agree on the symmetric tanh comparison set at the recorded precision. <span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>effective-horizon-comparison</code> <span class="muted">(eq:cefh)</span> The measured curvature differs from the coefficient of Del Porro-Liberati-Schneider Eq. (133) applied directly; no error in their analysis is claimed. <span class="ev" title="evidence kind">numerical-evidence</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

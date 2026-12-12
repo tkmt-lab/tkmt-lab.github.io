@@ -8,6 +8,7 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/short-avoiding-words/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
 <meta name="citation_title" content="Short avoiding words for binary automata with a fixed state and a cyclic complement">
@@ -55,6 +56,7 @@
   pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body><main>
@@ -70,18 +72,22 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/short-avoiding-words">https://github.com/tkmt-lab/short-avoiding-words</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<dl class="evidence">
+<dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
+<dt>Claim status</dt><dd><span class="ev" title="status">prose-reviewed-by-ai</span><span class="ev" title="status">prose-proof-received</span><span class="ev" title="status">ai-reviewed-prose-argument</span><span class="ev" title="status">two-implementation-exact-finite-check</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span><span class="ev" title="status">candidate</span></dd>
+</dl>
 <h2>Summary</h2>
 <p>Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization. Documented checks: Checks that did not read the research code reviewed the manuscript through version 1.1. The packet verifier replays all 24,600 small maps with m = 6, 7, 8 and the saved larger records, and two integer checkers accept the certificates for 5,040 orders and 80,643 roots. Limits: The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
 <h2>Claims</h2>
 <ul>
-<li><code>MAIN-TWO-CYCLE</code> For every m and every automaton in the stated structural class with r=1, e&gt;=2, L&gt;=2, there is a word of length &lt;=2m avoiding *. Every cyclic placement and every permutation on E is allowed; synchronization is not assumed. <span class="muted">[status: prose-reviewed-by-ai]</span></li>
-<li><code>LONGER-CYCLE-CONTACTS</code> Section 6 gives the weighted-pair and depth-contact bounds under their stated premises. With 2&lt;=r&lt;=l&lt;=L, L&gt;r and e&gt;=2, Lemma 6.3 eliminates any subset of C of size at most two at cost at most F_E. Corollary 6.4 gives a word avoiding the star when a legal safe root contact has prefix cost j+k+1 and j+k+1+F_E&lt;=2m. <span class="muted">[status: prose-proof-received]</span></li>
-<li><code>COMPILED-PARTIAL</code> Under synchronization and the stated binary rank/fibre assumptions, every automaton outside the fixed R_new satisfies the 2m avoiding-* bound, using the listed technical dependencies and finite cutoff. Other states have avoiding words of length &lt;=m. <span class="muted">[status: ai-reviewed-prose-argument]</span></li>
-<li><code>FINITE-THROUGH-13</code> For U=Omega minus K1/K2/K3 through m=13, the seven saved complete-map rows (1,520,830,080 normalized maps) have maximum shortest avoiding length &lt;=2m. This does not classify every map by all 51 predicates. <span class="muted">[status: two-implementation-exact-finite-check]</span></li>
-<li><code>RESIDUAL-CUTS</code> The saved core classifications exclude R_new members at m=14 and 15, so remaining members have m&gt;=16; the numerical eta&gt;=0 subbranch has m&gt;=29 after the saved numerical m=28 core exclusion.</li>
-<li><code>SMALL-FORWARD-REPLAY</code> All 24,600 normalized maps of Theorem 1.1 with r=1, L&gt;=2, e&gt;=2, 1&lt;=l&lt;=L and m=6,7,8 have the saved histograms and maxima 9,10,12 (x=0, identifying chain exchange only at equal lengths, all E permutations, no synchronization filter). <span class="muted">[status: REPRODUCIBLE_FINITE_CHECKS]</span></li>
-<li><code>MIDDLE-BAND-T8</code> At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds. <span class="muted">[status: candidate]</span></li>
-<li><code>TWO-LONG-CHAINS</code> At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds. <span class="muted">[status: candidate]</span></li>
+<li><code>MAIN-TWO-CYCLE</code> For every m and every automaton in the stated structural class with r=1, e&gt;=2, L&gt;=2, there is a word of length &lt;=2m avoiding *. Every cyclic placement and every permutation on E is allowed; synchronization is not assumed. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">prose-reviewed-by-ai</span></li>
+<li><code>LONGER-CYCLE-CONTACTS</code> Section 6 gives the weighted-pair and depth-contact bounds under their stated premises. With 2&lt;=r&lt;=l&lt;=L, L&gt;r and e&gt;=2, Lemma 6.3 eliminates any subset of C of size at most two at cost at most F_E. Corollary 6.4 gives a word avoiding the star when a legal safe root contact has prefix cost j+k+1 and j+k+1+F_E&lt;=2m. <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">prose-proof-received</span></li>
+<li><code>COMPILED-PARTIAL</code> Under synchronization and the stated binary rank/fibre assumptions, every automaton outside the fixed R_new satisfies the 2m avoiding-* bound, using the listed technical dependencies and finite cutoff. Other states have avoiding words of length &lt;=m. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">ai-reviewed-prose-argument</span></li>
+<li><code>FINITE-THROUGH-13</code> For U=Omega minus K1/K2/K3 through m=13, the seven saved complete-map rows (1,520,830,080 normalized maps) have maximum shortest avoiding length &lt;=2m. This does not classify every map by all 51 predicates. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>RESIDUAL-CUTS</code> The saved core classifications exclude R_new members at m=14 and 15, so remaining members have m&gt;=16; the numerical eta&gt;=0 subbranch has m&gt;=29 after the saved numerical m=28 core exclusion. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>SMALL-FORWARD-REPLAY</code> All 24,600 normalized maps of Theorem 1.1 with r=1, L&gt;=2, e&gt;=2, 1&lt;=l&lt;=L and m=6,7,8 have the saved histograms and maxima 9,10,12 (x=0, identifying chain exchange only at equal lengths, all E permutations, no synchronization filter). <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></li>
+<li><code>MIDDLE-BAND-T8</code> At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds. <span class="ev" title="status">candidate</span></li>
+<li><code>TWO-LONG-CHAINS</code> At least one of K4, K5, J_E, L_WEIGHTED_EARLY and E_TAIL_P1 holds. <span class="ev" title="status">candidate</span></li>
 </ul>
 <h2>Scope</h2>
 <ul>

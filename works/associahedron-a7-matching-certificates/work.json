@@ -1,0 +1,134 @@
+{
+  "id": "tkmt-lab/associahedron-a7-matching-certificates",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "043def44ecbd4038c09fd6eafaed9d8bfa41c527",
+    "matches_release": true
+  },
+  "work_type": "data-tool",
+  "title": "Maximal matchings in the associahedron A7: witnesses and certificates",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "The A7 graph and maximal-matching witnesses and certificates record 134 ≤ M(A7) ≤ 143; 144 is the minimum under all nine rotations. Documented checks: The lower bound 134 is an LRAT certificate (CaDiCaL, cake_lpr) for the supplied CNF; Argon (Gemini) produced the 143-edge construction, checked by the laboratory; the C9 result uses a finite integer certificate with an ordinary Python checker. Limits: The exact unrestricted value of M(A7) remains open; the graph-to-CNF correspondence is a written argument, not formalized; no claim of best prior bounds in the literature. Details: This is a data-and-tools package.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-11-01",
+    "commit": "043def44ecbd4038c09fd6eafaed9d8bfa41c527",
+    "github_release": "https://github.com/tkmt-lab/associahedron-a7-matching-certificates/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.23858801",
+    "concept_doi": "10.5281/zenodo.23858800",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/associahedron-a7-matching-certificates",
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/associahedron-a7-matching-certificates/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/associahedron-a7-matching-certificates/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/associahedron-a7-matching-certificates/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/associahedron-a7-matching-certificates/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For the rotation graph A7 (429 vertices, 1287 edges), saved witnesses and certificates record 134 ≤ M(A7) ≤ 143 for the minimum size of a maximal matching, and 144 as the minimum among matchings invariant under all nine rotations. The 143-edge witness was constructed by Argon (Gemini) and checked by the laboratory; the lower bound 134 is an LRAT certificate (CaDiCaL, cake_lpr) for the supplied CNF.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The exact unrestricted value of M(A7) remains open; the graph-to-CNF correspondence is a written argument, not formalized; no claim of best prior bounds in the literature.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Verify the small packet",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B verify.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#The large lower-bound certificate",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B verify.py \\\n  --lrat /path/to/A7-k133-vertex.lrat.gz \\\n  --checker /path/to/cake_lpr \\\n  --output verification/my-full-check.json",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/associahedron-a7-matching-certificates#U143",
+      "local_id": "U143",
+      "kind": "existence",
+      "statement": "A7 has a maximal matching with 143 edges.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "unrestricted A7",
+      "not_claimed": [
+        "143 is the unrestricted minimum"
+      ]
+    },
+    {
+      "id": "tkmt-lab/associahedron-a7-matching-certificates#U144",
+      "local_id": "U144",
+      "kind": "existence",
+      "statement": "A7 has a C9-invariant maximal matching with 144 edges.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "A7; invariant under all 9 polygon rotations",
+      "not_claimed": [
+        "144 is the unrestricted minimum"
+      ]
+    },
+    {
+      "id": "tkmt-lab/associahedron-a7-matching-certificates#U156",
+      "local_id": "U156",
+      "kind": "existence",
+      "statement": "A7 has a maximal matching with 156 edges.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "unrestricted A7",
+      "not_claimed": [
+        "156 is the unrestricted minimum"
+      ]
+    },
+    {
+      "id": "tkmt-lab/associahedron-a7-matching-certificates#L134",
+      "local_id": "L134",
+      "kind": "lower_bound",
+      "statement": "Every maximal matching of A7 has at least 134 edges.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "unrestricted A7; no symmetry constraints in adopted CNF",
+      "not_claimed": [
+        "formalized graph-to-CNF correspondence; no claim that M(A7)>=135"
+      ]
+    },
+    {
+      "id": "tkmt-lab/associahedron-a7-matching-certificates#C9MIN",
+      "local_id": "C9MIN",
+      "kind": "restricted_exact_value",
+      "statement": "The minimum size among C9-invariant maximal matchings of A7 is 144.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "invariance under all 9 polygon rotations only",
+      "not_claimed": [
+        "an unrestricted lower bound of 144; Lean/LRAT formalization of the C9 certificate"
+      ]
+    }
+  ]
+}

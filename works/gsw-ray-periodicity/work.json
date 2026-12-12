@@ -1,0 +1,1855 @@
+{
+  "id": "tkmt-lab/gsw-ray-periodicity",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "7bd917c67f9505e525ece09473bb146af52625d7",
+    "matches_release": true
+  },
+  "title": "Eventual periodicity of linear generalized Stone-Wales paths in affine fullerene families with convex lattice-face decompositions",
+  "title_tex": "Eventual periodicity of linear generalized Stone--Wales paths in affine fullerene families with convex lattice-face decompositions",
+  "paper_version": "6.3",
+  "packet_version": "1.10.1",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "This work proves eventual periodicity of literal generalized Stone–Wales path existence along integer affine rays in specified fullerene families. Documented checks: Lean 4 proofs and arithmetic; Comparator checks; two earlier computer-assisted D12 derivations retained as evidence. The D12 Lean proof used the earlier proofs and is not a third independent derivation. Limits: The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence. Details: for fullerene families built from a fixed number of convex lattice faces with affine coordinates, existence of a literal gSW path is eventually periodic along every integer affine ray. Main theorem proved in Lean 4 (standard axioms only) for a specification with weaker hypotheses than the paper, checked with Comparator; a prose lemma connects the paper's geometric hypotheses to it. For Graver's family K3(r,s) (two caps of four triangles of side r joined by three hexagons with sides r, r, s, r, r, s) the result on every ray in r, s ≥ 1 and the closed classification (for r, s ≥ 2: a path exists iff s ≡ ±1 mod r) are Lean-proved with no prose step; the same holds for Graver's family C1 (for a, b ≥ 1: a path exists iff b = 1), for Graver's family O2 the ray result and absence of paths for t, d ≥ 2 are Lean-proved with no prose step, and so are the ray result for Graver's family D14 and the classification (r ≥ 2) and ray result for Graver's family E10. For Graver's family D12 the closed classification (for positive r, s: a path exists iff r | s−1, r | s+1 or |r−3s| = 1) and the ray result are Lean-proved (v1.10.0); two earlier computer-assisted proofs are kept as additional evidence. The Lean proof was written with knowledge of those proofs and is not a third independent derivation. Lean also covers the family arithmetic.",
+  "release": {
+    "tag": "v1.10.1",
+    "date": "2026-11-09",
+    "commit": "7bd917c67f9505e525ece09473bb146af52625d7",
+    "github_release": "https://github.com/tkmt-lab/gsw-ray-periodicity/releases/tag/v1.10.1",
+    "version_doi": "10.5281/zenodo.24083204",
+    "concept_doi": "10.5281/zenodo.23491204",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/gsw-ray-periodicity",
+  "paper_pdf": {
+    "path": "paper/paper-lines-en.pdf",
+    "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/paper/paper-lines-en.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/gsw-ray-periodicity/v1.10.1/paper/paper-lines-en.pdf"
+  },
+  "paper_source": {
+    "path": "packet/paper-lines-v6.3-en.tex",
+    "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/packet/paper-lines-v6.3-en.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/AGENTS.md"
+      },
+      {
+        "path": "packet/AGENTS.md",
+        "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/packet/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "packet/claims.json",
+      "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/packet/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/gsw-ray-periodicity/v1.10.1/packet/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/gsw-ray-periodicity/blob/v1.10.1/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "v1.9.1 の内容に、§12 の D12 の族の閉じた分類（r, s ≥ 1 で経路があるのは r | s−1、r | s+1、|r−3s| = 1 のとき）と全正の光線の周期性を Lean で証明したものを加えた版（論文 v6.3、一式 1.10.0、CI は 27 宣言、Comparator は 6 回の kernel）。Dorofeev の公開の検証パッケージを関連研究として加えた。",
+      "lang": "ja",
+      "source": "docs/releases.json"
+    }
+  ],
+  "scope_flags": {
+    "main_result": "thm:aligned",
+    "catalogue_families": [
+      "A1",
+      "A2",
+      "B2",
+      "C1",
+      "K3",
+      "E10",
+      "D12",
+      "D14",
+      "D1",
+      "O2",
+      "A3"
+    ],
+    "catalogue_leapfrog_families_included": false,
+    "oblique_extension": "proof-sketch-ai-skeleton-reviewed",
+    "oblique_explicit_transfers_completed": false,
+    "oblique_numerical_validation": false,
+    "oblique_second_proof": false,
+    "arithmetic_domain_qualification_required": true,
+    "k3_graph_sufficiency_received": true,
+    "k3_graph_necessity_received": true,
+    "k3_global_degree_classification": false,
+    "new_D12_classification_included": true,
+    "human_peer_review": false,
+    "novelty_established": false,
+    "independent_derivation_strict_blind": false,
+    "ai_coordinator_reviewers": 1,
+    "fresh_lean_run": false,
+    "external_kernels_rerun": false,
+    "scientific_runs": 0,
+    "paper_to_specification_bridge": "prose-not-formalized",
+    "owner_statement_confirmation": true,
+    "independent_research_team_lean_derivation": false,
+    "general_specification_lean_proof": true,
+    "k3_literal_ray_without_prose_bridge_received": true,
+    "k3_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison",
+    "historical_theorem1a_fresh_execution_receipt": true,
+    "c1_graph_classification_received": true,
+    "c1_literal_ray_without_prose_bridge_received": true,
+    "c1_ipr_formalized": false,
+    "c1_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison",
+    "o2_graph_classification_received": true,
+    "o2_literal_ray_without_prose_bridge_received": true,
+    "o2_ipr_formalized": false,
+    "o2_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison",
+    "o2_small_boundary_existence_formalized": false,
+    "d14_literal_ray_without_prose_bridge_received": true,
+    "d14_absence_lemma_received": true,
+    "d14_boundary_path_lemmas_received": true,
+    "d14_small_boundary_existence_formalized": false,
+    "d14_comparator_targets_main_only": true,
+    "d14_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison",
+    "e10_graph_classification_received": true,
+    "e10_literal_ray_without_prose_bridge_received": true,
+    "e10_r1_ray_uses_formal_general_theorem": true,
+    "e10_r1_geometric_model_hypotheses_formalized": true,
+    "e10_r1_closed_classification_formalized": false,
+    "e10_named_catalogue_correspondence_formalized": false,
+    "e10_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison",
+    "d12_graph_classification_received": true,
+    "d12_literal_ray_without_prose_bridge_received": true,
+    "d12_named_catalogue_correspondence_formalized": false,
+    "d12_lean_derivation_independent_of_prose_routes": false,
+    "d12_statement_correspondence": "prior-specification-independent-AI-reader-finite-comparison"
+  },
+  "status_semantics": "The status lean-result-received means exact source and a fixed reported kernel acceptance were received, not newly elaborated. Arithmetic predicates, graph sufficiency, conditional kernels and general prose theorems have distinct scopes. depends_on is expository, not a Lean proof-term dependency graph.",
+  "verification": [
+    {
+      "source": "README.md#Re-checking the Lean results",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none\nexport PATH=\"$HOME/.elan/bin:$PATH\"",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Re-checking the Lean results",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "lake env lean -j1 -M4096 --stdin <<'LEAN'\nimport Init\nexample (n : Nat) : n = n := rfl\nLEAN",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Re-checking the Lean results",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "set -euo pipefail\ncd packet/formal\nlake exe cache get\npython3 -c 'from pathlib import Path; p=Path(\"lakefile.toml\"); s=p.read_text(); assert \"-M4096\" in s or \"-M12288\" in s; p.write_text(s.replace(\"-M4096\", \"-M12288\"))'\nlake build Formal.Claude2FamilyRays Formal.Claude2FamilyExamples Formal.Claude2K3Sufficient Formal.ClaudeCorRays \\\n  Formal.Claude3ComparatorSolution Formal.Claude3Residue Formal.Claude4K3ComparatorSolution \\\n  Formal.Claude4C1ComparatorSolution Formal.Claude5O2ComparatorSolution Formal.Claude5D14ComparatorSolution \\\n  Formal.Claude5E10ComparatorSolution Formal.Claude7D12ComparatorSolution\nlake env lean ../../ci/Axioms.lean      # prints the axioms of 25 entry-point declarations\nlake env lean ../../ci/AxiomsD14.lean   # and of the 2 D14 declarations (separate file: the O2 and D14 proofs\n                                        # both define a helper tactic named peq, so one file cannot import both)",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Re-checking the Lean results",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "set -euo pipefail\nlake env lean ../../ci/Axioms.lean | tee axioms.txt\nlake env lean ../../ci/AxiomsD14.lean | tee -a axioms.txt\ntest \"$(grep -c 'depends on axioms: \\[propext, Classical.choice, Quot.sound\\]' axioms.txt)\" -eq 27\ntest \"$(wc -l < axioms.txt)\" -eq 27",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "packet/AGENTS.md",
+      "working_directory": "packet",
+      "shell": "sh",
+      "script": "python3 -B check_closure.py\npython3 -B check_claims.py\npython3 -B check_paper.py\npython3 -B check_sources.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#def:literal",
+      "local_id": "def:literal",
+      "paper_label": "def:literal",
+      "kind": "definition",
+      "statement": "Odd e>=3; distinct dual vertices; consecutive/skip adjacency; endpoint degrees 5 and adjacent degrees 6. Internal degree-five vertices allowed.",
+      "status": "source-definition",
+      "human_review": false,
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Odd e>=3; distinct dual vertices; consecutive/skip adjacency; endpoint degrees 5 and adjacent degrees 6. Internal degree-five vertices allowed.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/sources/S0047-fullerene-open-problems.json.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#prop:forced",
+      "local_id": "prop:forced",
+      "paper_label": "prop:forced",
+      "kind": "conditional-lemma",
+      "statement": "Under a finite type, two-common-neighbour hypothesis and legal fixed start, literal-prefix existence is equivalent to a legal endpoint strictly before first repetition.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "R002.finite_literal_path_decision"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "R002.finite_literal_path_decision",
+          "source_file": "packet/formal/Formal/FiniteLiteralPath.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem finite_literal_path_decision [Fintype V] (G : SimpleGraph V)\n    (hG : TwoCommonNeighbors G) (cone : V → Prop) (t : OrderedTriangle G)\n    (hc : cone t.a) (hb : ¬ cone t.b) :\n    ∃ r ≤ Fintype.card V, FirstRepeat (forcedWalk G hG t) r ∧\n      ((∃ n p, LiteralPathFrom G cone t p n) ↔\n        ∃ e < r, LegalConeEndpoint cone (forcedWalk G hG t) e)",
+          "verification_kind": "historical-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/logs/T0519.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#def:signature",
+      "local_id": "def:signature",
+      "paper_label": "def:signature",
+      "kind": "definition",
+      "statement": "Fixed affine charts/gluing with eventual embeddedness and valid fullerene quotient; positive parameters/area alone do not certify validity.",
+      "status": "scope-definition",
+      "human_review": false,
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Fixed affine charts/gluing with eventual embeddedness and valid fullerene quotient; positive parameters/area alone do not certify validity.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:aligned",
+      "local_id": "thm:aligned",
+      "paper_label": "thm:aligned",
+      "kind": "theorem",
+      "statement": "With a fixed decomposition into embedded convex disks whose sides are in the six lattice directions, affine coordinates and fixed gluing, literal-path existence is eventually periodic. Fixed residue branches are allowed.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeChallenge2.main",
+        "ClaudeChallenge2.State.main_statement",
+        "ClaudeChallenge2.main_residue"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallenge2.main",
+          "source_file": "packet/formal/Formal/Claude3ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (S : Sig) (t₁ : ℕ) (hval : ∀ t, t₁ ≤ t → Valid S t ∧ TrianglesInCharts S t) :\n    ∃ t₀ P : ℕ, 0 < P ∧ ∀ t, t₀ ≤ t → (PathExists S t ↔ PathExists S (t + P))",
+          "verification_kind": "fresh-kernel-output",
+          "statement_file": "statement/Challenge2.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallenge2.main",
+          "statement_file": "statement/Challenge2.lean",
+          "statement_declaration": "ClaudeChallenge2.main",
+          "kernels": 6,
+          "record": "packet/evidence/theorem1a/comparator-thm1a-2026-10-20.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallenge2.State.main_statement",
+          "source_file": "packet/formal/Formal/Claude3Thm1a.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main_statement : ClaudeChallenge2.MainStatement",
+          "verification_kind": "fresh-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallenge2.main_residue",
+          "source_file": "packet/formal/Formal/Claude3Residue.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main_residue (D : ℕ → Prop) (m : ℕ) (hm : 0 < m) (S : Fin m → Sig) (t₁ : ℕ)\n    (hval : ∀ c t, t₁ ≤ t → Valid (S c) t ∧ TrianglesInCharts (S c) t)\n    (hD : ∀ c : Fin m, ∀ t, t₁ ≤ t → (D (m * t + c) ↔ PathExists (S c) t)) :\n    ∃ n₀ Q : ℕ, 0 < Q ∧ ∀ n, n₀ ≤ n → (D n ↔ D (n + Q))",
+          "verification_kind": "fresh-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "comparator",
+        "lean-proof"
+      ],
+      "scope": "Lean-proved on the coordinator-written version-2 Sig/Valid/TrianglesInCharts specification; Theorem 1a geometric correspondence is an explicit prose lemma, not Lean; main_residue proves the fixed-residue combination given branch agreements. Research-team build and axiom probes confirmed the received Claude-worker proof; no independent research-team Lean derivation. Owner statement meaning confirmed on 20 October 2026; human proof review, prose bridge review and novelty unresolved.",
+      "not_claimed": [
+        "human review of the prose paper-to-specification bridge; human proof peer review and novelty comparison. No executable geometric-to-MSO compiler or practical/least-period algorithm is supplied."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#def:literal",
+        "tkmt-lab/gsw-ray-periodicity#def:signature",
+        "tkmt-lab/gsw-ray-periodicity#lem:rows",
+        "tkmt-lab/gsw-ray-periodicity#lem:restricted",
+        "tkmt-lab/gsw-ray-periodicity#lem:folding",
+        "tkmt-lab/gsw-ray-periodicity#lem:mso-path"
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/extra/AH-literature-comparison.md.original.log",
+        "packet/evidence/extra/S2047-behmaram-boutillier.json.original.log",
+        "packet/evidence/extra/S2073-li-chen-quasipolynomial.json.original.log",
+        "packet/evidence/extra/S2180-aixiv-guide.json.original.log",
+        "packet/evidence/extra/S2181-dd2004-next27.json.original.log",
+        "packet/evidence/extra/S2182-dd-zigzag-next27.json.original.log",
+        "packet/evidence/extra/S2183-zigzag-complexes.json.original.log",
+        "packet/evidence/extra/S2184-book-next27-access.json.original.log",
+        "packet/evidence/extra/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/evidence/extra/S2186-book-archive-access-next28.json.original.log",
+        "packet/evidence/extra/S2187-book-official-access-next28.json.original.log",
+        "packet/evidence/extra/S2188-mso-strings-next28.json.original.log",
+        "packet/evidence/extra/S2189-fischer-makowsky-spectra.json.original.log",
+        "packet/evidence/extra/S2190-kotek-makowsky-biiterative.json.original.log",
+        "packet/evidence/extra/S2191-periodic-counter-graphs.json.original.log",
+        "packet/evidence/extra/S2192-wanke-periodic-graphs.json.original.log",
+        "packet/evidence/extra/S2193-courcelle-finite-contexts.json.original.log",
+        "packet/evidence/extra/S2194-thomas-unary-binary.json.original.log",
+        "packet/evidence/extra/S2195-octagonal-acceleration.json.original.log",
+        "packet/evidence/extra/S2196-mine-octagon-domain.json.original.log",
+        "packet/evidence/extra/next80c.original.log",
+        "packet/evidence/extra/report-next28-2026-10-19.md.original.log",
+        "packet/evidence/theorem1a/Challenge2.lean.original.log",
+        "packet/evidence/theorem1a/ComparatorChallenge.lean.original.log",
+        "packet/evidence/theorem1a/challenge2-reading-guide-ja.md.original.log",
+        "packet/evidence/theorem1a/comparator-thm1a-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/comparator-thm1a-paranoid-2026-10-20.txt.original.log",
+        "packet/evidence/theorem1a/comparator-thm1a.json.original.log",
+        "packet/evidence/theorem1a/fold-report-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/initial-lean-execution.failed.original.log",
+        "packet/evidence/theorem1a/initial-proof-source-inventory.original.log",
+        "packet/evidence/theorem1a/lean-execution.json",
+        "packet/evidence/theorem1a/main-axioms.original.log",
+        "packet/evidence/theorem1a/mso-report-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/next85.original.log",
+        "packet/evidence/theorem1a/next85a.original.log",
+        "packet/evidence/theorem1a/proof-source-inventory.json",
+        "packet/evidence/theorem1a/response-ja.md.original.log",
+        "packet/evidence/theorem1a/review.md.original.log",
+        "packet/evidence/theorem1a/serial-build-output.original.log",
+        "packet/evidence/theorem1a/spec-comparison.json",
+        "packet/evidence/theorem1a/thm1a-final-report-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/thm1a-geo-report-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/thm1a-ident-report-2026-10-20.md.original.log",
+        "packet/evidence/theorem1a/thm1a-state-report-2026-10-20.md.original.log",
+        "packet/owner-statement-confirmation.json",
+        "packet/owner-copy-comparison.json",
+        "packet/owner-copy-diff.txt",
+        "packet/owner-decision-extract.original.txt"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#cor:catalog",
+      "local_id": "cor:catalog",
+      "paper_label": "cor:catalog",
+      "kind": "corollary",
+      "statement": "All eventually valid positive integer affine rays in exactly A1,A2,B2,C1,K3,E10,D12,D14,D1,O2 and separately A3 are eventually periodic; no additional leapfrog family or collapsed zero boundary is included.",
+      "status": "mixed-prose-and-formal-results",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeChallengeK3.main",
+        "ClaudeChallengeC1.main",
+        "ClaudeChallengeO2.main",
+        "ClaudeChallengeD14.main",
+        "ClaudeChallengeE10.main",
+        "ClaudeChallengeD12.main"
+      ],
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=mixed-prose-and-formal-results"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeK3.main",
+          "source_file": "packet/formal/Formal/Claude4K3ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :\n    ∃ t₀ P : ℕ, 0 < P ∧ ∀ t : ℕ, t₀ ≤ t →\n      (PathExists (r₀ + a * t) (s₀ + b * t) ↔\n        PathExists (r₀ + a * (t + P)) (s₀ + b * (t + P)))",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeK3.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeK3.main",
+          "statement_file": "statement/ChallengeK3.lean",
+          "statement_declaration": "ClaudeChallengeK3.main",
+          "kernels": 6,
+          "record": "packet/evidence/k3/comparator-k3.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeC1.main",
+          "source_file": "packet/formal/Formal/Claude4C1ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :\n    ∃ t₀ P : ℕ, 0 < P ∧ ∀ t : ℕ, t₀ ≤ t →\n      (PathExists (r₀ + a * t) (s₀ + b * t) ↔\n        PathExists (r₀ + a * (t + P)) (s₀ + b * (t + P)))",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeC1.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeC1.main",
+          "statement_file": "statement/ChallengeC1.lean",
+          "statement_declaration": "ClaudeChallengeC1.main",
+          "kernels": 6,
+          "record": "packet/evidence/c1/comparator-c1.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeO2.main",
+          "source_file": "packet/formal/Formal/Claude5O2ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (t₀ d₀ a b : ℕ) (ht : 1 ≤ t₀) (hd : 1 ≤ d₀) :\n    ∃ n₀ P : ℕ, 0 < P ∧ ∀ n : ℕ, n₀ ≤ n →\n      (PathExists (t₀ + a * n) (d₀ + b * n) ↔\n        PathExists (t₀ + a * (n + P)) (d₀ + b * (n + P)))",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeO2.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeO2.main",
+          "statement_file": "statement/ChallengeO2.lean",
+          "statement_declaration": "ClaudeChallengeO2.main",
+          "kernels": 6,
+          "record": "packet/evidence/o2/comparator-o2.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeD14.main",
+          "source_file": "packet/formal/Formal/Claude5D14ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :\n    ∃ n₀ P : ℕ, 0 < P ∧ ∀ n : ℕ, n₀ ≤ n →\n      (PathExists (r₀ + a * n) (s₀ + b * n) ↔\n        PathExists (r₀ + a * (n + P)) (s₀ + b * (n + P)))",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeD14.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeD14.main",
+          "statement_file": "statement/ChallengeD14.lean",
+          "statement_declaration": "ClaudeChallengeD14.main",
+          "kernels": 6,
+          "record": "packet/evidence/d14/comparator-d14.md.original.log",
+          "receipt_scope": "paranoid-comparator-main-only"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeE10.main",
+          "source_file": "packet/formal/Formal/Claude5E10ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (p₀ r₀ s₀ a b c : ℕ) (hp : 1 ≤ p₀) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :\n    ∃ n₀ P : ℕ, 0 < P ∧ ∀ n : ℕ, n₀ ≤ n →\n      (PathExists (p₀ + a * n) (r₀ + b * n) (s₀ + c * n) ↔\n        PathExists (p₀ + a * (n + P)) (r₀ + b * (n + P)) (s₀ + c * (n + P)))",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeE10.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeE10.main",
+          "statement_file": "statement/ChallengeE10.lean",
+          "statement_declaration": "ClaudeChallengeE10.main",
+          "kernels": 6,
+          "record": "packet/evidence/e10/comparator-e10.md.original.log",
+          "receipt_scope": "paranoid-comparator-two-targets"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeD12.main",
+          "source_file": "packet/formal/Formal/Claude7D12ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem main (r₀ s₀ a b : ℕ) (hr : 1 ≤ r₀) (hs : 1 ≤ s₀) :\n    ∃ n₀ P : ℕ, 0 < P ∧ ∀ n : ℕ, n₀ ≤ n →\n      (PathExists (r₀ + a * n) (s₀ + b * n) ↔\n        PathExists (r₀ + a * (n + P)) (s₀ + b * (n + P)))",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "comparator",
+        "lean-proof",
+        "prose-proof"
+      ],
+      "scope": "Exactly eleven families. K3, C1, O2, D12, D14 and E10 actual-path ray results have received Lean proofs without the general prose bridge. Positive natural starts and nonnegative natural slopes; E10 includes r=1 via formal Theorem1a with Valid and TrianglesInCharts proved on the E10 model; D12 via its Lean classification and ray arithmetic. No r=1 E10 closed classification is asserted. Other family scopes unchanged; eventually positive integer rays are reindexed in exposition.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#thm:aligned",
+        "tkmt-lab/gsw-ray-periodicity#prop:family-decompositions",
+        "tkmt-lab/gsw-ray-periodicity#thm:a3-arithmetic"
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log",
+        "packet/evidence/c1/comparator-c1.md.original.log",
+        "packet/evidence/o2/comparator-o2.md.original.log",
+        "packet/evidence/d14/comparator-d14.md.original.log",
+        "packet/evidence/e10/comparator-e10.md.original.log",
+        "packet/evidence/d12/comparator-paranoid.txt.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:rows",
+      "local_id": "lem:rows",
+      "paper_label": "lem:rows",
+      "kind": "proof-lemma",
+      "statement": "Maximal face passages and truncated root/end passages have the two-row outputs of equations (2)-(4), excluding already emitted entrance vertices.",
+      "status": "independent-prose-proof-ai-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Maximal face passages and truncated root/end passages have the two-row outputs of equations (2)-(4), excluding already emitted entrance vertices.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:restricted",
+      "local_id": "lem:restricted",
+      "paper_label": "lem:restricted",
+      "kind": "proof-lemma",
+      "statement": "Passage states, transitions and all quotient collisions use only the stated restricted affine inequalities with free-variable coefficients at most one in absolute value and fixed congruences.",
+      "status": "independent-prose-proof-ai-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Passage states, transitions and all quotient collisions use only the stated restricted affine inequalities with free-variable coefficients at most one in absolute value and fixed congruences.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:folding",
+      "local_id": "lem:folding",
+      "paper_label": "lem:folding",
+      "kind": "proof-lemma",
+      "statement": "The restricted arithmetic is interpreted on finite unary words by t=2n+eta, bounded quotient copies and left/right folding; arbitrary Presburger relations are not asserted.",
+      "status": "independent-prose-proof-ai-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "The restricted arithmetic is interpreted on finite unary words by t=2n+eta, bounded quotient copies and left/right folding; arbitrary Presburger relations are not asserted.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:mso-path",
+      "local_id": "lem:mso-path",
+      "paper_label": "lem:mso-path",
+      "kind": "proof-lemma",
+      "statement": "The connected noncolliding state-path sentence is equivalent in both directions to the exact literal path; finite-word MSO and unary regularity then give eventual periodicity.",
+      "status": "independent-prose-proof-ai-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "The connected noncolliding state-path sentence is equivalent in both directions to the exact literal path; finite-word MSO and unary regularity then give eventual periodicity.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#lem:rows",
+        "tkmt-lab/gsw-ray-periodicity#lem:restricted",
+        "tkmt-lab/gsw-ray-periodicity#lem:folding"
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/extra/AH-literature-comparison.md.original.log",
+        "packet/evidence/extra/S2047-behmaram-boutillier.json.original.log",
+        "packet/evidence/extra/S2073-li-chen-quasipolynomial.json.original.log",
+        "packet/evidence/extra/S2180-aixiv-guide.json.original.log",
+        "packet/evidence/extra/S2181-dd2004-next27.json.original.log",
+        "packet/evidence/extra/S2182-dd-zigzag-next27.json.original.log",
+        "packet/evidence/extra/S2183-zigzag-complexes.json.original.log",
+        "packet/evidence/extra/S2184-book-next27-access.json.original.log",
+        "packet/evidence/extra/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/evidence/extra/S2186-book-archive-access-next28.json.original.log",
+        "packet/evidence/extra/S2187-book-official-access-next28.json.original.log",
+        "packet/evidence/extra/S2188-mso-strings-next28.json.original.log",
+        "packet/evidence/extra/S2189-fischer-makowsky-spectra.json.original.log",
+        "packet/evidence/extra/S2190-kotek-makowsky-biiterative.json.original.log",
+        "packet/evidence/extra/S2191-periodic-counter-graphs.json.original.log",
+        "packet/evidence/extra/S2192-wanke-periodic-graphs.json.original.log",
+        "packet/evidence/extra/S2193-courcelle-finite-contexts.json.original.log",
+        "packet/evidence/extra/S2194-thomas-unary-binary.json.original.log",
+        "packet/evidence/extra/S2195-octagonal-acceleration.json.original.log",
+        "packet/evidence/extra/S2196-mine-octagon-domain.json.original.log",
+        "packet/evidence/extra/next80c.original.log",
+        "packet/evidence/extra/report-next28-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#prop:family-decompositions",
+      "local_id": "prop:family-decompositions",
+      "paper_label": "prop:family-decompositions",
+      "kind": "application",
+      "statement": "The specified family decompositions, including D1 eight pieces and E10 five pieces, supply the convex-face hypotheses on their valid positive domains.",
+      "status": "independent-prose-proof-ai-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=independent-prose-proof-ai-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "The specified family decompositions, including D1 eight pieces and E10 five pieces, supply the convex-face hypotheses on their valid positive domains.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#prop:closed",
+      "local_id": "prop:closed",
+      "paper_label": "prop:closed",
+      "kind": "classification-table",
+      "statement": "The received prose and specified Lean iff conditions apply only on the stated domains: A1 all absent, A2 p=1, C1 b=1, B2 p=1 or abs(p-r)=1, K3 r,s>=2 and s=+-1 mod r, E10 p,s>=1,r>=2 with the six stated residues. O2 is absent for t,d>=2.",
+      "status": "mixed-prose-and-formal-results",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeChallengeC1.classification",
+        "ClaudeChallengeO2.classification",
+        "ClaudeChallengeE10.classification"
+      ],
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=mixed-prose-and-formal-results"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeC1.classification",
+          "source_file": "packet/formal/Formal/Claude4C1ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem classification (r s : ℕ) (hr : 1 ≤ r) (hs : 1 ≤ s) : PathExists r s ↔ s = 1",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeC1.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeC1.classification",
+          "statement_file": "statement/ChallengeC1.lean",
+          "statement_declaration": "ClaudeChallengeC1.classification",
+          "kernels": 6,
+          "record": "packet/evidence/c1/comparator-c1.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeO2.classification",
+          "source_file": "packet/formal/Formal/Claude5O2ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem classification (t d : ℕ) (ht : 2 ≤ t) (hd : 2 ≤ d) : ¬ PathExists t d",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeO2.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeO2.classification",
+          "statement_file": "statement/ChallengeO2.lean",
+          "statement_declaration": "ClaudeChallengeO2.classification",
+          "kernels": 6,
+          "record": "packet/evidence/o2/comparator-o2.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeE10.classification",
+          "source_file": "packet/formal/Formal/Claude5E10ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem classification (p r s : ℕ) (hp : 1 ≤ p) (hr : 2 ≤ r) (hs : 1 ≤ s) :\n    PathExists p r s ↔\n      ∃ d : ℤ, (d = 0 ∨ d = r ∨ d = r + s) ∧\n        ((p : ℤ) ≡ d + 1 [ZMOD 2 * r + s] ∨ (p : ℤ) ≡ d - 1 [ZMOD 2 * r + s])",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeE10.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeE10.classification",
+          "statement_file": "statement/ChallengeE10.lean",
+          "statement_declaration": "ClaudeChallengeE10.classification",
+          "kernels": 6,
+          "record": "packet/evidence/e10/comparator-e10.md.original.log",
+          "receipt_scope": "paranoid-comparator-two-targets"
+        }
+      ],
+      "evidence_kinds": [
+        "comparator",
+        "lean-proof",
+        "prose-proof"
+      ],
+      "scope": "Existing closed conditions and domains unchanged. E10 classification is a received Lean iff for natural p,s>=1 and r>=2; its r=1 sufficient conditions and open converse remain separate. Named catalogue correspondence retains the statement-reader caveat; no formal catalogue-isomorphism certificate is asserted. C1 and O2 Lean scopes unchanged.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/R004/R004-c1-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-b2-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-gc-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-k3-positive-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-k3-necessity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-e10-positive-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-e10-necessity-proof.md.txt.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log",
+        "packet/evidence/c1/comparator-c1.md.original.log",
+        "packet/evidence/o2/comparator-o2.md.original.log",
+        "packet/evidence/e10/comparator-e10.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#prop:partial",
+      "local_id": "prop:partial",
+      "paper_label": "prop:partial",
+      "kind": "partial-results",
+      "statement": "O2 absence only t,d>=2; D14 absence for r,s>=2 has a received auxiliary Lean lemma; D1 absence drafts retain their own limits; E10 r=1 sufficient branches and finite minimality are not a general iff; the D12 classification is the separate claim thm:d12-classification (Lean-proved).",
+      "status": "mixed-prose-and-formal-results",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeChallengeO2.classification",
+        "Claude5D14.d14_no_path"
+      ],
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=mixed-prose-and-formal-results"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeO2.classification",
+          "source_file": "packet/formal/Formal/Claude5O2ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem classification (t d : ℕ) (ht : 2 ≤ t) (hd : 2 ≤ d) : ¬ PathExists t d",
+          "verification_kind": "coordinator-reported-kernel-output",
+          "statement_file": "statement/ChallengeO2.lean"
+        },
+        {
+          "kind": "comparator",
+          "basis": "README.md",
+          "declaration": "ClaudeChallengeO2.classification",
+          "statement_file": "statement/ChallengeO2.lean",
+          "statement_declaration": "ClaudeChallengeO2.classification",
+          "kernels": 6,
+          "record": "packet/evidence/o2/comparator-o2.md.original.log"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude5D14.d14_no_path",
+          "source_file": "packet/formal/Formal/Claude5D14Nec.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem d14_no_path (r s : ℕ) (hr : 2 ≤ r) (hs : 2 ≤ s) :\n    ¬ ∃ n p, LiteralPath (d14Graph (r : ℤ) (s : ℤ)) n p",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "comparator",
+        "lean-proof",
+        "prose-proof"
+      ],
+      "scope": "O2 absence on its stated domain remains a direct Lean result. D14 d14_no_path on r,s>=2 is an auxiliary Lean build/axiom-report result, not a Comparator target; boundary existence at (1,1) remains outside Lean and no standalone iff is added. D1/E10/D12 scopes unchanged.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/R004/R004-report-004.md.txt.original.log",
+        "packet/evidence/R004/R004-o2-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-d12-positive-proof.md.txt.original.log",
+        "packet/evidence/o2/comparator-o2.md.original.log",
+        "packet/evidence/d14/comparator-d14.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:divisibility",
+      "local_id": "lem:divisibility",
+      "paper_label": "lem:divisibility",
+      "kind": "arithmetic-lemma",
+      "statement": "For eventually positive affine A and affine B, A divides B is eventually periodic; growing-modulus branches are eventually constant by the determinant reduction.",
+      "status": "prose-proof-received",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=prose-proof-received"
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "For eventually positive affine A and affine B, A divides B is eventually periodic; growing-modulus branches are eventually constant by the determinant reduction.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:k3-arithmetic",
+      "local_id": "thm:k3-arithmetic",
+      "paper_label": "thm:k3-arithmetic",
+      "kind": "arithmetic-theorem",
+      "statement": "For all integer affine coefficients, K3Dom and K3Pos on toNat parameters is eventually periodic. Nonconstant modulus gives eventual constancy on a valid tail; constant modulus gives the stated period.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.k3_ray_all",
+        "Claude2.k3_ray_const",
+        "Claude2.k3_ray_period"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.k3_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_ray_all (a b c d : ℤ) :\n    EvPer (fun t : ℕ => K3Dom (a * t + b).toNat (c * t + d).toNat ∧\n      K3Pos (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.k3_ray_const",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_ray_const (a b c d : ℤ) (ha : a ≠ 0)\n    (h : Ev (fun t : ℕ => 2 ≤ a * t + b ∧ 2 ≤ c * t + d)) :\n    EvConst (fun t : ℕ => K3Pos (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.k3_ray_period",
+          "source_file": "packet/formal/Formal/Claude2FamilyPeriods.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_ray_period (b c d : ℤ) (hb : 2 ≤ b) (T : ℕ)\n    (h : ∀ t : ℕ, T ≤ t → 2 ≤ c * t + d) :\n    ∀ t : ℕ, T ≤ t → (K3Pos b.toNat (c * t + d).toNat ↔\n      K3Pos b.toNat (c * (t + b.toNat : ℕ) + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:e10-arithmetic",
+      "local_id": "thm:e10-arithmetic",
+      "paper_label": "thm:e10-arithmetic",
+      "kind": "arithmetic-theorem",
+      "statement": "For all integer affine coefficients, E10Dom and E10Pos on toNat parameters is eventually periodic; growing/constant modulus results have exactly the recorded hypotheses.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.e10_ray_all",
+        "Claude2.e10_ray_const",
+        "Claude2.e10_ray_period"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.e10_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem e10_ray_all (a₁ b₁ a₂ b₂ a₃ b₃ : ℤ) :\n    EvPer (fun t : ℕ =>\n      E10Dom (a₁ * t + b₁).toNat (a₂ * t + b₂).toNat (a₃ * t + b₃).toNat ∧\n      E10Pos (a₁ * t + b₁).toNat (a₂ * t + b₂).toNat (a₃ * t + b₃).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.e10_ray_const",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem e10_ray_const (a₁ b₁ a₂ b₂ a₃ b₃ : ℤ) (hm : 2 * a₂ + a₃ ≠ 0)\n    (h : Ev (fun t : ℕ => 1 ≤ a₁ * t + b₁ ∧ 2 ≤ a₂ * t + b₂ ∧ 1 ≤ a₃ * t + b₃)) :\n    EvConst (fun t : ℕ =>\n      E10Pos (a₁ * t + b₁).toNat (a₂ * t + b₂).toNat (a₃ * t + b₃).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.e10_ray_period",
+          "source_file": "packet/formal/Formal/Claude2FamilyPeriods.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem e10_ray_period (a₁ b₁ a₂ b₂ a₃ b₃ : ℤ) (hm : 2 * a₂ + a₃ = 0) (T : ℕ)\n    (h : ∀ t : ℕ, T ≤ t → 1 ≤ a₁ * t + b₁ ∧ 2 ≤ a₂ * t + b₂ ∧ 1 ≤ a₃ * t + b₃) :\n    ∀ t : ℕ, T ≤ t →\n      (E10Pos (a₁ * t + b₁).toNat (a₂ * t + b₂).toNat (a₃ * t + b₃).toNat ↔\n        E10Pos (a₁ * (t + (2 * b₂ + b₃).toNat : ℕ) + b₁).toNat\n          (a₂ * (t + (2 * b₂ + b₃).toNat : ℕ) + b₂).toNat\n          (a₃ * (t + (2 * b₂ + b₃).toNat : ℕ) + b₃).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:other-arithmetic",
+      "local_id": "thm:other-arithmetic",
+      "paper_label": "thm:other-arithmetic",
+      "kind": "arithmetic-theorems",
+      "statement": "B2,C1,A1,A2 domain-qualified predicates are eventually constant on all integer affine coefficient rays.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.b2_ray_all",
+        "Claude2.c1_ray_all",
+        "Claude2.a1_ray_all",
+        "Claude2.a2_ray_all"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.b2_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem b2_ray_all (a b c d : ℤ) :\n    EvConst (fun t : ℕ => B2Dom (a * t + b).toNat (c * t + d).toNat ∧\n      B2Pos (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.c1_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem c1_ray_all (a b c d : ℤ) :\n    EvConst (fun t : ℕ => C1Dom (a * t + b).toNat (c * t + d).toNat ∧\n      C1Pos (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.a1_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem a1_ray_all (a b : ℤ) :\n    EvConst (fun t : ℕ => A1Dom (a * t + b).toNat ∧ A1Pos (a * t + b).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.a2_ray_all",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem a2_ray_all (a b : ℤ) :\n    EvConst (fun t : ℕ => A2Dom (a * t + b).toNat ∧ A2Pos (a * t + b).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:a3-arithmetic",
+      "local_id": "thm:a3-arithmetic",
+      "paper_label": "thm:a3-arithmetic",
+      "kind": "arithmetic-theorem",
+      "statement": "The A3 arithmetic criterion is eventually periodic on every eventually interior integer affine ray. An executable threshold/period algorithm is not certified.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.a3_ray",
+        "ClaudeCor.criterion_ray"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.a3_ray",
+          "source_file": "packet/formal/Formal/Claude2FamilyRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem a3_ray (a b c d : ℤ) (h : Ev (fun t : ℕ => 0 < c * t + d ∧ c * t + d < a * t + b)) :\n    EvPer (fun t : ℕ => ClaudeChallenge.criterion (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeCor.criterion_ray",
+          "source_file": "packet/formal/Formal/ClaudeCorRays.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem criterion_ray (a b c d : ℤ)\n    (h : Ev (fun t : ℕ => 0 < c * t + d ∧ c * t + d < a * t + b)) :\n    EvPer (fun t : ℕ => criterion (a * t + b).toNat (c * t + d).toNat)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#ex:exact-rays",
+      "local_id": "ex:exact-rays",
+      "paper_label": "ex:exact-rays",
+      "kind": "examples",
+      "statement": "The four previously solved rays have the displayed all-t decisions. D12 two-ray computer-assisted receipts are separate from the K3/E10 arithmetic formalization.",
+      "status": "mixed-prose-and-formal-results",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=mixed-prose-and-formal-results"
+        }
+      ],
+      "evidence_kinds": [
+        "prose-proof"
+      ],
+      "scope": "The four previously solved rays have the displayed all-t decisions. D12 two-ray computer-assisted receipts are separate from the K3/E10 arithmetic formalization.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#ex:k3-formal",
+        "tkmt-lab/gsw-ray-periodicity#ex:e10-formal"
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/R004-v2/R004-affine-rays-report.txt.original.log",
+        "packet/evidence/R004-v2/coordinator-D12-s58.txt.original.log",
+        "packet/evidence/R004-v2/R004-d12-rays-proof.txt.original.log",
+        "packet/evidence/R004-v2/R004-affine-rays-proof.txt.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#ex:k3-formal",
+      "local_id": "ex:k3-formal",
+      "paper_label": "ex:k3-formal",
+      "kind": "arithmetic-example",
+      "statement": "For every natural t, K3Pos(43+2t,170+5t) iff t=40 or t=42; its graph interpretation is supported by the separately received K3 classification.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.k3_example"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.k3_example",
+          "source_file": "packet/formal/Formal/Claude2FamilyExamples.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_example (t : ℕ) : K3Pos (43 + 2 * t) (170 + 5 * t) ↔ t = 40 ∨ t = 42",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#ex:e10-formal",
+      "local_id": "ex:e10-formal",
+      "paper_label": "ex:e10-formal",
+      "kind": "arithmetic-example",
+      "statement": "For every natural t, E10Pos(200+5t,17+2t,23+t) iff t=3,10,17 or 34. This declaration proves the arithmetic predicate; its graph interpretation follows by combining it with the separately received Lean classification ClaudeChallengeE10.classification, since p>=200, r>=17 and s>=23 on this ray.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2.e10_example"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2.e10_example",
+          "source_file": "packet/formal/Formal/Claude2FamilyExamples.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem e10_example (t : ℕ) :\n    E10Pos (200 + 5 * t) (17 + 2 * t) (23 + t) ↔ t = 3 ∨ t = 10 ∨ t = 17 ∨ t = 34",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/second-paper-report-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:k3-sufficient",
+      "local_id": "thm:k3-sufficient",
+      "paper_label": "thm:k3-sufficient",
+      "kind": "graph-theorem",
+      "statement": "On Claude2Aligned.k3Graph, natural r,s>=2 admit a literal path iff s=+-1 mod r. The earlier sufficient theorem is retained; no edge has three common neighbours on this domain.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2K3.k3_sufficient",
+        "Claude4K3.k3_statement",
+        "Claude4K3.noThree"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2K3.k3_sufficient",
+          "source_file": "packet/formal/Formal/Claude2K3Sufficient.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_sufficient : K3Sufficient",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude4K3.k3_statement",
+          "source_file": "packet/formal/Formal/Claude4K3NoThree.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem k3_statement : K3Statement",
+          "verification_kind": "coordinator-reported-kernel-output"
+        },
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude4K3.noThree",
+          "source_file": "packet/formal/Formal/Claude4K3NoThree.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem noThree (hr : 2 ≤ r) (hs : 2 ≤ s) : NoThreeCommon r s",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Full K3 graph iff and the noThree common-neighbour theorem received from coordinator/Claude workers, with standard-three-axiom records. No research-team Lean execution, independent Lean derivation or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison.",
+        "Catalogue correspondence is supported by the prior challenge, one independent AI reader and finite comparisons, not a universal catalogue-isomorphism theorem."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#def:literal"
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/k3-sufficiency-report-2026-10-19.md.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:k3-corners",
+      "local_id": "lem:k3-corners",
+      "paper_label": "lem:k3-corners",
+      "kind": "graph-lemma",
+      "statement": "Every labelled K3 corner representative has actual degree five; exhaustion of all degree-five vertices is not supplied by this result.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2K3.deg_corner"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2K3.deg_corner",
+          "source_file": "packet/formal/Formal/Claude2K3Corners.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem deg_corner (hr : 2 ≤ r) (hs : 2 ≤ s) (a : Fin 12) :\n    deg (k3Graph r s)\n      (V r s (cornerRep a).1 ((k3Sig r s).pt (cornerRep a).1 (cornerRep a).2)) = 5",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison.",
+        "These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/k3-sufficiency-report-2026-10-19.md.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:k3-hex-interior",
+      "local_id": "lem:k3-hex-interior",
+      "paper_label": "lem:k3-hex-interior",
+      "kind": "graph-lemma",
+      "statement": "Hexagon interior vertices have actual degree six, under the precise source hypotheses.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2K3.deg_hex_interior"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2K3.deg_hex_interior",
+          "source_file": "packet/formal/Formal/Claude2K3Interior.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem deg_hex_interior (hr : 2 ≤ r) (hs : 2 ≤ s) (c : Fin 11) (hc : c = 8 ∨ c = 9 ∨ c = 10)\n    (z : ℤ × ℤ) (hz : HexInt r s z) : deg (k3Graph r s) (V r s c z) = 6",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison.",
+        "These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/k3-sufficiency-report-2026-10-19.md.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:k3-tri-interior",
+      "local_id": "lem:k3-tri-interior",
+      "paper_label": "lem:k3-tri-interior",
+      "kind": "graph-lemma",
+      "statement": "Interior vertices of the six noncentral cap triangles have degree six; central cap triangles and general seam interiors remain outside the received degree classification.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "Claude2K3.deg_tri_interior"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "Claude2K3.deg_tri_interior",
+          "source_file": "packet/formal/Formal/Claude2K3Interior.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem deg_tri_interior (hr : 2 ≤ r) (hs : 2 ≤ s) (c : Fin 11) (hc : c = 0 ∨ c = 1 ∨ c = 2 ∨ c = 4 ∨ c = 5 ∨ c = 6)\n    (z : ℤ × ℤ) (hz : TriInt r z) : deg (k3Graph r s) (V r s c z) = 6",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Exact received declaration types and receipt scope only; no new Lean execution, specification semantics or human proof review.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison.",
+        "These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/k3-sufficiency-report-2026-10-19.md.original.log",
+        "packet/evidence/k3/k3-bridge-report.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#lem:historical-kernels",
+      "local_id": "lem:historical-kernels",
+      "paper_label": "lem:historical-kernels",
+      "kind": "conditional-correspondence",
+      "statement": "Historical finite path, lattice transport, cylinder and finite-branch induction kernels prove their stated conditional types, not a general geometric compiler.",
+      "status": "partial-formal-correspondence",
+      "human_review": false,
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "Historical finite path, lattice transport, cylinder and finite-branch induction kernels prove their stated conditional types, not a general geometric compiler.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#claim:oblique",
+      "local_id": "claim:oblique",
+      "paper_label": "claim:oblique",
+      "kind": "extension",
+      "statement": "The fixed oblique direction extension has coordinator skeleton review of AN 2-6 only. Explicit Section5 transfer conditions, Q-split AH/AM coefficient applicability, effective-elimination dependency and oblique numerical validation remain; no independent second proof for the wider domain.",
+      "status": "proof-sketch-ai-skeleton-reviewed",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "ai-review",
+          "basis": "status=proof-sketch-ai-skeleton-reviewed"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review"
+      ],
+      "scope": "The fixed oblique direction extension has coordinator skeleton review of AN 2-6 only. Explicit Section5 transfer conditions, Q-split AH/AM coefficient applicability, effective-elimination dependency and oblique numerical validation remain; no independent second proof for the wider domain.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison.",
+        "Explicit Section5 transfers, Q-split tower coefficients, S2043 effective dependency and oblique numerical comparison; independent second proof absent."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/research/fixed-direction-ray-theorem-AN.md.original.log",
+        "packet/evidence/research/affine-rauzy-AH.md.original.log",
+        "packet/evidence/research/finite-word-lemma-AM.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#prop:cylinder",
+      "local_id": "prop:cylinder",
+      "paper_label": "prop:cylinder",
+      "kind": "structured-special-case",
+      "statement": "Fixed-width cylinder arguments give the explicit entrance period Q=2gL and a fixed cap-visit bound. These do not bound passage count in growing-width families.",
+      "status": "ai-reviewed-prose-argument",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "prose-proof",
+          "basis": "status=ai-reviewed-prose-argument"
+        },
+        {
+          "kind": "ai-review",
+          "basis": "status=ai-reviewed-prose-argument"
+        }
+      ],
+      "evidence_kinds": [
+        "ai-review",
+        "prose-proof"
+      ],
+      "scope": "Fixed-width cylinder arguments give the explicit entrance period Q=2gL and a fixed cap-visit bound. These do not bound passage count in growing-width families.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/research/cylinder-theorem-AD.md.original.log",
+        "packet/evidence/extra/AH-literature-comparison.md.original.log",
+        "packet/evidence/extra/S2047-behmaram-boutillier.json.original.log",
+        "packet/evidence/extra/S2073-li-chen-quasipolynomial.json.original.log",
+        "packet/evidence/extra/S2180-aixiv-guide.json.original.log",
+        "packet/evidence/extra/S2181-dd2004-next27.json.original.log",
+        "packet/evidence/extra/S2182-dd-zigzag-next27.json.original.log",
+        "packet/evidence/extra/S2183-zigzag-complexes.json.original.log",
+        "packet/evidence/extra/S2184-book-next27-access.json.original.log",
+        "packet/evidence/extra/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/evidence/extra/S2186-book-archive-access-next28.json.original.log",
+        "packet/evidence/extra/S2187-book-official-access-next28.json.original.log",
+        "packet/evidence/extra/S2188-mso-strings-next28.json.original.log",
+        "packet/evidence/extra/S2189-fischer-makowsky-spectra.json.original.log",
+        "packet/evidence/extra/S2190-kotek-makowsky-biiterative.json.original.log",
+        "packet/evidence/extra/S2191-periodic-counter-graphs.json.original.log",
+        "packet/evidence/extra/S2192-wanke-periodic-graphs.json.original.log",
+        "packet/evidence/extra/S2193-courcelle-finite-contexts.json.original.log",
+        "packet/evidence/extra/S2194-thomas-unary-binary.json.original.log",
+        "packet/evidence/extra/S2195-octagonal-acceleration.json.original.log",
+        "packet/evidence/extra/S2196-mine-octagon-domain.json.original.log",
+        "packet/evidence/extra/next80c.original.log",
+        "packet/evidence/extra/report-next28-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#sec:finite",
+      "local_id": "sec:finite",
+      "paper_label": "sec:finite",
+      "kind": "finite-evidence",
+      "statement": "Only the enumerated historical finite checks are received. None is rerun or counted as an unseen sample or proof of all parameters.",
+      "status": "finite-evidence-only",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=finite-evidence-only"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation"
+      ],
+      "scope": "Only the enumerated historical finite checks are received. None is rerun or counted as an unseen sample or proof of all parameters.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#sec:novelty",
+      "local_id": "sec:novelty",
+      "paper_label": "sec:novelty",
+      "kind": "novelty-boundary",
+      "statement": "The contribution candidate is a uniform geometric reduction to one fixed MSO sentence on unary words. Unary MSO, BGW and fixed-boundary CMSO2 iteration give known short periodicity consequences. No prior full theorem under the same geometry was located in the specified reading; novelty remains unestablished. S2191/S2192 are abstract-only.",
+      "status": "unresolved",
+      "human_review": false,
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "The contribution candidate is a uniform geometric reduction to one fixed MSO sentence on unary words. Unary MSO, BGW and fixed-boundary CMSO2 iteration give known short periodicity consequences. No prior full theorem under the same geometry was located in the specified reading; novelty remains unestablished. S2191/S2192 are abstract-only.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log",
+        "packet/evidence/extra/AH-literature-comparison.md.original.log",
+        "packet/evidence/extra/S2073-li-chen-quasipolynomial.json.original.log",
+        "packet/evidence/research/review-AW-R005-report12-snapshot.txt.original.log",
+        "packet/evidence/extra/S2047-behmaram-boutillier.json.original.log",
+        "packet/evidence/extra/S2180-aixiv-guide.json.original.log",
+        "packet/evidence/extra/S2181-dd2004-next27.json.original.log",
+        "packet/evidence/extra/S2182-dd-zigzag-next27.json.original.log",
+        "packet/evidence/extra/S2183-zigzag-complexes.json.original.log",
+        "packet/evidence/extra/S2184-book-next27-access.json.original.log",
+        "packet/evidence/extra/S2185-ddf2004-fulltext-next28.json.original.log",
+        "packet/evidence/extra/S2186-book-archive-access-next28.json.original.log",
+        "packet/evidence/extra/S2187-book-official-access-next28.json.original.log",
+        "packet/evidence/extra/S2188-mso-strings-next28.json.original.log",
+        "packet/evidence/extra/S2189-fischer-makowsky-spectra.json.original.log",
+        "packet/evidence/extra/S2190-kotek-makowsky-biiterative.json.original.log",
+        "packet/evidence/extra/S2191-periodic-counter-graphs.json.original.log",
+        "packet/evidence/extra/S2192-wanke-periodic-graphs.json.original.log",
+        "packet/evidence/extra/S2193-courcelle-finite-contexts.json.original.log",
+        "packet/evidence/extra/S2194-thomas-unary-binary.json.original.log",
+        "packet/evidence/extra/S2195-octagonal-acceleration.json.original.log",
+        "packet/evidence/extra/S2196-mine-octagon-domain.json.original.log",
+        "packet/evidence/extra/next80c.original.log",
+        "packet/evidence/extra/report-next28-2026-10-19.md.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#app:domains",
+      "local_id": "app:domains",
+      "paper_label": "app:domains",
+      "kind": "domain-audit",
+      "statement": "Local polynomial/edge checks do not certify quotient validity or all zero degenerations; twice area gives carbon order only for valid quotients.",
+      "status": "finite-evidence-only",
+      "human_review": false,
+      "evidence": [
+        {
+          "kind": "finite-computation",
+          "basis": "status=finite-evidence-only"
+        }
+      ],
+      "evidence_kinds": [
+        "finite-computation"
+      ],
+      "scope": "Local polynomial/edge checks do not certify quotient validity or all zero degenerations; twice area gives carbon order only for valid quotients.",
+      "not_claimed": [
+        "Human proof peer review and novelty comparison."
+      ],
+      "evidence_files": [
+        "packet/evidence/R004/R004-aligned-periodicity-proof.md.txt.original.log",
+        "packet/evidence/R004/R004-claim14-aligned-families.md.txt.original.log",
+        "packet/evidence/R004/coordinator-claim14-review.txt.original.log",
+        "packet/evidence/AN-5-6-review.original.log"
+      ]
+    },
+    {
+      "id": "tkmt-lab/gsw-ray-periodicity#thm:d12-classification",
+      "local_id": "thm:d12-classification",
+      "paper_label": "thm:d12-classification",
+      "kind": "theorem",
+      "statement": "For all positive r,s, D12(r,s) has a literal path iff r|(s-1) or r|(s+1) or |r-3s|=1. Equivalently r=1; r=2 and s odd; or r>=3 with that criterion.",
+      "status": "lean-result-received",
+      "human_review": false,
+      "lean_declarations": [
+        "ClaudeChallengeD12.classification"
+      ],
+      "evidence": [
+        {
+          "kind": "lean-proof",
+          "basis": "lean",
+          "declaration": "ClaudeChallengeD12.classification",
+          "source_file": "packet/formal/Formal/Claude7D12ComparatorSolution.lean",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "type_signature": "theorem classification (r s : ℕ) (hr : 1 ≤ r) (hs : 1 ≤ s) :\n    PathExists r s ↔\n      ((r : ℤ) ∣ (s : ℤ) - 1 ∨ (r : ℤ) ∣ (s : ℤ) + 1 ∨ |(r : ℤ) - 3 * (s : ℤ)| = 1)",
+          "verification_kind": "coordinator-reported-kernel-output"
+        }
+      ],
+      "evidence_kinds": [
+        "lean-proof"
+      ],
+      "scope": "Positive integers r,s. Lean graph iff on the explicit quotient model (ClaudeChallengeD12.classification), with the coordinator six-kernel paranoid Comparator receipt shared with ClaudeChallengeD12.main. The two earlier prose/computer-assisted routes are retained as additional proofs. The Lean proof was written after reading the route-A report and the article section, so it is not an independent derivation.",
+      "not_claimed": [
+        "Alternative proof routes with distinct code/prose dependencies; not one combined premise list.",
+        "Both require prose model correspondence; route A has six executor obligations; route B uses explicit strips, rational certificates, external connectivity for necessity, arbitrary-length induction and global simplicity.",
+        "RouteB derivation did not read A construction/proof/code, but independence-014 precludes strict blind outcome isolation.",
+        "The new coordinator summary gives 18/19 submitted source hashes identical; only the documented monitoring helper differs. Historical T0250 has three source differences attributed by RouteB to summary-output argument handling, directly unconfirmed because the old bytes are unavailable. Own replay remained stopped at the unchanged memory guard.",
+        "Within literature searched only; priority not established.",
+        "IPR subclass and zero parameters outside this claim.",
+        "Routes A/B use the forced-continuation rule (prop:forced) with external cyclic edge-connectivity; the Lean proof uses neither and proves the two-common-neighbour property on the model.",
+        "No human proof review.",
+        "Lean statement concerns the explicit quotient model: Graver catalogue correspondence and the Definition 1(a) source wording retain the statement-reader caveats.",
+        "Lean proof not independent of routes A/B: written after reading the route-A report and the article section."
+      ],
+      "depends_on": [
+        "tkmt-lab/gsw-ray-periodicity#def:literal",
+        "tkmt-lab/gsw-ray-periodicity#prop:family-decompositions"
+      ],
+      "evidence_files": [
+        "packet/d12/proof-notes.tex",
+        "packet/d12/derivatives.json",
+        "packet/d12/VERIFICATION-RECORD.md",
+        "packet/evidence/d12/comparator-paranoid.txt.original.log",
+        "packet/d12-manifest.json"
+      ]
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ]
+}
