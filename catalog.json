@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-11T19:18:23+09:00",
+  "generated_at": "2026-12-14T09:18:53+09:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-11T09:19:05+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-14T09:16:35+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -12394,6 +12394,116 @@
           "statement": "L1: conditional finite-length bounds and the corresponding limit for any positive cap with an integer potential and an optimal labeled closed walk.",
           "evidence": [],
           "evidence_kinds": []
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/one-full-orbit-multiplication",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "f158861afaa0c2a2de93407b29148731ef147839",
+        "matches_release": true
+      },
+      "title": "Finite field multiplication with one full Frobenius orbit",
+      "title_tex": "Finite field multiplication with one full\\\\Frobenius orbit",
+      "paper_version": "1.0.0",
+      "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto"
+        }
+      ],
+      "summary": "When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-14",
+        "commit": "f158861afaa0c2a2de93407b29148731ef147839",
+        "github_release": "https://github.com/tkmt-lab/one-full-orbit-multiplication/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.25169876",
+        "concept_doi": "10.5281/zenodo.25169875",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/one-full-orbit-multiplication",
+      "paper_pdf": {
+        "path": "paper.pdf",
+        "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/paper.pdf",
+        "raw_url": "https://raw.githubusercontent.com/tkmt-lab/one-full-orbit-multiplication/v1.0.0/paper.pdf"
+      },
+      "paper_source": {
+        "path": "paper.tex",
+        "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/paper.tex"
+      },
+      "entry_points": {
+        "agents_md": [
+          {
+            "path": "AGENTS.md",
+            "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/AGENTS.md"
+          }
+        ],
+        "claims_json": {
+          "path": "claims.json",
+          "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/one-full-orbit-multiplication/v1.0.0/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "Let q be a prime power and n at least 2 divide q − 1. Each point gives one product f(x)f(y) for a base-field linear form f. A Frobenius-stable projective set with exactly one orbit of length n admits linear recovery of multiplication precisely for n = 2, 3 or 6. Every point counts, including all points in shorter orbits. In degree 6 the minimum is 14 points for q = 7 and 13 for q > 7.",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "verification": [
+        {
+          "source": "README.md#Reproduce the finite checks",
+          "working_directory": ".",
+          "shell": "sh",
+          "script": "python3 -B reproduce.py --output build/witnesses\npython3 -B replay.py build/witnesses\npython3 -B -m unittest -q\npython3 -B check_packet.py",
+          "expected_output_status": "not-documented-in-extracted-section"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/one-full-orbit-multiplication#degree",
+          "local_id": "degree",
+          "statement": "An admissible set that recovers multiplication for all inputs exists exactly for n in {2,3,6}.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "K = F_q for a prime power q. L = F_(q^n), n at least 2 and n divides q-1. Each selected projective K-linear form f on L gives one product f(x) f(y). The set of forms is stable under precomposition with q-Frobenius. Exactly one orbit has length n. Each shorter orbit contributes its actual number of points to the cost. Each output weight is a freely chosen element of L and may be zero.\n\nConstructive witnesses for (q,n) = (3,2), (4,3), (7,6). Exhaustive normalized nonzero-coordinate tests for (5,4) and (11,5). The general proof uses a period argument.",
+          "reproduce": "python3 -B reproduce.py degree"
+        },
+        {
+          "id": "tkmt-lab/one-full-orbit-multiplication#sextic",
+          "local_id": "sextic",
+          "statement": "For n = 6 the minimum cost is 14 when q = 7 and 13 when q > 7.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "K = F_q for a prime power q. L = F_(q^n), n at least 2 and n divides q-1. Each selected projective K-linear form f on L gives one product f(x) f(y). The set of forms is stable under precomposition with q-Frobenius. Exactly one orbit has length n. Each shorter orbit contributes its actual number of points to the cost. Each output weight is a freely chosen element of L and may be zero.\n\nAll 12 triples in the obstruction over F_7 and complete coefficient checks on explicit supports over F_7, F_13 and F_25. The lower bound and the construction for arbitrary q > 7 are proved in the paper.",
+          "reproduce": "python3 -B reproduce.py sextic"
+        },
+        {
+          "id": "tkmt-lab/one-full-orbit-multiplication#cubic",
+          "local_id": "cubic",
+          "statement": "For F_7[u]/(u^3-3), 18 of the 144 admissible sets recover multiplication. Removing a specified fixed point destroys feasibility in 42 of 216 labelled deletions, 14 per axis.",
+          "evidence": [],
+          "evidence_kinds": [],
+          "scope": "K = F_q for a prime power q. L = F_(q^n), n at least 2 and n divides q-1. Each selected projective K-linear form f on L gives one product f(x) f(y). The set of forms is stable under precomposition with q-Frobenius. Exactly one orbit has length n. Each shorter orbit contributes its actual number of points to the cost. Each output weight is a freely chosen element of L and may be zero.\n\nEnumerate all projective points, orbits, supports and deletions in this model. Check decoder weights or a separating linear functional for each support, and an incompatible pair of products for each loss.",
+          "reproduce": "python3 -B reproduce.py cubic"
         }
       ]
     }

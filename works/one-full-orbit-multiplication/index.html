@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite field multiplication with one full Frobenius orbit — tkmt-lab</title>
+<meta name="description" content="When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/one-full-orbit-multiplication/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Finite field multiplication with one full Frobenius orbit">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_doi" content="10.5281/zenodo.25169876">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/one-full-orbit-multiplication/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-14",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/one-full-orbit-multiplication/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25169876"
+ },
+ "name": "Finite field multiplication with one full Frobenius orbit",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25169876",
+  "https://github.com/tkmt-lab/one-full-orbit-multiplication"
+ ],
+ "url": "https://tkmt-lab.github.io/works/one-full-orbit-multiplication/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#one-full-orbit-multiplication">← Research</a></p>
+<article>
+<h1>Finite field multiplication with one full Frobenius orbit</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-14</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25169876">10.5281/zenodo.25169876</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">https://github.com/tkmt-lab/one-full-orbit-multiplication</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>degree</code> An admissible set that recovers multiplication for all inputs exists exactly for n in {2,3,6}.</li>
+<li><code>sextic</code> For n = 6 the minimum cost is 14 when q = 7 and 13 when q &gt; 7.</li>
+<li><code>cubic</code> For F_7[u]/(u^3-3), 18 of the 144 admissible sets recover multiplication. Removing a specified fixed point destroys feasibility in 42 of 216 labelled deletions, 14 per axis.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Let q be a prime power and n at least 2 divide q − 1. Each point gives one product f(x)f(y) for a base-field linear form f. A Frobenius-stable projective set with exactly one orbit of length n admits linear recovery of multiplication precisely for n = 2, 3 or 6. Every point counts, including all points in shorter orbits. In degree 6 the minimum is 14 points for q = 7 and 13 for q &gt; 7.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite checks</p>
+<pre><code>python3 -B reproduce.py --output build/witnesses
+python3 -B replay.py build/witnesses
+python3 -B -m unittest -q
+python3 -B check_packet.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{one-full-orbit-multiplication,
+  title = {{Finite field multiplication with one full Frobenius orbit}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25169876},
+  url = {https://doi.org/10.5281/zenodo.25169876}
+}
+</code></pre>
+</article>
+</main></body>
+</html>
