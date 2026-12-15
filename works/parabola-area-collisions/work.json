@@ -1,0 +1,118 @@
+{
+  "id": "tkmt-lab/parabola-area-collisions",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "21cd812afb135188e5ba6418615040b0c7121fed",
+    "matches_release": true
+  },
+  "title": "When triangle areas determine gap pairs on a parabola",
+  "title_tex": "When triangle areas determine\\\\gap pairs on a parabola",
+  "paper_version": "1.0.0",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-12-15",
+    "commit": "21cd812afb135188e5ba6418615040b0c7121fed",
+    "github_release": "https://github.com/tkmt-lab/parabola-area-collisions/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.25217009",
+    "concept_doi": "10.5281/zenodo.25217008",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/parabola-area-collisions",
+  "paper_pdf": {
+    "path": "paper.pdf",
+    "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/parabola-area-collisions/v1.0.0/paper.pdf"
+  },
+  "paper_source": {
+    "path": "paper.tex",
+    "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/parabola-area-collisions/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/parabola-area-collisions/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "The vertices are (i, i²) for i from 0 to n − 1. We split the polygon by noncrossing diagonals. A face with abscissas i < j < k contributes the unordered pair of gaps j − i and k − j. Both the gap pairs and the areas retain their multiplicities. We count unordered pairs of labelled triangulations and keep reflections distinct when their diagonal sets differ.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Reproduce the results",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_packet.py\npython3 -B -m unittest -q",
+      "expected_output": "   21      6564120420        418994        418944\nPASS threshold 22\nPASS profiles 50\nPASS count 49120542720",
+      "expected_output_status": "documented-example"
+    },
+    {
+      "source": "README.md#Reproduce the results",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B reproduce.py --output build/witnesses\npython3 -B replay.py build/witnesses",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/parabola-area-collisions#threshold",
+      "local_id": "threshold",
+      "statement": "The smallest n admitting a collision is 22.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "The vertices are (i,i^2), i = 0,...,n-1, n >= 3. We triangulate their convex hull using only these vertices. Types are unordered pairs of gaps of the three abscissas. The two records of a triangulation are multisets of areas and of types, respectively. A collision is an unordered pair of triangulations with equal area records and different type records. Labels are fixed. We do not divide by reflection.\n\nRebuild the repeated doubled areas through width 21, the integral relations and an explicit pair of triangulations on 22 vertices. Section 3 proves that the obstruction excludes every smaller width. replay.py also checks all smaller widths by enumeration.",
+      "reproduce": "python3 -B reproduce.py threshold"
+    },
+    {
+      "id": "tkmt-lab/parabola-area-collisions#profiles",
+      "local_id": "profiles",
+      "statement": "At 22 vertices the signed difference of conflicting type records is unique up to sign. Exactly 50 area multisets admit multiple type records, each admitting two.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "The vertices are (i,i^2), i = 0,...,n-1, n >= 3. We triangulate their convex hull using only these vertices. Types are unordered pairs of gaps of the three abscissas. The two records of a triangulation are multisets of areas and of types, respectively. A collision is an unordered pair of triangulations with equal area records and different type records. Labels are fixed. We do not divide by reflection.\n\nGenerate two routes for each of 25 residual profiles and check balance and distinct histograms. replay.py compares the entire list with the ordered-split census.",
+      "reproduce": "python3 -B reproduce.py profiles"
+    },
+    {
+      "id": "tkmt-lab/parabola-area-collisions#count",
+      "local_id": "count",
+      "statement": "There are exactly 49,120,542,720 collisions at 22 vertices.",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "The vertices are (i,i^2), i = 0,...,n-1, n >= 3. We triangulate their convex hull using only these vertices. Types are unordered pairs of gaps of the three abscissas. The two records of a triangulation are multisets of areas and of types, respectively. A collision is an unordered pair of triangulations with equal area records and different type records. Labels are fixed. We do not divide by reflection.\n\nCompute both multiplicities for each ambiguous area record by assigning types to widths. replay.py checks all multiplicities by ordered subtree convolution, including those outside the 50 groups.",
+      "reproduce": "python3 -B reproduce.py count"
+    }
+  ]
+}

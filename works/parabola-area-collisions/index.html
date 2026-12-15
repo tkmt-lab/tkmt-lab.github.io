@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When triangle areas determine gap pairs on a parabola — tkmt-lab</title>
+<meta name="description" content="A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/parabola-area-collisions/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="When triangle areas determine gap pairs on a parabola">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_doi" content="10.5281/zenodo.25217009">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/parabola-area-collisions/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-15",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/parabola-area-collisions/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25217009"
+ },
+ "name": "When triangle areas determine gap pairs on a parabola",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25217009",
+  "https://github.com/tkmt-lab/parabola-area-collisions"
+ ],
+ "url": "https://tkmt-lab.github.io/works/parabola-area-collisions/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#parabola-area-collisions">← Research</a></p>
+<article>
+<h1>When triangle areas determine gap pairs on a parabola</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-15</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25217009">10.5281/zenodo.25217009</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/parabola-area-collisions/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/parabola-area-collisions">https://github.com/tkmt-lab/parabola-area-collisions</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>threshold</code> The smallest n admitting a collision is 22.</li>
+<li><code>profiles</code> At 22 vertices the signed difference of conflicting type records is unique up to sign. Exactly 50 area multisets admit multiple type records, each admitting two.</li>
+<li><code>count</code> There are exactly 49,120,542,720 collisions at 22 vertices.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>The vertices are (i, i²) for i from 0 to n − 1. We split the polygon by noncrossing diagonals. A face with abscissas i &lt; j &lt; k contributes the unordered pair of gaps j − i and k − j. Both the gap pairs and the areas retain their multiplicities. We count unordered pairs of labelled triangulations and keep reflections distinct when their diagonal sets differ.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the results</p>
+<pre><code>python3 -B check_packet.py
+python3 -B -m unittest -q</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the results</p>
+<pre><code>python3 -B reproduce.py --output build/witnesses
+python3 -B replay.py build/witnesses</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{parabola-area-collisions,
+  title = {{When triangle areas determine gap pairs on a parabola}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25217009},
+  url = {https://doi.org/10.5281/zenodo.25217009}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-14T00:00:00Z</updated>
+<updated>2026-12-15T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>When triangle areas determine gap pairs on a parabola</title>
+<id>https://tkmt-lab.github.io/works/parabola-area-collisions/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/parabola-area-collisions/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25217009"/>
+<published>2026-12-15T00:00:00Z</published>
+<updated>2026-12-15T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.</summary>
+</entry>
 <entry>
 <title>Finite field multiplication with one full Frobenius orbit</title>
 <id>https://tkmt-lab.github.io/works/one-full-orbit-multiplication/</id>
