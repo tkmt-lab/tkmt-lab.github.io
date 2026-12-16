@@ -1,0 +1,356 @@
+{
+  "id": "tkmt-lab/cauchy-pair-spacing-benchmark",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "75e49fd8ff02ae096d521b2c7714ddfb38e2afd2",
+    "matches_release": true
+  },
+  "work_type": "data-tool",
+  "title": "A spacing benchmark for a pair of Cauchy windows",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "summary": "When the relative weights are uncertain, how far apart should two Cauchy windows be? For equal widths and weights between 0.4 and 0.6, the optimal distance between centers is about 1.92744 times the half-width at half-maximum. The benchmark includes 24 problems, reference answers and four reproducible tables. Documented checks: Separate calculations checked the reference bounds, extrema and selected unequal-width cases. Readers can regenerate the four tables with Python 3.12 and match each problem to its answer by ID. Limits: The spacing that minimizes worst-case location information need not optimize the estimation of the mixture weight. The numerical tables sample specific inputs and cannot establish uniqueness on a continuous interval. Details: Data and tools. Use the problem IDs in public/claims.json and public/answers.json. From the root of tkmt-lab/cauchy-pair-spacing-benchmark, run python3 -B reproduce.py to regenerate and compare the tables. Release v1.0.0, commit 75e49fd8ff02ae096d521b2c7714ddfb38e2afd2, version DOI 10.5281/zenodo.25261214, concept DOI 10.5281/zenodo.25261213 (all versions), released 2026-12-16.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-12-16",
+    "commit": "75e49fd8ff02ae096d521b2c7714ddfb38e2afd2",
+    "github_release": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.25261214",
+    "concept_doi": "10.5281/zenodo.25261213",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark",
+  "entry_points": {
+    "agents_md": [],
+    "claims_json": {
+      "path": "public/claims.json",
+      "url": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/v1.0.0/public/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/cauchy-pair-spacing-benchmark/v1.0.0/public/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For a pair of equal-width Cauchy windows, vary the half-distance from 0 to 2 half-widths and take the worst right-hand mass fraction between 0.4 and 0.6. The reference answers also cover specified changes in the weight interval and small differences in width.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The spacing that minimizes worst-case location information need not optimize the estimation of the mixture weight. The numerical tables sample specific inputs and cannot establish uniqueness on a continuous interval.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Reproduce",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B reproduce.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MODEL-SCORE",
+      "local_id": "MODEL-SCORE",
+      "statement": "合流時の二種類の情報と、実時間への倍率を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各(τ,d,p)で窓を固定し、共通移動または右重みだけを微分する。\n\n入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "not_claimed": [
+        "不等幅合流への単窓の式の適用。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MODEL-FORM",
+      "local_id": "MODEL-FORM",
+      "statement": "等幅での閉式と両端枝の停留根を記述する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n固定した(d,p)の共通位置情報を積分してから両端重みの枝を比較する。\n\n式(3.3)を有理点で二分して停留根を囲い、半間隔・距離・情報の包囲を照合する。唯一根の証明は§3の係数符号を併読する。",
+      "not_claimed": [
+        "指定した Cauchy 密度、設計域・重み域の外。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py reader --tree . --out ../reader-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MODEL-BOX",
+      "local_id": "MODEL-BOX",
+      "statement": "等幅の全最大化重み、内点停留点の数、唯一の大域最適点・距離・値を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅を固定し、各dでpを最大化した後にdで最小化する。\n\n式(3.3)を有理点で二分して停留根を囲い、半間隔・距離・情報の包囲を照合する。唯一根の証明は§3の係数符号を併読する。",
+      "not_claimed": [
+        "指定した Cauchy 密度、設計域・重み域の外。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py reader --tree . --out ../reader-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MODEL-ORDER",
+      "local_id": "MODEL-ORDER",
+      "statement": "両順序の値と達成組が一致する。等重みだけで設計すると値が厳密に下がる。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\nmin_d max_p I と max_p min_d I の値・達成組を比較する。\n\n入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "not_claimed": [
+        "同じ終値からの量化順の識別。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MODEL-DISTANCE",
+      "local_id": "MODEL-DISTANCE",
+      "statement": "長さ2を半間隔または中心間距離と読んだ場合と合流時の値を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n固定した長さの解釈ごとに、両端の重みで情報を評価する。\n\n閉式への有理代入で d=0,1,2 の値を再計算する。入力長を中心間距離として読む場合は d=1 の値を選ぶ。",
+      "not_claimed": [
+        "指定した Cauchy 密度、設計域・重み域の外。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py reader --tree . --out ../reader-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#ORDER-SQUARE",
+      "local_id": "ORDER-SQUARE",
+      "statement": "二乗損失による対照で設計順序を区別する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n同じ長方形で min_d max_p と max_p min_d を取る。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "この補助損失の値を Fisher 情報へ移すこと。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#BAND-DESIGN",
+      "local_id": "BAND-DESIGN",
+      "statement": "対称帯の最適点・全達成組・一様な箱・設計枝の滑らかさと感度上界を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各qについて、dを先に決めて区間内のpによる最悪値に備える。逆順も比較する。\n\n表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "not_claimed": [
+        "帯外への感度上界の延長。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#BAND-PURE",
+      "local_id": "BAND-PURE",
+      "statement": "純粋窓も許すときの最適半間隔集合と最悪値を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅を固定し、各dでpを最大化した後にdで最小化する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "帯内の一意性の適用。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#SHIFT-DESIGN",
+      "local_id": "SHIFT-DESIGN",
+      "statement": "全最悪重み、最適半間隔の一意性、対称化した場合に変わる達成重みを求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各sについて各dで平行移動した区間内のpを最大化し、その後にdで最小化する。\n\n入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "not_claimed": [
+        "区間を対称化した際のラベル付き達成集合の同一視。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#SHIFT-CUSP",
+      "local_id": "SHIFT-CUSP",
+      "statement": "最適値と最適半間隔は連続な偶関数で、中央で左右微分の符号が変わる。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\nsごとに再最適化してからs=0へ両側から近づく。\n\n表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "not_claimed": [
+        "重み区間の長さを変えるパラメータqの微分。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#WIDTH-SECTIONS",
+      "local_id": "WIDTH-SECTIONS",
+      "statement": "二断面の全半間隔での勝者と両端枝の停留点を分類し、共通最適半間隔・最適値・合流端点差を囲う。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅を固定し、各dでpを最大化した後にdで最小化する。\n\n表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "not_claimed": [
+        "同心と等幅を同一視すること。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#WIDTH-CLASS",
+      "local_id": "WIDTH-CLASS",
+      "statement": "最大化重みを四場合に分け、交換の等号条件と Δ/ε の符号、両端枝の全停留点を分類する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各ε,dでpを最大化する。次に各固定端点重みの枝をd全域で比較する。\n\n入口は同じ問題に関係する表の数値を再計算する。ここで述べる全域の分類・等号条件の証明は該当節を読む。",
+      "not_claimed": [
+        "指定した Cauchy 密度、設計域・重み域の外。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#WIDTH-RANGE",
+      "local_id": "WIDTH-RANGE",
+      "statement": "全帯の有理外箱を与え、真の値域端の達成幅・単調性・中央の角を区別する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅を固定し、各dでpを最大化した後にdで最小化する。その後 ε を動かして D,V の値域と端の達成幅を調べる。\n\n表1の固定入力から対応する有理値・外向き丸めを復元する。連続域での符号・一意性の証明は本文にある。",
+      "not_claimed": [
+        "有理外箱の端点が真の極値に等しいという解釈。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#WIDTH-FIVE",
+      "local_id": "WIDTH-FIVE",
+      "statement": "五つの幅で求積による最小候補・最悪値を小数15桁に丸める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅を固定し、各dでpを最大化した後にdで最小化する。\n\nnumbers.tsv では保存した五断面の求積値を15桁へ丸める。sections.tsv では同じ五幅・両端重みの停留候補・境界を二精度で再求積する。幅の連続帯や根の一意性の証明は§§5,6を読む。",
+      "not_claimed": [
+        "丸め値を真の根や厳密な区間端と扱うこと。五断面だけからの全域証明。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#WIDTH-MASS",
+      "local_id": "WIDTH-MASS",
+      "statement": "中央・両端幅の有理候補と両境界の検算で、質量のずれと交換時の重みラベルを区別する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅・右質量を固定してから窓の面積を積分し、右分子の幅因子を除いた入力とも比較する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "任意の非正規化密度への設計結果の適用。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#EQUAL-EXCESS",
+      "local_id": "EQUAL-EXCESS",
+      "statement": "等幅最適半間隔とその最大超過の有理包囲、零点・最大点の全幅集合を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n厳密な d₀=D(0) を固定する。G(ε)=M(d₀,ε)−min_{0≤d≤2} M(d,ε) の両項は同じ符号付き幅 ε で評価し、最後に G を幅で最大化する。\n\nこの入口は設問・正解の ID、型、最大超過の値域と入力指紋を検査する。連続帯の達成集合と数値包囲の証明は該当節を読む。",
+      "not_claimed": [
+        "生の情報を幅で最大化する固定設計。丸めたd₀での等号。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#COMMON-ROOT",
+      "local_id": "COMMON-ROOT",
+      "statement": "等損失根が一意な区間と、そこにある唯一の全域最適半間隔を区別する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各正半径で min_d max_|ε|≤h [M(d,ε)−V(ε)] を解く。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "[0,2] 上の等損失根の一意性。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#COMMON-LOSS",
+      "local_id": "COMMON-LOSS",
+      "statement": "h=1/100 で最適半間隔 c、最小最大損失および全達成対を求める。上界証人の半間隔 d_cmp（入力 upper_witness_q、旧記号 q、τ 単位）を c と比較し、その中央損失と帯端損失を比べる。§3 の q は無次元の重み下端である。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n同幅超過を幅について最大化してから共通半間隔を最小化する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "近似設計での三幅同率。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#SMALL-RADIUS",
+      "local_id": "SMALL-RADIUS",
+      "statement": "0<h≤10⁻⁵ で R(h) の二次係数 κγ²/8（旧 Ha²/8）、符号付き変位 d_h−d₀ の一次係数 γ/2（旧 a/2）と各剰余を求める。停留式から γ<0、κ>0 が従う。等損失点が一意な区間を示す。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n半径ごとに同幅超過の最小最大設計を解き、h→0+ で剰余を一様に評価する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "大半径や特定設計での局所損失自体への剰余保証の流用。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#ZERO-RADIUS",
+      "local_id": "ZERO-RADIUS",
+      "statement": "半径零での損失と最適半間隔集合を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n幅集合を{0}にしてから共通設計を最小化する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "零半径を分母に含む比。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#RADIUS-PAIRS",
+      "local_id": "RADIUS-PAIRS",
+      "statement": "指定三対の二つの比を小数8桁に丸める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各半径とその半分で別々に再最適化し、絶対変位と最小最大損失の大半径側を分子に取る。\n\n保存した有限半径の変位と損失から分母の符号を確認し、絶対値の比と表示を再計算する。",
+      "not_claimed": [
+        "任意の正半径にわたる半減比の単調性・一様包囲・極限の数値検証。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#POSITION-CONVEXITY",
+      "local_id": "POSITION-CONVEXITY",
+      "statement": "共通位置情報の混合凸性、成分情報との差、端点比較の適用域を特定する。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n固定した d の二成分と混合密度を共通移動して情報を比較する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "[5]の刊行本文との重複・初出性。一般分布族への一意最適半間隔の移植。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#FIXED-WINDOW",
+      "local_id": "FIXED-WINDOW",
+      "statement": "両窓の共通移動に対する位置情報を実時間に換算し、固定窓ごとの全密度・片成分の下限、合流時の下限、𝒫 に備えた設計の保証値を求める。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n各 𝒫 を選び、固定した (τ,d,p) ごとに規格化状態の下限を取る。保証値は max_{0≤d≤2} min_{p∈𝒫} inf_ω。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "単一最小化ベクトルの存在と、全窓を同時に近似する一つの状態列。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    },
+    {
+      "id": "tkmt-lab/cauchy-pair-spacing-benchmark#MIRROR-WINDOW",
+      "local_id": "MIRROR-WINDOW",
+      "statement": "同じ位置情報を持つ一対で、指定状態列を鏡映窓に流用したときの片側超過に正の下界を与える。",
+      "evidence": [],
+      "evidence_kinds": [],
+      "scope": "§§2–7,9の設計・固定窓の結果及び§8の固定間隔での位置情報の比較。文献[5]の刊行本文との重複・初出性は保留。\n\n右重み2/5に合わせた各切断状態で、右重み3/5の窓を同じ固有時で片方向測定する。\n\nこの入口は設問・正解のID、型と入力指紋を検査する。この命題を再導出する計算は含まれず、証明は該当節を読む。",
+      "not_claimed": [
+        "任意の共通状態列の同時近似の可否。逆方向に作った列への自動的な同一視。"
+      ],
+      "reproduce": "cd public && python3 -B reader/entry.py numbers --tree . --out ../numbers-out"
+    }
+  ]
+}

@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-15T00:00:00Z</updated>
+<updated>2026-12-16T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>A spacing benchmark for a pair of Cauchy windows</title>
+<id>https://tkmt-lab.github.io/works/cauchy-pair-spacing-benchmark/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/cauchy-pair-spacing-benchmark/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25261214"/>
+<published>2026-12-16T00:00:00Z</published>
+<updated>2026-12-16T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>When the relative weights are uncertain, how far apart should two Cauchy windows be? For equal widths and weights between 0.4 and 0.6, the optimal distance between centers is about 1.92744 times the half-width at half-maximum. The benchmark includes 24 problems, reference answers and four reproducible tables. Documented checks: Separate calculations checked the reference bounds, extrema and selected unequal-width cases. Readers can regenerate the four tables with Python 3.12 and match each problem to its answer by ID. Limits: The spacing that minimizes worst-case location information need not optimize the estimation of the mixture weight. The numerical tables sample specific inputs and cannot establish uniqueness on a continuous interval. Details: Data and tools. Use the problem IDs in public/claims.json and public/answers.json. From the root of tkmt-lab/cauchy-pair-spacing-benchmark, run python3 -B reproduce.py to regenerate and compare the tables. Release v1.0.0, commit 75e49fd8ff02ae096d521b2c7714ddfb38e2afd2, version DOI 10.5281/zenodo.25261214, concept DOI 10.5281/zenodo.25261213 (all versions), released 2026-12-16.</summary>
+</entry>
 <entry>
 <title>When triangle areas determine gap pairs on a parabola</title>
 <id>https://tkmt-lab.github.io/works/parabola-area-collisions/</id>
