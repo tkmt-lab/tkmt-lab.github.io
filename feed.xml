@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-16T00:00:00Z</updated>
+<updated>2026-12-17T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>Sign change of the affine null-energy integral across a quartic wormhole throat</title>
+<id>https://tkmt-lab.github.io/works/quartic-throat-null-integral/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/quartic-throat-null-integral/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25314345"/>
+<published>2026-12-17T00:00:00Z</published>
+<updated>2026-12-17T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>Along a radial null geodesic through an ultrastatic wormhole throat, the total stress tensor has a strictly negative complete affine integral. Does tilting the ray change the sign? Fixing the m=4 generalized Ellis-Bronnikov spacetime with unit throat radius and varying the impact parameter b over D=[0, 99/100], we prove that the complete affine null-energy integral I(b) increases strictly with a unique simple zero beta in (9483/10000, 9487/10000). Documented checks: Two exact polynomial identities and uniform integrable domination prove J&#x27;(x)&gt;0 on [0,(99/100)^2] for J(x)=I(sqrt(x)). Outward-rounded rational interval arithmetic on the 2^-48 dyadic lattice over two compact charts covering the full real line certifies I(9483/10000)&lt;0&lt;I(9487/10000), replayed from scratch by check_packet.py under both python3 -B and -OB. Uniqueness and simplicity inside (9481/10000,9489/10000) were also checked in Lean 4.35.0. Limits: Whether rays on the positive side (b &gt; beta) are achronal is not addressed. No claim is made about the sign, root count, or simplicity of I(b) outside D=[0, 99/100] (including b -&gt; 1- and turning rays b &gt; 1), nor about other throat exponents m != 4. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/quartic-throat-null-integral at v1.0.0, commit 86ec7a488ae0624e7f0fec44e0dff66f327a5963. Version DOI 10.5281/zenodo.25314345, concept DOI 10.5281/zenodo.25314344 (all versions), released 2026-12-17.</summary>
+</entry>
 <entry>
 <title>A spacing benchmark for a pair of Cauchy windows</title>
 <id>https://tkmt-lab.github.io/works/cauchy-pair-spacing-benchmark/</id>
