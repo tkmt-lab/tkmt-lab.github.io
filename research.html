@@ -119,6 +119,12 @@
   }
 
   figure { max-width:100%; }
+
+  /* Narrow screens: let children shrink, keep figures inside the column, scroll wide tables. */
+  .work, .work-summary dd, .work-summary > div, figure, figcaption, math { min-width:0; max-width:100%; box-sizing:border-box; }
+  figure svg, .work svg { max-width:100%; height:auto; }
+  .work dd, .work .plain, .work .note, .work .links, figcaption { overflow-wrap:anywhere; }
+  .table-scroll { max-width:100%; box-sizing:border-box; overflow-x:auto; }
 </style>
 <link rel="alternate" type="application/json" href="catalog.json" title="Catalog of results (JSON)">
 <link rel="alternate" type="application/json" href="catalog-index.json" title="Catalog navigation index (JSON)">
@@ -2667,10 +2673,10 @@
 <circle cx="40" cy="242" r="6" fill="var(--fig-yes)"/>
 <text x="52" y="246" font-size="13" fill="var(--fg)">attractor inside the trap space</text>
 </svg><figcaption>Example E1 after eliminating a, with states written bcd. Before elimination every attractor lies in the minimal trap space d = 1; afterwards the attractor 000, 010, 100 (orange) stays at d = 0, outside the only minimal trap space (shaded), so it is motif-avoidant.</figcaption></figure>
-    <table aria-label="Contents of the counterexample package">
+    <div class="table-scroll"><table aria-label="Contents of the counterexample package">
       <caption>Fixtures in the package. The minimum of four variables rests on saved records of earlier enumerations, which the package does not rerun.</caption>
       <tbody><tr><td>Counterexamples</td><td>3 (E1, E2, E3)</td></tr><tr><td>Controls and copies</td><td>3</td></tr><tr><td>Minimum number of variables</td><td>4</td></tr></tbody>
-    </table>
+    </table></div>
     <div class="links"><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples">Repository</a> · <a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/blob/a782c11e0abf52e9808a50d1a91a9bfdf8c5428f/claims.json">Claims and scopes</a> · <a href="https://doi.org/10.5281/zenodo.23636196">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23636195">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/commit/a782c11e0abf52e9808a50d1a91a9bfdf8c5428f"><code>a782c11e0abf</code></a>) · 2026-10-25</div>
     <p class="note">That elimination can create or remove such attractors is already known. The two conditions are exploratory candidates from this study, not theorems of the cited authors. No safety theorem, edge-minimality or biological claim is made.</p>
   </div>
