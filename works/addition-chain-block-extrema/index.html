@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top two endpoints of addition chains with a fixed number of nondoubling blocks — tkmt-lab</title>
+<meta name="description" content="Fix the number of doublings d, nondoublings f, and maximal contiguous nondoubling blocks b &gt;= 2 in an addition chain starting at 1. Across all feasible cells (d &gt;= b &gt;= 2, f &gt;= b), we classify the largest endpoint M, the second-largest distinct endpoint S, and every achieving chain counted by step words, value sequences, and parent histories. In the uniform band b+2 &lt;= f &lt;= 2b, S = 24M/25 uniformly and all achieving chains are greedy; for f=b and f=b+1, S = 8M/9 and 14M/15 arise from a unique non-greedy step. A sharp fixed-word theorem proves 15X &lt;= 14 G(W) for any non-greedy chain realizing W. Documented checks: Analytic proofs cover all seven regimes and Theorem 2. Independent blind derivations and Stage-2 comparisons passed for K0, K1, U (including k=5 cells), H, and Theorem 2 (all 511 words through length 8; 337,838 parent histories). Regime H and Theorem 2 were also checked in Lean 4.35.0. Bundled check_packet.py replays all 69 table entries (138 ranks, 1,681 parent histories) under both python3 -B and -OB. Limits: Unconstrained-block maxima (b=1), third-largest endpoints, and minimal addition chain lengths l(n) for a fixed target n are outside scope. The unconstrained maximum 2^(d-1)F_{f+3} is not claimed as new: it is taken from Masierak (arXiv:2611.37265v1, Lemma S6.1). Knuth Vol. 2 Section 4.6.3 (Theorem A and exercises) and Flammenkamp (1999) were not checked against their original pages, so an earlier statement of that maximum or of the fixed-b classification in those sources is not ruled out. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/addition-chain-block-extrema at v1.0.0, commit 0ab15d28e974f85652be864039184f66cb3fa1ae. Version DOI 10.5281/zenodo.25364442, concept DOI 10.5281/zenodo.25364441 (all versions), released 2026-12-18.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/addition-chain-block-extrema/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="work.json">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Top two endpoints of addition chains with a fixed number of nondoubling blocks">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_doi" content="10.5281/zenodo.25364442">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/addition-chain-block-extrema/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Fix the number of doublings d, nondoublings f, and maximal contiguous nondoubling blocks b \u003e= 2 in an addition chain starting at 1. Across all feasible cells (d \u003e= b \u003e= 2, f \u003e= b), we classify the largest endpoint M, the second-largest distinct endpoint S, and every achieving chain counted by step words, value sequences, and parent histories. In the uniform band b+2 \u003c= f \u003c= 2b, S = 24M/25 uniformly and all achieving chains are greedy; for f=b and f=b+1, S = 8M/9 and 14M/15 arise from a unique non-greedy step. A sharp fixed-word theorem proves 15X \u003c= 14 G(W) for any non-greedy chain realizing W. Documented checks: Analytic proofs cover all seven regimes and Theorem 2. Independent blind derivations and Stage-2 comparisons passed for K0, K1, U (including k=5 cells), H, and Theorem 2 (all 511 words through length 8; 337,838 parent histories). Regime H and Theorem 2 were also checked in Lean 4.35.0. Bundled check_packet.py replays all 69 table entries (138 ranks, 1,681 parent histories) under both python3 -B and -OB. Limits: Unconstrained-block maxima (b=1), third-largest endpoints, and minimal addition chain lengths l(n) for a fixed target n are outside scope. The unconstrained maximum 2^(d-1)F_{f+3} is not claimed as new: it is taken from Masierak (arXiv:2611.37265v1, Lemma S6.1). Knuth Vol. 2 Section 4.6.3 (Theorem A and exercises) and Flammenkamp (1999) were not checked against their original pages, so an earlier statement of that maximum or of the fixed-b classification in those sources is not ruled out. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/addition-chain-block-extrema at v1.0.0, commit 0ab15d28e974f85652be864039184f66cb3fa1ae. Version DOI 10.5281/zenodo.25364442, concept DOI 10.5281/zenodo.25364441 (all versions), released 2026-12-18.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-18",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/addition-chain-block-extrema/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25364442"
+ },
+ "name": "Top two endpoints of addition chains with a fixed number of nondoubling blocks",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25364442",
+  "https://github.com/tkmt-lab/addition-chain-block-extrema"
+ ],
+ "url": "https://tkmt-lab.github.io/works/addition-chain-block-extrema/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#addition-chain-block-extrema">← Research</a></p>
+<article>
+<h1>Top two endpoints of addition chains with a fixed number of nondoubling blocks</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-18</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25364442">10.5281/zenodo.25364442</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/addition-chain-block-extrema/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/addition-chain-block-extrema">https://github.com/tkmt-lab/addition-chain-block-extrema</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Fix the number of doublings d, nondoublings f, and maximal contiguous nondoubling blocks b &gt;= 2 in an addition chain starting at 1. Across all feasible cells (d &gt;= b &gt;= 2, f &gt;= b), we classify the largest endpoint M, the second-largest distinct endpoint S, and every achieving chain counted by step words, value sequences, and parent histories. In the uniform band b+2 &lt;= f &lt;= 2b, S = 24M/25 uniformly and all achieving chains are greedy; for f=b and f=b+1, S = 8M/9 and 14M/15 arise from a unique non-greedy step. A sharp fixed-word theorem proves 15X &lt;= 14 G(W) for any non-greedy chain realizing W. Documented checks: Analytic proofs cover all seven regimes and Theorem 2. Independent blind derivations and Stage-2 comparisons passed for K0, K1, U (including k=5 cells), H, and Theorem 2 (all 511 words through length 8; 337,838 parent histories). Regime H and Theorem 2 were also checked in Lean 4.35.0. Bundled check_packet.py replays all 69 table entries (138 ranks, 1,681 parent histories) under both python3 -B and -OB. Limits: Unconstrained-block maxima (b=1), third-largest endpoints, and minimal addition chain lengths l(n) for a fixed target n are outside scope. The unconstrained maximum 2^(d-1)F_{f+3} is not claimed as new: it is taken from Masierak (arXiv:2611.37265v1, Lemma S6.1). Knuth Vol. 2 Section 4.6.3 (Theorem A and exercises) and Flammenkamp (1999) were not checked against their original pages, so an earlier statement of that maximum or of the fixed-b classification in those sources is not ruled out. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/addition-chain-block-extrema at v1.0.0, commit 0ab15d28e974f85652be864039184f66cb3fa1ae. Version DOI 10.5281/zenodo.25364442, concept DOI 10.5281/zenodo.25364441 (all versions), released 2026-12-18.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>C1</code></li>
+<li><code>C2</code></li>
+<li><code>C3</code></li>
+<li><code>C4</code></li>
+<li><code>C5</code></li>
+<li><code>C6</code></li>
+<li><code>C7</code></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Addition chains starting at 1 with d doublings, f nondoublings, and b &gt;= 2 maximal contiguous nondoubling blocks (arbitrary earlier parent pairs allowed). Theorem 1 classifies M, S, and all achieving chains for all feasible (d, f, b) with d &gt;= b &gt;= 2 and f &gt;= b; Theorem 2 proves 15X &lt;= 14 G(W) for every non-greedy chain realizing any feasible step word W.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Unconstrained-block maxima (b=1), third-largest endpoints, and minimal addition chain lengths l(n) for a fixed target n are outside scope. The unconstrained maximum 2^(d-1)F_{f+3} is not claimed as new: it is taken from Masierak (arXiv:2611.37265v1, Lemma S6.1). Knuth Vol. 2 Section 4.6.3 (Theorem A and exercises) and Flammenkamp (1999) were not checked against their original pages, so an earlier statement of that maximum or of the fixed-b classification in those sources is not ruled out.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>python3 -B check_packet.py
+python3 -OB check_packet.py</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{addition-chain-block-extrema,
+  title = {{Top two endpoints of addition chains with a fixed number of nondoubling blocks}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25364442},
+  url = {https://doi.org/10.5281/zenodo.25364442}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

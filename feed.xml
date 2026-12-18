@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-17T00:00:00Z</updated>
+<updated>2026-12-18T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>Top two endpoints of addition chains with a fixed number of nondoubling blocks</title>
+<id>https://tkmt-lab.github.io/works/addition-chain-block-extrema/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/addition-chain-block-extrema/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25364442"/>
+<published>2026-12-18T00:00:00Z</published>
+<updated>2026-12-18T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>Fix the number of doublings d, nondoublings f, and maximal contiguous nondoubling blocks b &gt;= 2 in an addition chain starting at 1. Across all feasible cells (d &gt;= b &gt;= 2, f &gt;= b), we classify the largest endpoint M, the second-largest distinct endpoint S, and every achieving chain counted by step words, value sequences, and parent histories. In the uniform band b+2 &lt;= f &lt;= 2b, S = 24M/25 uniformly and all achieving chains are greedy; for f=b and f=b+1, S = 8M/9 and 14M/15 arise from a unique non-greedy step. A sharp fixed-word theorem proves 15X &lt;= 14 G(W) for any non-greedy chain realizing W. Documented checks: Analytic proofs cover all seven regimes and Theorem 2. Independent blind derivations and Stage-2 comparisons passed for K0, K1, U (including k=5 cells), H, and Theorem 2 (all 511 words through length 8; 337,838 parent histories). Regime H and Theorem 2 were also checked in Lean 4.35.0. Bundled check_packet.py replays all 69 table entries (138 ranks, 1,681 parent histories) under both python3 -B and -OB. Limits: Unconstrained-block maxima (b=1), third-largest endpoints, and minimal addition chain lengths l(n) for a fixed target n are outside scope. The unconstrained maximum 2^(d-1)F_{f+3} is not claimed as new: it is taken from Masierak (arXiv:2611.37265v1, Lemma S6.1). Knuth Vol. 2 Section 4.6.3 (Theorem A and exercises) and Flammenkamp (1999) were not checked against their original pages, so an earlier statement of that maximum or of the fixed-b classification in those sources is not ruled out. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/addition-chain-block-extrema at v1.0.0, commit 0ab15d28e974f85652be864039184f66cb3fa1ae. Version DOI 10.5281/zenodo.25364442, concept DOI 10.5281/zenodo.25364441 (all versions), released 2026-12-18.</summary>
+</entry>
 <entry>
 <title>Sign change of the affine null-energy integral across a quartic wormhole throat</title>
 <id>https://tkmt-lab.github.io/works/quartic-throat-null-integral/</id>
