@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/parabola-area-collisions/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/parabola-area-collisions/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/parabola-area-collisions/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,12 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/parabola-area-collisions">https://github.com/tkmt-lab/parabola-area-collisions</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>Take the vertices (i, i²) for i from 0 to n − 1 and split the polygon by noncrossing diagonals. A face with abscissas i &lt; j &lt; k contributes the unordered pair of gaps j − i and k − j; for example, gaps 1 and 5 and gaps 2 and 3 give the same area, 15. If only the areas with their multiplicities are known, can the multiset of gap pairs be recovered?</dd></div><div><dt>Findings</dt><dd>Through 21 vertices the areas determine the gap pairs. At 22 vertices exactly 50 area multisets each belong to two different gap profiles, and there are 49,120,542,720 unordered pairs of labelled triangulations with the same areas and different gap profiles. Reflections are kept distinct when their diagonal sets differ.</dd></div><div><dt>Evidence</dt><dd>An integer balance argument rules out smaller polygons, and counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. <code>python3 -B check_packet.py</code> checks the packet’s hashes and regenerates the three witnesses.</dd></div></dl>
+    <p class="plain">A triangle’s area does not always tell its two horizontal gaps apart, and the question is whether a whole triangulation can hide such a change. In <a href="https://github.com/tkmt-lab/parabola-area-collisions">the triangle area problem</a>, the counts of gap profiles agree with the counts of middle orders up to isomorphism in <a href="https://arxiv.org/abs/2606.12129">Ludovic Schwob’s work</a>. The rectangle dimensions in Proposition 5.1 identify the gap pairs. We ask what survives when each rectangle contributes only a doubled area.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25217009">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25217008">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/parabola-area-collisions/commit/21cd812afb135188e5ba6418615040b0c7121fed"><code>21cd812afb13</code></a>) · Released 2026-12-15 · <a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/VERIFICATION-RECORD.md">Verification record</a></div>
+    <p class="note">The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection.</p>
+</div>
 <h2>Summary</h2>
 <p>A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.</p>
 <h2>Claims</h2>

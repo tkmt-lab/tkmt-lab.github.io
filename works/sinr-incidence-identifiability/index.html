@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/sinr-incidence-identifiability/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/sinr-incidence-identifiability/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/sinr-incidence-identifiability/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,9 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability">https://github.com/tkmt-lab/sinr-incidence-identifiability</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>Can exact incidence data identify a staged-infection SIR model’s rates and starting states, for any number of stages?</dd></div><div><dt>Findings</dt><dd>For every known number of stages n ≥ 1 and known population, generic rates and all initial states are identifiable against every real alternative.</dd></div><div><dt>Evidence</dt><dd>A prose proof with a two-stage AI audit, and exact finite checks for n = 1–6.</dd></div></dl><p class="plain">In this model an infected person passes through n stages in turn, infectious in every stage, before recovering. B. Pant, O. Saucedo and G. Pogudin conjectured that new-case incidence alone identifies the model for every n (Conjecture 1 of their <a href="https://doi.org/10.64898/2026.01.16.26344284">medRxiv preprint, version 2</a>). The article proves this for each known n ≥ 1 and known total population: for a generic true point, incidence near one time determines the transmission rate, the stage-progression rate and every initial state, and no other real parameter point, positive or not, produces the same incidence. The proof builds a polynomial relation between incidence derivatives and cumulative incidence, and a Wronskian argument valid for every n shows that its coefficients are uniquely determined.</p><figure><div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 200" role="img" aria-label="Wronskian size, all full rank, for n = 1 to 6 infection stages: 5, 15, 35, 69, 130, 226"><text x="16" y="20" fill="var(--fg)" font-size="15">Wronskian checks: full rank for n = 1 to 6</text><text x="16" y="38" fill="var(--muted)" font-size="12">size</text><line x1="34" y1="160" x2="400" y2="160" stroke="var(--line)" stroke-width="1.5"/><rect x="53.1" y="157.4" width="33.2" height="2.6" rx="2" fill="var(--fig-yes)"/><text x="69.7" y="152.4" text-anchor="middle" fill="var(--fg)" font-size="13">5</text><text x="69.7" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">1</text><rect x="112.4" y="152.3" width="33.2" height="7.7" rx="2" fill="var(--fig-yes)"/><text x="129.0" y="147.3" text-anchor="middle" fill="var(--fg)" font-size="13">15</text><text x="129.0" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">2</text><rect x="171.7" y="142.0" width="33.2" height="18.0" rx="2" fill="var(--fig-yes)"/><text x="188.3" y="137.0" text-anchor="middle" fill="var(--fg)" font-size="13">35</text><text x="188.3" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">3</text><rect x="231.1" y="124.6" width="33.2" height="35.4" rx="2" fill="var(--fig-yes)"/><text x="247.7" y="119.6" text-anchor="middle" fill="var(--fg)" font-size="13">69</text><text x="247.7" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">4</text><rect x="290.4" y="93.3" width="33.2" height="66.7" rx="2" fill="var(--fig-yes)"/><text x="307.0" y="88.3" text-anchor="middle" fill="var(--fg)" font-size="13">130</text><text x="307.0" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">5</text><rect x="349.7" y="44.0" width="33.2" height="116.0" rx="2" fill="var(--fig-yes)"/><text x="366.3" y="39.0" text-anchor="middle" fill="var(--fg)" font-size="13">226</text><text x="366.3" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">6</text><text x="400" y="194" text-anchor="end" fill="var(--muted)" font-size="12">n (infection stages)</text></svg></div><figcaption>Exact finite checks from the release: for n = 1 to 6 stages, the Wronskian of the relation’s normalized monomials is nonzero at one test point (computed modulo the prime 1,000,003), so the relation’s coefficients are determined. These checks cover n ≤ 6 only; the result for every n rests on the prose proof.</figcaption></figure><div class="links"><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/blob/1984075cfe5638f6d0632ae0201515e5d365c723/paper.pdf">Article (PDF)</a> · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability">Repository</a> · <a href="https://doi.org/10.5281/zenodo.23900995">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23900994">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/commit/1984075cfe5638f6d0632ae0201515e5d365c723"><code>1984075cfe56</code></a>) · Released 2026-11-03 · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/blob/1984075cfe5638f6d0632ae0201515e5d365c723/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/actions">Exact checks</a></div><p class="note">The theorem concerns exact, noise-free incidence with known n and total population, and generic true points. Unknown n, sampled or noisy data and stable estimation are not covered. The first audit stage did not independently complete the all-n argument, and the finite checks cover n = 1–6 only.</p>
+</div>
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span></dd>
 <dt>Claim status</dt><dd><span class="ev" title="status">PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></dd>

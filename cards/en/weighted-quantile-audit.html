@@ -1,0 +1,30 @@
+<h3 class="t">Checking a weighted quantile at two weight scales</h3>
+    <dl class="work-summary">
+      <div><dt>Data and use</dt><dd>Analysts using <code>DescrStatsW.quantile</code> in statsmodels 0.15.0 can use this command-line tool to compare a return value with the exact answer under the documented rule. The saved JSON includes the input and the calculation for another reader to check.</dd></div>
+      <div><dt>Saved results</dt><dd>Take values 0 and 2 with equal weights. Half the weight is already at 0, so the exact 25th percentile is 0. With weights of 2⁻³⁵ each, the function returns 1. With weights of ½ each, it returns 0.</dd></div>
+      <div><dt>Checks</dt><dd>A standalone checker recomputes the exact answers from the input. A separate replay calls the pinned function on CPython 3.12.14 on Linux and compares the results with the saved observations.</dd></div>
+    </dl>
+    <p class="plain">The documented rule averages adjacent values when the target mass exactly equals a cumulative weight. With the tiny weights, the gap is 2⁻³⁶. It falls inside the function’s fixed absolute tolerance of 1e-10, so the function returns the average of 0 and 2.</p>
+    <figure><svg viewBox="0 0 366 146" role="img" aria-label="With weights of 2⁻³⁵ and ½ per point, the exact answers are 0 and 0, and the recorded returns are 1 and 0." style="width:100%;max-width:440px;height:auto;display:block">
+<circle cx="10" cy="14" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<text x="25" y="19" fill="var(--fg)" font-size="15" text-anchor="start">Exact quantile</text>
+<circle cx="190" cy="14" r="4" fill="var(--link)"/>
+<text x="202" y="19" fill="var(--fg)" font-size="15" text-anchor="start">Returned value</text>
+<text x="0" y="59" fill="var(--fg)" font-size="15" text-anchor="start">Weight per point</text>
+<text x="146" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">0</text>
+<line x1="146" y1="66" x2="146" y2="138" stroke="var(--line)"/>
+<text x="247" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">1</text>
+<line x1="247" y1="66" x2="247" y2="138" stroke="var(--line)"/>
+<text x="348" y="59" fill="var(--fg)" font-size="15" text-anchor="middle">2</text>
+<line x1="348" y1="66" x2="348" y2="138" stroke="var(--line)"/>
+<text x="8" y="91" fill="var(--fg)" font-size="15" text-anchor="start">2⁻³⁵</text>
+<line x1="146" y1="86" x2="348" y2="86" stroke="var(--line)"/>
+<circle cx="146" cy="86" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="247" cy="86" r="4" fill="var(--link)"/>
+<text x="8" y="130" fill="var(--fg)" font-size="15" text-anchor="start">½</text>
+<line x1="146" y1="125" x2="348" y2="125" stroke="var(--line)"/>
+<circle cx="146" cy="125" r="8" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+<circle cx="146" cy="125" r="4" fill="var(--link)"/>
+</svg><figcaption>For the same two points at probability ¼, normalizing the weights changes the return from 1 to 0.</figcaption></figure>
+    <p class="note">This audit covers one function in statsmodels 0.15.0. The examples do not measure the frequency of the effect in practice or extend the observation to other definitions, libraries or versions.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/weighted-quantile-audit">Repository</a> · <a href="https://doi.org/10.5281/zenodo.24564487">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24564486">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-27 · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/commit/c6ff6677f3171fab7aa66d862946b29f082ec123"><code>c6ff6677f317</code></a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/blob/c6ff6677f3171fab7aa66d862946b29f082ec123/claims.json">Claims and evidence</a></div>

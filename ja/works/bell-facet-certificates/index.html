@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公開された二つの Bell 不等式の面のリストへの、有理数の 2 量子ビットの証明書 — tkmt-lab</title>
+<meta name="description" content="This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel. Documented checks: Two separately written exact verifiers accept every listed row; full large-list certificates are release attachments. Limits: The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill&#x27;s question on the two identified lists. Details: for the two fixed published lists of C. Staufenbiel — (4,5,2,2) with 49,358 rows and (4,6,2,2) with 4,327,233 rows — every row is a facet of the local polytope, and every row except the single positivity representative of each list is strictly violated by a two-qubit pure state with binary projective measurements given by rational numbers. Two separately written exact verifiers accept every row. Finite evidence concerning Gill&#x27;s question; the fixed input lists are not proved complete, and optimal quantum values are outside the result. Full (4,6,2,2) certificates are release attachments.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/bell-facet-certificates/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/bell-facet-certificates/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/bell-facet-certificates/">
+<link rel="alternate" type="application/json" href="../../../works/bell-facet-certificates/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel. Documented checks: Two separately written exact verifiers accept every listed row; full large-list certificates are release attachments. Limits: The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill's question on the two identified lists. Details: for the two fixed published lists of C. Staufenbiel — (4,5,2,2) with 49,358 rows and (4,6,2,2) with 4,327,233 rows — every row is a facet of the local polytope, and every row except the single positivity representative of each list is strictly violated by a two-qubit pure state with binary projective measurements given by rational numbers. Two separately written exact verifiers accept every row. Finite evidence concerning Gill's question; the fixed input lists are not proved complete, and optimal quantum values are outside the result. Full (4,6,2,2) certificates are release attachments.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-22",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/bell-facet-certificates/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23538697"
+ },
+ "inLanguage": "ja",
+ "name": "Rational two-qubit certificates for two published Bell-facet lists",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23538697",
+  "https://github.com/tkmt-lab/bell-facet-certificates"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/bell-facet-certificates/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#bell-facet-certificates">← 研究</a></p>
+<article>
+<h1>公開された二つの Bell 不等式の面のリストへの、有理数の 2 量子ビットの証明書</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-10-22</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23538697">10.5281/zenodo.23538697</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/bell-facet-certificates/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/bell-facet-certificates">https://github.com/tkmt-lab/bell-facet-certificates</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/bell-facet-certificates/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>二つの固定リストにある、面をなす非自明な Bell 不等式をすべて、二量子ビットで破れるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>49,358行と4,327,233行のリストの非自明な全行に、有理数で書いた二量子ビットの証拠を得た。</dd></div>
+      <div><dt>証拠</dt><dd>別々に書いた二つの厳密な検査器が、全行の面の判定と必要な量子の証拠を確認。</dd></div>
+    </dl>
+    <p class="plain">対象の固定された Bell 不等式のリストでは、面をなす非自明な全行に、有理数で書いた二量子ビットの状態と測定による証拠を得ました。Bell 不等式は二者の実験の古典的な説明が守る限界であり、R. Gill は非自明な面をすべて量子の相関で破れるかと問いました。C. Staufenbiel は、多面体の標本抽出で見つけた不等式の大きなリストを公開しています。そのうち二つのリスト（測定の設定が 4 と 5 の 49,358 個、4 と 6 の 4,327,233 個）のすべての行について、面であることを確かめました。各リストに一つずつある自明な正値性の面を除くすべての行に、それを破る 2 量子ビットの状態と測定を、有理数で書いて付けました。別々に書いた二つの厳密な検査器が、すべての行を受け入れています。</p>
+    <figure><svg viewBox="0 0 424 148" role="img" aria-label="保存した破れの大きさの分布、(4,5,2,2) のリスト" style="width:100%;max-width:440px;height:auto;display:block">
+<rect x="17" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="27" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="37" y="109.3" width="8" height="2.7" fill="var(--fig-yes)"/>
+<rect x="47" y="104.5" width="8" height="7.5" fill="var(--fig-yes)"/>
+<rect x="57" y="95.4" width="8" height="16.6" fill="var(--fig-yes)"/>
+<rect x="67" y="81.6" width="8" height="30.4" fill="var(--fig-yes)"/>
+<rect x="77" y="67.3" width="8" height="44.7" fill="var(--fig-yes)"/>
+<rect x="87" y="50.4" width="8" height="61.6" fill="var(--fig-yes)"/>
+<rect x="97" y="37.4" width="8" height="74.6" fill="var(--fig-yes)"/>
+<rect x="107" y="20" width="8" height="92" fill="var(--fig-yes)"/>
+<rect x="117" y="27.6" width="8" height="84.4" fill="var(--fig-yes)"/>
+<rect x="127" y="27.4" width="8" height="84.6" fill="var(--fig-yes)"/>
+<rect x="137" y="35.8" width="8" height="76.2" fill="var(--fig-yes)"/>
+<rect x="147" y="45.4" width="8" height="66.6" fill="var(--fig-yes)"/>
+<rect x="157" y="58.5" width="8" height="53.5" fill="var(--fig-yes)"/>
+<rect x="167" y="68.7" width="8" height="43.3" fill="var(--fig-yes)"/>
+<rect x="177" y="75.9" width="8" height="36.1" fill="var(--fig-yes)"/>
+<rect x="187" y="85.5" width="8" height="26.5" fill="var(--fig-yes)"/>
+<rect x="197" y="92.1" width="8" height="19.9" fill="var(--fig-yes)"/>
+<rect x="207" y="97" width="8" height="15" fill="var(--fig-yes)"/>
+<rect x="217" y="100.7" width="8" height="11.3" fill="var(--fig-yes)"/>
+<rect x="227" y="103.7" width="8" height="8.3" fill="var(--fig-yes)"/>
+<rect x="237" y="106.3" width="8" height="5.7" fill="var(--fig-yes)"/>
+<rect x="247" y="107.5" width="8" height="4.5" fill="var(--fig-yes)"/>
+<rect x="257" y="109" width="8" height="3" fill="var(--fig-yes)"/>
+<rect x="267" y="110.1" width="8" height="1.9" fill="var(--fig-yes)"/>
+<rect x="277" y="110.7" width="8" height="1.3" fill="var(--fig-yes)"/>
+<rect x="287" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="297" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="307" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="317" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="327" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="337" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="347" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="357" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="367" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="377" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<rect x="387" y="111" width="8" height="1" fill="var(--fig-yes)"/>
+<line x1="16" y1="112.5" x2="416" y2="112.5" stroke="var(--muted)" stroke-width="1"/>
+<text x="16" y="126" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="116" y="126" font-size="13" fill="var(--muted)" text-anchor="middle">1</text>
+<text x="216" y="126" font-size="13" fill="var(--muted)" text-anchor="middle">2</text>
+<text x="316" y="126" font-size="13" fill="var(--muted)" text-anchor="middle">3</text>
+<text x="416" y="126" font-size="13" fill="var(--muted)" text-anchor="middle">4</text>
+<text x="416" y="142" font-size="13" fill="var(--muted)" text-anchor="end">破れ −F(p) →</text>
+<text x="184" y="40" font-size="13" fill="var(--fg)">いちばん高い棒：5,188 行</text>
+<line x1="21.6" y1="109" x2="21.6" y2="32" stroke="var(--fg)" stroke-width="1"/>
+<text x="19.6" y="14" font-size="13" fill="var(--fg)">最小</text>
+<text x="19.6" y="26" font-size="13" fill="var(--fg)">0.056（980 行目）</text>
+</svg><figcaption>(4,5,2,2) のリストの、正値性の行を除く 49,357 行それぞれについて、保存した有理数の二量子ビットの証拠が不等式を破る量 −F(p) を 0.1 刻みで数えたものです。どれも 0 より大きい値です。値は元のリストの尺度によるもので、とりうる最大の破れではありません。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/paper-bell-v1-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/bell-facet-certificates">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23538697">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23538696">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/bell-facet-certificates/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/bell-facet-certificates/commit/cd1e141455cf3f5fe05a739782271201cdefe7e8"><code>cd1e141455cf</code></a>) · 公開日 2026-10-22 · <a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/bell-facet-certificates/actions">検査（CI）</a></div>
+    <p class="note">固定した二つの公開リストについての有限の証拠で、Gill の問いを解いたものではありません。リストが完全であることや、量子での最大の値は主張していません。CI の再検査は、小さいリストは全件、大きいリストは一部です。大きいリストの全証明書は公開版に添付しています。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></dd>
+<dt>主張の状態</dt><dd><span class="ev" title="status">elementary-prose-argument</span><span class="ev" title="status">two-implementation-exact-finite-check</span><span class="ev" title="status">exact-coefficient-analysis-with-64-row-audit</span><span class="ev" title="status">finite-numerical-comparison</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel. Documented checks: Two separately written exact verifiers accept every listed row; full large-list certificates are release attachments. Limits: The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill&#x27;s question on the two identified lists. Details: for the two fixed published lists of C. Staufenbiel — (4,5,2,2) with 49,358 rows and (4,6,2,2) with 4,327,233 rows — every row is a facet of the local polytope, and every row except the single positivity representative of each list is strictly violated by a two-qubit pure state with binary projective measurements given by rational numbers. Two separately written exact verifiers accept every row. Finite evidence concerning Gill&#x27;s question; the fixed input lists are not proved complete, and optimal quantum values are outside the result. Full (4,6,2,2) certificates are release attachments.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>facet-criterion</code> <span class="muted">(lem:facet)</span> <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">elementary-prose-argument</span></li>
+<li><code>witness-criterion</code> <span class="muted">(prop:accept)</span> <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">elementary-prose-argument</span></li>
+<li><code>main-4522</code> <span class="muted">(thm:main)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>main-4622</code> <span class="muted">(thm:main)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>reference-4422</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="status">two-implementation-exact-finite-check</span></li>
+<li><code>lifting</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">exact-coefficient-analysis-with-64-row-audit</span></li>
+<li><code>table-comparison</code> <span class="muted">(sec:results)</span> <span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="status">finite-numerical-comparison</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>C. Staufenbiel が公開した二つのリスト（(4,5,2,2) の 49,358 行と (4,6,2,2) の 4,327,233 行）の各行が局所多面体の facet であり、各リストの正値性の代表 1 行を除くすべての行が、有理数で与えた二量子ビットの純粋状態と二値の射影測定で厳密に破られることを、別々に書いた二つの厳密な検査器で確かめた有限の証拠。</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The input lists are fixed and are not proved complete. Optimal quantum values and a general resolution of Gill’s question are outside the result. The result supplies finite evidence concerning Gill&#x27;s question on the two identified lists.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check one certificate in a minute</p>
+<pre><code>python3 -B fetch_inputs.py --directory inputs
+mkdir -p verification-output
+gzip -dc certificates/4522.jsonl.gz | sed -n &#x27;981p&#x27; &gt; verification-output/4522-index-980.jsonl
+python3 -B verify.py --engine independent --scenario 4522 --data inputs/4522_ncutoff100_finished.out.xz --certificates verification-output/4522-index-980.jsonl --range 980:981
+python3 -B verify.py --engine matrix --scenario 4522 --data inputs/4522_ncutoff100_finished.out.xz --certificates verification-output/4522-index-980.jsonl --range 980:981</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check the evidence</p>
+<pre><code>python3 -B check_packet.py
+python3 -B fetch_inputs.py --directory inputs
+python3 -B ci_check.py --inputs inputs --output verification-output --timeout 3000
+python3 -B negative_controls.py --inputs inputs --output verification-output/negative-controls.json</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{bell-facet-certificates,
+  title = {{Rational two-qubit certificates for two published Bell-facet lists}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23538697},
+  url = {https://doi.org/10.5281/zenodo.23538697}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

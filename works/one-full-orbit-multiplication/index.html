@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/one-full-orbit-multiplication/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/one-full-orbit-multiplication/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/one-full-orbit-multiplication/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,12 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">https://github.com/tkmt-lab/one-full-orbit-multiplication</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>Let q be a prime power and n ≥ 2 divide q − 1. Apply the same base-field linear form f to two elements x and y of the degree-n extension and multiply the readings to get f(x)f(y). Choose a set of such forms, up to scalar, that is closed under Frobenius and has exactly one orbit of length n, and add shorter orbits freely. In which degrees can a linear combination of these products always recover the product xy, and how few forms does degree six need?</dd></div><div><dt>Findings</dt><dd>Such a set recovers multiplication precisely for n = 2, 3 or 6. Every point counts, including all points in shorter orbits and points whose weight is zero. In degree six the minimum is 14 points for q = 7 and 13 points for q &gt; 7.</dd></div><div><dt>Evidence</dt><dd>Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost, and an independent AI reader checked the proofs. The packet’s scripts (<code>python3 -B check_packet.py</code>) reproduce the finite checks: explicit formulae over fields of orders 7, 13 and 25 with costs 14, 13 and 13, a finite obstruction over the seven-element field, and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article.</dd></div></dl>
+    <p class="plain">Measure the product of two field elements by applying one linear form to each and multiplying the two readings; the question is what a linear combination of such readings can recover. For <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">finite field multiplication with one full Frobenius orbit</a>, H. Randriambololona and É. Rousseau give the degree-two construction in the proof of <a href="https://perso.telecom-paristech.fr/randriam/maths/tri-sym.pdf">Proposition 1</a>. Their example helps separate the orbit condition from the choice of output weights.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25169876">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25169875">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/commit/f158861afaa0c2a2de93407b29148731ef147839"><code>f158861afaa0</code></a>) · Released 2026-12-14 · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/VERIFICATION-RECORD.md">Verification record</a></div>
+    <p class="note">The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs.</p>
+</div>
 <h2>Summary</h2>
 <p>When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.</p>
 <h2>Claims</h2>

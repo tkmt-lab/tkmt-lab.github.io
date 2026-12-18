@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>段階的な感染の SIR モデルの大域的な識別可能性 — tkmt-lab</title>
+<meta name="description" content="This work proves that, for each known number of infection stages n ≥ 1 and known total population, exact incidence near one time determines both rates and all initial states of the staged-infection SIR model for a generic true real point, against every real competitor. Documented checks: Prose proof supported by a two-stage AI mathematical audit, whose first stage did not independently complete the all-n bridges; exact finite controls for n = 1 through 6. Limits: Unknown n or unknown total population, finitely sampled or noisy observations, stable estimation and disease-model adequacy are outside the result; generic true points may exclude exceptional cases. The finite controls for n = 1 to 6 do not prove the all-n statement. Details: for S&#x27; = −βS(I₁ + … + Iₙ), I₁&#x27; = βS(I₁ + … + Iₙ) − ζI₁, Iⱼ&#x27; = ζIⱼ₋₁ − ζIⱼ (j = 2..n), R&#x27; = ζIₙ, observed through incidence y = βS(I₁ + … + Iₙ) with known n and total population, β, ζ and all initial states are generically globally identifiable against every real competitor — Conjecture 1 of Pant, Saucedo and Pogudin.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/sinr-incidence-identifiability/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/sinr-incidence-identifiability/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/sinr-incidence-identifiability/">
+<link rel="alternate" type="application/json" href="../../../works/sinr-incidence-identifiability/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work proves that, for each known number of infection stages n ≥ 1 and known total population, exact incidence near one time determines both rates and all initial states of the staged-infection SIR model for a generic true real point, against every real competitor. Documented checks: Prose proof supported by a two-stage AI mathematical audit, whose first stage did not independently complete the all-n bridges; exact finite controls for n = 1 through 6. Limits: Unknown n or unknown total population, finitely sampled or noisy observations, stable estimation and disease-model adequacy are outside the result; generic true points may exclude exceptional cases. The finite controls for n = 1 to 6 do not prove the all-n statement. Details: for S' = −βS(I₁ + … + Iₙ), I₁' = βS(I₁ + … + Iₙ) − ζI₁, Iⱼ' = ζIⱼ₋₁ − ζIⱼ (j = 2..n), R' = ζIₙ, observed through incidence y = βS(I₁ + … + Iₙ) with known n and total population, β, ζ and all initial states are generically globally identifiable against every real competitor — Conjecture 1 of Pant, Saucedo and Pogudin.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-03",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/sinr-incidence-identifiability/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23900995"
+ },
+ "inLanguage": "ja",
+ "name": "Global identifiability for the staged-infection SIR model",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23900995",
+  "https://github.com/tkmt-lab/sinr-incidence-identifiability"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/sinr-incidence-identifiability/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#sinr-incidence-identifiability">← 研究</a></p>
+<article>
+<h1>段階的な感染の SIR モデルの大域的な識別可能性</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-03</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23900995">10.5281/zenodo.23900995</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability">https://github.com/tkmt-lab/sinr-incidence-identifiability</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/sinr-incidence-identifiability/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>問い</dt><dd>正確な新規感染の発生数から、段階的な感染の SIR モデルの速さと初期状態が、段階の数によらず分かるか。</dd></div><div><dt>分かったこと</dt><dd>段階数 n ≥ 1 と総人口が既知なら、一般的な値で、二つの速さとすべての初期状態が、ほかのどの実数の値とも区別できる。</dd></div><div><dt>証拠</dt><dd>文章の証明、二段階の AI による数学の監査、n = 1〜6 の厳密な有限の確認。</dd></div></dl><p class="plain">このモデルでは、感染した人は感染力を持ったまま n 個の段階を順に進み、回復します。B. Pant、O. Saucedo、G. Pogudin は、新規感染の発生数だけから、どの n でもこのモデルを識別できると予想しました（<a href="https://doi.org/10.64898/2026.01.16.26344284">medRxiv のプレプリント第 2 版</a>の予想 1）。論文では、n ≥ 1 と総人口が既知のそれぞれの場合に、これを証明します。一般的な真の値では、ある時刻の近くの発生数から、感染の速さ、段階を進む速さ、すべての初期状態が決まり、正かどうかを問わず、ほかのどの実数の値も同じ発生数を生みません。証明では、発生数の微分と累積の発生数の間の多項式の関係を作り、すべての n で成り立つロンスキアンの議論で、その係数がただ一つに決まることを示します。</p><figure><div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 200" role="img" aria-label="感染段階数 n = 1〜6 のロンスキアンの大きさ（すべて最大階数）：5、15、35、69、130、226"><text x="16" y="20" fill="var(--fg)" font-size="15">ロンスキアンの確認：n = 1〜6 ですべて最大階数</text><text x="16" y="38" fill="var(--muted)" font-size="12">大きさ</text><line x1="34" y1="160" x2="400" y2="160" stroke="var(--line)" stroke-width="1.5"/><rect x="53.1" y="157.4" width="33.2" height="2.6" rx="2" fill="var(--fig-yes)"/><text x="69.7" y="152.4" text-anchor="middle" fill="var(--fg)" font-size="13">5</text><text x="69.7" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">1</text><rect x="112.4" y="152.3" width="33.2" height="7.7" rx="2" fill="var(--fig-yes)"/><text x="129.0" y="147.3" text-anchor="middle" fill="var(--fg)" font-size="13">15</text><text x="129.0" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">2</text><rect x="171.7" y="142.0" width="33.2" height="18.0" rx="2" fill="var(--fig-yes)"/><text x="188.3" y="137.0" text-anchor="middle" fill="var(--fg)" font-size="13">35</text><text x="188.3" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">3</text><rect x="231.1" y="124.6" width="33.2" height="35.4" rx="2" fill="var(--fig-yes)"/><text x="247.7" y="119.6" text-anchor="middle" fill="var(--fg)" font-size="13">69</text><text x="247.7" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">4</text><rect x="290.4" y="93.3" width="33.2" height="66.7" rx="2" fill="var(--fig-yes)"/><text x="307.0" y="88.3" text-anchor="middle" fill="var(--fg)" font-size="13">130</text><text x="307.0" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">5</text><rect x="349.7" y="44.0" width="33.2" height="116.0" rx="2" fill="var(--fig-yes)"/><text x="366.3" y="39.0" text-anchor="middle" fill="var(--fg)" font-size="13">226</text><text x="366.3" y="176" text-anchor="middle" fill="var(--fg)" font-size="13">6</text><text x="400" y="194" text-anchor="end" fill="var(--muted)" font-size="12">n（感染の段階数）</text></svg></div><figcaption>公開データの厳密な有限の確認。段階数 n = 1〜6 で、関係の正規化した単項式のロンスキアンが一つの試験点で 0 でない（素数 1,000,003 を法として計算）ので、関係の係数が決まります。確認は n ≤ 6 に限られ、すべての n についての結果は文章の証明によります。</figcaption></figure><div class="links"><a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/blob/1984075cfe5638f6d0632ae0201515e5d365c723/paper.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23900995">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23900994">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/commit/1984075cfe5638f6d0632ae0201515e5d365c723"><code>1984075cfe56</code></a>) · 公開日 2026-11-03 · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/blob/1984075cfe5638f6d0632ae0201515e5d365c723/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/sinr-incidence-identifiability/actions">検査（CI）</a></div><p class="note">正確で誤差のない発生数、既知の n と総人口、一般的な真の値についての定理です。未知の n、標本化されたデータや誤差のあるデータ、安定な推定は扱いません。監査の第一段階はすべての n の議論を独立には完成させておらず、有限の確認は n = 1〜6 に限られます。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span></dd>
+<dt>主張の状態</dt><dd><span class="ev" title="status">PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This work proves that, for each known number of infection stages n ≥ 1 and known total population, exact incidence near one time determines both rates and all initial states of the staged-infection SIR model for a generic true real point, against every real competitor. Documented checks: Prose proof supported by a two-stage AI mathematical audit, whose first stage did not independently complete the all-n bridges; exact finite controls for n = 1 through 6. Limits: Unknown n or unknown total population, finitely sampled or noisy observations, stable estimation and disease-model adequacy are outside the result; generic true points may exclude exceptional cases. The finite controls for n = 1 to 6 do not prove the all-n statement. Details: for S&#x27; = −βS(I₁ + … + Iₙ), I₁&#x27; = βS(I₁ + … + Iₙ) − ζI₁, Iⱼ&#x27; = ζIⱼ₋₁ − ζIⱼ (j = 2..n), R&#x27; = ζIₙ, observed through incidence y = βS(I₁ + … + Iₙ) with known n and total population, β, ζ and all initial states are generically globally identifiable against every real competitor — Conjecture 1 of Pant, Saucedo and Pogudin.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>all-n-identifiability</code> For each known n &gt;= 1 and known N0, generic real true points are identifiable against all real competitors from the analytic incidence germ <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">PROSE_PROOF_WITH_TWO_STAGE_AI_AUDIT</span></li>
+<li><code>finite-controls</code> Exact finite controls at n=1 through 6 <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>For each known number of infection stages n ≥ 1 and known total population, the exact incidence germ determines both rates and all initial states for a generic true real point against every real competitor (Conjecture 1 of Pant–Saucedo–Pogudin, medRxiv v2). Finite exact checks for n = 1–6.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>Unknown n or unknown total population, finitely sampled or noisy observations, stable estimation and disease-model adequacy are outside the result; generic true points may exclude exceptional cases. The finite controls for n = 1 to 6 do not prove the all-n statement.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite controls</p>
+<pre><code>python3 -B check_packet.py
+python3 -B reproduce.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{sinr-incidence-identifiability,
+  title = {{Global identifiability for the staged-infection SIR model}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23900995},
+  url = {https://doi.org/10.5281/zenodo.23900995}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

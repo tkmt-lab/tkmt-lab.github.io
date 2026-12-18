@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>書きかけの JSON をスキーマに従って最後まで書けるか — tkmt-lab</title>
+<meta name="description" content="Developers building structured-output generators can use schema-check to ask whether a supported schema admits any canonical JSON value and whether a given sequence of bytes can be completed to one. When a completion exists, the tool returns a shortest suffix in UTF-8 bytes. Documented checks: A separate verification entry checks the byte certificates. The frozen v2 corpus contains 123 supported records, 88 UNSUPPORTED and 3 UNKNOWN. Only the 123 supported records carry certificates. The offline replay also checks 83 token certificates for each of the three pinned vocabularies. It verifies the saved external observations by hash without rerunning the backends. Limits: The byte guarantees assume the shared semantic routines and cover only supported schemas and their canonical UTF-8 serializations. Full JSON Schema, open recursion, general references and general regular expressions are outside the supported fragment. Finite probes at fixed backend versions and settings cannot establish whole-language equivalence or a count of new bugs. Details: In the bundled object example, the prefix `{&quot;modifier&quot;:` needs just three more bytes: `&quot;&quot;}`. On the same 123 supported schemas, the saved probes recorded invalid acceptances in 0 cases for llguidance 1.9.1, 58 for XGrammar 0.2.8 and 17 for outlines-core 0.2.14. The project reported two observations on 2026-11-02 (xgrammar#1029 and outlines-core#277). The XGrammar report used a supplemental witness outside the original probe set. Start with README.md. Run `python3 -B verify.py` to replay the frozen checks offline.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/schema-check/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/schema-check/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/schema-check/">
+<link rel="alternate" type="application/json" href="../../../works/schema-check/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "Developers building structured-output generators can use schema-check to ask whether a supported schema admits any canonical JSON value and whether a given sequence of bytes can be completed to one. When a completion exists, the tool returns a shortest suffix in UTF-8 bytes. Documented checks: A separate verification entry checks the byte certificates. The frozen v2 corpus contains 123 supported records, 88 UNSUPPORTED and 3 UNKNOWN. Only the 123 supported records carry certificates. The offline replay also checks 83 token certificates for each of the three pinned vocabularies. It verifies the saved external observations by hash without rerunning the backends. Limits: The byte guarantees assume the shared semantic routines and cover only supported schemas and their canonical UTF-8 serializations. Full JSON Schema, open recursion, general references and general regular expressions are outside the supported fragment. Finite probes at fixed backend versions and settings cannot establish whole-language equivalence or a count of new bugs. Details: In the bundled object example, the prefix `{\"modifier\":` needs just three more bytes: `\"\"}`. On the same 123 supported schemas, the saved probes recorded invalid acceptances in 0 cases for llguidance 1.9.1, 58 for XGrammar 0.2.8 and 17 for outlines-core 0.2.14. The project reported two observations on 2026-11-02 (xgrammar#1029 and outlines-core#277). The XGrammar report used a supplemental witness outside the original probe set. Start with README.md. Run `python3 -B verify.py` to replay the frozen checks offline.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-20",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24387241"
+ },
+ "inLanguage": "ja",
+ "name": "schema-check: certificates for canonical JSON completion",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24387241",
+  "https://github.com/tkmt-lab/schema-check"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/schema-check/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#schema-check">← 研究</a></p>
+<article>
+<h1>書きかけの JSON をスキーマに従って最後まで書けるか</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-20</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24387241">10.5281/zenodo.24387241</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/schema-check/releases/tag/v0.1.0">v0.1.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/schema-check">https://github.com/tkmt-lab/schema-check</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>データと用途</dt><dd>構造化出力を扱う開発者が、対応する JSON Schema を満たす値があるかを調べ、書きかけのバイト列から最短の続きを求められます。対象は、鍵の順序や数の表記を定めた正準の UTF-8 参照言語です。</dd></div>
+      <div><dt>記録した結果</dt><dd>v2 の固定データ214件のうち、123件に証明書があります。88件はスキーマが対応範囲外で、3件は計算の上限に達したため結論が出ませんでした。</dd></div>
+      <div><dt>確かめ方</dt><dd>生成器と意味規則の実装を共有する別の検査コマンドが、バイト列の証明書を照合します。固定した3種類の語彙については、トークン列の証明書も各83件検査できます。</dd></div>
+    </dl>
+    <p class="plain">同梱の例では、<code>modifier</code> の値は空文字列か <code>"dark"</code> です。<code>{"modifier":</code> まで書いたところで、空文字列の引用符と閉じ波括弧を足すと完成します。この続き <code>""}</code> が最短で、3バイトです。</p>
+    <figure><svg viewBox="0 0 416 161" role="img" aria-label="スキーマ 214 件のうち、対応 123 件、未対応 88 件、判定保留 3 件。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="21" font-size="17" fill="var(--fg)">v2 のスキーマ 214 件</text>
+<text x="8" y="48" font-size="16" fill="var(--fg)">対応</text>
+<text x="408" y="48" font-size="16" fill="var(--fg)" text-anchor="end">123</text>
+<rect x="8" y="54" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="54" width="229.907" height="9" fill="var(--fig-yes)"/>
+<text x="8" y="92" font-size="16" fill="var(--fg)">未対応</text>
+<text x="408" y="92" font-size="16" fill="var(--fg)" text-anchor="end">88</text>
+<rect x="8" y="98" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="98" width="164.486" height="9" fill="var(--muted)"/>
+<text x="8" y="136" font-size="16" fill="var(--fg)">判定保留</text>
+<text x="408" y="136" font-size="16" fill="var(--fg)" text-anchor="end">3</text>
+<rect x="8" y="142" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="142" width="5.607" height="9" fill="var(--fig-no)"/>
+</svg><figcaption>123 件にはバイト列の証明書があり、別の 3 件は資源の上限に達したため判定保留です。</figcaption></figure>
+    <p class="note">一般の正規表現、開いた再帰、一般の参照などは対象外です。外部の生成ツールとの比較は版と設定を固定した有限の入力例での観測です。この比較だけでは、受理する言語全体の同値性や新しい不具合の件数は分かりません。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/schema-check">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24387241">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24387240">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/schema-check/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-20 · <a href="https://github.com/tkmt-lab/schema-check/commit/03ab0ae653c28fab612b5b39d9b6419f48c9648c"><code>03ab0ae653c2</code></a> · <a href="https://github.com/tkmt-lab/schema-check/blob/03ab0ae653c28fab612b5b39d9b6419f48c9648c/claims.json">主張と検証記録</a></div>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>Developers building structured-output generators can use schema-check to ask whether a supported schema admits any canonical JSON value and whether a given sequence of bytes can be completed to one. When a completion exists, the tool returns a shortest suffix in UTF-8 bytes. Documented checks: A separate verification entry checks the byte certificates. The frozen v2 corpus contains 123 supported records, 88 UNSUPPORTED and 3 UNKNOWN. Only the 123 supported records carry certificates. The offline replay also checks 83 token certificates for each of the three pinned vocabularies. It verifies the saved external observations by hash without rerunning the backends. Limits: The byte guarantees assume the shared semantic routines and cover only supported schemas and their canonical UTF-8 serializations. Full JSON Schema, open recursion, general references and general regular expressions are outside the supported fragment. Finite probes at fixed backend versions and settings cannot establish whole-language equivalence or a count of new bugs. Details: In the bundled object example, the prefix `{&quot;modifier&quot;:` needs just three more bytes: `&quot;&quot;}`. On the same 123 supported schemas, the saved probes recorded invalid acceptances in 0 cases for llguidance 1.9.1, 58 for XGrammar 0.2.8 and 17 for outlines-core 0.2.14. The project reported two observations on 2026-11-02 (xgrammar#1029 and outlines-core#277). The XGrammar report used a supplemental witness outside the original probe set. Start with README.md. Run `python3 -B verify.py` to replay the frozen checks offline.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>BYTE</code> Supported byte artifacts certify emptiness/nonemptiness and shortest exact-prefix completion in the documented canonical UTF-8 language, conditional on the shared kernels.</li>
+<li><code>BYTE-DATA</code> Frozen v2 dataset has 214 records: 123 supported, 88 UNSUPPORTED, 3 UNKNOWN.</li>
+<li><code>TOKEN-GPT2</code> All 83 saved fixed-GPT-2 token certificates have separate checking entries; byte-live/token-dead schema count is zero.</li>
+<li><code>TOKEN-METASPACE</code> Saved first/continuation-phase vocabulary certificates: 83 per pinned vocabulary; root token infeasibility is separate from new dead ends.</li>
+<li><code>COMPARISON</code> Pinned-version observations, not distinct/new bug counts.</li>
+<li><code>REPLAY</code> Default verify checks all frozen byte/token evidence and public controls; a PASS is local code checking.</li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>A command-line tool that inspects JSON Schema constraints used in structured-output generation: for supported schemas it computes emptiness and the shortest exact-prefix completion in a documented canonical UTF-8 reference language and writes certificates checked by a separate entry point. The frozen v2 dataset of 214 records (123 supported, 88 UNSUPPORTED, 3 UNKNOWN) and 249 token certificates (83 for each of three fixed vocabularies) are checked by verify.py, conditional on the shared kernels. External backend comparisons are finite observations of fixed versions and settings; two differences were reported upstream on 2026-11-02 (xgrammar#1029, outlines-core#277).</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The byte guarantees assume the shared semantic routines and cover only supported schemas and their canonical UTF-8 serializations. Full JSON Schema, open recursion, general references and general regular expressions are outside the supported fragment. Finite probes at fixed backend versions and settings cannot establish whole-language equivalence or a count of new bugs.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run a byte check</p>
+<pre><code>mkdir -p .cache/examples
+python3 -B schema-check examples/object.json --prefix &#x27;{&quot;modifier&quot;:&#x27; -o .cache/examples/result.json
+python3 -B schema-check verify .cache/examples/result.json --schema examples/object.json</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Verify the complete frozen packet</p>
+<pre><code>python3 -B verify.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{schema-check,
+  title = {{schema-check: certificates for canonical JSON completion}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24387241},
+  url = {https://doi.org/10.5281/zenodo.24387241}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

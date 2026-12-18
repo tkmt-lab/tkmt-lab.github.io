@@ -47,7 +47,7 @@
   <p>研究ごとの紹介文と範囲の限定は、<code>llms.txt</code> に合わせた編集文です。個別の主張文・証拠・実行の記録・元の未解決事項は原記録を保ち、元資料での確認状態を残しています。</p>
   <h2>AI エージェントの使い方</h2>
   <ol>
-    <li>まず <a href="../catalog-index.json"><code>catalog-index.json</code></a> で成果を選び、次に <a href="../catalog.json"><code>catalog.json</code></a> の該当する主張を読みます（形式は <a href="../catalog.schema.json"><code>catalog.schema.json</code></a>、JSON Schema 2020-12）。主張の番号は変わりません。形は <code>&lt;owner&gt;/&lt;repository&gt;#&lt;claims.json の id&gt;</code> で、例えば <code>tkmt-lab/a3-gsw-classification#thm:classification</code> です。</li>
+    <li>全件を見るときは、まず軽い案内の <a href="../catalog-index.json"><code>catalog-index.json</code></a> を読みます。特定の成果については、次に <a href="../catalog.json"><code>catalog.json</code></a> の該当する成果と主張、または各 repo の <code>claims.json</code> を読みます（目録の形式は <a href="../catalog.schema.json"><code>catalog.schema.json</code></a>、JSON Schema 2020-12）。主張の番号は変わりません。形は <code>&lt;owner&gt;/&lt;repository&gt;#&lt;claims.json の id&gt;</code> で、例えば <code>tkmt-lab/a3-gsw-classification#thm:classification</code> です。</li>
     <li>そのリポジトリの <code>AGENTS.md</code>（<code>entry_points.agents_md</code>）を読み、次に <code>claims.json</code> を読みます。<code>source_revision.commit</code> が <code>release.commit</code> と一致する版を使います。タグは <code>release.tag</code> です。</li>
     <li><code>verification</code> のコマンドを、書かれた作業ディレクトリで実行します。<code>expected_output</code> があれば出力と比べます。Lean の結果は、保存された記録を信じるより、ビルドをやり直すほうが確かです。</li>
     <li>主張を説明するときは、その <code>scope</code>・<code>not_claimed</code> と、研究の <code>scope_flags</code> の範囲を出ないでください。</li>

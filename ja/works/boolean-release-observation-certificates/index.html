@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>固定したBoolean介入解除に必要な追加観測14bit — tkmt-lab</title>
+<meta name="description" content="This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard. Documented checks: A certificate consumer replays saved finite lower witnesses and UNSAT proof trees; a separate ROBDD implementation checks reachable states, all-path safety and fair eventual release. Of 108 size-14 hitting candidates, 107 fail and one passes. The ROBDD reviewer had read the earlier protocol proof and saw a brief revised certificate synopsis, so this was not fully proof-blind derivation. Limits: The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set. Details: A finite model-specific benchmark for releasing fixed controls. The guard releases all four clamps at the first E1 state whose current values on the chosen observation set agree with the reference state. Fourteen disjoint nonempty witness difference sets exclude costs at most 13; an explicit 14-bit set meets prefix safety, eventual release on fair paths and E1 persistence after release. Uniqueness is recomputed by the ROBDD route; individual violating paths for the 107 exclusions are not bundled. The CC0 BioModels input and converter support the fixed model rather than constituting the observation result.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/boolean-release-observation-certificates/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/boolean-release-observation-certificates/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/boolean-release-observation-certificates/">
+<link rel="alternate" type="application/json" href="../../../works/boolean-release-observation-certificates/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard. Documented checks: A certificate consumer replays saved finite lower witnesses and UNSAT proof trees; a separate ROBDD implementation checks reachable states, all-path safety and fair eventual release. Of 108 size-14 hitting candidates, 107 fail and one passes. The ROBDD reviewer had read the earlier protocol proof and saw a brief revised certificate synopsis, so this was not fully proof-blind derivation. Limits: The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set. Details: A finite model-specific benchmark for releasing fixed controls. The guard releases all four clamps at the first E1 state whose current values on the chosen observation set agree with the reference state. Fourteen disjoint nonempty witness difference sets exclude costs at most 13; an explicit 14-bit set meets prefix safety, eventual release on fair paths and E1 persistence after release. Uniqueness is recomputed by the ROBDD route; individual violating paths for the 107 exclusions are not bundled. The CC0 BioModels input and converter support the fixed model rather than constituting the observation result.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-04",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23939998"
+ },
+ "inLanguage": "ja",
+ "name": "Fourteen observation bits for a fixed Boolean release protocol",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23939998",
+  "https://github.com/tkmt-lab/boolean-release-observation-certificates"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/boolean-release-observation-certificates/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#boolean-release-observation-certificates">← 研究</a></p>
+<article>
+<h1>固定したBoolean介入解除に必要な追加観測14bit</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-04</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23939998">10.5281/zenodo.23939998</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates">https://github.com/tkmt-lab/boolean-release-observation-certificates</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>データと用途</dt><dd>固定した制御をいつ解除できるか、現在の観測値で判断する指定の条件を検査するために使える、ブールネットワークのベンチマークです。</dd></div>
+      <div><dt>保存した結果</dt><dd>固定した56規則の模型で、追加の観測は14bitが必要十分です。最適な14bitの組は一つです。</dd></div>
+      <div><dt>確かめ方</dt><dd>保存した反例とUNSATの証明木を読む検査器、および別実装のROBDDで下限と上限を検査。一意性はROBDDの一系統で検査しています。</dd></div>
+    </dl>
+    <p class="plain">固定した二段階の介入で4bitを制御し、5bitの読出しに加えて、37候補から一度だけ選んだ組を観測します。E1の読出しと、その組の現在値が参照状態に一致する条件を初めて満たしたとき、4bitの制御をすべて解除します。指定の非同期更新と公平性の仮定のもとで、14bitの組は解除までの安全性、公平な経路での有限時間の解除、解除後のE1の維持を満たします。14個の反例が13bit以下を除外し、反例の差分集合すべてと交わる14bitの108候補のうち107組が失敗し、1組が通ります。</p>
+    <p class="note">対象はこの模型・介入・解除条件・候補集合です。別の解除条件、観測履歴、介入まで最適化した結果ではなく、生物学的な安全性や治療効果は示しません。107組の除外と一意性を保存証明書の検査器で別に検査したわけではありません。全ての成功する大きな観測集合に14bitすべてが必須だとも示していません。別実装の担当者は以前の手順の証明と改訂版の証明書の短い概要を読んでいました。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates">リポジトリ</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/SPEC.md">仕様</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/claims.json">主張と範囲</a> · <a href="https://doi.org/10.5281/zenodo.23939998">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23939997">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/releases/tag/v1.0.0">v1.0.0</a> · 2026-11-04 · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/commit/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c"><code>2a6cac69fc16</code></a></div>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard. Documented checks: A certificate consumer replays saved finite lower witnesses and UNSAT proof trees; a separate ROBDD implementation checks reachable states, all-path safety and fair eventual release. Of 108 size-14 hitting candidates, 107 fail and one passes. The ROBDD reviewer had read the earlier protocol proof and saw a brief revised certificate synopsis, so this was not fully proof-blind derivation. Limits: The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set. Details: A finite model-specific benchmark for releasing fixed controls. The guard releases all four clamps at the first E1 state whose current values on the chosen observation set agree with the reference state. Fourteen disjoint nonempty witness difference sets exclude costs at most 13; an explicit 14-bit set meets prefix safety, eventual release on fair paths and E1 persistence after release. Uniqueness is recomputed by the ROBDD route; individual violating paths for the 107 exclusions are not bundled. The CC0 BioModels input and converter support the fixed model rather than constituting the observation result.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>M3-2</code> Exactly two unforced M3 fixed points under the fixed environment.</li>
+<li><code>LB-14</code> No set of at most 13 additional observation bits satisfies the specified all-path requirements.</li>
+<li><code>UB-14</code> The given 14-bit set gives prefix safety, finite guards on all fair paths and E1 persistence after release.</li>
+<li><code>OPT-14</code> The minimum additional observation cost for this frozen protocol is 14 bits.</li>
+<li><code>DOMAIN</code> The four threshold chains remain admissible under natural updates and corrected atomic clamps; all checked paths and reachable states are admissible.</li>
+<li><code>UNIQUE-14</code> Exactly one 14-bit observation set satisfies the fixed protocol. Among the 108 size-14 sets that hit all fourteen difference sets, 107 admit a violating path released at a state that is the first E1 state on that path, followed by a finite continuation that loses E1.</li>
+<li><code>DELETE-ESSENTIAL-14</code> Removing any one bit leaves 13 bits and therefore fails by LB-14; the deletion certificate identifies the responsible checked finite witness. This is deletion necessity within the unique optimal set.</li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>For one frozen 56-rule EMT Boolean model and a fixed two-stage intervention, 14 additional observation bits are necessary and sufficient for the specified release guard; the optimal set is unique (checked by one ROBDD route). Saved certificates and two separate checkers.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Fourteen observation bits for a fixed Boolean release protocol</p>
+<pre><code>python3 -I -B verify.py --budget-seconds 540</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{boolean-release-observation-certificates,
+  title = {{Fourteen observation bits for a fixed Boolean release protocol}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23939998},
+  url = {https://doi.org/10.5281/zenodo.23939998}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

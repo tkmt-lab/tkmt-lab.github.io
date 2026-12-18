@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal jet orders in a positive behavioral SIR model — tkmt-lab</title>
+<meta name="description" content="For each fixed known k = 2, 3, 5/2 and known N0 &gt; 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points. Documented checks: Prose proof, supported by exact positive-branch certificates for the three exponents. The certificates were checked by two algebraic implementations. Limits: The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability. Details: Paper 15. In the positive behavioral SIR model, four exact derivatives of the infectious population, together with its value at one time, suffice locally; five are needed globally, for generic true points. Here k is fixed and known, separately at 2, 3 or 5/2, and the total population N0 &gt; 0 is known. Generic means an open dense set in the positive domain; global comparison includes every positive competitor with the same k and N0. Distinct regular positive points sharing the same fourth-order jet yield a nonempty open set of ambiguity. The certificates can be used to compare local identifiability with uniqueness throughout the positive domain.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/behavioral-sir-minimal-jets/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/behavioral-sir-minimal-jets/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/behavioral-sir-minimal-jets/">
+<link rel="alternate" type="application/json" href="../../../works/behavioral-sir-minimal-jets/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "For each fixed known k = 2, 3, 5/2 and known N0 \u003e 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points. Documented checks: Prose proof, supported by exact positive-branch certificates for the three exponents. The certificates were checked by two algebraic implementations. Limits: The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability. Details: Paper 15. In the positive behavioral SIR model, four exact derivatives of the infectious population, together with its value at one time, suffice locally; five are needed globally, for generic true points. Here k is fixed and known, separately at 2, 3 or 5/2, and the total population N0 \u003e 0 is known. Generic means an open dense set in the positive domain; global comparison includes every positive competitor with the same k and N0. Distinct regular positive points sharing the same fourth-order jet yield a nonempty open set of ambiguity. The certificates can be used to compare local identifiability with uniqueness throughout the positive domain.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-10",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/behavioral-sir-minimal-jets/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24095239"
+ },
+ "inLanguage": "ja",
+ "name": "Minimal jet orders in a positive behavioral SIR model",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24095239",
+  "https://github.com/tkmt-lab/behavioral-sir-minimal-jets"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/behavioral-sir-minimal-jets/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#behavioral-sir-minimal-jets">← 研究</a></p>
+<article>
+<h1>Minimal jet orders in a positive behavioral SIR model</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-10</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24095239">10.5281/zenodo.24095239</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets">https://github.com/tkmt-lab/behavioral-sir-minimal-jets</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/behavioral-sir-minimal-jets/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>近くの状態と、すべての正の別候補を見分けるには、厳密な微分が何階まで必要か。</dd></div>
+      <div><dt>分かったこと</dt><dd>既知の k = 2, 3, 5/2 のそれぞれと既知の N0 &gt; 0 で、一般的な真の点の最少階数は局所で 4、大域で 5。</dd></div>
+      <div><dt>証拠</dt><dd>文章の証明と、三つの指数の正の別候補を与える厳密な証明書。証明書は二つの代数実装で確認。</dd></div>
+    </dl>
+    <p class="plain">正の行動変容 SIR 模型では、一時点の感染者数と厳密な微分を四階まで知れば局所で、五階まで知れば大域で、一般的な真の率と状態を見分けられます。指数 k は 2、3、5/2 のいずれかに固定して既知、総人口 N0 &gt; 0 も既知とします。「一般的」は正の領域の開稠密集合を意味し、大域では同じ k と N0 を持つすべての正の候補と比較します。同じ四階 jet を持つ異なる正則な正の点があり、曖昧さが非空の開集合で続くことを示しました。証明書は、局所で見分けられることと、正の領域全体で一意に決まることの違いを確かめるために使えます。</p>
+    <figure><svg viewBox="0 0 440 334" role="img" aria-label="N0=10の三つの証明書例では、四階まで同じ感染者数の微分を持つ二点でも感受性人口S0が異なる：真の点は2、別の点はk=2で1.567から1.570、k=3で0.820から0.823、k=5/2で1.085から1.088の間。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="18.000" y="24.000" fill="var(--fg)" font-size="14" text-anchor="start">四階までの観測は同じ（N₀ = 10）</text>
+<circle cx="24" cy="49" r="4" fill="var(--fig-yes)"/>
+<text x="36.000" y="54.000" fill="var(--fg)" font-size="13" text-anchor="start">真の点</text>
+<line x1="179" x2="179" y1="43" y2="55" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="190.000" y="54.000" fill="var(--fg)" font-size="13" text-anchor="start">別の正の点の区間</text>
+<line x1="72.000" x2="72.000" y1="74" y2="266" stroke="var(--line)"/>
+<text x="72.000" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">0</text>
+<line x1="145.182" x2="145.182" y1="74" y2="266" stroke="var(--line)"/>
+<text x="145.182" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.5</text>
+<line x1="218.364" x2="218.364" y1="74" y2="266" stroke="var(--line)"/>
+<text x="218.364" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">1</text>
+<line x1="291.545" x2="291.545" y1="74" y2="266" stroke="var(--line)"/>
+<text x="291.545" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">1.5</text>
+<line x1="364.727" x2="364.727" y1="74" y2="266" stroke="var(--line)"/>
+<text x="364.727" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">2</text>
+<text x="10.000" y="107.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 2</text>
+<line x1="301.791" x2="364.727" y1="102" y2="102" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="301.352" x2="301.791" y1="102" y2="102" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="102" r="4" fill="var(--fig-yes)"/>
+<text x="301.571" y="129.000" fill="var(--fg)" font-size="13" text-anchor="middle">(1.567, 1.570)</text>
+<line x1="301.352" x2="301.352" y1="95" y2="109" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="301.791" x2="301.791" y1="95" y2="109" stroke="var(--fig-no)" stroke-width="1.5"/>
+<text x="10.000" y="172.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 3</text>
+<line x1="192.457" x2="364.727" y1="167" y2="167" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="192.018" x2="192.457" y1="167" y2="167" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="167" r="4" fill="var(--fig-yes)"/>
+<text x="192.238" y="194.000" fill="var(--fg)" font-size="13" text-anchor="middle">(0.820, 0.823)</text>
+<line x1="192.018" x2="192.018" y1="160" y2="174" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="192.457" x2="192.457" y1="160" y2="174" stroke="var(--fig-no)" stroke-width="1.5"/>
+<text x="10.000" y="237.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 5/2</text>
+<line x1="231.244" x2="364.727" y1="232" y2="232" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="230.805" x2="231.244" y1="232" y2="232" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="232" r="4" fill="var(--fig-yes)"/>
+<text x="231.024" y="259.000" fill="var(--fg)" font-size="13" text-anchor="middle">(1.085, 1.088)</text>
+<line x1="230.805" x2="230.805" y1="225" y2="239" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="231.244" x2="231.244" y1="225" y2="239" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="72" x2="394" y1="266" y2="266" stroke="var(--muted)"/>
+<text x="233.000" y="315.000" fill="var(--muted)" font-size="13" text-anchor="middle">感受性人口 S₀（模型の規格化）</text>
+</svg><figcaption>公開した三つの証明書例では、N₀=10で真の点と別の正の点のI(0)からI⁽⁴⁾(0)までが一致してもS₀は異なり、オレンジは別の点の厳密な区間を外向きに丸めた境界です。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/47498e99f9ba4c37947d4fb2fc775ed306c54a70/paper-sir-minimal-jets-v1-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24095239">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24095238">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/commit/47498e99f9ba4c37947d4fb2fc775ed306c54a70">47498e99f9ba</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/47498e99f9ba4c37947d4fb2fc775ed306c54a70/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/actions">検査</a> · 2026-11-10</div>
+    <p class="note">補足の k = 7/2 と 1 + √2 の証明書は、主定理の範囲を広げません。全指数や例外的なファイバーの分類、すべての四階 jet での曖昧さ、未知の k や N0、雑音のあるデータからの推定、数値的な安定性は扱いません。</p>
+    <p class="note">Pant、Saucedo、Pogudin の模型と補助状態の定式化、Demin、Pogudin、Rackauckas の五階上界に使う観測体の定理を土台にしています。関連論文の証明では Ovchinnikov、Pogudin、Thompson と、Hong、Ovchinnikov、Pogudin、Yap の識別可能性の理論を使っており、これらの模型と理論に感謝します。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>For each fixed known k = 2, 3, 5/2 and known N0 &gt; 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points. Documented checks: Prose proof, supported by exact positive-branch certificates for the three exponents. The certificates were checked by two algebraic implementations. Limits: The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability. Details: Paper 15. In the positive behavioral SIR model, four exact derivatives of the infectious population, together with its value at one time, suffice locally; five are needed globally, for generic true points. Here k is fixed and known, separately at 2, 3 or 5/2, and the total population N0 &gt; 0 is known. Generic means an open dense set in the positive domain; global comparison includes every positive competitor with the same k and N0. Distinct regular positive points sharing the same fourth-order jet yield a nonempty open set of ambiguity. The certificates can be used to compare local identifiability with uniqueness throughout the positive domain.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>thm:main</code> <span class="muted">(thm:main)</span> For each fixed known k=2,3,5/2 and each known N0&gt;0, generic local minimal jet order is 4 and generic global minimal order against all positive same-k competitors is 5.</li>
+<li><code>prop:upper</code> <span class="muted">(prop:upper)</span> The observation field on the rational cover is generated by J5; its observable quantities recover all positive rates and states against every same-jet competitor at generic true points.</li>
+<li><code>lem:certificate</code> <span class="muted">(lem:certificate)</span> Three positive same-J4 pairs have different fifth derivatives and nonzero full J4 Jacobians at both points.</li>
+<li><code>lem:two-branches</code> <span class="muted">(lem:two-branches)</span> Two disjoint regular inverse branches with a common fourth-order jet imply a nonempty open set of ambiguous true points.</li>
+<li><code>sec:minimal</code> <span class="muted">(sec:minimal)</span> Dimension and constant rank exclude generic local identification below order four; positive scaling preserves the result at every N0&gt;0.</li>
+<li><code>sec:scope</code> <span class="muted">(sec:scope)</span> Additional interval certificates include k=7/2 and 1+sqrt(2), with a changed initial point; the main theorem is not extended to those exponents.</li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>For each fixed, known **k = 2, 3, 5/2** and known **N0 &gt; 0**, the infectious population I(t) and its exact derivatives at one time identify positive rates and states at minimal jet order **four locally and five globally**, for generic true points.
+Global comparison includes **every positive competitor with the same k and N0**.
+The positive fourth-order ambiguity certificates help researchers distinguish local identifiability from uniqueness throughout the positive domain.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md</p>
+<pre><code>python3 -B verify.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{behavioral-sir-minimal-jets,
+  title = {{Minimal jet orders in a positive behavioral SIR model}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24095239},
+  url = {https://doi.org/10.5281/zenodo.24095239}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

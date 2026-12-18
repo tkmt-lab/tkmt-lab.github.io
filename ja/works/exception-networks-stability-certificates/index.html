@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例外の2反応網の安定性の証明書 — tkmt-lab</title>
+<meta name="description" content="This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4. Documented checks: Two prose derivations; two implementations of fixed root-isolation and stability certificate checks. The separate testing was not blind. Limits: The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied. Details: Data and tools for steady-state and stability calculations on the two Tang–Zhang Example 4 networks. Three fixed rational rate vectors have nine certified positive equilibria, three exponentially stable in total. Two written derivations give the all-positive-rate bounds; two implementations recompute the fixed certificates. The two-network certificates are not a general-purpose solver; the separate testing was not blind.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/exception-networks-stability-certificates/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/exception-networks-stability-certificates/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/exception-networks-stability-certificates/">
+<link rel="alternate" type="application/json" href="../../../works/exception-networks-stability-certificates/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "abstract": "This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4. Documented checks: Two prose derivations; two implementations of fixed root-isolation and stability certificate checks. The separate testing was not blind. Limits: The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied. Details: Data and tools for steady-state and stability calculations on the two Tang–Zhang Example 4 networks. Three fixed rational rate vectors have nine certified positive equilibria, three exponentially stable in total. Two written derivations give the all-positive-rate bounds; two implementations recompute the fixed certificates. The two-network certificates are not a general-purpose solver; the separate testing was not blind.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-26",
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23659209"
+ },
+ "inLanguage": "ja",
+ "name": "Stability certificates for two exceptional reaction networks",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23659209",
+  "https://github.com/tkmt-lab/exception-networks-stability-certificates"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/exception-networks-stability-certificates/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#exception-networks-stability-certificates">← 研究</a></p>
+<article>
+<h1>例外の2反応網の安定性の証明書</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-10-26</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23659209">10.5281/zenodo.23659209</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/exception-networks-stability-certificates">https://github.com/tkmt-lab/exception-networks-stability-certificates</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>データと用途</dt><dd>質量作用の化学反応網の例外2網で、定常点の個数と安定性の計算を照合するために使える、根の分離区間と安定性の厳密な証明書です。</dd></div>
+      <div><dt>保存した結果</dt><dd>固定した3組の速度入力・正平衡点9点。各入力で正平衡点は3個、そのうち指数安定はちょうど1個です。</dd></div>
+      <div><dt>範囲</dt><dd>どちらの網も6個の速度定数がすべて正なら、文章の導出で正平衡点は高々3個、指数安定な正平衡点は高々1個と示しています。</dd></div></dl>
+    <p class="plain">反応表、二つの文章の導出と、有理区間・Routh–Hurwitz符号を再計算する二つの実装を収録しました。この固定した入力で、定常点と安定性の計算を比べられます。</p>
+    <figure><svg viewBox="0 0 360 222" role="img" aria-label="保存した3入力の正平衡点と指数安定性。各行3点のうち中央の1点が指数安定" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="14" y="22" font-size="14" fill="var(--fg)">固定した速度入力</text>
+<text x="178" y="22" font-size="14" fill="var(--fg)">z の小さい順 →</text>
+<text x="14" y="63" font-size="14" fill="var(--fg)">A33449-1</text>
+<path d="M181 51l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="58" r="8" fill="var(--fig-yes)"/>
+<path d="M301 51l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="14" y="105" font-size="14" fill="var(--fg)">A33449-2</text>
+<path d="M181 93l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="100" r="8" fill="var(--fig-yes)"/>
+<path d="M301 93l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="14" y="147" font-size="14" fill="var(--fg)">B239089-1</text>
+<path d="M181 135l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="142" r="8" fill="var(--fig-yes)"/>
+<path d="M301 135l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="22" cy="184" r="7" fill="var(--fig-yes)"/>
+<text x="38" y="189" font-size="13" fill="var(--fg)">指数安定</text>
+<path d="M225 177l14 14m-14 0l14 -14" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="247" y="189" font-size="13" fill="var(--fg)">不安定</text>
+<text x="14" y="215" font-size="13" fill="var(--muted)">点の間隔は濃度差を表さない</text>
+</svg><figcaption>公開版の3入力・全9点の保存した証明書から描いた安定性の並び。各入力で正平衡点3個のうち指数安定は1個。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/exception-networks-stability-certificates">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23659209">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23659208">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/commit/1981c553152bae7fe76f23704fda5c06fd354a7e"><code>1981c553152b</code></a>) · 2026-10-26 · <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/1981c553152bae7fe76f23704fda5c06fd354a7e/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/actions">検査（CI）</a></div>
+    <p class="note">全正速度に関する議論は、恒等式の計算照合を伴う文章の証明です。3例だけから一般の上限を結論したものではありません。別実装は初めの導出・コードを読む前に固定しましたが、期待される結論と件数は知らされていました。対象はこの2網の上限と固定した入力の検査で、任意の網や速度入力の一般ソルバーではありません。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4. Documented checks: Two prose derivations; two implementations of fixed root-isolation and stability certificate checks. The separate testing was not blind. Limits: The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied. Details: Data and tools for steady-state and stability calculations on the two Tang–Zhang Example 4 networks. Three fixed rational rate vectors have nine certified positive equilibria, three exponentially stable in total. Two written derivations give the all-positive-rate bounds; two implementations recompute the fixed certificates. The two-network certificates are not a general-purpose solver; the separate testing was not blind.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>positive-bound</code> For each of the two networks and every strictly positive rate vector, there are at most three distinct positive equilibria. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>three-implies-one</code> For each network, if there are three distinct positive equilibria, all three are nondegenerate and exactly one is exponentially stable. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>stable-bound</code> For each network and every strictly positive rate vector, at most one positive equilibrium is exponentially stable, including when other positive equilibria are degenerate. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>fixed-certificates</code> Each of the three fixed rational samples has three nondegenerate positive equilibria and one exponentially stable positive equilibrium. Every archived rational interval and Hurwitz sign is recomputed and compared. <span class="ev" title="evidence kind">finite-computation</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>Tang–Zhang Example 4の例外二網について、全6速度定数が正の質量作用系の正平衡点の上限と指数安定性の二つの文章の導出、および固定した有理速度3組・正平衡点9点の根分離区間とRouth–Hurwitz符号を再計算するデータと検査器。</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
+<pre><code>python3 -B verify.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{exception-networks-stability-certificates,
+  title = {{Stability certificates for two exceptional reaction networks}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23659209},
+  url = {https://doi.org/10.5281/zenodo.23659209}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

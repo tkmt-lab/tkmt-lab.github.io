@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/multistationarity-375-networks-bound/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/multistationarity-375-networks-bound/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/multistationarity-375-networks-bound/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,24 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound">https://github.com/tkmt-lab/multistationarity-375-networks-bound</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>What is proved</dt><dd>Each of the fixed 375 networks has at most three distinct positive equilibria for every choice of strictly positive rates, including degenerate equilibria.</dd></div><div><dt>Scope</dt><dd>Tang and Zhang’s pinned list: three species, six reactions, quadratic zero-one complexes and stoichiometric rank three.</dd></div><div><dt>Evidence</dt><dd>Two algebraic reduction routes, exact certificate checks for all 375 networks, and the article’s argument connecting the identities and signs to the bound.</dd></div></dl>
+    <p class="plain">The bound holds throughout the positive rate domain, including choices where elimination degrees drop or equilibria are degenerate. The open certificate package lets a reader recheck the algebra for this fixed list. It also records a post-selected structural observation and one seven-reaction family; these are separate from the main bound.</p>
+    <figure><svg viewBox="0 0 420 220" role="img" aria-label="375 networks: 272 cubic and 103 quartic residual certificates; both support an upper bound of three positive equilibria." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="12" y="24" font-size="17" fill="var(--fg)">Cramer certificate records</text>
+<text x="12" y="57" font-size="16" fill="var(--fg)">Cubic residual</text>
+<text x="402" y="57" text-anchor="end" font-size="16" fill="var(--fg)">272 networks</text>
+<rect x="12" y="69" width="390" height="24" rx="3" fill="none" stroke="var(--line)"/>
+<rect x="12" y="69" width="282.880" height="24" rx="3" fill="var(--fig-yes)"/>
+<text x="12" y="128" font-size="16" fill="var(--fg)">Quartic residual</text>
+<text x="402" y="128" text-anchor="end" font-size="16" fill="var(--fg)">103 networks</text>
+<rect x="12" y="140" width="390" height="24" rx="3" fill="none" stroke="var(--line)"/>
+<rect x="12" y="140" width="107.120" height="24" rx="3" fill="var(--fig-yes)"/>
+<text x="12" y="204" font-size="14" fill="var(--muted)">Polynomial degree is not an equilibrium count.</text>
+</svg><figcaption>The released Cramer certificates contain 272 cubic and 103 quartic residuals. Their identities and sign checks support the same bound: at most three distinct positive equilibria per network at every positive rate vector, including degenerate equilibria.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound/blob/cc161da467e90032a4c435bc5bd3e7622f159e81/paper/paper-v1.pdf">Paper</a> · <a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound">Repository</a> · <a href="https://doi.org/10.5281/zenodo.23715811">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23715810">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound/commit/cc161da467e90032a4c435bc5bd3e7622f159e81"><code>cc161da467e9</code></a>) · Released 2026-10-28 · <a href="https://github.com/tkmt-lab/multistationarity-375-networks-bound/blob/cc161da467e90032a4c435bc5bd3e7622f159e81/claims.json">Claims and scopes</a></div>
+    <p class="note">Tang and Zhang supplied the list, stated the upper bound and reported the 373/2 stability classification. This work gives explicit certificates and an argument covering all positive rates for that list. It does not reverify the enumeration, all existence witnesses or the 373-network stability classification. Historical independent derivation preceded comparison; packaging is not a new blind review.</p>
+</div>
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">prose-proof</span></dd>
 </dl>

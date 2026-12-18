@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/ternary-abelian-square-endpoints/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/ternary-abelian-square-endpoints/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,46 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">https://github.com/tkmt-lab/ternary-abelian-square-endpoints</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>Mark a position in a finite word over three letters if an abelian square of half-length at most h ends there; an abelian square is two adjacent blocks with the same letter counts, and several squares ending at one position give a single mark. For each cap h from 1 to 7, what is the least asymptotic density of marked positions, and what is the exact least number M<sub>h</sub>(n) of marks in a word of length n?</dd></div><div><dt>Findings</dt><dd>For h = 1, 2, 3 every mark can be avoided, so the density is 0. For h = 4, 5, 6 the least density is 2/13, the three sequences M<sub>4</sub>(n), M<sub>5</sub>(n) and M<sub>6</sub>(n) coincide at every length, and 13 M<sub>h</sub>(n) ≥ 2n − 14 is sharp, with equality exactly at n = 7 + 13q. For h = 7 the least density is 2/9, M<sub>7</sub>(n + 9) = M<sub>7</sub>(n) + 2 for every n ≥ 48, and 9 M<sub>7</sub>(n) ≥ 2n − 23 is sharp, with equality exactly at n = 25 + 9q.</dd></div><div><dt>Evidence</dt><dd>The packet’s manifest checker matches every distributed file against the manifest. The commands in VERIFY.md check an integer potential on every edge of each suffix graph (from 3 to 1,594,323 vertices), count the marked phases of each periodic witness, regenerate the six tables and compare them byte for byte, and rebuild the PDF. The repository’s CI workflow runs these commands in a Debian 13 container with <code>python3 -B</code> and <code>python3 -OB</code>.</dd></div></dl>
+    <p class="plain">Harju, Kärki and Nowotka counted the positions that start a square in binary words, and Simpson studied abelian squares, including counts of distinct square words. The paper turns adaptations of Simpson’s words into periodic words that give the upper bounds, and an integer potential on a suffix graph gives the lower bounds. A finite check of the 324 ordered pairs of length-seven words that avoid abelian squares, built on the length-eight avoidance fact discussed by Salo, Vukusic and Wilson, gives a first lower coefficient 2/13 at h = 7; the sharper value 2/9 uses the whole suffix graph. For longer squares, Rao and Rosenfeld constructed an infinite ternary word that avoids every abelian square of half-length at least six, and the survey of Fici and Puzynina records as open Mäkelä’s conjecture that an infinite ternary word can avoid every abelian square of half-length at least two. The paper treats only caps up to 7.</p>
+    <figure><svg viewBox="0 0 420 270" role="img" aria-label="Limiting minimum density of marked positions in a ternary word for each cap h from 1 to 7: 0 for h = 1, 2 and 3, 2/13 for h = 4, 5 and 6, and 2/9 for h = 7." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="12" y="20" fill="var(--fg)" font-size="14">Minimum density</text>
+<rect x="12" y="30" width="14" height="14" fill="var(--fig-yes)" fill-opacity="0.55"/><text x="31" y="42" fill="var(--muted)" font-size="13">no marks forced</text>
+<rect x="200" y="30" width="14" height="14" fill="var(--fig-no)" fill-opacity="0.55"/><text x="219" y="42" fill="var(--muted)" font-size="13">marks forced</text>
+<line x1="64" y1="210.0" x2="406" y2="210.0" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="214.0" fill="var(--muted)" font-size="13" text-anchor="end">0</text>
+<line x1="64" y1="113.1" x2="406" y2="113.1" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="117.1" fill="var(--muted)" font-size="13" text-anchor="end">2/13</text>
+<line x1="64" y1="70.0" x2="406" y2="70.0" stroke="var(--line)" stroke-dasharray="3 3"/>
+<text x="60" y="74.0" fill="var(--muted)" font-size="13" text-anchor="end">2/9</text>
+<rect x="70" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="87.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="87.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">1</text>
+<rect x="118" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="135.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="135.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">2</text>
+<rect x="166" y="207" width="34" height="3" fill="var(--fig-yes)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="183.0" y="202.0" fill="var(--fg)" font-size="13" text-anchor="middle">0</text>
+<text x="183.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">3</text>
+<rect x="214" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="231.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="231.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">4</text>
+<rect x="262" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="279.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="279.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">5</text>
+<rect x="310" y="113.1" width="34" height="96.9" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="327.0" y="107.1" fill="var(--fg)" font-size="13" text-anchor="middle">2/13</text>
+<text x="327.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">6</text>
+<rect x="358" y="70.0" width="34" height="140.0" fill="var(--fig-no)" fill-opacity="0.55" stroke="var(--line)"/>
+<text x="375.0" y="64.0" fill="var(--fg)" font-size="13" text-anchor="middle">2/9</text>
+<text x="375.0" y="228" fill="var(--muted)" font-size="13" text-anchor="middle">7</text>
+<text x="231.0" y="250" fill="var(--fg)" font-size="14" text-anchor="middle">Cap h</text>
+</svg><figcaption>Least limiting density of marked positions in a ternary word for each cap h from 1 to 7, read from the released table tables/density.tsv (a/b = 0/1, 0/1, 0/1, 2/13, 2/13, 2/13, 2/9).</figcaption></figure>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25074896">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25074895">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/commit/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc"><code>730c25b0b45b</code></a>) · Released 2026-12-11 · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/VERIFY.md">Verification commands</a></div>
+    <p class="note">The paper does not claim numerical densities above cap 7 or without a cap, or minimality of the cap-7 tail onset (48) or period (9). The seven numerical instances and the sharp additive constant have no Lean proof terms; the Lean files give only conditional statement definitions. No single independent verification covers every numerical row in both directions. Bibliographic priority and human peer review are also outside the claims.</p>
+</div>
 <h2>Summary</h2>
 <p>Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.</p>
 <h2>Claims</h2>

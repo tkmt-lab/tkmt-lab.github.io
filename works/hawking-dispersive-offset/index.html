@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/hawking-dispersive-offset/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/hawking-dispersive-offset/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/hawking-dispersive-offset/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,45 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset">https://github.com/tkmt-lab/hawking-dispersive-offset</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>Question</dt><dd>How does quartic dispersion shift a sonic horizon’s zero-frequency Hawking temperature?</dd></div>
+      <div><dt>Findings</dt><dd>A local formula for the leading 1/Λ² shift in the stated one-dimensional, single-horizon model.</dd></div>
+      <div><dt>Evidence</dt><dd>Formal asymptotics and numerical scattering checks, including a separate code; no proved error bound.</dd></div>
+    </dl>
+    <p class="plain">For the stated sonic-horizon model, a formal asymptotic calculation gives a local formula for the leading dispersive temperature shift. A sonic horizon is where a fluid outruns sound; the predicted thermal sound emission depends on the flow's slope, and the model lets short waves travel faster than long ones. For a one-dimensional flow with quartic dispersion and a single horizon, we give the leading shift of the zero-frequency temperature as the dispersion scale grows: it falls like 1/Λ², with a coefficient written in the first few derivatives of the flow at the horizon. The formula comes from a formal asymptotic calculation; it matches full scattering calculations, predictions recorded before the calculation for new flows, and a separately written scattering code.</p>
+    <figure><svg viewBox="0 0 420 156" role="img" aria-label="Lambda squared times the temperature shift against 1/Lambda squared, flows B3 and B4" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="20" y="14" font-size="13" fill="var(--fg)">flow B3</text>
+<line x1="20" y1="120.5" x2="196" y2="120.5" stroke="var(--muted)" stroke-width="1"/>
+<line x1="20" y1="37.9" x2="196" y2="37.9" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M20 32.9l5 5-5 5-5-5z" fill="var(--fig-no)"/>
+<text x="196" y="52.9" font-size="13" fill="var(--fg)" text-anchor="end">predicted b₀ = −0.607</text>
+<polyline points="187.6,104.1 61.9,54.4 30.5,42 22.6,38.9" fill="none" stroke="var(--fig-yes)" stroke-width="1.5"/>
+<circle cx="187.6" cy="104.1" r="4" fill="var(--fig-yes)"/>
+<circle cx="61.9" cy="54.4" r="4" fill="var(--fig-yes)"/>
+<circle cx="30.5" cy="42" r="4" fill="var(--fig-yes)"/>
+<circle cx="22.6" cy="38.9" r="4" fill="var(--fig-yes)"/>
+<text x="187.6" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">Λ=10</text>
+<text x="61.9" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="20" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">∞</text>
+<text x="234" y="14" font-size="13" fill="var(--fg)">flow B4</text>
+<line x1="234" y1="120.5" x2="410" y2="120.5" stroke="var(--muted)" stroke-width="1"/>
+<line x1="234" y1="104.1" x2="410" y2="104.1" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M234 99.1l5 5-5 5-5-5z" fill="var(--fig-no)"/>
+<text x="410" y="98.1" font-size="13" fill="var(--fg)" text-anchor="end">predicted b₀ = +1.134</text>
+<polyline points="401.6,37.9 275.9,80.2 244.5,98.2 236.6,102.6" fill="none" stroke="var(--fig-yes)" stroke-width="1.5"/>
+<circle cx="401.6" cy="37.9" r="4" fill="var(--fig-yes)"/>
+<circle cx="275.9" cy="80.2" r="4" fill="var(--fig-yes)"/>
+<circle cx="244.5" cy="98.2" r="4" fill="var(--fig-yes)"/>
+<circle cx="236.6" cy="102.6" r="4" fill="var(--fig-yes)"/>
+<text x="401.6" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">Λ=10</text>
+<text x="275.9" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="234" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">∞</text>
+<text x="418" y="150" font-size="13" fill="var(--muted)" text-anchor="end">1/Λ² →</text>
+</svg><figcaption>Flows B3 and B4, whose b₀ was predicted before any calculation: Λ²[T(0)/T_H − 1] from the full scattering calculation at Λ = 10, 20, 40, 80 (dots), plotted against 1/Λ². The four computed points approach the predicted b₀ (dashed line, diamond), providing numerical support for the prediction. Each panel has its own vertical scale.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/paper-hawking-b0-v1.2-en.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset">Repository</a> · <a href="https://doi.org/10.5281/zenodo.23553203">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23553202">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/commit/00f229f7afd38ebd67be3daa27f89dcb78436aaf"><code>00f229f7afd3</code></a>) · Released 2026-10-22 · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/actions">Reproduction</a></div>
+    <p class="note">The calculation rests on three stated assumptions that are not proved, and there is no remainder bound, so the formula is supported by numerical evidence rather than proved.</p>
+</div>
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
 <dt>Evidence types</dt><dd><span class="ev" title="evidence type">ai-review</span><span class="ev" title="evidence type">formal-consequence-of-known-phase-integral</span><span class="ev" title="evidence type">formal-derivation-under-assumptions-A1-A3</span><span class="ev" title="evidence type">independent-numerical</span><span class="ev" title="evidence type">numerical</span></dd>

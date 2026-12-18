@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定常な 4 乗の超光速分散のもとでの Hawking 散乱における、有限の分散による温度の補正 — tkmt-lab</title>
+<meta name="description" content="This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/hawking-dispersive-offset/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/hawking-dispersive-offset/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/hawking-dispersive-offset/">
+<link rel="alternate" type="application/json" href="../../../works/hawking-dispersive-offset/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-22",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/hawking-dispersive-offset/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23553203"
+ },
+ "inLanguage": "ja",
+ "name": "Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23553203",
+  "https://github.com/tkmt-lab/hawking-dispersive-offset"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/hawking-dispersive-offset/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#hawking-dispersive-offset">← 研究</a></p>
+<article>
+<h1>定常な 4 乗の超光速分散のもとでの Hawking 散乱における、有限の分散による温度の補正</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-10-22</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23553203">10.5281/zenodo.23553203</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/hawking-dispersive-offset">https://github.com/tkmt-lab/hawking-dispersive-offset</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/hawking-dispersive-offset/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>四次の分散は、音の地平線の零周波数の Hawking 温度をどれだけ変えるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>本文の一次元・単一地平線のモデルで、主なずれを表す 1/Λ² の係数を局所的な式で求めた。</dd></div>
+      <div><dt>証拠</dt><dd>形式的な漸近計算と、別実装を含む散乱の数値計算。誤差の上界の証明はない。</dd></div>
+    </dl>
+    <p class="plain">ここで扱う音の地平線のモデルで、分散による温度のずれの主な項を、地平線近くの流れから書く式を形式的な漸近計算で求めました。音の地平線は流体が音より速く流れる場所で、熱的な音波の温度は流れの傾きに関わり、このモデルでは短い波ほど速く進みます。4 乗の分散をもつ一次元の流れで地平線が一つの場合に、周波数ゼロでの温度のずれの主な項を、分散の尺度 Λ が大きいときについて求めました。ずれは 1/Λ² で小さくなり、その係数は地平線での流れの数階の微分で書けます。公式は形式的な漸近計算から出したもので、完全な散乱の計算、新しい流れについて計算の前に書き留めた予測、別に書いた散乱のコードのいずれとも合っています。</p>
+    <figure><svg viewBox="0 0 420 156" role="img" aria-label="流れ B3 と B4 の、1/Λ² に対する Λ²[T(0)/T_H − 1]" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="20" y="14" font-size="13" fill="var(--fg)">流れ B3</text>
+<line x1="20" y1="120.5" x2="196" y2="120.5" stroke="var(--muted)" stroke-width="1"/>
+<line x1="20" y1="37.9" x2="196" y2="37.9" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M20 32.9l5 5-5 5-5-5z" fill="var(--fig-no)"/>
+<text x="196" y="52.9" font-size="13" fill="var(--fg)" text-anchor="end">予測値 b₀ = −0.607</text>
+<polyline points="187.6,104.1 61.9,54.4 30.5,42 22.6,38.9" fill="none" stroke="var(--fig-yes)" stroke-width="1.5"/>
+<circle cx="187.6" cy="104.1" r="4" fill="var(--fig-yes)"/>
+<circle cx="61.9" cy="54.4" r="4" fill="var(--fig-yes)"/>
+<circle cx="30.5" cy="42" r="4" fill="var(--fig-yes)"/>
+<circle cx="22.6" cy="38.9" r="4" fill="var(--fig-yes)"/>
+<text x="187.6" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">Λ=10</text>
+<text x="61.9" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="20" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">∞</text>
+<text x="234" y="14" font-size="13" fill="var(--fg)">流れ B4</text>
+<line x1="234" y1="120.5" x2="410" y2="120.5" stroke="var(--muted)" stroke-width="1"/>
+<line x1="234" y1="104.1" x2="410" y2="104.1" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<path d="M234 99.1l5 5-5 5-5-5z" fill="var(--fig-no)"/>
+<text x="410" y="98.1" font-size="13" fill="var(--fg)" text-anchor="end">予測値 b₀ = +1.134</text>
+<polyline points="401.6,37.9 275.9,80.2 244.5,98.2 236.6,102.6" fill="none" stroke="var(--fig-yes)" stroke-width="1.5"/>
+<circle cx="401.6" cy="37.9" r="4" fill="var(--fig-yes)"/>
+<circle cx="275.9" cy="80.2" r="4" fill="var(--fig-yes)"/>
+<circle cx="244.5" cy="98.2" r="4" fill="var(--fig-yes)"/>
+<circle cx="236.6" cy="102.6" r="4" fill="var(--fig-yes)"/>
+<text x="401.6" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">Λ=10</text>
+<text x="275.9" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<text x="234" y="134" font-size="13" fill="var(--muted)" text-anchor="middle">∞</text>
+<text x="418" y="150" font-size="13" fill="var(--muted)" text-anchor="end">1/Λ² →</text>
+</svg><figcaption>計算の前に b₀ を予測しておいた流れ B3 と B4：散乱の完全な計算から得た Λ²[T(0)/T_H − 1]（Λ = 10, 20, 40, 80、点）を 1/Λ² に対して描いたものです。計算した4点は予測値 b₀（破線とひし形）に近づく傾向を示し、予測を数値的に支えています。縦軸の目盛りはパネルごとに違います。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/paper-hawking-b0-v1.2-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23553203">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23553202">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/commit/00f229f7afd38ebd67be3daa27f89dcb78436aaf"><code>00f229f7afd3</code></a>) · 公開日 2026-10-22 · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/hawking-dispersive-offset/actions">検査（CI）</a></div>
+    <p class="note">計算は、証明していない三つの仮定の上にあり、残りの項の評価もありません。公式は証明ではなく、数値の証拠で支えられています。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
+<dt>証拠の型</dt><dd><span class="ev" title="evidence type">ai-review</span><span class="ev" title="evidence type">formal-consequence-of-known-phase-integral</span><span class="ev" title="evidence type">formal-derivation-under-assumptions-A1-A3</span><span class="ev" title="evidence type">independent-numerical</span><span class="ev" title="evidence type">numerical</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>zero-frequency-reduction</code> <span class="muted">(eq:T0)</span> Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-formula</code> <span class="muted">(eq:b0)</span> T(0)/T_H - 1 = b0 kappa^2/Lambda^2 + O(Lambda^-4), b0 = g&#x27;&#x27;&#x27;(0)/(12 kappa), as a formal expansion. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-stagewise-checks</code> <span class="muted">(sec:checks)</span> Seven profiles: extrapolated b0 from scattering agrees with Eq. (19) within 1.2e-6 except M4, B2 (Table 1). <span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-prediction-first</code> <span class="muted">(sec:blind)</span> For B3, B4 the predictions recorded before any calculation meet the three pre-set criteria. <span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b0-independent-numerical</code> <span class="muted">(sec:computed)</span> A separately written scattering code reproduces the predicted b0 for T05, B4, N1, N2. <span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>b1-formula</code> <span class="muted">(app:b1)</span> The Lambda^-4 coefficient b1 as an 18-term polynomial in the g-coefficients (formal). <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>curvature-phase-integral</code> <span class="muted">(sec:curvature)</span> The extrapolated omega^2/Lambda^2 coefficient agrees with the phase-integral expression Eq. (16) within 1.3e-3 for 19 smooth profiles. <span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>two-method-scattering</code> <span class="muted">(sec:discussion)</span> Two separately developed scattering methods agree on the symmetric tanh comparison set at the recorded precision. <span class="ev" title="evidence kind">independent-implementation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
+<li><code>effective-horizon-comparison</code> <span class="muted">(eq:cefh)</span> The measured curvature differs from the coefficient of Del Porro-Liberati-Schneider Eq. (133) applied directly; no error in their analysis is claimed. <span class="ev" title="evidence kind">numerical-evidence</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>Formal asymptotic calculation under stated assumptions A1-A3; numerical evidence incl. preregistered predictions and a separately written scattering code</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B reproduce.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check in a minute</p>
+<pre><code>python3 -B -c &quot;
+import json, sys; sys.path[:0] = [&#x27;b0&#x27;, &#x27;src&#x27;]
+import check_steps as cs
+from zero_mode import zero_mode
+p = json.load(open(&#x27;b0/blind_predictions.json&#x27;))[&#x27;blind_tcub&#x27;]
+for L in (20.0, 40.0, 80.0):
+    z = zero_mode(cs.PROFILES[&#x27;blind_tcub&#x27;](), L)
+    print(f\&quot;{L:4.0f}  {L**2*(z[&#x27;T0_over_TH&#x27;]-1):.7f}  {p[&#x27;b0&#x27;] + p[&#x27;b1&#x27;]/L**2:.7f}\&quot;)
+&quot;</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{hawking-dispersive-offset,
+  title = {{Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23553203},
+  url = {https://doi.org/10.5281/zenodo.23553203}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

@@ -1,0 +1,9 @@
+<h3 class="t">固定したBoolean介入解除に必要な追加観測14bit</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd>固定した制御をいつ解除できるか、現在の観測値で判断する指定の条件を検査するために使える、ブールネットワークのベンチマークです。</dd></div>
+      <div><dt>保存した結果</dt><dd>固定した56規則の模型で、追加の観測は14bitが必要十分です。最適な14bitの組は一つです。</dd></div>
+      <div><dt>確かめ方</dt><dd>保存した反例とUNSATの証明木を読む検査器、および別実装のROBDDで下限と上限を検査。一意性はROBDDの一系統で検査しています。</dd></div>
+    </dl>
+    <p class="plain">固定した二段階の介入で4bitを制御し、5bitの読出しに加えて、37候補から一度だけ選んだ組を観測します。E1の読出しと、その組の現在値が参照状態に一致する条件を初めて満たしたとき、4bitの制御をすべて解除します。指定の非同期更新と公平性の仮定のもとで、14bitの組は解除までの安全性、公平な経路での有限時間の解除、解除後のE1の維持を満たします。14個の反例が13bit以下を除外し、反例の差分集合すべてと交わる14bitの108候補のうち107組が失敗し、1組が通ります。</p>
+    <p class="note">対象はこの模型・介入・解除条件・候補集合です。別の解除条件、観測履歴、介入まで最適化した結果ではなく、生物学的な安全性や治療効果は示しません。107組の除外と一意性を保存証明書の検査器で別に検査したわけではありません。全ての成功する大きな観測集合に14bitすべてが必須だとも示していません。別実装の担当者は以前の手順の証明と改訂版の証明書の短い概要を読んでいました。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates">リポジトリ</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/SPEC.md">仕様</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/claims.json">主張と範囲</a> · <a href="https://doi.org/10.5281/zenodo.23939998">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23939997">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/releases/tag/v1.0.0">v1.0.0</a> · 2026-11-04 · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/commit/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c"><code>2a6cac69fc16</code></a></div>

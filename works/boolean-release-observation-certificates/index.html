@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/boolean-release-observation-certificates/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/boolean-release-observation-certificates/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/boolean-release-observation-certificates/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -52,6 +54,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -65,6 +85,16 @@
 <dt>Release</dt><dd><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/releases/tag/v1.0.0">v1.0.0</a></dd>
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates">https://github.com/tkmt-lab/boolean-release-observation-certificates</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>Data and use</dt><dd>This Boolean-network benchmark can be used to check when fixed controls can be released using a specified guard on current observations.</dd></div>
+      <div><dt>Saved result</dt><dd>In one frozen 56-rule model, 14 extra observation bits are necessary and sufficient. The optimal 14-bit set is unique.</dd></div>
+      <div><dt>Checks</dt><dd>A saved-witness and UNSAT-proof-tree consumer and a separate ROBDD implementation check the lower and upper bounds. Uniqueness is checked by the ROBDD route only.</dd></div>
+    </dl>
+    <p class="plain">The fixed two-stage intervention controls four bits. Beyond five readout bits, an observation set is chosen once from 37 candidates. All four clamps are released at the first E1 state whose current values on that set agree with the reference state. Under the specified asynchronous updates and fairness assumption, a 14-bit set ensures prefix safety, finite release on fair paths and E1 persistence after release. Fourteen counterexamples exclude costs at most 13; of the 108 size-14 sets that hit every witness difference set, 107 fail and one passes.</p>
+    <p class="note">The result concerns this model, intervention, guard and candidate set. It does not optimize over other guards, observation histories or interventions, or establish biological safety or therapeutic effectiveness. The certificate consumer does not separately check the 107 exclusions or uniqueness. The result does not establish that all fourteen bits are mandatory in every successful larger set. The separate-implementation reviewer had read the earlier protocol proof and a brief revised certificate synopsis.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/boolean-release-observation-certificates">Repository</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/SPEC.md">Specification</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/blob/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c/claims.json">Claims and scopes</a> · <a href="https://doi.org/10.5281/zenodo.23939998">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23939997">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/releases/tag/v1.0.0">v1.0.0</a> · 2026-11-04 · <a href="https://github.com/tkmt-lab/boolean-release-observation-certificates/commit/2a6cac69fc1621b37a23a7aae5aa547d481e5c0c"><code>2a6cac69fc16</code></a></div>
+</div>
 <h2>Summary</h2>
 <p>This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard. Documented checks: A certificate consumer replays saved finite lower witnesses and UNSAT proof trees; a separate ROBDD implementation checks reachable states, all-path safety and fair eventual release. Of 108 size-14 hitting candidates, 107 fail and one passes. The ROBDD reviewer had read the earlier protocol proof and saw a brief revised certificate synopsis, so this was not fully proof-blind derivation. Limits: The result is limited to this model, intervention, guard and candidate set; it does not optimize over other guards, observation histories or interventions, or establish native 51-species fairness or observation-cost equivalence, biological safety or therapeutic effectiveness. Uniqueness and the 107 exclusions use one ROBDD route only; the certificate consumer does not check uniqueness. The result does not establish that each of the fourteen bits is mandatory in every successful larger set. Details: A finite model-specific benchmark for releasing fixed controls. The guard releases all four clamps at the first E1 state whose current values on the chosen observation set agree with the reference state. Fourteen disjoint nonempty witness difference sets exclude costs at most 13; an explicit 14-bit set meets prefix safety, eventual release on fair paths and E1 persistence after release. Uniqueness is recomputed by the ROBDD route; individual violating paths for the 107 exclusions are not bundled. The CC0 BioModels input and converter support the fixed model rather than constituting the observation result.</p>
 <h2>Claims</h2>

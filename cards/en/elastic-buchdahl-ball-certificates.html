@@ -1,0 +1,32 @@
+<h3 class="t">An interval certificate for a relativistic elastic ball beyond the Buchdahl compactness value</h3>
+    <dl class="work-summary">
+      <div><dt>Question</dt><dd>Can one elastic ball be certified beyond the compactness value 8/9?</dd></div>
+      <div><dt>Findings</dt><dd>For one fixed material and central value, a whole-ball interval certificate gives 0.91089951 &lt; 2M/R &lt; 0.91180552.</dd></div>
+      <div><dt>Evidence</dt><dd>Two interval certificates, with 465 and 1592 tubes, replayed through a shared integer interval engine.</dd></div>
+    </dl>
+    <p class="plain">One anisotropic elastic ball is certified from its regular center to its first finite surface, with surface compactness above 8/9. For the specified Alho–Natário–Pani–Raposo material and central value δc = 8, both pressures are nonnegative, the dominant energy condition holds, and all five principal-direction squared wave speeds lie in [0,1] throughout the ball. The certificates can be used to check this fixed example globally; the numerical exceedance in this family was already established by the original authors.</p>
+    <figure><svg viewBox="0 0 440 234" role="img" aria-label="Surface compactness of the fixed elastic ball lies between 0.91089951 and 0.91180552, above 8/9." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="18.000" y="25.000" fill="var(--fg)" font-size="14" text-anchor="start">One elastic material, central value δc = 8</text>
+<text x="18.000" y="54.000" fill="var(--fg)" font-size="15" text-anchor="start">0.91089951 &lt; 2M/R &lt; 0.91180552</text>
+<line x1="38.000" x2="38.000" y1="88" y2="160" stroke="var(--line)"/>
+<text x="38.000" y="183.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.88</text>
+<line x1="129.000" x2="129.000" y1="88" y2="160" stroke="var(--line)"/>
+<text x="129.000" y="183.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.89</text>
+<line x1="220.000" x2="220.000" y1="88" y2="160" stroke="var(--line)"/>
+<text x="220.000" y="183.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.90</text>
+<line x1="311.000" x2="311.000" y1="88" y2="160" stroke="var(--line)"/>
+<text x="311.000" y="183.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.91</text>
+<line x1="402.000" x2="402.000" y1="88" y2="160" stroke="var(--line)"/>
+<text x="402.000" y="183.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.92</text>
+<line x1="118.889" x2="118.889" y1="83" y2="160" stroke="var(--fig-no)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="118.889" y="76.000" fill="var(--fig-no)" font-size="14" text-anchor="middle">8/9</text>
+<line x1="38" x2="402" y1="160" y2="160" stroke="var(--muted)"/>
+<line x1="319.186" x2="327.430" y1="123" y2="123" stroke="var(--fig-yes)" stroke-width="5"/>
+<line x1="319.186" x2="319.186" y1="114" y2="132" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="327.430" x2="327.430" y1="114" y2="132" stroke="var(--fig-yes)" stroke-width="2"/>
+<text x="337.000" y="102.000" fill="var(--fg)" font-size="14" text-anchor="middle">Certified interval</text>
+<text x="220.000" y="214.000" fill="var(--muted)" font-size="13" text-anchor="middle">Surface compactness 2M/R (dimensionless)</text>
+</svg><figcaption>The surface compactness enclosure from released certificate B is shown with outward-rounded bounds for one anisotropic elastic material and central value, whose assumptions differ from those for a perfect fluid.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/9fc9731a504e0b476ec112528fa2fd51cf870abf/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates">Repository</a> · <a href="https://doi.org/10.5281/zenodo.24083491">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24083490">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/commit/9fc9731a504e0b476ec112528fa2fd51cf870abf">9fc9731a504e</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/9fc9731a504e0b476ec112528fa2fd51cf870abf/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/actions">Checks</a> · 2026-11-09</div>
+    <p class="note">The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement.</p>
+    <p class="note">Alho, Natário, Pani and Raposo supplied the material, numerical examples and elasticity framework; I am grateful for the work on which this certificate builds.</p>

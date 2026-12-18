@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/boolean-reduction-counterexamples/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/boolean-reduction-counterexamples/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/boolean-reduction-counterexamples/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -52,6 +54,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -65,6 +85,60 @@
 <dt>Release</dt><dd><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/releases/tag/v1.0.0">v1.0.0</a></dd>
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples">https://github.com/tkmt-lab/boolean-reduction-counterexamples</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>Question</dt><dd>Can eliminating one variable create a motif-avoidant attractor even under simple-looking safety conditions?</dd></div>
+      <div><dt>Findings</dt><dd>Yes: three counterexamples, the smallest with four variables, for an acyclicity condition and a mediator-and-monotonicity condition.</dd></div>
+      <div><dt>Evidence</dt><dd>Exact recomputation of all six fixtures by the included checker; earlier enumeration records (not rerun) for the minimum of four.</dd></div>
+    </dl>
+    <p class="plain">This package provides Boolean-network counterexamples that can be used as regression inputs for asynchronous variable-elimination software. In these on/off models of gene regulation, a motif-avoidant attractor is long-run behaviour missed by the usual shortcut (minimal trap spaces); Pastva and colleagues asked why such attractors are so rare. This package gives three small networks in which eliminating one variable creates one, although the variable lies on no feedback loop or satisfies a mediator-and-monotonicity condition. With a transformed copy and two published controls, the six cases serve as regression inputs for reduction software.</p>
+    <figure><svg viewBox="0 0 370 256" role="img" aria-label="State graph of example E1 after eliminating a: states bcd, arrows are asynchronous transitions; the attractor 000, 010, 100 lies outside the only minimal trap space d = 1" style="width:100%;max-width:440px;height:auto;display:block">
+<rect x="198" y="24" width="154" height="154" rx="10" fill="var(--fig-yes)" fill-opacity="0.12" stroke="var(--fig-yes)" stroke-dasharray="4 3"/>
+<text x="95" y="16" font-size="13" fill="var(--muted)" text-anchor="middle">d = 0</text>
+<text x="275" y="16" font-size="13" fill="var(--muted)" text-anchor="middle">d = 1</text>
+<text x="275" y="194" font-size="13" fill="var(--fig-yes)" text-anchor="middle">only minimal trap space</text>
+<defs><marker id="bool-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>
+<line x1="45" y1="139" x2="45" y2="65" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="57" y1="161" x2="131" y2="161" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="335" y1="139" x2="335" y2="65" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="313" y1="151" x2="239" y2="151" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="35" y1="63" x2="35" y2="137" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="325" y1="63" x2="325" y2="137" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="133" y1="151" x2="59" y2="151" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="237" y1="161" x2="311" y2="161" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="133" y1="41" x2="59" y2="41" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="145" y1="63" x2="145" y2="137" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="167" y1="51" x2="201" y2="51" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="237" y1="51" x2="311" y2="51" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<line x1="215" y1="63" x2="215" y2="137" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#bool-arr)"/>
+<circle cx="40" cy="156" r="17" fill="var(--fig-no)"/>
+<text x="40" y="160" font-size="13" fill="var(--fg)" text-anchor="middle">000</text>
+<circle cx="330" cy="156" r="17" fill="var(--fig-yes)"/>
+<text x="330" y="160" font-size="13" fill="var(--fg)" text-anchor="middle">001</text>
+<circle cx="40" cy="46" r="17" fill="var(--fig-no)"/>
+<text x="40" y="50" font-size="13" fill="var(--fg)" text-anchor="middle">010</text>
+<circle cx="330" cy="46" r="17" fill="var(--fig-yes)"/>
+<text x="330" y="50" font-size="13" fill="var(--fg)" text-anchor="middle">011</text>
+<circle cx="150" cy="156" r="17" fill="var(--fig-no)"/>
+<text x="150" y="160" font-size="13" fill="var(--fg)" text-anchor="middle">100</text>
+<circle cx="220" cy="156" r="17" fill="var(--fig-yes)"/>
+<text x="220" y="160" font-size="13" fill="var(--fg)" text-anchor="middle">101</text>
+<circle cx="150" cy="46" r="17" fill="var(--fig-np)"/>
+<text x="150" y="50" font-size="13" fill="var(--fg)" text-anchor="middle">110</text>
+<circle cx="220" cy="46" r="17" fill="var(--fig-np)"/>
+<text x="220" y="50" font-size="13" fill="var(--fg)" text-anchor="middle">111</text>
+<circle cx="40" cy="222" r="6" fill="var(--fig-no)"/>
+<text x="52" y="226" font-size="13" fill="var(--fg)">new motif-avoidant attractor</text>
+<circle cx="40" cy="242" r="6" fill="var(--fig-yes)"/>
+<text x="52" y="246" font-size="13" fill="var(--fg)">attractor inside the trap space</text>
+</svg><figcaption>Example E1 after eliminating a, with states written bcd. Before elimination every attractor lies in the minimal trap space d = 1; afterwards the attractor 000, 010, 100 (orange) stays at d = 0, outside the only minimal trap space (shaded), so it is motif-avoidant.</figcaption></figure>
+    <div class="table-scroll"><table aria-label="Contents of the counterexample package">
+      <caption>Fixtures in the package. The minimum of four variables rests on saved records of earlier enumerations, which the package does not rerun.</caption>
+      <tbody><tr><td>Counterexamples</td><td>3 (E1, E2, E3)</td></tr><tr><td>Controls and copies</td><td>3</td></tr><tr><td>Minimum number of variables</td><td>4</td></tr></tbody>
+    </table></div>
+    <div class="links"><a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples">Repository</a> · <a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/blob/a782c11e0abf52e9808a50d1a91a9bfdf8c5428f/claims.json">Claims and scopes</a> · <a href="https://doi.org/10.5281/zenodo.23636196">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23636195">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples/commit/a782c11e0abf52e9808a50d1a91a9bfdf8c5428f"><code>a782c11e0abf</code></a>) · 2026-10-25</div>
+    <p class="note">That elimination can create or remove such attractors is already known. The two conditions are exploratory candidates from this study, not theorems of the cited authors. No safety theorem, edge-minimality or biological claim is made.</p>
+</div>
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">finite-computation</span></dd>
 </dl>

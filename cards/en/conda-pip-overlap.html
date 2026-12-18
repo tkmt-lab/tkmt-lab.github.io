@@ -1,0 +1,24 @@
+<h3 class="t">conda-pip-overlap: conda and pip file comparison for unified locks</h3>
+    <dl class="work-summary">
+      <div><dt>Data and use</dt><dd>Anyone who distributes conda-lock unified v1 lockfiles can run this command-line tool before installing. For one platform prefix, it lists the packages that conda and pip both select under the same name. With <code>--verify-files</code>, it also compares the bytes of regular files at shared installation paths, without installing.</dd></div>
+      <div><dt>Saved results</dt><dd>In the three public examples (issue #540 onnx and torch, issue #813 requests), every pair has byte differences at shared paths. In 10 fixed locks on linux-64, the name check finds 14 pairs. A reinstall with conda-lock 4.1.0 and micromamba 2.10.0 changed conda-owned files in 7 of the 8 locks that could be measured, with 10 pairs attributed through pip RECORD files.</dd></div>
+      <div><dt>Checks</dt><dd>Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls. MANIFEST SHA-256 checksums and CI verify the packaged files, and <code>verify_originals.py</code> fetches the original files for the three public examples and compares them. Blind reinstall checks verified the reported linux-64 pair counts.</dd></div>
+    </dl>
+    <p class="plain">The problem comes from the reporters and maintainers of <a href="https://github.com/conda/conda-lock/issues/540">conda-lock issue #540</a> and <a href="https://github.com/conda/conda-lock/issues/813">issue #813</a>. The conda-to-PyPI name table comes from the conda-forge bot data repository (<code>grayskull_pypi_mapping.json</code>), and the observations used conda-lock 4.1.0 and micromamba 2.10.0.</p>
+    <figure><svg viewBox="0 0 416 161" role="img" aria-label="Of the shared paths in each public example, the share with different bytes: onnx 733 of 5,630, torch 1,864 of 9,595, requests 13 of 18." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="21" font-size="17" fill="var(--fg)">Shared installation paths whose bytes differ</text>
+<text x="8" y="48" font-size="16" fill="var(--fg)">onnx</text>
+<text x="408" y="48" font-size="16" fill="var(--fg)" text-anchor="end">733 of 5,630</text>
+<rect x="8" y="54" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="54" width="52.078" height="9" fill="var(--fig-no)"/>
+<text x="8" y="92" font-size="16" fill="var(--fg)">torch</text>
+<text x="408" y="92" font-size="16" fill="var(--fg)" text-anchor="end">1,864 of 9,595</text>
+<rect x="8" y="98" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="98" width="77.707" height="9" fill="var(--fig-no)"/>
+<text x="8" y="136" font-size="16" fill="var(--fg)">requests</text>
+<text x="408" y="136" font-size="16" fill="var(--fg)" text-anchor="end">13 of 18</text>
+<rect x="8" y="142" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="142" width="288.889" height="9" fill="var(--fig-no)"/>
+</svg><figcaption>In each of the three public examples, some of the shared paths hold different bytes in the conda and pip files.</figcaption></figure>
+    <p class="note">Exit code 2 alone does not separate byte-different files from disjoint or identical ones; the <code>files.status</code> field in the JSON does. The release does not claim a new algorithm, how common overlaps are in other lockfiles, how applications behave at run time, or which upstream project is at fault. Raw source lockfiles and install logs for the 10 fixed locks are not included, so those rows cannot be reproduced from the release alone.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/conda-pip-overlap">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25005125">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25005124">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/releases/tag/v0.1.0">v0.1.0</a> · 2026-12-09 · <a href="https://github.com/tkmt-lab/conda-pip-overlap/commit/62e74881dba203b19befdf1a1748f6f1a5f6c011"><code>62e74881dba2</code></a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/blob/62e74881dba203b19befdf1a1748f6f1a5f6c011/claims.json">Claims and evidence</a></div>

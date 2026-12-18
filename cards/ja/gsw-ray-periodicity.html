@@ -1,0 +1,63 @@
+<h3 class="t">形を大きくしていくと、答えはいずれくり返す</h3>
+    <dl class="work-summary">
+      <div><dt>問い</dt><dd>線形に成長するフラーレンの族で、直線の経路の有無は周期的になるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>凸な格子の面に分けられる族では、十分先から周期的になる。Graver の目録の11族に適用。</dd></div>
+      <div><dt>証拠</dt><dd>形式版を Lean 4 で証明。一般の幾何学的な条件から形式版への橋渡しは、文章の補題による。</dd></div>
+    </dl>
+    <p class="plain">本文の幾何の条件を満たすフラーレンの族では、大きさを決める整数を直線的に変えると、経路の有無が十分先から周期的に繰り返すことを示しました。論文1の一つの族から、平らな格子の部分を固定した枚数だけ貼り合わせて作る族へ広げた結果です。目録への適用は、別に扱う A3 を含めて計11族です。一般定理の形式版は Lean で証明されていますが、論文の幾何の仮定から形式版への橋渡しには、文章の補題を使います。一般には周期の存在を示すもので、周期を計算する手順の証明ではありません。</p>
+    <figure><svg viewBox="0 0 416 64" role="img" aria-label="K3(5,s)" style="width:100%;max-width:440px;height:auto;display:block">
+<rect x="8" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="18" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="28" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="38" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="43.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">5</text>
+<rect x="48" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="58" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="68" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="78" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="88" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="93.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">10</text>
+<rect x="98" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="108" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="118" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="128" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="138" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="143.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">15</text>
+<rect x="148" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="158" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="168" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="178" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="188" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="193.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<rect x="198" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="208" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="218" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="228" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="238" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="243.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">25</text>
+<rect x="248" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="258" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="268" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="278" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="288" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="293.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">30</text>
+<rect x="298" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="308" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="318" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="328" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="338" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="343.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">35</text>
+<rect x="348" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="358" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="368" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="378" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="388" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="398" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<text x="408" y="40" font-size="13" fill="var(--muted)" text-anchor="end">s →</text>
+<rect x="8" y="48" width="11" height="11" fill="var(--fig-yes)"/>
+<text x="24" y="58" font-size="13" fill="var(--fg)">経路あり</text>
+<rect x="118" y="48" width="11" height="11" fill="var(--fig-no)"/>
+<text x="134" y="58" font-size="13" fill="var(--fg)">経路なし</text>
+</svg><figcaption>Graver の族 K3(5,s)（s = 2〜41）：s を 5 で割った余りが 1 か 4 のときだけ経路があるので、5 ごとに同じ模様がくり返します。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/gsw-ray-periodicity/blob/7bd917c67f9505e525ece09473bb146af52625d7/paper/paper-lines-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24083204">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23491204">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/releases/tag/v1.10.1">v1.10.1</a> (<a href="https://github.com/tkmt-lab/gsw-ray-periodicity/commit/7bd917c67f9505e525ece09473bb146af52625d7"><code>7bd917c67f95</code></a>) · 公開日 2026-11-09 · <a href="https://github.com/tkmt-lab/lean-statements/tree/1a414b9b2667063a6521628e68cf9ad805217465/FormalConjectures/Paper">Lean の主張文（v1.0.2）</a> · <a href="https://doi.org/10.5281/zenodo.24082547">主張文集のこの版のDOI</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/blob/7bd917c67f9505e525ece09473bb146af52625d7/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/actions">検査（CI）</a></div>
+    <p class="note">一般定理の形式版は、論文より弱い仮定で Lean 4 により証明されています。論文の幾何の仮定から形式版への段は、Lean ではなく文章の補題です。K3 と C1 では、それぞれの条件の下で、閉じた分類と周期性をこの段なしで Lean により証明しています。O2、D12、D14、E10 にも族別の Lean の結果があり、対象の条件と結論の範囲は英語の説明と原本に記しています。D12 の Lean の証明は、前の二つの計算機援用の証明を知ったうえで書かれており、三つ目の独立な導出ではありません。</p>

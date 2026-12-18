@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/toroidal-tour-reversed-prefixes/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/toroidal-tour-reversed-prefixes/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,13 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes">https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>On a square torus of side n with k consecutive occupied diagonals, odd n &gt; k ≥ 3, how many leading columns can be reversed so that the walk visits every marked cell before returning?</dd></div><div><dt>Findings</dt><dd>For gcd(n,k−1) ≤ s &lt; n, the number of cycles is computed exactly from at most five integer widths. Through k = 10001, each of the 2,368,347 counted bases has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule.</dd></div><div><dt>Evidence</dt><dd>Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census without the research implementation; each of the 27 bases outside the baseline was also walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. These results have not undergone human peer review.</dd></div></dl>
+    <p class="plain">Mark a run of consecutive cyclic diagonals on the board, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly and uses the count to choose a prefix length from the board parameters. Writing h = k − 1, r = n mod h and g = gcd(h,r), the census counts one pair (h,r) with g ≥ 3 per base. The return criterion of Costa, Dalai and Pasotti and the width reduction of Karnauhova and Liebscher are the starting points of the construction.</p>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes">Repository</a> · <a href="https://doi.org/10.5281/zenodo.24655449">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24655448">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/commit/8bebb95a334cef697d8723fdf1d7405aa416cd77"><code>8bebb95a334c</code></a>) · Released 2026-11-30 · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/toroidal-tour-reversed-prefixes/blob/8bebb95a334cef697d8723fdf1d7405aa416cd77/packet/VERIFICATION.md">Verification record</a></div>
+    <p class="note">The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 &lt; s &lt; gcd(k−1, n mod (k−1)). Priority, a machine-checked formal proof of the general theorems and human peer review are also outside the claims.</p>
+</div>
 <h2>Summary</h2>
 <p>Mark k consecutive cyclic diagonals on a square torus of side n with odd n &gt; k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s &lt; n from at most five integer widths and uses the count to choose a prefix length from the board parameters. Documented checks: Separate checks recomputed the short-prefix and five-block constructions, the divisor sieve, the depth obstruction and the census of 2,368,347 bases without the research implementation; each of the 27 bases outside the specified baseline was walked one cell at a time. The packet replay regenerates the census, the tables and the PDF byte for byte. Limits: The paper does not show that a single reversed prefix works for every odd k, does not give one board that blocks every depth, does not settle Conjecture 2.3 of Mella and Pasotti, and gives no verified count for 0 &lt; s &lt; gcd(k−1, n mod (k−1)). Details: Through k = 10001 every counted base has a prefix witness; 27 bases fall outside the specified baseline, 15 covered by a two-center rule and 12 by a divisor rule. Start with README.md, then packet/CLAIMS.md and packet/VERIFY.md.</p>
 <h2>Claims</h2>

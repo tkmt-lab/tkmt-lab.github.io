@@ -1,0 +1,50 @@
+<h3 class="t">Minimal jet orders in a positive behavioral SIR model</h3>
+    <dl class="work-summary">
+      <div><dt>問い</dt><dd>近くの状態と、すべての正の別候補を見分けるには、厳密な微分が何階まで必要か。</dd></div>
+      <div><dt>分かったこと</dt><dd>既知の k = 2, 3, 5/2 のそれぞれと既知の N0 &gt; 0 で、一般的な真の点の最少階数は局所で 4、大域で 5。</dd></div>
+      <div><dt>証拠</dt><dd>文章の証明と、三つの指数の正の別候補を与える厳密な証明書。証明書は二つの代数実装で確認。</dd></div>
+    </dl>
+    <p class="plain">正の行動変容 SIR 模型では、一時点の感染者数と厳密な微分を四階まで知れば局所で、五階まで知れば大域で、一般的な真の率と状態を見分けられます。指数 k は 2、3、5/2 のいずれかに固定して既知、総人口 N0 &gt; 0 も既知とします。「一般的」は正の領域の開稠密集合を意味し、大域では同じ k と N0 を持つすべての正の候補と比較します。同じ四階 jet を持つ異なる正則な正の点があり、曖昧さが非空の開集合で続くことを示しました。証明書は、局所で見分けられることと、正の領域全体で一意に決まることの違いを確かめるために使えます。</p>
+    <figure><svg viewBox="0 0 440 334" role="img" aria-label="N0=10の三つの証明書例では、四階まで同じ感染者数の微分を持つ二点でも感受性人口S0が異なる：真の点は2、別の点はk=2で1.567から1.570、k=3で0.820から0.823、k=5/2で1.085から1.088の間。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="18.000" y="24.000" fill="var(--fg)" font-size="14" text-anchor="start">四階までの観測は同じ（N₀ = 10）</text>
+<circle cx="24" cy="49" r="4" fill="var(--fig-yes)"/>
+<text x="36.000" y="54.000" fill="var(--fg)" font-size="13" text-anchor="start">真の点</text>
+<line x1="179" x2="179" y1="43" y2="55" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="190.000" y="54.000" fill="var(--fg)" font-size="13" text-anchor="start">別の正の点の区間</text>
+<line x1="72.000" x2="72.000" y1="74" y2="266" stroke="var(--line)"/>
+<text x="72.000" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">0</text>
+<line x1="145.182" x2="145.182" y1="74" y2="266" stroke="var(--line)"/>
+<text x="145.182" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">0.5</text>
+<line x1="218.364" x2="218.364" y1="74" y2="266" stroke="var(--line)"/>
+<text x="218.364" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">1</text>
+<line x1="291.545" x2="291.545" y1="74" y2="266" stroke="var(--line)"/>
+<text x="291.545" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">1.5</text>
+<line x1="364.727" x2="364.727" y1="74" y2="266" stroke="var(--line)"/>
+<text x="364.727" y="287.000" fill="var(--muted)" font-size="13" text-anchor="middle">2</text>
+<text x="10.000" y="107.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 2</text>
+<line x1="301.791" x2="364.727" y1="102" y2="102" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="301.352" x2="301.791" y1="102" y2="102" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="102" r="4" fill="var(--fig-yes)"/>
+<text x="301.571" y="129.000" fill="var(--fg)" font-size="13" text-anchor="middle">(1.567, 1.570)</text>
+<line x1="301.352" x2="301.352" y1="95" y2="109" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="301.791" x2="301.791" y1="95" y2="109" stroke="var(--fig-no)" stroke-width="1.5"/>
+<text x="10.000" y="172.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 3</text>
+<line x1="192.457" x2="364.727" y1="167" y2="167" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="192.018" x2="192.457" y1="167" y2="167" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="167" r="4" fill="var(--fig-yes)"/>
+<text x="192.238" y="194.000" fill="var(--fg)" font-size="13" text-anchor="middle">(0.820, 0.823)</text>
+<line x1="192.018" x2="192.018" y1="160" y2="174" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="192.457" x2="192.457" y1="160" y2="174" stroke="var(--fig-no)" stroke-width="1.5"/>
+<text x="10.000" y="237.000" fill="var(--fg)" font-size="14" text-anchor="start">k = 5/2</text>
+<line x1="231.244" x2="364.727" y1="232" y2="232" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<line x1="230.805" x2="231.244" y1="232" y2="232" stroke="var(--fig-no)" stroke-width="4"/>
+<circle cx="364.727" cy="232" r="4" fill="var(--fig-yes)"/>
+<text x="231.024" y="259.000" fill="var(--fg)" font-size="13" text-anchor="middle">(1.085, 1.088)</text>
+<line x1="230.805" x2="230.805" y1="225" y2="239" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="231.244" x2="231.244" y1="225" y2="239" stroke="var(--fig-no)" stroke-width="1.5"/>
+<line x1="72" x2="394" y1="266" y2="266" stroke="var(--muted)"/>
+<text x="233.000" y="315.000" fill="var(--muted)" font-size="13" text-anchor="middle">感受性人口 S₀（模型の規格化）</text>
+</svg><figcaption>公開した三つの証明書例では、N₀=10で真の点と別の正の点のI(0)からI⁽⁴⁾(0)までが一致してもS₀は異なり、オレンジは別の点の厳密な区間を外向きに丸めた境界です。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/47498e99f9ba4c37947d4fb2fc775ed306c54a70/paper-sir-minimal-jets-v1-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24095239">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24095238">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/commit/47498e99f9ba4c37947d4fb2fc775ed306c54a70">47498e99f9ba</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/blob/47498e99f9ba4c37947d4fb2fc775ed306c54a70/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-minimal-jets/actions">検査</a> · 2026-11-10</div>
+    <p class="note">補足の k = 7/2 と 1 + √2 の証明書は、主定理の範囲を広げません。全指数や例外的なファイバーの分類、すべての四階 jet での曖昧さ、未知の k や N0、雑音のあるデータからの推定、数値的な安定性は扱いません。</p>
+    <p class="note">Pant、Saucedo、Pogudin の模型と補助状態の定式化、Demin、Pogudin、Rackauckas の五階上界に使う観測体の定理を土台にしています。関連論文の証明では Ovchinnikov、Pogudin、Thompson と、Hong、Ovchinnikov、Pogudin、Yap の識別可能性の理論を使っており、これらの模型と理論に感謝します。</p>

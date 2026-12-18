@@ -1,0 +1,28 @@
+<h3 class="t">Stability certificates for two exceptional reaction networks</h3>
+    <dl class="work-summary"><div><dt>Data and use</dt><dd>Exact root-isolation and stability certificates for two exceptional mass-action reaction networks, usable as test inputs for steady-state and stability calculations.</dd></div>
+      <div><dt>Saved result</dt><dd>Three fixed rate vectors, nine positive equilibria: each vector has three positive equilibria, exactly one exponentially stable.</dd></div>
+      <div><dt>Scope</dt><dd>For either network and all six rates strictly positive, the written derivations give at most three positive equilibria and at most one exponentially stable positive equilibrium.</dd></div></dl>
+    <p class="plain">The package includes the reaction table, two written derivations and two implementations that recompute rational intervals and Routh–Hurwitz signs. It can be used to compare calculations on these fixed fixtures.</p>
+    <figure><svg viewBox="0 0 360 222" role="img" aria-label="Saved equilibria for three rate vectors: the middle equilibrium in each row is exponentially stable" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="14" y="22" font-size="14" fill="var(--fg)">Fixed rate vector</text>
+<text x="178" y="22" font-size="14" fill="var(--fg)">Increasing z →</text>
+<text x="14" y="63" font-size="14" fill="var(--fg)">A33449-1</text>
+<path d="M181 51l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="58" r="8" fill="var(--fig-yes)"/>
+<path d="M301 51l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="14" y="105" font-size="14" fill="var(--fg)">A33449-2</text>
+<path d="M181 93l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="100" r="8" fill="var(--fig-yes)"/>
+<path d="M301 93l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="14" y="147" font-size="14" fill="var(--fg)">B239089-1</text>
+<path d="M181 135l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="248" cy="142" r="8" fill="var(--fig-yes)"/>
+<path d="M301 135l14 14m-14 0l14 -14" fill="none" stroke="var(--fig-no)" stroke-width="3"/>
+<circle cx="22" cy="184" r="7" fill="var(--fig-yes)"/>
+<text x="38" y="189" font-size="13" fill="var(--fg)">Exponentially stable</text>
+<path d="M225 177l14 14m-14 0l14 -14" stroke="var(--fig-no)" stroke-width="3"/>
+<text x="247" y="189" font-size="13" fill="var(--fg)">Unstable</text>
+<text x="14" y="215" font-size="13" fill="var(--muted)">Spacing shows order, not concentration differences</text>
+</svg><figcaption>Stability order from all nine equilibria in the three released certificates: each input has three positive equilibria, exactly one exponentially stable.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/exception-networks-stability-certificates">Repository</a> · <a href="https://doi.org/10.5281/zenodo.23659209">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23659208">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/commit/1981c553152bae7fe76f23704fda5c06fd354a7e"><code>1981c553152b</code></a>) · 2026-10-26 · <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/blob/1981c553152bae7fe76f23704fda5c06fd354a7e/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/exception-networks-stability-certificates/actions">Checks (CI)</a></div>
+    <p class="note">The all-positive-rate arguments are prose proofs, with symbolic identity checks; the three examples do not prove the general bounds by themselves. The second implementation did not see the first derivation or code before committing, but was told the expected conclusions and counts. This is not a general-purpose solver. The bounds concern these two fixed networks.</p>

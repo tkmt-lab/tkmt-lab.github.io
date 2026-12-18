@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有限体の乗算とフロベニウスの全長軌道一つ — tkmt-lab</title>
+<meta name="description" content="When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/one-full-orbit-multiplication/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/one-full-orbit-multiplication/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/one-full-orbit-multiplication/">
+<link rel="alternate" type="application/json" href="../../../works/one-full-orbit-multiplication/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-14",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/one-full-orbit-multiplication/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25169876"
+ },
+ "inLanguage": "ja",
+ "name": "Finite field multiplication with one full Frobenius orbit",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25169876",
+  "https://github.com/tkmt-lab/one-full-orbit-multiplication"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/one-full-orbit-multiplication/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#one-full-orbit-multiplication">← 研究</a></p>
+<article>
+<h1>有限体の乗算とフロベニウスの全長軌道一つ</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-12-14</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25169876">10.5281/zenodo.25169876</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">https://github.com/tkmt-lab/one-full-orbit-multiplication</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/one-full-orbit-multiplication/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>問い</dt><dd>q を素数冪、n ≥ 2 を q − 1 の約数とします。n 次拡大の二つの元 x, y に、基礎体上の同じ線形形式 f を適用し、二つの値を掛けて f(x)f(y) を得ます。定数倍を除いた形式の集合のうち、フロベニウスで保たれ、長さ n の軌道をちょうど一つ含むものを選び、短い軌道は自由に加えます。このとき、これらの積の線形結合で積 xy を必ず復元できるのは何次のときか。六次では何個の形式が必要か。</dd></div><div><dt>分かったこと</dt><dd>そのような集合で乗算を復元できるのは n = 2, 3, 6 のときに限ります。短い軌道の点や重みが零の点も含め、選んだ点はすべて数えます。六次の最小点数は、q = 7 で 14 点、q &gt; 7 で 13 点です。</dd></div><div><dt>確かめ方</dt><dd>別々の AI を使った導出で、復元の判定条件・次数の分類・六次の費用を検査し、独立した AI の読み手が証明を検査しました。パケットのスクリプト（<code>python3 -B check_packet.py</code>）は有限の検査を再現します。位数 7・13・25 の体での明示的な公式（費用 14・13・13）、七元体上の有限の障害、三次の一例にある 144 通りの支持集合と 216 通りのラベル付きの削除を含みます。一般の証明は論文にあります。</dd></div></dl>
+    <p class="plain">二つの体の元のそれぞれに同じ線形形式を適用し、得られた二つの値を掛けます。このような値の線形結合で何を復元できるかが問いです。<a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">全長軌道を一つ使う有限体の乗算</a>では、二次の構成が H. Randriambololona と É. Rousseau の<a href="https://perso.telecom-paristech.fr/randriam/maths/tri-sym.pdf">命題 1 の証明</a>に現れる。軌道に対する条件と、出力に掛ける重みの選び方を区別する手掛かりとなった。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25169876">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25169875">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/commit/f158861afaa0c2a2de93407b29148731ef147839"><code>f158861afaa0</code></a>) · 公開日 2026-12-14 · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/one-full-orbit-multiplication/blob/f158861afaa0c2a2de93407b29148731ef147839/VERIFICATION-RECORD.md">検証記録</a></div>
+    <p class="note">非分裂の拡大は分類に含まれず、未解決のまま残ります。制限のない双線形階数や対称階数、最小のブロック数、任意の非対称な入力の組に対する下界も与えません。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6. Documented checks: Separate AI-assisted derivations checked the completion criterion, the degree classification and the degree-six cost. An independent AI reader checked the proofs. Reproduction and replay cover explicit formulae, a finite obstruction and all 144 supports and 216 labelled deletions in one cubic example. The general proofs are in the article. Limits: The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs. Details: Start with paper.pdf for the proofs and claims.json for the limits of the finite checks. Run python3 -B check_packet.py in the root of tkmt-lab/one-full-orbit-multiplication at v1.0.0, commit f158861afaa0c2a2de93407b29148731ef147839. Version DOI 10.5281/zenodo.25169876, concept DOI 10.5281/zenodo.25169875 (all versions), released 2026-12-14.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>degree</code> An admissible set that recovers multiplication for all inputs exists exactly for n in {2,3,6}.</li>
+<li><code>sextic</code> For n = 6 the minimum cost is 14 when q = 7 and 13 when q &gt; 7.</li>
+<li><code>cubic</code> For F_7[u]/(u^3-3), 18 of the 144 admissible sets recover multiplication. Removing a specified fixed point destroys feasibility in 42 of 216 labelled deletions, 14 per axis.</li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>Let q be a prime power and n at least 2 divide q − 1. Each point gives one product f(x)f(y) for a base-field linear form f. A Frobenius-stable projective set with exactly one orbit of length n admits linear recovery of multiplication precisely for n = 2, 3 or 6. Every point counts, including all points in shorter orbits. In degree 6 the minimum is 14 points for q = 7 and 13 for q &gt; 7.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The classification leaves open nonsplit extensions. It does not give unrestricted bilinear or symmetric rank, a minimum block count, or bounds for arbitrary asymmetric input pairs.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite checks</p>
+<pre><code>python3 -B reproduce.py --output build/witnesses
+python3 -B replay.py build/witnesses
+python3 -B -m unittest -q
+python3 -B check_packet.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{one-full-orbit-multiplication,
+  title = {{Finite field multiplication with one full Frobenius orbit}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25169876},
+  url = {https://doi.org/10.5281/zenodo.25169876}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

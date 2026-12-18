@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四次のワームホールの喉を貫く光線のアフィンのヌルエネルギー積分の符号変化 — tkmt-lab</title>
+<meta name="description" content="Along a radial null geodesic through an ultrastatic wormhole throat, the total stress tensor has a strictly negative complete affine integral. Does tilting the ray change the sign? Fixing the m=4 generalized Ellis-Bronnikov spacetime with unit throat radius and varying the impact parameter b over D=[0, 99/100], we prove that the complete affine null-energy integral I(b) increases strictly with a unique simple zero beta in (9483/10000, 9487/10000). Documented checks: Two exact polynomial identities and uniform integrable domination prove J&#x27;(x)&gt;0 on [0,(99/100)^2] for J(x)=I(sqrt(x)). Outward-rounded rational interval arithmetic on the 2^-48 dyadic lattice over two compact charts covering the full real line certifies I(9483/10000)&lt;0&lt;I(9487/10000), replayed from scratch by check_packet.py under both python3 -B and -OB. Uniqueness and simplicity inside (9481/10000,9489/10000) were also checked in Lean 4.35.0. Limits: Whether rays on the positive side (b &gt; beta) are achronal is not addressed. No claim is made about the sign, root count, or simplicity of I(b) outside D=[0, 99/100] (including b -&gt; 1- and turning rays b &gt; 1), nor about other throat exponents m != 4. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/quartic-throat-null-integral at v1.0.0, commit 86ec7a488ae0624e7f0fec44e0dff66f327a5963. Version DOI 10.5281/zenodo.25314345, concept DOI 10.5281/zenodo.25314344 (all versions), released 2026-12-17.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/quartic-throat-null-integral/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/quartic-throat-null-integral/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/quartic-throat-null-integral/">
+<link rel="alternate" type="application/json" href="../../../works/quartic-throat-null-integral/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Along a radial null geodesic through an ultrastatic wormhole throat, the total stress tensor has a strictly negative complete affine integral. Does tilting the ray change the sign? Fixing the m=4 generalized Ellis-Bronnikov spacetime with unit throat radius and varying the impact parameter b over D=[0, 99/100], we prove that the complete affine null-energy integral I(b) increases strictly with a unique simple zero beta in (9483/10000, 9487/10000). Documented checks: Two exact polynomial identities and uniform integrable domination prove J'(x)\u003e0 on [0,(99/100)^2] for J(x)=I(sqrt(x)). Outward-rounded rational interval arithmetic on the 2^-48 dyadic lattice over two compact charts covering the full real line certifies I(9483/10000)\u003c0\u003cI(9487/10000), replayed from scratch by check_packet.py under both python3 -B and -OB. Uniqueness and simplicity inside (9481/10000,9489/10000) were also checked in Lean 4.35.0. Limits: Whether rays on the positive side (b \u003e beta) are achronal is not addressed. No claim is made about the sign, root count, or simplicity of I(b) outside D=[0, 99/100] (including b -\u003e 1- and turning rays b \u003e 1), nor about other throat exponents m != 4. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/quartic-throat-null-integral at v1.0.0, commit 86ec7a488ae0624e7f0fec44e0dff66f327a5963. Version DOI 10.5281/zenodo.25314345, concept DOI 10.5281/zenodo.25314344 (all versions), released 2026-12-17.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-17",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/quartic-throat-null-integral/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25314345"
+ },
+ "inLanguage": "ja",
+ "name": "Sign change of the affine null-energy integral across a quartic wormhole throat",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25314345",
+  "https://github.com/tkmt-lab/quartic-throat-null-integral"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/quartic-throat-null-integral/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#quartic-throat-null-integral">← 研究</a></p>
+<article>
+<h1>四次のワームホールの喉を貫く光線のアフィンのヌルエネルギー積分の符号変化</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-12-17</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25314345">10.5281/zenodo.25314345</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/quartic-throat-null-integral/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/quartic-throat-null-integral">https://github.com/tkmt-lab/quartic-throat-null-integral</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/quartic-throat-null-integral/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>問い</dt><dd>超静的なワームホールの喉を動径方向に貫くヌル測地線に沿った全応力テンソルの完全なアフィン積分は、厳密に負です。光線を傾けると符号は変わるか。喉の半径が 1 の m = 4 の一般化 Ellis–Bronnikov 時空で、喉を貫く赤道面のヌル測地線を考え、衝突径数 b が D = [0, 99/100] にあるときの積分を I(b) とします。</dd></div><div><dt>分かったこと</dt><dd>I(b) は D で狭義単調に増加し、9483/10000 &lt; β &lt; 9487/10000 を満たす唯一の単純零点 β を持ちます。I(b) は [0, β) で負、(β, 99/100] で正です。</dd></div><div><dt>確かめ方</dt><dd>二つの厳密な多項式の恒等式と一様な可積分優関数により、J(x) = I(√x) について [0, (99/100)²] で J′(x) &gt; 0 を証明します。実数全体を覆う二つの有界な座標系の上で、2<sup>−48</sup> の二進格子による外向き丸めの有理区間演算が I(9483/10000) &lt; 0 &lt; I(9487/10000) を保証し、<code>check_packet.py</code> が <code>python3 -B</code> と <code>python3 -OB</code> の両方で最初から再生します。零点の一意性と単純性は、(9481/10000, 9489/10000) の内側で Lean 4.35.0 でも確かめました。</dd></div></dl>
+    <p class="plain">光線が喉を通り抜けるあいだに集めるエネルギーの符号が、光線を動径方向から傾けるとどう変わるかを調べます。<a href="https://github.com/tkmt-lab/quartic-throat-null-integral">四次ワームホール喉を貫く光線の平均ヌルエネルギー積分の論文</a>では、<a href="https://doi.org/10.1140/epjc/s10052-021-09789-z">Sharma・Ghosh（2021）</a>の点別 NEC 成分、<a href="https://arxiv.org/abs/1910.08746">Dutta Roy・Aneesh・Kar</a>の物質分解解析、<a href="https://arxiv.org/abs/2611.24965">Lobo・Rodrigues・Róis</a>の動径平均負値定理、および<a href="https://arxiv.org/abs/2611.19808">Cunha ら</a>の体積積分解析を踏まえ、背景を固定して光線の衝突径数を変えたときの完全アフィン積分の符号変化を調べました。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/quartic-throat-null-integral/blob/86ec7a488ae0624e7f0fec44e0dff66f327a5963/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/quartic-throat-null-integral">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25314345">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25314344">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/quartic-throat-null-integral/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/quartic-throat-null-integral/commit/86ec7a488ae0624e7f0fec44e0dff66f327a5963"><code>86ec7a488ae0</code></a>) · 公開日 2026-12-17 · <a href="https://github.com/tkmt-lab/quartic-throat-null-integral/blob/86ec7a488ae0624e7f0fec44e0dff66f327a5963/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/quartic-throat-null-integral/blob/86ec7a488ae0624e7f0fec44e0dff66f327a5963/VERIFICATION-RECORD.md">検証記録</a></div>
+    <p class="note">正の側（b &gt; β）の光線が achronal かどうかは扱いません。D の外（b が 1 に下から近づく場合や、折り返す b &gt; 1 の光線を含む）での I(b) の符号・零点の個数・単純性、ほかの喉の指数 m ≠ 4 については何も主張しません。Lean の検査が覆うのはより広い区間で、区間演算の密度と物理的なアフィン密度が一致することは、論文の付録 A で紙の上で証明し、<code>check_packet.py</code> で検査したもので、Lean では検査していません。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>Along a radial null geodesic through an ultrastatic wormhole throat, the total stress tensor has a strictly negative complete affine integral. Does tilting the ray change the sign? Fixing the m=4 generalized Ellis-Bronnikov spacetime with unit throat radius and varying the impact parameter b over D=[0, 99/100], we prove that the complete affine null-energy integral I(b) increases strictly with a unique simple zero beta in (9483/10000, 9487/10000). Documented checks: Two exact polynomial identities and uniform integrable domination prove J&#x27;(x)&gt;0 on [0,(99/100)^2] for J(x)=I(sqrt(x)). Outward-rounded rational interval arithmetic on the 2^-48 dyadic lattice over two compact charts covering the full real line certifies I(9483/10000)&lt;0&lt;I(9487/10000), replayed from scratch by check_packet.py under both python3 -B and -OB. Uniqueness and simplicity inside (9481/10000,9489/10000) were also checked in Lean 4.35.0. Limits: Whether rays on the positive side (b &gt; beta) are achronal is not addressed. No claim is made about the sign, root count, or simplicity of I(b) outside D=[0, 99/100] (including b -&gt; 1- and turning rays b &gt; 1), nor about other throat exponents m != 4. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/quartic-throat-null-integral at v1.0.0, commit 86ec7a488ae0624e7f0fec44e0dff66f327a5963. Version DOI 10.5281/zenodo.25314345, concept DOI 10.5281/zenodo.25314344 (all versions), released 2026-12-17.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>C1</code></li>
+<li><code>C2</code></li>
+<li><code>C3</code></li>
+<li><code>C4</code></li>
+<li><code>C5</code></li>
+<li><code>C6</code></li>
+<li><code>C7</code></li>
+<li><code>C8</code></li>
+<li><code>C9</code></li>
+<li><code>C10</code></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>The metric is the m=4 ultrastatic generalized Ellis-Bronnikov spacetime with unit throat radius r(l)=(1+l^4)^(1/4), G=c=1, Lambda=0, and conserved energy E=1. We evaluate I(b)=8*pi*integral(T_{mu nu} k^mu k^nu d lambda) along complete equatorial crossing null geodesics for impact parameter b in D=[0, 99/100].</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>Whether rays on the positive side (b &gt; beta) are achronal is not addressed. No claim is made about the sign, root count, or simplicity of I(b) outside D=[0, 99/100] (including b -&gt; 1- and turning rays b &gt; 1), nor about other throat exponents m != 4.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>python3 -B check_packet.py
+python3 -OB check_packet.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{quartic-throat-null-integral,
+  title = {{Sign change of the affine null-energy integral across a quartic wormhole throat}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25314345},
+  url = {https://doi.org/10.5281/zenodo.25314345}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

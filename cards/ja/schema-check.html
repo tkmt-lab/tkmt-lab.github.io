@@ -1,0 +1,24 @@
+<h3 class="t">書きかけの JSON をスキーマに従って最後まで書けるか</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd>構造化出力を扱う開発者が、対応する JSON Schema を満たす値があるかを調べ、書きかけのバイト列から最短の続きを求められます。対象は、鍵の順序や数の表記を定めた正準の UTF-8 参照言語です。</dd></div>
+      <div><dt>記録した結果</dt><dd>v2 の固定データ214件のうち、123件に証明書があります。88件はスキーマが対応範囲外で、3件は計算の上限に達したため結論が出ませんでした。</dd></div>
+      <div><dt>確かめ方</dt><dd>生成器と意味規則の実装を共有する別の検査コマンドが、バイト列の証明書を照合します。固定した3種類の語彙については、トークン列の証明書も各83件検査できます。</dd></div>
+    </dl>
+    <p class="plain">同梱の例では、<code>modifier</code> の値は空文字列か <code>"dark"</code> です。<code>{"modifier":</code> まで書いたところで、空文字列の引用符と閉じ波括弧を足すと完成します。この続き <code>""}</code> が最短で、3バイトです。</p>
+    <figure><svg viewBox="0 0 416 161" role="img" aria-label="スキーマ 214 件のうち、対応 123 件、未対応 88 件、判定保留 3 件。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="21" font-size="17" fill="var(--fg)">v2 のスキーマ 214 件</text>
+<text x="8" y="48" font-size="16" fill="var(--fg)">対応</text>
+<text x="408" y="48" font-size="16" fill="var(--fg)" text-anchor="end">123</text>
+<rect x="8" y="54" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="54" width="229.907" height="9" fill="var(--fig-yes)"/>
+<text x="8" y="92" font-size="16" fill="var(--fg)">未対応</text>
+<text x="408" y="92" font-size="16" fill="var(--fg)" text-anchor="end">88</text>
+<rect x="8" y="98" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="98" width="164.486" height="9" fill="var(--muted)"/>
+<text x="8" y="136" font-size="16" fill="var(--fg)">判定保留</text>
+<text x="408" y="136" font-size="16" fill="var(--fg)" text-anchor="end">3</text>
+<rect x="8" y="142" width="400" height="9" fill="var(--line)"/>
+<rect x="8" y="142" width="5.607" height="9" fill="var(--fig-no)"/>
+</svg><figcaption>123 件にはバイト列の証明書があり、別の 3 件は資源の上限に達したため判定保留です。</figcaption></figure>
+    <p class="note">一般の正規表現、開いた再帰、一般の参照などは対象外です。外部の生成ツールとの比較は版と設定を固定した有限の入力例での観測です。この比較だけでは、受理する言語全体の同値性や新しい不具合の件数は分かりません。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/schema-check">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24387241">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24387240">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/schema-check/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-20 · <a href="https://github.com/tkmt-lab/schema-check/commit/03ab0ae653c28fab612b5b39d9b6419f48c9648c"><code>03ab0ae653c2</code></a> · <a href="https://github.com/tkmt-lab/schema-check/blob/03ab0ae653c28fab612b5b39d9b6419f48c9648c/claims.json">主張と検証記録</a></div>

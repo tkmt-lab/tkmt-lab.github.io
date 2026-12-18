@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有限の壁を持つ Alcubierre 型の形状：Eulerian 観測者の潮汐制約の下でのエネルギーの一次補正 — tkmt-lab</title>
+<meta name="description" content="This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| &lt;= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/alcubierre-tidal-energy-asymptotics/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/alcubierre-tidal-energy-asymptotics/">
+<link rel="alternate" type="application/json" href="../../../works/alcubierre-tidal-energy-asymptotics/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| \u003c= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-05",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/alcubierre-tidal-energy-asymptotics/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23965866"
+ },
+ "inLanguage": "ja",
+ "name": "Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23965866",
+  "https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/alcubierre-tidal-energy-asymptotics/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#alcubierre-tidal-energy-asymptotics">← 研究</a></p>
+<article>
+<h1>有限の壁を持つ Alcubierre 型の形状：Eulerian 観測者の潮汐制約の下でのエネルギーの一次補正</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-05</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23965866">10.5281/zenodo.23965866</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics">https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/alcubierre-tidal-energy-asymptotics/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>固定した球対称の壁で、一人の観測者の潮汐テンソルを制限すると、負のエネルギー積分の大きさの下限はどう変わるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>調和形状のエネルギーの下限への一次補正の係数は 1/[3R(R−1)³]。R ∈ [3/2,3] で一様に成り立つ。</dd></div>
+      <div><dt>証拠</dt><dd>解析的な上下界の証明、別の導出、18 例の厳密な有理区間。</dd></div>
+    </dl>
+    <p class="plain">決めた Alcubierre 型の計量と有限の球状の壁について、Eulerian 観測者の電気的潮汐テンソルの制約が、負のエネルギー量にどう関わるかを求めました。許す潮汐の上限 η を大きくすると、エネルギーの指標 J の下限は調和形状の値 R/(R−1) に近づき、一次補正は 1/[3ηR(R−1)³] です。この収束は R ∈ [3/2,3] で一様です。壁の内半径は 1。形状は単調で全体が C²、内外の一定値に両端で滑らかにつながり、すべての半径と角度で E/v² の Euclidean 作用素ノルムを η 以下に制限します。決めた速さ v=1/10 では、Eulerian の空間切片上のエネルギー積分は −J/1200 です。許されるすべての形状への下界と、条件を満たす具体的な形状族への上界を合わせた証明で、最小値を達成する形状の存在は仮定しません。</p>
+    <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 444" role="img" aria-label="下限値の規格化した増分 η[J*_R(η)−C]/K_R の18個の有理区間、R=3/2、2、3、η=128から131072、横軸は対数目盛；上端は許容形状族による上界、破線1は解析的に証明された極限" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="12.00" y="19.00" font-size="16" fill="var(--fg)" text-anchor="start">下限値の増分（規格化）</text>
+<text x="12.00" y="40.00" font-size="15" fill="var(--fg)" text-anchor="start">η[J*_R(η) − C] / K_R</text>
+<text x="12.00" y="64.00" font-size="14" fill="var(--fg)" text-anchor="start">R = 3/2     C = 3     K_R = 16/9</text>
+<line x1="54.00" y1="146.00" x2="382.00" y2="146.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="146.00" x2="54.00" y2="76.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="133.50" x2="382.00" y2="133.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="137.50" font-size="13" fill="var(--muted)" text-anchor="end">1</text>
+<line x1="54.00" y1="108.50" x2="382.00" y2="108.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="112.50" font-size="13" fill="var(--muted)" text-anchor="end">1.5</text>
+<line x1="54.00" y1="83.50" x2="382.00" y2="83.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="87.50" font-size="13" fill="var(--muted)" text-anchor="end">2</text>
+<line x1="54.00" y1="133.50" x2="382.00" y2="133.50" stroke="var(--fig-no)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<g data-r="3/2" data-eta="128" class="rational-enclosure">
+<line x1="66.00" y1="80.60" x2="66.00" y2="144.26" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="80.60" x2="70.00" y2="80.60" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="144.26" x2="70.00" y2="144.26" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="66.00" y1="146.00" x2="66.00" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="3/2" data-eta="512" class="rational-enclosure">
+<line x1="126.80" y1="126.13" x2="126.80" y2="138.76" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="126.13" x2="130.80" y2="126.13" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="138.76" x2="130.80" y2="138.76" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="126.80" y1="146.00" x2="126.80" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="3/2" data-eta="2048" class="rational-enclosure">
+<line x1="187.60" y1="131.84" x2="187.60" y2="136.09" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="131.84" x2="191.60" y2="131.84" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="136.09" x2="191.60" y2="136.09" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="187.60" y1="146.00" x2="187.60" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="3/2" data-eta="8192" class="rational-enclosure">
+<line x1="248.40" y1="133.10" x2="248.40" y2="134.79" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="133.10" x2="252.40" y2="133.10" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="134.79" x2="252.40" y2="134.79" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="248.40" y1="146.00" x2="248.40" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="3/2" data-eta="32768" class="rational-enclosure">
+<line x1="309.20" y1="133.40" x2="309.20" y2="134.14" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="133.40" x2="313.20" y2="133.40" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="134.14" x2="313.20" y2="134.14" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="309.20" y1="146.00" x2="309.20" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="3/2" data-eta="131072" class="rational-enclosure">
+<line x1="370.00" y1="133.47" x2="370.00" y2="133.82" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="133.47" x2="374.00" y2="133.47" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="133.82" x2="374.00" y2="133.82" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="370.00" y1="146.00" x2="370.00" y2="149.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="12.00" y="174.00" font-size="14" fill="var(--fg)" text-anchor="start">R = 2     C = 2     K_R = 1/6</text>
+<line x1="54.00" y1="256.00" x2="382.00" y2="256.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="256.00" x2="54.00" y2="186.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="243.50" x2="382.00" y2="243.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="247.50" font-size="13" fill="var(--muted)" text-anchor="end">1</text>
+<line x1="54.00" y1="218.50" x2="382.00" y2="218.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="222.50" font-size="13" fill="var(--muted)" text-anchor="end">1.5</text>
+<line x1="54.00" y1="193.50" x2="382.00" y2="193.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="197.50" font-size="13" fill="var(--muted)" text-anchor="end">2</text>
+<line x1="54.00" y1="243.50" x2="382.00" y2="243.50" stroke="var(--fig-no)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<g data-r="2" data-eta="128" class="rational-enclosure">
+<line x1="66.00" y1="192.69" x2="66.00" y2="249.92" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="192.69" x2="70.00" y2="192.69" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="249.92" x2="70.00" y2="249.92" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="66.00" y1="256.00" x2="66.00" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="2" data-eta="512" class="rational-enclosure">
+<line x1="126.80" y1="236.29" x2="126.80" y2="246.67" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="236.29" x2="130.80" y2="236.29" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="246.67" x2="130.80" y2="246.67" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="126.80" y1="256.00" x2="126.80" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="2" data-eta="2048" class="rational-enclosure">
+<line x1="187.60" y1="241.88" x2="187.60" y2="245.07" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="241.88" x2="191.60" y2="241.88" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="245.07" x2="191.60" y2="245.07" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="187.60" y1="256.00" x2="187.60" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="2" data-eta="8192" class="rational-enclosure">
+<line x1="248.40" y1="243.10" x2="248.40" y2="244.28" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="243.10" x2="252.40" y2="243.10" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="244.28" x2="252.40" y2="244.28" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="248.40" y1="256.00" x2="248.40" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="2" data-eta="32768" class="rational-enclosure">
+<line x1="309.20" y1="243.40" x2="309.20" y2="243.89" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="243.40" x2="313.20" y2="243.40" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="243.89" x2="313.20" y2="243.89" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="309.20" y1="256.00" x2="309.20" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<g data-r="2" data-eta="131072" class="rational-enclosure">
+<line x1="370.00" y1="243.48" x2="370.00" y2="243.70" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="243.48" x2="374.00" y2="243.48" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="243.70" x2="374.00" y2="243.70" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="370.00" y1="256.00" x2="370.00" y2="259.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="12.00" y="284.00" font-size="14" fill="var(--fg)" text-anchor="start">R = 3     C = 3/2     K_R = 1/72</text>
+<line x1="54.00" y1="366.00" x2="382.00" y2="366.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="366.00" x2="54.00" y2="296.00" stroke="var(--muted)" stroke-width="1"/>
+<line x1="54.00" y1="353.50" x2="382.00" y2="353.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="357.50" font-size="13" fill="var(--muted)" text-anchor="end">1</text>
+<line x1="54.00" y1="328.50" x2="382.00" y2="328.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="332.50" font-size="13" fill="var(--muted)" text-anchor="end">1.5</text>
+<line x1="54.00" y1="303.50" x2="382.00" y2="303.50" stroke="var(--line)" stroke-width="1"/>
+<text x="45.00" y="307.50" font-size="13" fill="var(--muted)" text-anchor="end">2</text>
+<line x1="54.00" y1="353.50" x2="382.00" y2="353.50" stroke="var(--fig-no)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<g data-r="3" data-eta="128" class="rational-enclosure">
+<line x1="66.00" y1="302.60" x2="66.00" y2="357.15" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="302.60" x2="70.00" y2="302.60" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="62.00" y1="357.15" x2="70.00" y2="357.15" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="66.00" y1="366.00" x2="66.00" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="66.00" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2⁷</text>
+<g data-r="3" data-eta="512" class="rational-enclosure">
+<line x1="126.80" y1="346.30" x2="126.80" y2="355.31" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="346.30" x2="130.80" y2="346.30" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="122.80" y1="355.31" x2="130.80" y2="355.31" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="126.80" y1="366.00" x2="126.80" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="126.80" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2⁹</text>
+<g data-r="3" data-eta="2048" class="rational-enclosure">
+<line x1="187.60" y1="351.88" x2="187.60" y2="354.40" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="351.88" x2="191.60" y2="351.88" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="183.60" y1="354.40" x2="191.60" y2="354.40" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="187.60" y1="366.00" x2="187.60" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="187.60" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2¹¹</text>
+<g data-r="3" data-eta="8192" class="rational-enclosure">
+<line x1="248.40" y1="353.11" x2="248.40" y2="353.95" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="353.11" x2="252.40" y2="353.11" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="244.40" y1="353.95" x2="252.40" y2="353.95" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="248.40" y1="366.00" x2="248.40" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="248.40" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2¹³</text>
+<g data-r="3" data-eta="32768" class="rational-enclosure">
+<line x1="309.20" y1="353.40" x2="309.20" y2="353.73" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="353.40" x2="313.20" y2="353.40" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="305.20" y1="353.73" x2="313.20" y2="353.73" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="309.20" y1="366.00" x2="309.20" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="309.20" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2¹⁵</text>
+<g data-r="3" data-eta="131072" class="rational-enclosure">
+<line x1="370.00" y1="353.48" x2="370.00" y2="353.61" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="353.48" x2="374.00" y2="353.48" stroke="var(--fig-yes)" stroke-width="2"/>
+<line x1="366.00" y1="353.61" x2="374.00" y2="353.61" stroke="var(--fig-yes)" stroke-width="2"/>
+</g>
+<line x1="370.00" y1="366.00" x2="370.00" y2="369.00" stroke="var(--muted)" stroke-width="1"/>
+<text x="370.00" y="383.00" font-size="14" fill="var(--muted)" text-anchor="middle">2¹⁷</text>
+<text x="382.00" y="405.00" font-size="14" fill="var(--muted)" text-anchor="end">潮汐の上限 η（対数目盛）→</text>
+<line x1="12.00" y1="427.00" x2="30.00" y2="427.00" stroke="var(--fig-yes)" stroke-width="2"/>
+<text x="36.00" y="432.00" font-size="13" fill="var(--muted)" text-anchor="start">有理区間</text>
+<line x1="225.00" y1="427.00" x2="245.00" y2="427.00" stroke="var(--fig-no)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="251.00" y="432.00" font-size="13" fill="var(--muted)" text-anchor="start">極限 = 1</text>
+</svg><figcaption>公開された18個の有理区間が R = 3/2, 2, 3 での η[J*_R(η)−C]/K_R を囲み、C = R/(R−1)、K_R = 1/[3R(R−1)³] としたとき、破線は証明された極限 1 を示します。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/7a6656b21d528c0309733aa9ed6a69a4b269de74/paper.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23965866">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23965865">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/commit/7a6656b21d528c0309733aa9ed6a69a4b269de74"><code>7a6656b21d52</code></a>) · 公開日 2026-11-05 · <a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/blob/7a6656b21d528c0309733aa9ed6a69a4b269de74/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/alcubierre-tidal-energy-asymptotics/actions">検査</a></div>
+    <p class="note">対象は決めた計量・球対称の形状・Eulerian 観測者と、リーマン曲率全体の電気的部分です。ほかの観測者や曲率成分、ADM 質量、一般のシフト、物質としての実現は扱いません。有理区間の表は有限の例を支え、一様な定理は解析的な証明によります。保存した Lean L1 のファイルは、弱い主張文の型検査であり、この定理の形式的な証明ではありません。</p>
+    <p class="note">Alcubierre の計量、Lobo と Visser の Eulerian エネルギーの体積積分、Bobrick と Martire の球対称の形状変分の研究を土台にしています。こうした模型と解析に感謝します。文献と、発散のないシフトを持つ模型との違いは論文に記しています。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| &lt;= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>primary_claim</code> Theorem 1: uniform first-order coefficient of the constrained radial energy infimum <span class="muted">[not claimed: finite-eta optimizer existence or uniqueness; optimal remainder rate; other observers; bounds on all curvature components; matter realizability; quantum inequalities; stability; energy-condition satisfaction; global novelty priority; identifying the Eulerian slice-energy integral with ADM mass; the same energy bound for nonmonotone or nonradial profiles, multicomponent shifts, or general divergence-free shifts]</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>Fixed finite radial wall in the specified Alcubierre metric, monotone C² radial profiles matched at both boundaries, one Eulerian observer&#x27;s electric tidal norm: the first correction coefficient is 1/[3R(R-1)^3] uniformly for R in [3/2,3], with explicit bounds and error orders.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite checks</p>
+<pre><code>python3 -B check_all.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{alcubierre-tidal-energy-asymptotics,
+  title = {{Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23965866},
+  url = {https://doi.org/10.5281/zenodo.23965866}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

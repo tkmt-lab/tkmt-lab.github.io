@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形を大きくしていくと、答えはいずれくり返す — tkmt-lab</title>
+<meta name="description" content="This work proves eventual periodicity of literal generalized Stone–Wales path existence along integer affine rays in specified fullerene families. Documented checks: Lean 4 proofs and arithmetic; Comparator checks; two earlier computer-assisted D12 derivations retained as evidence. The D12 Lean proof used the earlier proofs and is not a third independent derivation. Limits: The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence. Details: for fullerene families built from a fixed number of convex lattice faces with affine coordinates, existence of a literal gSW path is eventually periodic along every integer affine ray. Main theorem proved in Lean 4 (standard axioms only) for a specification with weaker hypotheses than the paper, checked with Comparator; a prose lemma connects the paper&#x27;s geometric hypotheses to it. For Graver&#x27;s family K3(r,s) (two caps of four triangles of side r joined by three hexagons with sides r, r, s, r, r, s) the result on every ray in r, s ≥ 1 and the closed classification (for r, s ≥ 2: a path exists iff s ≡ ±1 mod r) are Lean-proved with no prose step; the same holds for Graver&#x27;s family C1 (for a, b ≥ 1: a path exists iff b = 1), for Graver&#x27;s family O2 the ray result and absence of paths for t, d ≥ 2 are Lean-proved with no prose step, and so are the ray result for Graver&#x27;s family D14 and the classification (r ≥ 2) and ray result for Graver&#x27;s family E10. For Graver&#x27;s family D12 the closed classification (for positive r, s: a path exists iff r | s−1, r | s+1 or |r−3s| = 1) and the ray result are Lean-proved (v1.10.0); two earlier computer-assisted proofs are kept as additional evidence. The Lean proof was written with knowledge of those proofs and is not a third independent derivation. Lean also covers the family arithmetic.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/gsw-ray-periodicity/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/gsw-ray-periodicity/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/gsw-ray-periodicity/">
+<link rel="alternate" type="application/json" href="../../../works/gsw-ray-periodicity/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work proves eventual periodicity of literal generalized Stone–Wales path existence along integer affine rays in specified fullerene families. Documented checks: Lean 4 proofs and arithmetic; Comparator checks; two earlier computer-assisted D12 derivations retained as evidence. The D12 Lean proof used the earlier proofs and is not a third independent derivation. Limits: The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence. Details: for fullerene families built from a fixed number of convex lattice faces with affine coordinates, existence of a literal gSW path is eventually periodic along every integer affine ray. Main theorem proved in Lean 4 (standard axioms only) for a specification with weaker hypotheses than the paper, checked with Comparator; a prose lemma connects the paper's geometric hypotheses to it. For Graver's family K3(r,s) (two caps of four triangles of side r joined by three hexagons with sides r, r, s, r, r, s) the result on every ray in r, s ≥ 1 and the closed classification (for r, s ≥ 2: a path exists iff s ≡ ±1 mod r) are Lean-proved with no prose step; the same holds for Graver's family C1 (for a, b ≥ 1: a path exists iff b = 1), for Graver's family O2 the ray result and absence of paths for t, d ≥ 2 are Lean-proved with no prose step, and so are the ray result for Graver's family D14 and the classification (r ≥ 2) and ray result for Graver's family E10. For Graver's family D12 the closed classification (for positive r, s: a path exists iff r | s−1, r | s+1 or |r−3s| = 1) and the ray result are Lean-proved (v1.10.0); two earlier computer-assisted proofs are kept as additional evidence. The Lean proof was written with knowledge of those proofs and is not a third independent derivation. Lean also covers the family arithmetic.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-09",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/gsw-ray-periodicity/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24083204"
+ },
+ "inLanguage": "ja",
+ "name": "Eventual periodicity of linear generalized Stone-Wales paths in affine fullerene families with convex lattice-face decompositions",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24083204",
+  "https://github.com/tkmt-lab/gsw-ray-periodicity"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/gsw-ray-periodicity/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#gsw-ray-periodicity">← 研究</a></p>
+<article>
+<h1>形を大きくしていくと、答えはいずれくり返す</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-09</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24083204">10.5281/zenodo.24083204</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/gsw-ray-periodicity/releases/tag/v1.10.1">v1.10.1</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/gsw-ray-periodicity">https://github.com/tkmt-lab/gsw-ray-periodicity</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/gsw-ray-periodicity/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>線形に成長するフラーレンの族で、直線の経路の有無は周期的になるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>凸な格子の面に分けられる族では、十分先から周期的になる。Graver の目録の11族に適用。</dd></div>
+      <div><dt>証拠</dt><dd>形式版を Lean 4 で証明。一般の幾何学的な条件から形式版への橋渡しは、文章の補題による。</dd></div>
+    </dl>
+    <p class="plain">本文の幾何の条件を満たすフラーレンの族では、大きさを決める整数を直線的に変えると、経路の有無が十分先から周期的に繰り返すことを示しました。論文1の一つの族から、平らな格子の部分を固定した枚数だけ貼り合わせて作る族へ広げた結果です。目録への適用は、別に扱う A3 を含めて計11族です。一般定理の形式版は Lean で証明されていますが、論文の幾何の仮定から形式版への橋渡しには、文章の補題を使います。一般には周期の存在を示すもので、周期を計算する手順の証明ではありません。</p>
+    <figure><svg viewBox="0 0 416 64" role="img" aria-label="K3(5,s)" style="width:100%;max-width:440px;height:auto;display:block">
+<rect x="8" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="18" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="28" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="38" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="43.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">5</text>
+<rect x="48" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="58" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="68" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="78" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="88" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="93.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">10</text>
+<rect x="98" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="108" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="118" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="128" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="138" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="143.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">15</text>
+<rect x="148" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="158" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="168" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="178" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="188" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="193.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">20</text>
+<rect x="198" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="208" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="218" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="228" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="238" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="243.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">25</text>
+<rect x="248" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="258" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="268" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="278" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="288" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="293.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">30</text>
+<rect x="298" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="308" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="318" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="328" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="338" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<text x="343.0" y="40" font-size="13" fill="var(--muted)" text-anchor="middle">35</text>
+<rect x="348" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="358" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="368" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="378" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<rect x="388" y="6" width="9" height="22" fill="var(--fig-no)"/>
+<rect x="398" y="6" width="9" height="22" fill="var(--fig-yes)"/>
+<text x="408" y="40" font-size="13" fill="var(--muted)" text-anchor="end">s →</text>
+<rect x="8" y="48" width="11" height="11" fill="var(--fig-yes)"/>
+<text x="24" y="58" font-size="13" fill="var(--fg)">経路あり</text>
+<rect x="118" y="48" width="11" height="11" fill="var(--fig-no)"/>
+<text x="134" y="58" font-size="13" fill="var(--fg)">経路なし</text>
+</svg><figcaption>Graver の族 K3(5,s)（s = 2〜41）：s を 5 で割った余りが 1 か 4 のときだけ経路があるので、5 ごとに同じ模様がくり返します。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/gsw-ray-periodicity/blob/7bd917c67f9505e525ece09473bb146af52625d7/paper/paper-lines-en.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24083204">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23491204">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/releases/tag/v1.10.1">v1.10.1</a> (<a href="https://github.com/tkmt-lab/gsw-ray-periodicity/commit/7bd917c67f9505e525ece09473bb146af52625d7"><code>7bd917c67f95</code></a>) · 公開日 2026-11-09 · <a href="https://github.com/tkmt-lab/lean-statements/tree/1a414b9b2667063a6521628e68cf9ad805217465/FormalConjectures/Paper">Lean の主張文（v1.0.2）</a> · <a href="https://doi.org/10.5281/zenodo.24082547">主張文集のこの版のDOI</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/blob/7bd917c67f9505e525ece09473bb146af52625d7/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/gsw-ray-periodicity/actions">検査（CI）</a></div>
+    <p class="note">一般定理の形式版は、論文より弱い仮定で Lean 4 により証明されています。論文の幾何の仮定から形式版への段は、Lean ではなく文章の補題です。K3 と C1 では、それぞれの条件の下で、閉じた分類と周期性をこの段なしで Lean により証明しています。O2、D12、D14、E10 にも族別の Lean の結果があり、対象の条件と結論の範囲は英語の説明と原本に記しています。D12 の Lean の証明は、前の二つの計算機援用の証明を知ったうえで書かれており、三つ目の独立な導出ではありません。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">finite-computation</span></dd>
+<dt>主張の状態</dt><dd><span class="ev" title="status">source-definition</span><span class="ev" title="status">lean-result-received</span><span class="ev" title="status">scope-definition</span><span class="ev" title="status">mixed-prose-and-formal-results</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span><span class="ev" title="status">prose-proof-received</span><span class="ev" title="status">partial-formal-correspondence</span><span class="ev" title="status">proof-sketch-ai-skeleton-reviewed</span><span class="ev" title="status">ai-reviewed-prose-argument</span><span class="ev" title="status">finite-evidence-only</span><span class="ev" title="status">unresolved</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This work proves eventual periodicity of literal generalized Stone–Wales path existence along integer affine rays in specified fullerene families. Documented checks: Lean 4 proofs and arithmetic; Comparator checks; two earlier computer-assisted D12 derivations retained as evidence. The D12 Lean proof used the earlier proofs and is not a third independent derivation. Limits: The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence. Details: for fullerene families built from a fixed number of convex lattice faces with affine coordinates, existence of a literal gSW path is eventually periodic along every integer affine ray. Main theorem proved in Lean 4 (standard axioms only) for a specification with weaker hypotheses than the paper, checked with Comparator; a prose lemma connects the paper&#x27;s geometric hypotheses to it. For Graver&#x27;s family K3(r,s) (two caps of four triangles of side r joined by three hexagons with sides r, r, s, r, r, s) the result on every ray in r, s ≥ 1 and the closed classification (for r, s ≥ 2: a path exists iff s ≡ ±1 mod r) are Lean-proved with no prose step; the same holds for Graver&#x27;s family C1 (for a, b ≥ 1: a path exists iff b = 1), for Graver&#x27;s family O2 the ray result and absence of paths for t, d ≥ 2 are Lean-proved with no prose step, and so are the ray result for Graver&#x27;s family D14 and the classification (r ≥ 2) and ray result for Graver&#x27;s family E10. For Graver&#x27;s family D12 the closed classification (for positive r, s: a path exists iff r | s−1, r | s+1 or |r−3s| = 1) and the ray result are Lean-proved (v1.10.0); two earlier computer-assisted proofs are kept as additional evidence. The Lean proof was written with knowledge of those proofs and is not a third independent derivation. Lean also covers the family arithmetic.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>def:literal</code> <span class="muted">(def:literal)</span> Odd e&gt;=3; distinct dual vertices; consecutive/skip adjacency; endpoint degrees 5 and adjacent degrees 6. Internal degree-five vertices allowed. <span class="ev" title="status">source-definition</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>prop:forced</code> <span class="muted">(prop:forced)</span> Under a finite type, two-common-neighbour hypothesis and legal fixed start, literal-prefix existence is equivalent to a legal endpoint strictly before first repetition. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>def:signature</code> <span class="muted">(def:signature)</span> Fixed affine charts/gluing with eventual embeddedness and valid fullerene quotient; positive parameters/area alone do not certify validity. <span class="ev" title="status">scope-definition</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:aligned</code> <span class="muted">(thm:aligned)</span> With a fixed decomposition into embedded convex disks whose sides are in the six lattice directions, affine coordinates and fixed gluing, literal-path existence is eventually periodic. Fixed residue branches are allowed. <span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: human review of the prose paper-to-specification bridge; human proof peer review and novelty comparison. No executable geometric-to-MSO compiler or practical/least-period algorithm is supplied.]</span></li>
+<li><code>cor:catalog</code> <span class="muted">(cor:catalog)</span> All eventually valid positive integer affine rays in exactly A1,A2,B2,C1,K3,E10,D12,D14,D1,O2 and separately A3 are eventually periodic; no additional leapfrog family or collapsed zero boundary is included. <span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">mixed-prose-and-formal-results</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>lem:rows</code> <span class="muted">(lem:rows)</span> Maximal face passages and truncated root/end passages have the two-row outputs of equations (2)-(4), excluding already emitted entrance vertices. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>lem:restricted</code> <span class="muted">(lem:restricted)</span> Passage states, transitions and all quotient collisions use only the stated restricted affine inequalities with free-variable coefficients at most one in absolute value and fixed congruences. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>lem:folding</code> <span class="muted">(lem:folding)</span> The restricted arithmetic is interpreted on finite unary words by t=2n+eta, bounded quotient copies and left/right folding; arbitrary Presburger relations are not asserted. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>lem:mso-path</code> <span class="muted">(lem:mso-path)</span> The connected noncolliding state-path sentence is equivalent in both directions to the exact literal path; finite-word MSO and unary regularity then give eventual periodicity. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>prop:family-decompositions</code> <span class="muted">(prop:family-decompositions)</span> The specified family decompositions, including D1 eight pieces and E10 five pieces, supply the convex-face hypotheses on their valid positive domains. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">independent-prose-proof-ai-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>prop:closed</code> <span class="muted">(prop:closed)</span> The received prose and specified Lean iff conditions apply only on the stated domains: A1 all absent, A2 p=1, C1 b=1, B2 p=1 or abs(p-r)=1, K3 r,s&gt;=2 and s=+-1 mod r, E10 p,s&gt;=1,r&gt;=2 with the six stated residues. O2 is absent for t,d&gt;=2. <span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">mixed-prose-and-formal-results</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>prop:partial</code> <span class="muted">(prop:partial)</span> O2 absence only t,d&gt;=2; D14 absence for r,s&gt;=2 has a received auxiliary Lean lemma; D1 absence drafts retain their own limits; E10 r=1 sufficient branches and finite minimality are not a general iff; the D12 classification is the separate claim thm:d12-classification (Lean-proved). <span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">mixed-prose-and-formal-results</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>lem:divisibility</code> <span class="muted">(lem:divisibility)</span> For eventually positive affine A and affine B, A divides B is eventually periodic; growing-modulus branches are eventually constant by the determinant reduction. <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">prose-proof-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:k3-arithmetic</code> <span class="muted">(thm:k3-arithmetic)</span> For all integer affine coefficients, K3Dom and K3Pos on toNat parameters is eventually periodic. Nonconstant modulus gives eventual constancy on a valid tail; constant modulus gives the stated period. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:e10-arithmetic</code> <span class="muted">(thm:e10-arithmetic)</span> For all integer affine coefficients, E10Dom and E10Pos on toNat parameters is eventually periodic; growing/constant modulus results have exactly the recorded hypotheses. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:other-arithmetic</code> <span class="muted">(thm:other-arithmetic)</span> B2,C1,A1,A2 domain-qualified predicates are eventually constant on all integer affine coefficient rays. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:a3-arithmetic</code> <span class="muted">(thm:a3-arithmetic)</span> The A3 arithmetic criterion is eventually periodic on every eventually interior integer affine ray. An executable threshold/period algorithm is not certified. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>ex:exact-rays</code> <span class="muted">(ex:exact-rays)</span> The four previously solved rays have the displayed all-t decisions. D12 two-ray computer-assisted receipts are separate from the K3/E10 arithmetic formalization. <span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">mixed-prose-and-formal-results</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>ex:k3-formal</code> <span class="muted">(ex:k3-formal)</span> For every natural t, K3Pos(43+2t,170+5t) iff t=40 or t=42; its graph interpretation is supported by the separately received K3 classification. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>ex:e10-formal</code> <span class="muted">(ex:e10-formal)</span> For every natural t, E10Pos(200+5t,17+2t,23+t) iff t=3,10,17 or 34. This declaration proves the arithmetic predicate; its graph interpretation follows by combining it with the separately received Lean classification ClaudeChallengeE10.classification, since p&gt;=200, r&gt;=17 and s&gt;=23 on this ray. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:k3-sufficient</code> <span class="muted">(thm:k3-sufficient)</span> On Claude2Aligned.k3Graph, natural r,s&gt;=2 admit a literal path iff s=+-1 mod r. The earlier sufficient theorem is retained; no edge has three common neighbours on this domain. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.; Catalogue correspondence is supported by the prior challenge, one independent AI reader and finite comparisons, not a universal catalogue-isomorphism theorem.]</span></li>
+<li><code>lem:k3-corners</code> <span class="muted">(lem:k3-corners)</span> Every labelled K3 corner representative has actual degree five; exhaustion of all degree-five vertices is not supplied by this result. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.; These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted.]</span></li>
+<li><code>lem:k3-hex-interior</code> <span class="muted">(lem:k3-hex-interior)</span> Hexagon interior vertices have actual degree six, under the precise source hypotheses. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.; These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted.]</span></li>
+<li><code>lem:k3-tri-interior</code> <span class="muted">(lem:k3-tri-interior)</span> Interior vertices of the six noncentral cap triangles have degree six; central cap triangles and general seam interiors remain outside the received degree classification. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.; These older degree lemmas alone do not classify every vertex. K3 necessity is now separately received; no global degree classification is promoted.]</span></li>
+<li><code>lem:historical-kernels</code> <span class="muted">(lem:historical-kernels)</span> Historical finite path, lattice transport, cylinder and finite-branch induction kernels prove their stated conditional types, not a general geometric compiler. <span class="ev" title="status">partial-formal-correspondence</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>claim:oblique</code> <span class="muted">(claim:oblique)</span> The fixed oblique direction extension has coordinator skeleton review of AN 2-6 only. Explicit Section5 transfer conditions, Q-split AH/AM coefficient applicability, effective-elimination dependency and oblique numerical validation remain; no independent second proof for the wider domain. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="status">proof-sketch-ai-skeleton-reviewed</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.; Explicit Section5 transfers, Q-split tower coefficients, S2043 effective dependency and oblique numerical comparison; independent second proof absent.]</span></li>
+<li><code>prop:cylinder</code> <span class="muted">(prop:cylinder)</span> Fixed-width cylinder arguments give the explicit entrance period Q=2gL and a fixed cap-visit bound. These do not bound passage count in growing-width families. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">ai-reviewed-prose-argument</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>sec:finite</code> <span class="muted">(sec:finite)</span> Only the enumerated historical finite checks are received. None is rerun or counted as an unseen sample or proof of all parameters. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">finite-evidence-only</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>sec:novelty</code> <span class="muted">(sec:novelty)</span> The contribution candidate is a uniform geometric reduction to one fixed MSO sentence on unary words. Unary MSO, BGW and fixed-boundary CMSO2 iteration give known short periodicity consequences. No prior full theorem under the same geometry was located in the specified reading; novelty remains unestablished. S2191/S2192 are abstract-only. <span class="ev" title="status">unresolved</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>app:domains</code> <span class="muted">(app:domains)</span> Local polynomial/edge checks do not certify quotient validity or all zero degenerations; twice area gives carbon order only for valid quotients. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="status">finite-evidence-only</span> <span class="muted">[not claimed: Human proof peer review and novelty comparison.]</span></li>
+<li><code>thm:d12-classification</code> <span class="muted">(thm:d12-classification)</span> For all positive r,s, D12(r,s) has a literal path iff r|(s-1) or r|(s+1) or |r-3s|=1. Equivalently r=1; r=2 and s odd; or r&gt;=3 with that criterion. <span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="status">lean-result-received</span> <span class="muted">[not claimed: Alternative proof routes with distinct code/prose dependencies; not one combined premise list.; Both require prose model correspondence; route A has six executor obligations; route B uses explicit strips, rational certificates, external connectivity for necessity, arbitrary-length induction and global simplicity.; RouteB derivation did not read A construction/proof/code, but independence-014 precludes strict blind outcome isolation.; The new coordinator summary gives 18/19 submitted source hashes identical; only the documented monitoring helper differs. Historical T0250 has three source differences attributed by RouteB to summary-output argument handling, directly unconfirmed because the old bytes are unavailable. Own replay remained stopped at the unchanged memory guard.; Within literature searched only; priority not established.; IPR subclass and zero parameters outside this claim.; Routes A/B use the forced-continuation rule (prop:forced) with external cyclic edge-connectivity; the Lean proof uses neither and proves the two-common-neighbour property on the model.; No human proof review.; Lean statement concerns the explicit quotient model: Graver catalogue correspondence and the Definition 1(a) source wording retain the statement-reader caveats.; Lean proof not independent of routes A/B: written after reading the route-A report and the article section.]</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>v1.9.1 の内容に、§12 の D12 の族の閉じた分類（r, s ≥ 1 で経路があるのは r | s−1、r | s+1、|r−3s| = 1 のとき）と全正の光線の周期性を Lean で証明したものを加えた版（論文 v6.3、一式 1.10.0、CI は 27 宣言、Comparator は 6 回の kernel）。Dorofeev の公開の検証パッケージを関連研究として加えた。</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The geometric bridge for the main theorem is a prose lemma. The statements concern the specified families and integer affine rays, not an effective certified algorithm for every ray threshold and period. The D12 proof used the earlier derivations; their model-correspondence and information boundaries are recorded with the evidence.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>bash</code> · from README.md#Re-checking the Lean results</p>
+<pre><code>curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+export PATH=&quot;$HOME/.elan/bin:$PATH&quot;</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>bash</code> · from README.md#Re-checking the Lean results</p>
+<pre><code>lake env lean -j1 -M4096 --stdin &lt;&lt;&#x27;LEAN&#x27;
+import Init
+example (n : Nat) : n = n := rfl
+LEAN</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>bash</code> · from README.md#Re-checking the Lean results</p>
+<pre><code>set -euo pipefail
+cd packet/formal
+lake exe cache get
+python3 -c &#x27;from pathlib import Path; p=Path(&quot;lakefile.toml&quot;); s=p.read_text(); assert &quot;-M4096&quot; in s or &quot;-M12288&quot; in s; p.write_text(s.replace(&quot;-M4096&quot;, &quot;-M12288&quot;))&#x27;
+lake build Formal.Claude2FamilyRays Formal.Claude2FamilyExamples Formal.Claude2K3Sufficient Formal.ClaudeCorRays \
+  Formal.Claude3ComparatorSolution Formal.Claude3Residue Formal.Claude4K3ComparatorSolution \
+  Formal.Claude4C1ComparatorSolution Formal.Claude5O2ComparatorSolution Formal.Claude5D14ComparatorSolution \
+  Formal.Claude5E10ComparatorSolution Formal.Claude7D12ComparatorSolution
+lake env lean ../../ci/Axioms.lean      # prints the axioms of 25 entry-point declarations
+lake env lean ../../ci/AxiomsD14.lean   # and of the 2 D14 declarations (separate file: the O2 and D14 proofs
+                                        # both define a helper tactic named peq, so one file cannot import both)</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>bash</code> · from README.md#Re-checking the Lean results</p>
+<pre><code>set -euo pipefail
+lake env lean ../../ci/Axioms.lean | tee axioms.txt
+lake env lean ../../ci/AxiomsD14.lean | tee -a axioms.txt
+test &quot;$(grep -c &#x27;depends on axioms: \[propext, Classical.choice, Quot.sound\]&#x27; axioms.txt)&quot; -eq 27
+test &quot;$(wc -l &lt; axioms.txt)&quot; -eq 27</code></pre>
+<p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from packet/AGENTS.md</p>
+<pre><code>python3 -B check_closure.py
+python3 -B check_claims.py
+python3 -B check_paper.py
+python3 -B check_sources.py</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{gsw-ray-periodicity,
+  title = {{Eventual periodicity of linear generalized Stone-Wales paths in affine fullerene families with convex lattice-face decompositions}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24083204},
+  url = {https://doi.org/10.5281/zenodo.24083204}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

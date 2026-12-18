@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/cauchy-pair-spacing-benchmark/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/cauchy-pair-spacing-benchmark/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/cauchy-pair-spacing-benchmark/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -52,6 +54,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -65,6 +85,17 @@
 <dt>Release</dt><dd><a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/releases/tag/v1.0.0">v1.0.0</a></dd>
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark">https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark</a></dd>
 </dl>
+<div class="work card">
+<h2 class="t">cauchy-pair-spacing-benchmark: spacing of two Cauchy windows with uncertain weights</h2>
+<dl class="work-summary">
+      <div><dt>Data and use</dt><dd>A benchmark of 24 problems, with reference answers and Python scripts, for choosing the distance between two Cauchy windows of equal or slightly different widths. Each problem minimizes the largest Fisher information for a common translation of the two centers over a stated range of weights. The answers can be used to check one’s own calculation of this quantity.</dd></div>
+      <div><dt>Saved results</dt><dd>For equal widths and a weight between 0.4 and 0.6 on the right window, the optimal distance between the centers is about 1.92744 times the half-width at half-maximum; the reference answer lies between 1.927436806 and 1.927436808. At the optimum the dimensionless worst-case information lies in [0.299713927, 0.299713928], and when the centers coincide it is exactly 1/2 for every weight.</dd></div>
+      <div><dt>Checks</dt><dd>Separate calculations checked the reference bounds, extrema and selected unequal-width cases. With Python 3.12, <code>python3 -B reproduce.py</code> checks the file digests, matches the 24 problem IDs to the answer IDs, and regenerates the four tables in a temporary directory and compares them byte for byte.</dd></div>
+    </dl>
+    <p class="plain">We thank Flanagan, Fewster and Hollands for their bounds for fixed windows, Bobkov, Chistyakov and Götze for results on mixing, and Chyzak and Nielsen for integral formulas for Cauchy densities.</p>
+    <p class="note">The spacing that minimizes worst-case location information need not optimize the estimation of the mixture weight. The numerical tables sample specific inputs and cannot establish uniqueness on a continuous interval.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25261214">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25261213">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/releases/tag/v1.0.0">v1.0.0</a> · 2026-12-16 · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/commit/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2"><code>75e49fd8ff02</code></a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2/public/claims.json">Claims and evidence</a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2/public/answers.json">Reference answers</a></div>
+</div>
 <h2>Summary</h2>
 <p>When the relative weights are uncertain, how far apart should two Cauchy windows be? For equal widths and weights between 0.4 and 0.6, the optimal distance between centers is about 1.92744 times the half-width at half-maximum. The benchmark includes 24 problems, reference answers and four reproducible tables. Documented checks: Separate calculations checked the reference bounds, extrema and selected unequal-width cases. Readers can regenerate the four tables with Python 3.12 and match each problem to its answer by ID. Limits: The spacing that minimizes worst-case location information need not optimize the estimation of the mixture weight. The numerical tables sample specific inputs and cannot establish uniqueness on a continuous interval. Details: Data and tools. Use the problem IDs in public/claims.json and public/answers.json. From the root of tkmt-lab/cauchy-pair-spacing-benchmark, run python3 -B reproduce.py to regenerate and compare the tables. Release v1.0.0, commit 75e49fd8ff02ae096d521b2c7714ddfb38e2afd2, version DOI 10.5281/zenodo.25261214, concept DOI 10.5281/zenodo.25261213 (all versions), released 2026-12-16.</p>
 <h2>Claims</h2>

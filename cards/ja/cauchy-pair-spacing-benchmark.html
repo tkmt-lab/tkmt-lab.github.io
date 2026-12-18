@@ -1,0 +1,9 @@
+<h3 class="t">cauchy-pair-spacing-benchmark：重みが不確かな二つの Cauchy 窓の間隔</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd>幅が等しい、またはわずかに異なる二つの Cauchy 窓の間隔を選ぶための、24 問の課題・参照解・Python のスクリプトです。各課題は、指定した範囲の重みのもとで、二つの中心を一緒に平行移動したときの Fisher 情報量の最大値を最小にします。この量を自分で計算した結果を、参照解で確かめられます。</dd></div>
+      <div><dt>記録した結果</dt><dd>幅が等しく、右の窓の重みが 0.4 から 0.6 のとき、最適な中心間の距離は半値半幅の約 1.92744 倍で、参照解は 1.927436806 と 1.927436808 のあいだにあります。最適点での無次元の最悪の情報量は [0.299713927, 0.299713928] にあり、二つの中心が一致するときは、どの重みでもちょうど 1/2 です。</dd></div>
+      <div><dt>確かめ方</dt><dd>別々の計算で、参照の上下界、極値、幅の異なる場合のいくつかを確かめました。Python 3.12 で <code>python3 -B reproduce.py</code> を実行すると、ファイルのダイジェストを検査し、24 の課題の ID と解答の ID を対応させ、一時フォルダで四つの表を作り直してバイト単位で比べます。</dd></div>
+    </dl>
+    <p class="plain">固定窓の下限を与えた Flanagan、Fewster、Hollands、混合の凸性を示した Bobkov、Chistyakov、Götze、Cauchy 密度の積分公式を与えた Chyzak、Nielsen に感謝します。</p>
+    <p class="note">最悪の場合の位置の情報量を最小にする間隔が、混合の重みの推定にも最適とは限りません。数値の表は特定の入力を調べたもので、連続した区間での一意性は示せません。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25261214">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25261213">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/releases/tag/v1.0.0">v1.0.0</a> · 2026-12-16 · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/commit/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2"><code>75e49fd8ff02</code></a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2/public/claims.json">主張と検証記録</a> · <a href="https://github.com/tkmt-lab/cauchy-pair-spacing-benchmark/blob/75e49fd8ff02ae096d521b2c7714ddfb38e2afd2/public/answers.json">参照解</a></div>

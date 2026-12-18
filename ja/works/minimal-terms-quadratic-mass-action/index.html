@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二次の質量作用系における九つの不変直線配置の最少項実現 — tkmt-lab</title>
+<meta name="description" content="This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems. Documented checks: Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation. Limits: Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials. Details: Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/minimal-terms-quadratic-mass-action/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/minimal-terms-quadratic-mass-action/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/minimal-terms-quadratic-mass-action/">
+<link rel="alternate" type="application/json" href="../../../works/minimal-terms-quadratic-mass-action/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems. Documented checks: Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation. Limits: Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials. Details: Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-10-24",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/minimal-terms-quadratic-mass-action/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.23602991"
+ },
+ "inLanguage": "ja",
+ "name": "Term-minimal realizations of nine line-type configurations in quadratic mass-action systems",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.23602991",
+  "https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/minimal-terms-quadratic-mass-action/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#minimal-terms-quadratic-mass-action">← 研究</a></p>
+<article>
+<h1>二次の質量作用系における九つの不変直線配置の最少項実現</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-10-24</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.23602991">10.5281/zenodo.23602991</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action">https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/minimal-terms-quadratic-mass-action/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>二種類の物質の二次の質量作用系で、九つの不変直線の型を最低何項で実現できるか。</dd></div>
+      <div><dt>分かったこと</dt><dd>本文の平衡点・非退化性の条件を満たす対象で、七型は8項、二型は6項が最少。</dd></div>
+      <div><dt>証拠</dt><dd>厳密な係数の例と、少ない項数を除く文章の証明。定義と数学的な準備を共有した別検証も一致。</dd></div>
+    </dl>
+    <p class="plain">本文の平衡点・非退化性の条件のもとでは、不変直線の七型は8項、二型は6項が最少になることを示しました。不変直線は平衡点の近くで濃度の流れがその上にとどまる直線であり、九通りの型を、二つの式の係数が0でない項の数で比べています。その項数で実現する厳密な係数の例をすべて作り、それより少なくできないことも証明しました。元論文にある最も少ない例と比べると、五型で項数が減っています。同じ単項式が両方の式に出る場合は、それぞれ一項と数えます。</p>
+    <figure><svg viewBox="0 0 420 398" role="img" aria-label="九つの不変直線の型ごとの項数。元論文の実例は9,8,10,8,9,9,8,6,8項、証明した最少値は8,8,8,8,8,8,8,6,6項。" style="width:100%;max-width:440px;height:auto;display:block">
+<rect x="8" y="7" width="16" height="10" fill="var(--fig-no)"/>
+<text x="30" y="17" font-size="13" fill="var(--fg)">元論文の実例</text>
+<rect x="209" y="7" width="16" height="10" fill="var(--fig-yes)"/>
+<text x="231" y="17" font-size="13" fill="var(--fg)">証明した最少値</text>
+<line x1="145" y1="45" x2="145" y2="365" stroke="var(--line)"/>
+<text x="145" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<line x1="191" y1="45" x2="191" y2="365" stroke="var(--line)"/>
+<text x="191" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">2</text>
+<line x1="237" y1="45" x2="237" y2="365" stroke="var(--line)"/>
+<text x="237" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">4</text>
+<line x1="283" y1="45" x2="283" y2="365" stroke="var(--line)"/>
+<text x="283" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">6</text>
+<line x1="329" y1="45" x2="329" y2="365" stroke="var(--line)"/>
+<text x="329" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">8</text>
+<line x1="375" y1="45" x2="375" y2="365" stroke="var(--line)"/>
+<text x="375" y="39" font-size="13" fill="var(--muted)" text-anchor="middle">10</text>
+<text x="4" y="84" font-size="13" fill="var(--fg)">H</text>
+<rect x="145" y="68" width="207" height="10" fill="var(--fig-no)"/>
+<text x="357" y="77" font-size="13" fill="var(--fg)">9</text>
+<rect x="145" y="81" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="90" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="118" font-size="13" fill="var(--fg)">P2H</text>
+<rect x="145" y="102" width="184" height="10" fill="var(--fig-no)"/>
+<text x="334" y="111" font-size="13" fill="var(--fg)">8</text>
+<rect x="145" y="115" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="124" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="152" font-size="13" fill="var(--fg)">D,H</text>
+<rect x="145" y="136" width="230" height="10" fill="var(--fig-no)"/>
+<text x="380" y="145" font-size="13" fill="var(--fg)">10</text>
+<rect x="145" y="149" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="158" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="186" font-size="13" fill="var(--fg)">D,P2H</text>
+<rect x="145" y="170" width="184" height="10" fill="var(--fig-no)"/>
+<text x="334" y="179" font-size="13" fill="var(--fg)">8</text>
+<rect x="145" y="183" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="192" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="220" font-size="13" fill="var(--fg)">P1,P2,H</text>
+<rect x="145" y="204" width="207" height="10" fill="var(--fig-no)"/>
+<text x="357" y="213" font-size="13" fill="var(--fg)">9</text>
+<rect x="145" y="217" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="226" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="254" font-size="13" fill="var(--fg)">P1,H,H</text>
+<rect x="145" y="238" width="207" height="10" fill="var(--fig-no)"/>
+<text x="357" y="247" font-size="13" fill="var(--fg)">9</text>
+<rect x="145" y="251" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="260" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="288" font-size="13" fill="var(--fg)">P1,P2,P2H</text>
+<rect x="145" y="272" width="184" height="10" fill="var(--fig-no)"/>
+<text x="334" y="281" font-size="13" fill="var(--fg)">8</text>
+<rect x="145" y="285" width="184" height="10" fill="var(--fig-yes)"/>
+<text x="334" y="294" font-size="13" fill="var(--fg)">8</text>
+<text x="4" y="322" font-size="13" fill="var(--fg)">P1,H,P2H</text>
+<rect x="145" y="306" width="138" height="10" fill="var(--fig-no)"/>
+<text x="288" y="315" font-size="13" fill="var(--fg)">6</text>
+<rect x="145" y="319" width="138" height="10" fill="var(--fig-yes)"/>
+<text x="288" y="328" font-size="13" fill="var(--fg)">6</text>
+<text x="4" y="356" font-size="13" fill="var(--fg)">P1,P2H,P2H</text>
+<rect x="145" y="340" width="184" height="10" fill="var(--fig-no)"/>
+<text x="334" y="349" font-size="13" fill="var(--fg)">8</text>
+<rect x="145" y="353" width="138" height="10" fill="var(--fig-yes)"/>
+<text x="288" y="362" font-size="13" fill="var(--fg)">6</text>
+<text x="260" y="389" font-size="13" fill="var(--muted)" text-anchor="middle">二つの式の項の総数</text>
+</svg><figcaption>元論文で示された例（表1と第4節の6項の例）の項数と、九型について証明した最少項数を比べています。二つの方程式の項を別々に数えた比較です。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/blob/dfb36e121ec0b014e495abd07f870ea76503fbc4/paper/paper-v1.pdf">論文PDF</a> · <a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23602991">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23602990">全版の概念DOI</a> · 公開版 <a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/commit/dfb36e121ec0b014e495abd07f870ea76503fbc4"><code>dfb36e121ec0</code></a>) · 公開日 2026-10-24 · <a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/blob/dfb36e121ec0b014e495abd07f870ea76503fbc4/claims.json">主張と範囲</a> · <a href="https://github.com/tkmt-lab/minimal-terms-quadratic-mass-action/actions">検査（CI）</a></div>
+    <p class="note">対象は二種類の物質の質量作用系で、反応物は二分子以下、生成物の分子数には上限を置きません。正の平衡点でヤコビ行列全体が零となり、平衡点を原点に移した二次成分の斉次終結式（resultant）が非零であることを条件とします。零の成分や共通因子を持つ式は対象外です。濃度座標での項数を数え、反応の本数の最少化は扱いません。定義と数学的な準備を共有した別検証も同じ最少値を得ました。歴史的原典の分類領域との全文照合は未了です。</p>
+</div>
+<dl class="evidence">
+<dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
+</dl>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems. Documented checks: Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation. Limits: Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials. Details: Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>nine-minima</code> The nine listed minima hold over all admissible real nonnegative parameters in the stated domain. <span class="ev" title="evidence kind">prose-proof</span></li>
+<li><code>nine-attained-witnesses</code> Nine rational witnesses attain the listed counts, have nonzero resultant and realize the stated line-type multisets. <span class="ev" title="evidence kind">finite-computation</span></li>
+<li><code>lower-bound-supports</code> All 49 supports with both components nonzero are counted. Exactly eight have fewer than eight terms; three are excluded by zero resultant and five reduce to three positive-parameter families. <span class="ev" title="evidence kind">finite-computation</span></li>
+<li><code>separate-verification</code> A separate verification, with its own witnesses and support derivation, obtained the same nine minima; its standard-library checker is included and rerun. <span class="ev" title="evidence kind">independent-implementation</span></li>
+<li><code>comparison-with-pinned-source</code> Five counts decrease and four prior attained counts are proved optimal relative to Yeung and Erban arXiv:2610.06130v1 Table 1 and its Section 4 six-term example. <span class="ev" title="evidence kind">finite-computation</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>Minimal numbers of nonzero terms (8 for seven, 6 for two) for the nine line-type configurations of Yeung–Erban, with examples, lower-bound certificates and checkers; independent recomputation agrees</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
+<pre><code>python3 -B checkers/verify.py --output work/verification.json
+python3 -B tools/regenerate.py --check</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{minimal-terms-quadratic-mass-action,
+  title = {{Term-minimal realizations of nine line-type configurations in quadratic mass-action systems}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.23602991},
+  url = {https://doi.org/10.5281/zenodo.23602991}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

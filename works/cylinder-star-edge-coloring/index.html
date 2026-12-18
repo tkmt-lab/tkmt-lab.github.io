@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/cylinder-star-edge-coloring/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/cylinder-star-edge-coloring/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,13 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring">https://github.com/tkmt-lab/cylinder-star-edge-coloring</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>Question</dt><dd>A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. For which circumferences m does every cylindrical grid C<sub>m</sub> □ P<sub>n</sub> have a star edge-colouring with six colours, as asked in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták?</dd></div><div><dt>Findings</dt><dd>Every cylinder C<sub>m</sub> □ P<sub>n</sub> with m ≥ 20 and n ≥ 3 has star chromatic index six, and for every m ≥ 20 the torus C<sub>m</sub> □ C<sub>12</sub> has index six, so Conjecture 2 holds with K = 20 and the common height 12. At circumference 19 the index is six for heights 3 through 16, every torus C<sub>19</sub> □ C<sub>n</sub> with n ≥ 3 has index seven, and every sufficiently tall free cylinder C<sub>19</sub> □ P<sub>N</sub> has index seven. So for each fixed finite height threshold of at least three, 20 is the least circumference threshold in Conjecture 1. The index is six at circumferences 13, 17, 23, 31 and 35 for every height n ≥ 3, and at circumference 11 it is six for heights 3 to 8 and seven from height 9.</dd></div><div><dt>Evidence</dt><dd>Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. These results have not undergone human peer review.</dd></div></dl>
+    <p class="plain">Holub, Lužar, Mihaliková, Mockovčiaková and Soták asked whether thresholds exist beyond which every cylindrical grid has star chromatic index six. The paper pins down the circumference threshold exactly. The upper bound comes from two colourings of tori of height 12, at widths 13 and 23. Repeating them vertically and inserting width-four blocks gives every circumference from 20 on, and restricting to consecutive rows gives every cylinder height. The sharpness comes from circumference 19: a six-colouring exists up to height 16, but closing the vertical boundary at any height makes six colours impossible, and counting how far the end rows can affect a local test gives an obstruction for every sufficiently tall cylinder. An earlier ProbXiv colouring at height 12 is cited according to the author’s external verification record, under the stated condition that its blocks are compatible in the sense of Lemma 2 of Holub et al.</p>
+
+    <div class="links"><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring">Repository</a> · <a href="https://doi.org/10.5281/zenodo.24754288">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24754287">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/commit/b5c6346979619d07a3a73637e9fd432067f669aa"><code>b5c634697961</code></a>) · Released 2026-12-03 · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/tree/b5c6346979619d07a3a73637e9fd432067f669aa/packet/reviews">Verification records</a></div>
+    <p class="note">The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Bibliographic priority and human peer review are also outside the claims.</p>
+</div>
 <h2>Summary</h2>
 <p>A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
 <h2>Claims</h2>

@@ -8,6 +8,8 @@
 <meta name="generator" content="tools/publish/site_discovery.py">
 <link rel="canonical" href="https://tkmt-lab.github.io/works/behavioral-sir-identifiability/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/behavioral-sir-identifiability/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/behavioral-sir-identifiability/">
 <link rel="alternate" type="application/json" href="work.json">
 <link rel="alternate" type="application/json" href="../../catalog.json">
 <link rel="alternate" type="application/atom+xml" href="../../feed.xml">
@@ -58,6 +60,24 @@
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
 </style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
 </head>
 <body><main>
 <nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
@@ -72,6 +92,32 @@
 <dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/behavioral-sir-identifiability">https://github.com/tkmt-lab/behavioral-sir-identifiability</a></dd>
 <dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
 </dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>Question</dt><dd>Can the infection curve distinguish the exponent, rates and hidden populations?</dd></div>
+      <div><dt>Findings</dt><dd>With known total population, an exact infection curve identifies the exponent, rates and initial populations at every positive true point with k &gt; 0, k ≠ 1. Competitors have k* ≥ 0 for true k &lt; 2, and k* ≥ 2 for true k ≥ 2.</dd></div>
+      <div><dt>Evidence</dt><dd>Prose proofs and exact algebra certificates. Checks 9–11 retained prior-session context. Article review: MINOR, MAJOR 0; author-corrected metadata was not separately re-refereed.</dd></div>
+    </dl>
+    <p class="plain">The result states when different positive model quantities can produce the same ideal infection curve. It covers noninteger and unknown exponents at every positive true point in the stated domains. The ambiguity at k = 1 remains. This is an ideal-observation theorem, not an estimator for finite or noisy samples; unknown total population is outside the result.</p>
+    <figure><svg viewBox="0 0 412 154" role="img" aria-label="Infected count I(t) for two parameter sets, k = 1 and k = 2" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="16" y="13" font-size="13" fill="var(--fg)">k = 1: one curve</text>
+<line x1="16" y1="112.5" x2="196" y2="112.5" stroke="var(--muted)" stroke-width="1"/>
+<path d="M16 109.4 18.2 108.9 20.5 108.2 22.8 107.3 25 106.3 27.2 105.1 29.5 103.7 31.8 102 34 100.1 36.2 97.9 38.5 95.4 40.8 92.5 43 89.4 45.2 86 47.5 82.3 49.8 78.4 52 74.4 54.3 70.2 56.5 66 58.8 61.8 61 57.7 63.2 53.7 65.5 49.9 67.8 46.3 70 43 72.2 39.9 74.5 37.2 76.8 34.7 79 32.6 81.2 30.8 83.5 29.4 85.8 28.2 88 27.3 90.2 26.7 92.5 26.4 94.8 26.3 97 26.4 99.3 26.8 101.5 27.3 103.8 28 106 28.9 108.3 29.9 110.5 31.1 112.8 32.3 115 33.7 117.3 35.1 119.5 36.6 121.8 38.2 124 39.8 126.3 41.4 128.5 43.1 130.8 44.8 133 46.5 135.2 48.2 137.5 49.9 139.8 51.6 142 53.3 144.2 55 146.5 56.7 148.8 58.4 151 60 153.2 61.6 155.5 63.2 157.8 64.7 160 66.2 162.2 67.7 164.5 69.2 166.8 70.6 169 72 171.2 73.3 173.5 74.6 175.8 75.9 178 77.1 180.2 78.4 182.5 79.5 184.8 80.7 187 81.8 189.2 82.9 191.5 83.9 193.8 84.9 196 85.9 196 85.9" fill="none" stroke="var(--fig-yes)" stroke-width="3"/>
+<path d="M16 109.4 18.2 108.9 20.5 108.2 22.8 107.3 25 106.3 27.2 105.1 29.5 103.7 31.8 102 34 100.1 36.2 97.9 38.5 95.4 40.8 92.5 43 89.4 45.2 86 47.5 82.3 49.8 78.4 52 74.4 54.3 70.2 56.5 66 58.8 61.8 61 57.7 63.2 53.7 65.5 49.9 67.8 46.3 70 43 72.2 39.9 74.5 37.2 76.8 34.7 79 32.6 81.2 30.8 83.5 29.4 85.8 28.2 88 27.3 90.2 26.7 92.5 26.4 94.8 26.3 97 26.4 99.3 26.8 101.5 27.3 103.8 28 106 28.9 108.3 29.9 110.5 31.1 112.8 32.3 115 33.7 117.3 35.1 119.5 36.6 121.8 38.2 124 39.8 126.3 41.4 128.5 43.1 130.8 44.8 133 46.5 135.2 48.2 137.5 49.9 139.8 51.6 142 53.3 144.2 55 146.5 56.7 148.8 58.4 151 60 153.2 61.6 155.5 63.2 157.8 64.7 160 66.2 162.2 67.7 164.5 69.2 166.8 70.6 169 72 171.2 73.3 173.5 74.6 175.8 75.9 178 77.1 180.2 78.4 182.5 79.5 184.8 80.7 187 81.8 189.2 82.9 191.5 83.9 193.8 84.9 196 85.9 196 85.9" fill="none" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="196" y="126" font-size="13" fill="var(--muted)" text-anchor="end">time →</text>
+<text x="230" y="13" font-size="13" fill="var(--fg)">k = 2: two curves</text>
+<line x1="230" y1="112.5" x2="410" y2="112.5" stroke="var(--muted)" stroke-width="1"/>
+<path d="M230 109.4 232.2 108.9 234.5 108.2 236.8 107.4 239 106.5 241.2 105.5 243.5 104.3 245.8 102.9 248 101.3 250.2 99.6 252.5 97.8 254.8 95.8 257 93.7 259.2 91.5 261.5 89.3 263.8 87 266 84.7 268.2 82.5 270.5 80.4 272.8 78.3 275 76.3 277.2 74.5 279.5 72.8 281.8 71.2 284 69.8 286.2 68.5 288.5 67.4 290.8 66.4 293 65.5 295.2 64.8 297.5 64.2 299.8 63.6 302 63.2 304.2 62.9 306.5 62.7 308.8 62.6 311 62.5 313.2 62.5 315.5 62.6 317.8 62.7 320 62.9 322.2 63.1 324.5 63.4 326.8 63.7 329 64 331.2 64.4 333.5 64.8 335.8 65.2 338 65.7 340.2 66.1 342.5 66.6 344.8 67.1 347 67.6 349.2 68.1 351.5 68.7 353.8 69.2 356 69.7 358.2 70.3 360.5 70.8 362.8 71.4 365 71.9 367.2 72.5 369.5 73 371.8 73.6 374 74.1 376.2 74.7 378.5 75.2 380.8 75.8 383 76.3 385.2 76.9 387.5 77.4 389.8 77.9 392 78.5 394.2 79 396.5 79.5 398.8 80 401 80.5 403.2 81 405.5 81.6 407.8 82 410 82.5 410 82.5" fill="none" stroke="var(--fig-yes)" stroke-width="3"/>
+<path d="M230 109.4 232.2 108.9 234.5 108.2 236.8 107.4 239 106.5 241.2 105.4 243.5 104.2 245.8 102.8 248 101.1 250.2 99.3 252.5 97.3 254.8 95.1 257 92.8 259.2 90.3 261.5 87.7 263.8 85 266 82.3 268.2 79.6 270.5 76.8 272.8 74.1 275 71.5 277.2 68.9 279.5 66.5 281.8 64.2 284 62 286.2 60 288.5 58.1 290.8 56.4 293 54.8 295.2 53.4 297.5 52.2 299.8 51.1 302 50.1 304.2 49.3 306.5 48.6 308.8 48.1 311 47.7 313.2 47.4 315.5 47.2 317.8 47.1 320 47.1 322.2 47.2 324.5 47.4 326.8 47.7 329 48 331.2 48.5 333.5 48.9 335.8 49.5 338 50.1 340.2 50.8 342.5 51.5 344.8 52.2 347 53 349.2 53.8 351.5 54.6 353.8 55.5 356 56.4 358.2 57.3 360.5 58.2 362.8 59.2 365 60.1 367.2 61.1 369.5 62.1 371.8 63.1 374 64 376.2 65 378.5 66 380.8 67 383 68 385.2 68.9 387.5 69.9 389.8 70.9 392 71.8 394.2 72.8 396.5 73.7 398.8 74.6 401 75.6 403.2 76.5 405.5 77.3 407.8 78.2 410 79.1 410 79.1" fill="none" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="410" y="126" font-size="13" fill="var(--muted)" text-anchor="end">time →</text>
+<line x1="16" y1="142" x2="36" y2="142" stroke="var(--fig-yes)" stroke-width="3"/>
+<text x="42" y="146" font-size="13" fill="var(--fg)">(α, β, γ) = (2, 3, 5)</text>
+<line x1="200" y1="142" x2="220" y2="142" stroke="var(--fig-no)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="226" y="146" font-size="13" fill="var(--fg)">(2, 10, 3/2)</text>
+</svg><figcaption>Infected count I(t) for (α, β, γ) = (2, 3, 5) and (2, 10, 3/2), which are related by the k = 1 swap (β, γ) → (αγ, β/α); starting values are illustrative, with the same I(0), I′(0) and total population. For k = 1 the two curves are identical; for k = 2 they separate, so the curve tells the parameters apart. The plot illustrates these two exponents only; the theorem domains are stated above.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/aaffbd233dca9bca9db0874280578a5d9f0d5417/paper-behavioral-sir-v3.4-en.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-identifiability">Repository</a> · <a href="https://doi.org/10.5281/zenodo.23989257">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.23553806">Concept DOI (all versions)</a> · Release <a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/releases/tag/v3.4.0">v3.4.0</a> (<a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/commit/aaffbd233dca9bca9db0874280578a5d9f0d5417"><code>aaffbd233dca</code></a>) · Released 2026-11-06 · <a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/blob/aaffbd233dca9bca9db0874280578a5d9f0d5417/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/behavioral-sir-identifiability/actions">Checks (CI)</a></div>
+    <p class="note">The competitor ranges differ across k = 2. Neither the illustrative plot nor finite algebra checks alone prove the general analytic claims.</p>
+</div>
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span></dd>
 </dl>

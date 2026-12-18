@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maxStacksモデルの固定族で、二塩基対らせんの設計可能性の限界は12個 — tkmt-lab</title>
+<meta name="description" content="How many two-base-pair helices can an RNA sequence uniquely favor in the maxStacks model? In the fixed target family with one-base hairpins and one-base separators, the maximum is 12. Removing the separators gives a different family whose maximum is 25. Documented checks: Dynamic programming checks that each supplied design has exactly one optimum and recovers its target. The upper bound of 12 uses prose arguments and finite CNF checks. The LRAT certificates establish unsatisfiability of the parsed formulas, while the correspondence to RNA relies on prose and finite checks. For the zero-separator maximum of 25, the upper bound uses a prose argument and exhaustive exclusion of 86,156 state-set pairs. Limits: The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA. Details: Paper 8, article Version 1.4. The supplement also gives designs for three-base hairpins at 16 helices with one-base separators (a) and 21 with no separators (b). The count includes the enclosing helix in each family. The model allows GU pairs and forbids isolated pairs. In a and b every allowed pair, including those in competing structures, satisfies j − i ≥ 4.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/maxstacks-two-bp-helices/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/maxstacks-two-bp-helices/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/maxstacks-two-bp-helices/">
+<link rel="alternate" type="application/json" href="../../../works/maxstacks-two-bp-helices/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "How many two-base-pair helices can an RNA sequence uniquely favor in the maxStacks model? In the fixed target family with one-base hairpins and one-base separators, the maximum is 12. Removing the separators gives a different family whose maximum is 25. Documented checks: Dynamic programming checks that each supplied design has exactly one optimum and recovers its target. The upper bound of 12 uses prose arguments and finite CNF checks. The LRAT certificates establish unsatisfiability of the parsed formulas, while the correspondence to RNA relies on prose and finite checks. For the zero-separator maximum of 25, the upper bound uses a prose argument and exhaustive exclusion of 86,156 state-set pairs. Limits: The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA. Details: Paper 8, article Version 1.4. The supplement also gives designs for three-base hairpins at 16 helices with one-base separators (a) and 21 with no separators (b). The count includes the enclosing helix in each family. The model allows GU pairs and forbids isolated pairs. In a and b every allowed pair, including those in competing structures, satisfies j − i ≥ 4.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-11-25",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/maxstacks-two-bp-helices/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.24530698"
+ },
+ "inLanguage": "ja",
+ "name": "Twelve two-base-pair helices: an exact designability bound for a fixed family in the maxStacks model",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.24530698",
+  "https://github.com/tkmt-lab/maxstacks-two-bp-helices"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/maxstacks-two-bp-helices/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#maxstacks-two-bp-helices">← 研究</a></p>
+<article>
+<h1>maxStacksモデルの固定族で、二塩基対らせんの設計可能性の限界は12個</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-11-25</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.24530698">10.5281/zenodo.24530698</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices/releases/tag/v1.1.0">v1.1.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices">https://github.com/tkmt-lab/maxstacks-two-bp-helices</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/maxstacks-two-bp-helices/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary"><div><dt>問い</dt><dd>固定した標的の族T_Dで、二塩基対のらせんを何個まで一意に設計できるか。</dd></div><div><dt>分かったこと</dt><dd>71塩基の配列がT₁₂を一意な最適構造にし、D ≥ 13のT_Dは設計できません。</dd></div><div><dt>証拠</dt><dd>動的計画法による配列の検査、有限CNFの検算とSATの証明書、正規化・一般のDへの散文の議論。</dd></div></dl><p class="plain">maxStacksというRNAモデルの、一つの配列設計問題の限界を定めました。隣り合って重なる塩基対（スタック）の数を最大にする構造が、標的だけになる配列を探します。固定族T_Dでは、二塩基対のらせん12個を一意に設計でき、13個以上はできません。この模型はGU対を許し、孤立した塩基対を除きます。ヘアピンの不対塩基は1個以上です。標的のヘアピンと区切りは1塩基です。</p><p>主定理の最大12個は変わらず、<a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/2d7c1c611af3356a32b4a7090fe26f42eb440839/variants/README.md">v1.1.0の補足</a>では、1塩基ヘアピンで区切りをなくした族の最大が25個（A25）であることと、3塩基ヘアピンでの下界が1塩基の区切りを持つ族で16個（a16）、区切りのない族で21個（b21）であることを示しました。</p><figure><svg viewBox="0 0 465 215" role="img" aria-label="標的T₁₂：71塩基、24塩基対、二塩基対らせん12個" style="width:100%;max-width:440px;height:auto;display:block"><path d="M42.4 178 Q48.5 169.5 54.6 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M36.3 178 Q48.5 160.9 60.7 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M79.0 178 Q85.1 169.5 91.2 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M72.9 178 Q85.1 160.9 97.3 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M115.6 178 Q121.7 169.5 127.8 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M109.5 178 Q121.7 160.9 133.9 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M152.2 178 Q158.3 169.5 164.4 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M146.1 178 Q158.3 160.9 170.5 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M188.8 178 Q194.9 169.5 201.0 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M182.7 178 Q194.9 160.9 207.1 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M225.4 178 Q231.5 169.5 237.6 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M219.3 178 Q231.5 160.9 243.7 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M262.0 178 Q268.1 169.5 274.2 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M255.9 178 Q268.1 160.9 280.3 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M298.6 178 Q304.7 169.5 310.8 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M292.5 178 Q304.7 160.9 316.9 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M335.2 178 Q341.3 169.5 347.4 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M329.1 178 Q341.3 160.9 353.5 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M371.8 178 Q377.9 169.5 384.0 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M365.7 178 Q377.9 160.9 390.1 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M408.4 178 Q414.5 169.5 420.6 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M402.3 178 Q414.5 160.9 426.7 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M24.1 178 Q231.5 -112.4 438.9 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><path d="M18.0 178 Q231.5 -120.9 445.0 178" fill="none" stroke="var(--fig-yes)" stroke-width="2"/><line x1="18" y1="178" x2="445" y2="178" stroke="var(--muted)"/><text x="232" y="207" text-anchor="middle" fill="var(--fg)" font-size="17">71塩基 · らせん12個</text></svg><figcaption>公開した71塩基の標的T₁₂の、塩基対を弧で描いた図。外側1個と内側11個のらせんは、それぞれ二塩基対です。実験のRNA構造を表す図ではありません。</figcaption></figure><div class="links"><a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/2d7c1c611af3356a32b4a7090fe26f42eb440839/paper/paper-v1.4.pdf">論文（Version 1.4、PDF）</a> · <a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24530698">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23679267">全版のDOI</a> · <a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices/releases/tag/v1.1.0">v1.1.0</a> · 公開日 2026-11-25 · <a href="https://github.com/tkmt-lab/maxstacks-two-bp-helices/blob/2d7c1c611af3356a32b4a7090fe26f42eb440839/claims.json">claims.json</a></div><p class="note">固定族の定理は、模型との対応・正規化・一般のDへの散文の議論と、有限検算、記載した信頼の範囲でcake_lprが受理したLRAT証明書を組み合わせています。RNAからCNFへの対応は、散文と計算の照合で支えています。3塩基ヘアピンの例では、標的でも競合するどの構造でも、すべての塩基対 (i, j) に j − i ≥ 4 を課しています。すべてのD ≤ 12の分類、任意のRNAの木、Turnerエネルギー、実験のRNAは対象外です。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>How many two-base-pair helices can an RNA sequence uniquely favor in the maxStacks model? In the fixed target family with one-base hairpins and one-base separators, the maximum is 12. Removing the separators gives a different family whose maximum is 25. Documented checks: Dynamic programming checks that each supplied design has exactly one optimum and recovers its target. The upper bound of 12 uses prose arguments and finite CNF checks. The LRAT certificates establish unsatisfiability of the parsed formulas, while the correspondence to RNA relies on prose and finite checks. For the zero-separator maximum of 25, the upper bound uses a prose argument and exhaustive exclusion of 86,156 state-set pairs. Limits: The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA. Details: Paper 8, article Version 1.4. The supplement also gives designs for three-base hairpins at 16 helices with one-base separators (a) and 21 with no separators (b). The count includes the enclosing helix in each family. The model allows GU pairs and forbids isolated pairs. In a and b every allowed pair, including those in competing structures, satisfies j − i ≥ 4.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>claim</code> For T_D = &#x27;((.&#x27; + &#x27;((.)).&#x27;*(D-1) + &#x27;))&#x27;, T_12 has a unique maxStacks design and every D &gt;= 13 has no such design. Thus D_2 = 12 in this fixed family. <span class="muted">[not claimed: Designability of every D &lt;= 12; A result for arbitrary RNA trees; A maximum or complete classification for the j-i&gt;=4 families; only explicit a-D16 and b-D21 lower designs are added separately.; The Turner energy model or experimental RNA; Priority or human peer review; A proof-assistant verification of the RNA-to-CNF correspondence]</span></li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>For T_D = &#x27;((.&#x27; + &#x27;((.)).&#x27;*(D-1) + &#x27;))&#x27;, T_12 has a unique maxStacks design and every D &gt;= 13 has no such design (D_2 = 12, unchanged). Supplement: for &#x27;((&#x27; + &#x27;((.))&#x27;*(D-1) + &#x27;))&#x27; the maximum designable D is 25. Three-base-hairpin designs a-D16 and b-D21 are lower bounds only.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>The maximum of 12 does not establish designability for every D ≤ 12. The three-base-hairpin examples give lower bounds only. The results concern the specified maxStacks families and do not extend to arbitrary RNA trees, Turner energies or experimental RNA.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the light checks</p>
+<pre><code>nice -n 10 python3 -B checkers/verify.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check all 34 U14 LRATs</p>
+<pre><code>nice -n 10 python3 -B tools/build_cake.py
+nice -n 10 python3 -B checkers/verify_lrat.py \
+  --checker work/cake_lpr/cake_lpr --scope U14</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check D13 with the separate large files</p>
+<pre><code>nice -n 10 python3 -B checkers/verify_lrat.py \
+  --checker work/cake_lpr/cake_lpr --scope D13 \
+  --large-dir ../maxstacks-two-bp-helices-large</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check D13 with the separate large files</p>
+<pre><code>set -o pipefail
+nice -n 10 gzip -dc ../maxstacks-two-bp-helices-large/D13.lratb.gz |
+  nice -n 10 work/cake_lpr/cake_lpr --CML_HEAP_SIZE=4096 --CML_STACK_SIZE=128 \
+    work/checks/D13-rebuilt.cnf /dev/stdin</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{maxstacks-two-bp-helices,
+  title = {{Twelve two-base-pair helices: an exact designability bound for a fixed family in the maxStacks model}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.24530698},
+  url = {https://doi.org/10.5281/zenodo.24530698}
+}
+</code></pre>
+</article>
+</main></body>
+</html>
