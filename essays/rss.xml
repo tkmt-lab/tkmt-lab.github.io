@@ -8,6 +8,13 @@
 <language>en</language>
 <atom:link href="https://tkmt-lab.github.io/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Bats&#x27; Long Lifespans Are Not a Counting Artifact: 2,326 Species and Sample-Size Bias</title>
+<link>https://tkmt-lab.github.io/essays/bat-longevity-sample/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/essays/bat-longevity-sample/</guid>
+<description>Maximum lifespan records grow when more animals are counted. Across 2,326 species in AnAge, 10x larger samples add 10 to 30%, yet bats still outlive matched mammals and birds roughly twofold.</description>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>How many layers fit around a shape: computer answers backed by real arrangements and proofs</title>
 <link>https://tkmt-lab.github.io/essays/paper-heesch-certificates/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/essays/paper-heesch-certificates/</guid>
