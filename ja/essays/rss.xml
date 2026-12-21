@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>例外を除けば、感染者の波から人の警戒まで見分けられる</title>
+<link>https://tkmt-lab.github.io/ja/essays/paper-behavioral-sir/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/paper-behavioral-sir/</guid>
+<description>感染者が増えるほど人が行動を控える行動 SIR モデルについて、tkmt-lab の論文（v3.4）が、総人口が既知なら k = 1 を除く正の実数全域・全正初期点で、感染者数の正確な波の形だけから裏側の条件が一通りに決まることを証明した。</description>
+<pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>コウモリの長寿は「よく数えたから」ではなかった ── 2,326種の寿命記録と標本の偏り</title>
 <link>https://tkmt-lab.github.io/ja/essays/bat-longevity-sample/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/bat-longevity-sample/</guid>
