@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimization windows for balanced complete bilayers on seven and eight points — tkmt-lab</title>
+<meta name="description" content="Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/bilayer-window-seven-eight/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/bilayer-window-seven-eight/">
+<link rel="alternate" type="application/json" href="work.json">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Minimization windows for balanced complete bilayers on seven and eight points">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/21">
+<meta name="citation_doi" content="10.5281/zenodo.25470321">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/bilayer-window-seven-eight/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 \u003c e \u003c= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n \u003e= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-21",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/bilayer-window-seven-eight/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25470321"
+ },
+ "name": "Minimization windows for balanced complete bilayers on seven and eight points",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25470321",
+  "https://github.com/tkmt-lab/bilayer-window-seven-eight"
+ ],
+ "url": "https://tkmt-lab.github.io/works/bilayer-window-seven-eight/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a href="../../research.html">Research</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></nav>
+<p><a href="../../research.html#bilayer-window-seven-eight">← Research</a></p>
+<article>
+<h1>Minimization windows for balanced complete bilayers on seven and eight points</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-21</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25470321">10.5281/zenodo.25470321</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight">https://github.com/tkmt-lab/bilayer-window-seven-eight</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.</p>
+<h2>Claims</h2>
+<ul>
+<li><code>C1</code> Window theorem for n = 7: the set of e in (0,1] with A_e(T_7) &lt;= A_e(P) for every 7-point strict order P is the closed interval [(4 - sqrt 6)/10, (5 + sqrt 10)/15]; on it the minimum is 4e(7 - 2e*12).</li>
+<li><code>C2</code> Window theorem for n = 8: the corresponding set is the closed interval [(5 - sqrt 10)/15, (5 + sqrt 10)/15]; on it the minimum is 4e(8 - 2e*16).</li>
+<li><code>C3</code> All minimizing directed order types inside the window.</li>
+<li><code>C4</code> Minimum and all minimizers at the domain endpoint e = 1 (polynomial extension).</li>
+<li><code>C5</code> Strict exterior witnesses: T_n is not a minimizer anywhere in (0,1] outside [L_n, U_n].</li>
+<li><code>C6</code> Bundled replay.</li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>All strict partial orders on n = 7 and n = 8 points up to directed isomorphism (any order dimension, nonisomorphic duals separate), smoothing parameter 0 &lt; e &lt;= 1, two-dimensional smoothed Benincasa-Dowker action A_e = 4e B_e with e = 1 by polynomial extension. Exact minimization windows of the balanced complete bilayer and all minimizing directed types at both endpoints, in the interior and at e = 1.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>python3 -B check_packet.py
+python3 -OB check_packet.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>SOURCE_DATE_EPOCH=1766102400 FORCE_SOURCE_DATE=1 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{bilayer-window-seven-eight,
+  title = {{Minimization windows for balanced complete bilayers on seven and eight points}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25470321},
+  url = {https://doi.org/10.5281/zenodo.25470321}
+}
+</code></pre>
+</article>
+</main></body>
+</html>
