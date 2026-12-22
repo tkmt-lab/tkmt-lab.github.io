@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ねじれた炭素のかごに道が通るかは、割り算の余りだけで決まる</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #2a9d8f;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.4;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/a3-gsw-classification/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/">
+  <meta name="description" content="正十二面体から作られるねじれたフラーレンの家族で、一般化ストーン・ウェールズ操作に必要なまっすぐな道があるかどうかは2段階の割り算の余りで完全に決まる。最小の原始的反例は炭素7,980個の(17, 5)で、Lean 4で形式証明された。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ねじれた炭素のかごに道が通るかは、割り算の余りだけで決まる">
+  <meta property="og:description" content="正十二面体から作られるねじれたフラーレンの家族で、一般化ストーン・ウェールズ操作に必要なまっすぐな道があるかどうかは2段階の割り算の余りで完全に決まる。最小の原始的反例は炭素7,980個の(17, 5)で、Lean 4で形式証明された。">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-22">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/a3-gsw-classification/" hreflang="en">English</a></nav>
+<main>
+<article>
+<h1>ねじれた炭素のかごに道が通るかは、割り算の余りだけで決まる</h1>
+<figure class="fig"><svg role="img" aria-label="パラメータ平面上で、割り算の余りの規則により道のあるかごと道のないかごが分かれる様子" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+<rect width="960" height="580" fill="#ffffff"/>
+<text x="48" y="44" font-family="Noto Sans CJK JP, sans-serif" font-size="24" font-weight="700" fill="#1f2933">割り算の余りが、道のあるかごと道のないかごを分ける</text>
+<text x="48" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#5b6770">ねじれた炭素のかご GC(k, l)[C₂₀]（2 ≤ k ≤ 34, 1 ≤ l &lt; k）の 1 マス 1 種類マップ</text>
+<rect x="76" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="89" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="89" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="102" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="102" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="102" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="128" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="128" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="167" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="167" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="271" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="271" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="284" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="284" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="297" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="297" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="293" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="323" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="323" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="336" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="384" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="336" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="319" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="362" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="362" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="319" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="215" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="388" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="358" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="388" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="397" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="241" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="414" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="414" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="267" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="254" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="215" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="163" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="202" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="176" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="267" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="241" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="215" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="163" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="137" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="202" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="176" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="397" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="384" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="189" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="176" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="163" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="111" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="306" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="254" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="202" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="111" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="98" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<text x="81.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">2</text>
+<text x="120.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">5</text>
+<text x="185.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">10</text>
+<text x="250.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">15</text>
+<text x="276.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="middle">17</text>
+<text x="315.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">20</text>
+<text x="380.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">25</text>
+<text x="445.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">30</text>
+<text x="497.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">34</text>
+<text x="284" y="564" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">パラメータ k（かごの細かさ・傾き）</text>
+<text x="64" y="523.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">1</text>
+<text x="64" y="471.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="end">5</text>
+<text x="64" y="406.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">10</text>
+<text x="64" y="341.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">15</text>
+<text x="64" y="276.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">20</text>
+<text x="64" y="211.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">25</text>
+<text x="64" y="146.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">30</text>
+<text x="26" y="332" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle" transform="rotate(-90 26 332)">パラメータ l</text>
+<circle cx="276.5" cy="467.5" r="11" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="270.5" y1="458.5" x2="243" y2="220" stroke="#ffffff" stroke-width="5"/>
+<line x1="270.5" y1="458.5" x2="243" y2="220" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="88" y="108" width="268" height="106" rx="6" fill="#ffffff" stroke="#d95f43" stroke-width="1.8"/>
+<text x="104" y="134" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#d95f43">最小の「道なし」原始例 (17, 5)</text>
+<text x="104" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933">炭素原子 7,980 個（T = 399）</text>
+<text x="104" y="180" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">17 ÷ 5 = 3 余り 2（1 でも 4 でもない）</text>
+<text x="104" y="200" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">これより小さい原始例 70 種はすべて道あり</text>
+<text x="590" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#1f2933">凡例（原始的か拡大コピーか）</text>
+<rect x="590" y="178" width="18" height="18" rx="3" fill="#2a9d8f"/>
+<text x="618" y="192" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">道あり（原始的）</text>
+<text x="618" y="214" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">2段階の余りの条件を満たす</text>
+<rect x="590" y="242" width="18" height="18" rx="3" fill="#d95f43"/>
+<text x="618" y="256" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">道なし（原始的）</text>
+<text x="618" y="278" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">条件を満たさず自己交差する</text>
+<rect x="590" y="306" width="18" height="18" rx="3" fill="#d7dce1"/>
+<text x="618" y="320" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">道なし（拡大コピー）</text>
+<text x="618" y="342" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">k と l に 1 より大きい公約数がある</text>
+<rect x="590" y="388" width="326" height="114" rx="6" fill="#f8fafb" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="606" y="416" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">大きくなるほど「道なし」が大半に</text>
+<text x="606" y="442" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#5b6770">T ≤ 673 では 123 種中 7 種（5.7%）のみ道なし</text>
+<text x="606" y="466" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#5b6770">T ≤ 10⁷ では 1,837,762 種中 95.54% が道なし</text>
+<text x="606" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">出典：tkmt-lab a3-gsw-classification（定理 1）</text>
+</svg><figcaption>パラメータ平面上で、割り算の余りの規則により道のあるかごと道のないかごが分かれる様子</figcaption></figure>
+<p>サッカーボールのような炭素分子を「フラーレン」という。表面は五角形と六角形だけでできており、炭素原子 60 個の C₆₀ がよく知られる。どれほど大きくなっても五角形は必ずちょうど 12 枚しかなく、増えるのは六角形ばかりだ。</p>
+<p>このかごの結合をつなぎ替える代表的な操作に「一般化ストーン・ウェールズ操作」がある。実行するには、表面に特別な道が 1 本要る。ある五角形から隣の六角形へ一歩出て、あとは面をジグザグにまっすぐ進み、同じ面を二度踏まずに別の五角形へ偶数枚目でたどり着く道だ。</p>
+<p>では、どんなかごにこの道があり、どんなかごにはないのか。tkmt-lab の論文は正十二面体（五角形 12 枚だけの C₂₀）の網目を 2 つの整数でねじりながら細かく割ってできる無限の家族について、この問いに完全な答えを出した。ねじれた炭素のかごに五角形どうしを結ぶまっすぐな道があるかどうかは、割り算の余りだけで決まる。</p>
+<h2>誰の問いか</h2>
+<p>4 枚の面だけで結合を組み替える元の操作は、1986 年に A. J. Stone と D. J. Wales が発表した。1995 年に D. Babić らがこれを任意の長さの帯へ広げ、原子数 70 未満で見つかった例外が 1 つだけだったことから、この操作だけでほぼすべてのフラーレンを作れるのではと考えた。</p>
+<p>この見立てを覆したのが、Artur Bille、Victor Buchstaber、Evgeny Spodarev の 3 人である。2024 年に公開し 2025 年に発表した論文『Some Open Mathematical Problems on Fullerenes』の中で、3 人は一般化ストーン・ウェールズ操作が使えないフラーレンが無限にあることを示し、「この操作を許さないフラーレンをすべて特定せよ」という未解決問題を掲げた。</p>
+<p>tkmt-lab が対象にしたのは、M. Goldberg と H. S. M. Coxeter にさかのぼる構成で作られるねじれたかごの家族である。正十二面体の面を 2 つの整数 k と l（k &gt; l &gt; 0）の傾きと細かさで三角形に分割して作る。この構成とジグザグ線の理論は、M. Dutour Sikirić や M. Deza らの研究によって築かれてきた。</p>
+<p>判定が難しいのは、表面での競争が起きるからだ。五角形からまっすぐ進んだとき、別の五角形へ偶数枚目で届くのが先か、自分が通った面へぶつかるのが先かを見極めなければならない。小さなかごを整数倍に拡大した形（k と l に 1 より大きい公約数があるもの）では道がないと分かるが、拡大コピーではない「原始的な」かごでは小さいうちはどれも道が見つかる。どこで道が消えるのか、明確な法則は知られていなかった。</p>
+<h2>答え：二段階の余りがすべてを分ける</h2>
+<p>tkmt-lab の論文はこのねじれた家族のすべてについて、まっすぐな道があるかないかを漏れなく見分ける条件を突き止めた。</p>
+<p>判定は 2 段階の割り算の余りだけで済む。まず k と l に 1 より大きい公約数があれば道はない。公約数が 1 なら、l と k − l の小さい方を m とおく。m = 1 なら道はある。k を m で割った商が 3 以上なら、余りが 1 か m − 1 のときだけ道がある。商が 2 のときは、その余り r（= k − 2m）でもう一度割り算をする。r = 1 であるか、m を r で割った余りが 1 か r − 1 のときだけ道があり、それ以外はすべて道がない。</p>
+<figure class="fig"><svg role="img" aria-label="まっすぐな道が別の五角形へ届くか自己交差するかの違いと、二段階の余りによる判定の実例" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#1f2933">五角形どうしを結ぶまっすぐな道は、二段階の余りで決まる</text>
+<text x="40" y="68" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">左：かごの表面での「届く道」と「自己交差」の対比　右：定理 1 の二段階判定の実例</text>
+<rect x="40" y="90" width="420" height="380" rx="8" fill="#f8fafb" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="60" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#1f2933">表面での競争：届くのが先か、ぶつかるのが先か</text>
+<text x="60" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#2a9d8f">道あり：同じ面を踏まず別の五角形へ到達（偶数枚）</text>
+<polygon points="86.0,224.0 126.8,180.0 167.6,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="126.8,180.0 167.6,224.0 208.4,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="167.6,224.0 208.4,180.0 249.2,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="208.4,180.0 249.2,224.0 290.0,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="249.2,224.0 290.0,180.0 330.8,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="290.0,180.0 330.8,224.0 371.6,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polyline points="86.0,224.0 126.8,180.0 167.6,224.0 208.4,180.0 249.2,224.0 290.0,180.0 330.8,224.0 371.6,180.0" fill="none" stroke="#2a9d8f" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="86.0,214.0 95.5,220.9 91.9,232.1 80.1,232.1 76.5,220.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<circle cx="126.8" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="167.6" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="208.4" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="249.2" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="290.0" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="330.8" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<polygon points="371.6,170.0 381.1,176.9 377.5,188.1 365.7,188.1 362.1,176.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<text x="86.0" y="248.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">五角形(始点)</text>
+<text x="126.8" y="166.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="middle">六角形</text>
+<text x="377.6" y="164.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">五角形(終点)</text>
+<text x="258" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="middle">隣り合う 3 面が常に三角形を組む帯をまっすぐ進む</text>
+<line x1="60" y1="286" x2="440" y2="286" stroke="#e5e9ee" stroke-width="1.2"/>
+<text x="60" y="312" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#d95f43">道なし：別の五角形に着く前に自分の道へぶつかる</text>
+<path d="M 96 418 L 138 404 L 180 396 L 222 392 L 266 390 L 310 386 L 344 368 L 346 344 L 312 334 L 270 344 L 238 364 L 222 392" fill="none" stroke="#d95f43" stroke-width="3" stroke-dasharray="6,4" stroke-linejoin="round"/>
+<polyline points="96,418 138,404 180,396 222,392 266,390" fill="none" stroke="#d95f43" stroke-width="3.2"/>
+<polygon points="96.0,408.0 105.5,414.9 101.9,426.1 90.1,426.1 86.5,414.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<circle cx="222" cy="392" r="9" fill="#ffffff" stroke="#d95f43" stroke-width="2.6"/>
+<line x1="217" y1="387" x2="227" y2="397" stroke="#d95f43" stroke-width="2.4"/>
+<line x1="227" y1="387" x2="217" y2="397" stroke="#d95f43" stroke-width="2.4"/>
+<polygon points="408.0,409.0 416.6,415.2 413.3,425.3 402.7,425.3 399.4,415.2" fill="#f3e5c3" stroke="#5b6770" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="96" y="446" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">五角形(始点)</text>
+<text x="222" y="426" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="middle">同じ面を二度踏む</text>
+<text x="222" y="444" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">（ここで失格）</text>
+<text x="394" y="446" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">届かない五角形</text>
+<text x="398" y="346" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">かごを回り</text>
+<text x="398" y="362" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">込んで戻る</text>
+<rect x="486" y="90" width="434" height="380" rx="8" fill="#ffffff" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="506" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#1f2933">二段階の割り算の余りによる判定例（公約数 = 1）</text>
+<text x="506" y="142" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">m = min(l, k − l) とおき、まず k を m で割る</text>
+<rect x="504" y="160" width="398" height="64" rx="6" fill="#eef8f6" stroke="#2a9d8f" stroke-width="1.2"/>
+<text x="516" y="181" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f">第 1 段階（商 ≥ 3）</text>
+<text x="640" y="181" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">(16, 5)  →  m = 5</text>
+<rect x="832" y="168" width="60" height="22" rx="4" fill="#2a9d8f"/>
+<text x="862" y="183" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">道あり</text>
+<text x="516" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">16 ÷ 5 = 商 3、余り 1（余りが 1 か m−1）</text>
+<text x="516" y="217" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">炭素 7,220 個</text>
+<rect x="504" y="234" width="398" height="64" rx="6" fill="#fdf2ef" stroke="#d95f43" stroke-width="1.2"/>
+<text x="516" y="255" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#d95f43">第 1 段階（商 ≥ 3）</text>
+<text x="640" y="255" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">(17, 5)  →  m = 5</text>
+<rect x="832" y="242" width="60" height="22" rx="4" fill="#d95f43"/>
+<text x="862" y="257" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">道なし</text>
+<text x="516" y="276" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">17 ÷ 5 = 商 3、余り 2（1 でも 4 でもない）</text>
+<text x="516" y="291" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">最小の原始反例・炭素 7,980 個</text>
+<rect x="504" y="308" width="398" height="64" rx="6" fill="#eef8f6" stroke="#2a9d8f" stroke-width="1.2"/>
+<text x="516" y="329" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f">第 2 段階（商 = 2）</text>
+<text x="640" y="329" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">(23, 15) → m = 8, r = 7</text>
+<rect x="832" y="316" width="60" height="22" rx="4" fill="#2a9d8f"/>
+<text x="862" y="331" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">道あり</text>
+<text x="516" y="350" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">23 ÷ 8 = 商 2 余り 7 → 8 ÷ 7 = 余り 1</text>
+<text x="516" y="365" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">T = 1099・炭素 21,980 個</text>
+<rect x="504" y="382" width="398" height="64" rx="6" fill="#fdf2ef" stroke="#d95f43" stroke-width="1.2"/>
+<text x="516" y="403" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#d95f43">第 2 段階（商 = 2）</text>
+<text x="640" y="403" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">(27, 10) → m = 10, r = 7</text>
+<rect x="832" y="390" width="60" height="22" rx="4" fill="#d95f43"/>
+<text x="862" y="405" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">道なし</text>
+<text x="516" y="424" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">27 ÷ 10 = 商 2 余り 7 → 10 ÷ 7 = 余り 3</text>
+<text x="516" y="439" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">同じ T = 1099・炭素 21,980 個</text>
+</svg><figcaption>まっすぐな道が別の五角形へ届くか自己交差するかの違いと、二段階の余りによる判定の実例</figcaption></figure>
+<p>この規則から、はっきりした事実が導かれる。まず、拡大コピーではないかごで道のない最小の例は (k, l) = (17, 5) である。17 を 5 で割ると商 3・余り 2 となり、1 でも 4 でもないため道がない。炭素原子は 7,980 個にのぼる。これより小さい原始的なかご 70 種類にはすべて道がある。小さな例を試すだけでは例外に出会えなかった理由がここにある。</p>
+<p>ところが、かごを大きくしていくと景色は一変する。余りがちょうど 1 か割る数より 1 小さい組は、大きな整数ほど珍しくなるからだ。かごの大きさを表す指標 T（= k² + kl + l²）が 1,000 万以下の原始的な組 1,837,762 個のうち、道がないかごは 1,755,816 個、割合にして 95.54% を占める。小さいうちはすべて道があるのに、大きくなるほど道がないかごが大半になるという逆転が起きている。</p>
+<figure class="fig"><svg role="img" aria-label="かごの大きさを上げるにつれて、原始的なかごに占める道のないかごの割合が0%から95.54%へ急上昇するグラフ" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510">
+<rect width="960" height="510" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#1f2933">小さいうちはすべて道があるが、大きくなるほど道がないかごが大半になる</text>
+<text x="40" y="68" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">大きさの指標 T（= k² + kl + l²）が上限 X 以下の原始的な組に占める「道なし」の割合（対数横軸）</text>
+<line x1="84" y1="412.0" x2="908" y2="412.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="72" y="416.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">0%</text>
+<line x1="84" y1="348.8" x2="908" y2="348.8" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="352.8" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">20%</text>
+<line x1="84" y1="285.6" x2="908" y2="285.6" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="289.6" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">40%</text>
+<line x1="84" y1="222.4" x2="908" y2="222.4" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="226.4" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">60%</text>
+<line x1="84" y1="159.2" x2="908" y2="159.2" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="163.2" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">80%</text>
+<line x1="84" y1="96.0" x2="908" y2="96.0" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="100.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">100%</text>
+<line x1="256.4" y1="96" x2="256.4" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="256.4" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10³</text>
+<line x1="413.6" y1="96" x2="413.6" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="413.6" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁴</text>
+<line x1="570.7" y1="96" x2="570.7" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="570.7" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁵</text>
+<line x1="727.9" y1="96" x2="727.9" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="727.9" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁶</text>
+<line x1="885.0" y1="96" x2="885.0" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="885.0" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁷</text>
+<text x="496.0" y="466" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">かごの大きさの上限 X（T ≤ X、炭素原子数は 20T）</text>
+<text x="24" y="254.0" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle" transform="rotate(-90 24 254.0)">「道なし」の割合（%）</text>
+<rect x="84" y="96" width="109.5" height="316" fill="#eef8f6"/>
+<line x1="193.5" y1="96" x2="193.5" y2="412" stroke="#2a9d8f" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="138.8" y="130" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#2a9d8f" text-anchor="middle">T &lt; 399</text>
+<text x="138.8" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2a9d8f" text-anchor="middle">70 種すべて</text>
+<text x="138.8" y="168" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2a9d8f" text-anchor="middle">道あり（0%）</text>
+<polygon points="84.0,412.0 193.5,412.0 193.7,407.6 229.4,394.0 256.4,382.5 303.7,348.5 366.2,302.5 413.6,268.3 488.5,220.0 570.7,178.9 645.7,151.8 727.9,131.3 885.0,110.1 885.0,412.0" fill="#d95f43" fill-opacity="0.10"/>
+<polyline points="84.0,412.0 193.5,412.0 193.7,407.6 229.4,394.0 256.4,382.5 303.7,348.5 366.2,302.5 413.6,268.3 488.5,220.0 570.7,178.9 645.7,151.8 727.9,131.3 885.0,110.1" fill="none" stroke="#d95f43" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="193.5" cy="412.0" r="3" fill="#d95f43"/>
+<circle cx="193.7" cy="407.6" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<line x1="193.7" y1="400.6" x2="193.7" y2="305.6" stroke="#1f2933" stroke-width="1.2"/>
+<text x="201.7" y="291.6" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#d95f43" text-anchor="start">最初の道なし (17, 5)</text>
+<text x="201.7" y="309.6" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="start">T = 399（炭素 7,980 個）</text>
+<circle cx="229.4" cy="394.0" r="3" fill="#d95f43"/>
+<circle cx="256.4" cy="382.5" r="3" fill="#d95f43"/>
+<circle cx="303.7" cy="348.5" r="3" fill="#d95f43"/>
+<circle cx="366.2" cy="302.5" r="3" fill="#d95f43"/>
+<circle cx="413.6" cy="268.3" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="403.6" y="254.3" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">45.5%</text>
+<circle cx="488.5" cy="220.0" r="3" fill="#d95f43"/>
+<circle cx="570.7" cy="178.9" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="560.7" y="164.9" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">73.8%</text>
+<circle cx="645.7" cy="151.8" r="3" fill="#d95f43"/>
+<circle cx="727.9" cy="131.3" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="717.9" y="117.3" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">88.8%</text>
+<circle cx="885.0" cy="110.1" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="873.0" y="134.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#d95f43" text-anchor="end">95.54%</text>
+<text x="873.0" y="152.1" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="end">1,755,816 / 1,837,762 種</text>
+<text x="908" y="496" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="end">出典：tkmt-lab a3-gsw-classification（定理 1・11.1 節）</text>
+</svg><figcaption>かごの大きさを上げるにつれて、原始的なかごに占める道のないかごの割合が0%から95.54%へ急上昇するグラフ</figcaption></figure>
+<p>さらに、(k, l) を整数係数の直線に沿って動かすと、ある大きさから先は「道がある・ない」の並びが必ず周期的に繰り返す。この 2 段階の分類、最小の反例が (17, 5) であること、そして直線上の周期の存在は、数学の証明検査器 Lean 4 で形式証明され、独立に書かれた命題との照合を 6 つの検査カーネルが通している。</p>
+<h2>言えるようになったこと、まだ言えないこと</h2>
+<p>この分類により、何万個もの原子からなるかごを組み立てて探さなくても、最大 2 回の割り算で道の有無を正確に言い当てられるようになった。同じ大きさ（炭素原子 21,980 個）でジグザグ線の本数・長さ・五角形に触れる順番まで一致する 2 つのかごでも道の有無が分かれる例が見つかり、ジグザグの粗い特徴だけでは見分けられないこともはっきりした。</p>
+<p>一方で、まだ言えないこともある。今回の分類が当てはまるのは正十二面体由来のねじれた家族（k &gt; l &gt; 0）に限られ、Bille、Buchstaber、Spodarev の 3 人が掲げた「すべてのフラーレン」にはほかの無数の家族が残っている。扱う道も 3 人の定義 1(a) に文字どおり従う線形経路（途中に別の五角形を通ることも許す）に限られ、反応のエネルギー障壁や七角形を許す操作、放射状の操作は対象外である。</p>
+<p>証明の到達度にも差がある。「大きくなるほど道がない割合が 1 に近づく」という極限は散文の証明草稿にとどまり、形式証明も完全な独立検証も受けていない。直線上の周期も存在は形式証明されたが、開始点と周期を自動計算する保証付きの手順は提供されていない。さらに、Deza・Dutour・Fowler らの交差理論全体から短く導けるかどうかは開いたままで、新しさの判定は未確定である。</p>
+<p>それでも、正十二面体から生まれるねじれた炭素のかごに五角形どうしを結ぶまっすぐな道があるかどうかは、割り算の余りだけで決まることが確かめられた。</p>
+<section class="notes">
+<h3>注（データ・方法・留意点）</h3>
+<p>本エッセイは tkmt-lab が公開した論文および検証パッケージ（v1.1.0、論文 v9.0）と公開の先行研究にもとづいて作成した。論文の主定理（定理 1：2 段階の分類）、最小の原始的反例（系 2：(17, 5)、T = 399、C₇₉₈₀）、および整数アフィン半直線上の終局的周期性の存在（系 4）は、標準公理のみを用いる Lean 4 で形式証明され、独立に記述された命題に対して Comparator による照合が 6 つのカーネルで受理されている。</p>
+<p>本文で触れた T ≤ 10⁷ の数値（1,837,762 組中 81,946 組が陽性、1,755,816 組が陰性、陰性率 95.54%）は、2 つの独立した算術実装の一致で確認された有限計算である。同じ大きさの対比例は T = 1099（C₂₁₉₈₀）の (23, 15) と (27, 10) で、ともに 6 本・長さ 10,990 の閉じたジグザグと同一の五角形接触列を持つが、前者には 290 頂点の道があり後者にはない（自己交差の型別内訳は (320, 590) と (270, 640) で異なる）。論文の付録には、五角形どうしが隣り合わない IPR フラーレン C₆₀〜C₂₀₀（71 サイズ、各生成器あたり 120,622,224 個）の有限全数調査も収録されており、道のない 816 種類はすべて GC(2, 0) 像（812 種類）、GC(3, 0)[C₂₀]（1 種類）、既知の別族（C1・O2）の 3 種類で説明される。</p>
+<p>この論文と証明は人間の専門家による査読を受けていない。また、研究の探索・証明草稿・独立検証・形式化・執筆は、著者の指揮のもと AI システム（OpenAI Codex および Anthropic Claude Code）のチームを用いて行われた。</p>
+<h4>出典</h4>
+<ul>
+<li>Tatsuhiko Takimoto, <em>A two-stage classification of linear generalized Stone–Wales paths in Goldberg–Coxeter images of the dodecahedron</em>, Version 9.0 / Verification packet v1.1.0 (2026-10-21). DOI: <code>10.5281/zenodo.23515012</code>（全版 DOI: <code>10.5281/zenodo.23491202</code>）、リポジトリ: <code>https://github.com/tkmt-lab/a3-gsw-classification</code>（本文・図・データは CC BY 4.0、コードと Lean ソースは Apache-2.0）。</li>
+<li>Artur Bille, Victor Buchstaber, and Evgeny Spodarev, <em>Some Open Mathematical Problems on Fullerenes</em>, arXiv:2410.19322 (2024); <em>Journal of Chemical Information and Modeling</em> (2025), DOI: <code>10.1021/acs.jcim.4c01997</code>.</li>
+<li>Michel Dutour and Michel Deza, <em>Goldberg–Coxeter Construction for 3- and 4-valent Plane Graphs</em>, <em>The Electronic Journal of Combinatorics</em> (2004), DOI: <code>10.37236/1773</code>.</li>
+<li>Michel Deza, Michel Dutour, and Patrick W. Fowler, <em>Zigzags, Railroads, and Knots in Fullerenes</em>, <em>Journal of Chemical Information and Computer Sciences</em> (2004), DOI: <code>10.1021/ci049955h</code>.</li>
+</ul>
+</section>
+</article>
+</main>
+</body>
+</html>

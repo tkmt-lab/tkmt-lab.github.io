@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whether a twisted carbon cage has a straight path depends only on remainders</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #2a9d8f;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/a3-gsw-classification/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/a3-gsw-classification/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/">
+  <meta name="description" content="For twisted fullerenes built from the dodecahedron, a two-stage remainder test decides whether a generalized Stone-Wales path exists. The smallest primitive exception is (17, 5) with 7,980 atoms.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Whether a twisted carbon cage has a straight path depends only on remainders">
+  <meta property="og:description" content="For twisted fullerenes built from the dodecahedron, a two-stage remainder test decides whether a generalized Stone-Wales path exists. The smallest primitive exception is (17, 5) with 7,980 atoms.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/a3-gsw-classification/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/a3-gsw-classification/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-22">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/a3-gsw-classification/" hreflang="ja">日本語</a></nav>
+<main>
+<article>
+<h1>Whether a twisted carbon cage has a straight path depends only on remainders</h1>
+<figure class="fig"><svg role="img" aria-label="Parameter triangle showing how the remainder rule separates twisted carbon cages with a straight path from those without one" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+<rect width="960" height="580" fill="#ffffff"/>
+<text x="48" y="44" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#1f2933">Remainders separate cages with a path from those without</text>
+<text x="48" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="14" fill="#5b6770">One-cell-per-cage map of twisted cages GC(k, l)[C₂₀] (2 ≤ k ≤ 34, 1 ≤ l &lt; k)</text>
+<rect x="76" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="89" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="89" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="102" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="102" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="102" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="115" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="128" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="128" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="128" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="141" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="154" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="154" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="167" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="167" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="167" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="180" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="180" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="193" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="206" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="206" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="219" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="232" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="232" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="245" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="245" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="258" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="258" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="271" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="271" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="271" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="284" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="284" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="284" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="284" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="297" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="297" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="297" y="293" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="310" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="310" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="323" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="323" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="323" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="323" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="336" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="384" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="336" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="336" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="336" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="319" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="349" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="349" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="362" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="362" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="362" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="362" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="371" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="319" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="375" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="375" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="375" y="215" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="388" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="358" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="388" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="388" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="388" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="397" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="241" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="401" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="401" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="401" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="414" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="436" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="410" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="414" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="414" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="414" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="423" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="306" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="267" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="254" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="427" y="241" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="215" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="427" y="163" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="462" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="440" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="440" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="202" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="176" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="440" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="449" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="397" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="384" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="371" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="293" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="280" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="267" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="241" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="215" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="453" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="189" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="163" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="453" y="137" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="254" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="202" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="176" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="466" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="466" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="466" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="501" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="488" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="475" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="462" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="436" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="423" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="410" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="397" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="384" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="358" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="345" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="332" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="319" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="306" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="267" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="254" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="228" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="202" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="189" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="176" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="163" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="479" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="479" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="479" y="111" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="514" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="501" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="488" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="475" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="462" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="449" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="436" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="423" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="410" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="397" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="384" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="371" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="358" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="345" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="332" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="319" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="306" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="293" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="280" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="267" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="254" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="241" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="228" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="215" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="202" width="11" height="11" rx="2" fill="#d95f43"/>
+<rect x="492" y="189" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="176" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="163" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="150" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="137" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="124" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<rect x="492" y="111" width="11" height="11" rx="2" fill="#d7dce1"/>
+<rect x="492" y="98" width="11" height="11" rx="2" fill="#2a9d8f"/>
+<text x="81.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">2</text>
+<text x="120.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">5</text>
+<text x="185.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">10</text>
+<text x="250.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">15</text>
+<text x="276.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="middle">17</text>
+<text x="315.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">20</text>
+<text x="380.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">25</text>
+<text x="445.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">30</text>
+<text x="497.5" y="542" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="middle">34</text>
+<text x="284" y="564" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Parameter k (fineness and twist)</text>
+<text x="64" y="523.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">1</text>
+<text x="64" y="471.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="end">5</text>
+<text x="64" y="406.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">10</text>
+<text x="64" y="341.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">15</text>
+<text x="64" y="276.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">20</text>
+<text x="64" y="211.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">25</text>
+<text x="64" y="146.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770" text-anchor="end">30</text>
+<text x="26" y="332" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle" transform="rotate(-90 26 332)">Parameter l</text>
+<circle cx="276.5" cy="467.5" r="11" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="270.5" y1="458.5" x2="243" y2="220" stroke="#ffffff" stroke-width="5"/>
+<line x1="270.5" y1="458.5" x2="243" y2="220" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="88" y="108" width="286" height="106" rx="6" fill="#ffffff" stroke="#d95f43" stroke-width="1.8"/>
+<text x="102" y="134" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#d95f43">Smallest primitive exception (17, 5)</text>
+<text x="102" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933">7,980 carbon atoms (T = 399)</text>
+<text x="102" y="180" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">17 ÷ 5 = 3 rem 2 (neither 1 nor 4)</text>
+<text x="102" y="200" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">All 70 smaller primitive cages have a path</text>
+<text x="584" y="148" font-family="Noto Sans CJK JP, sans-serif" font-size="16" font-weight="700" fill="#1f2933">Legend (primitive vs. scaled copy)</text>
+<rect x="584" y="178" width="18" height="18" rx="3" fill="#2a9d8f"/>
+<text x="612" y="192" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">Path exists (primitive)</text>
+<text x="612" y="214" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">Meets the 2-stage remainder rule</text>
+<rect x="584" y="242" width="18" height="18" rx="3" fill="#d95f43"/>
+<text x="612" y="256" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">No path (primitive)</text>
+<text x="612" y="278" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">Fails the rule and self-intersects</text>
+<rect x="584" y="306" width="18" height="18" rx="3" fill="#d7dce1"/>
+<text x="612" y="320" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">No path (scaled copy)</text>
+<text x="612" y="342" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">k and l share a common divisor > 1</text>
+<rect x="584" y="388" width="348" height="114" rx="6" fill="#f8fafb" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="600" y="416" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">Larger cages mostly have no path</text>
+<text x="600" y="442" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">T ≤ 673: only 7 of 123 (5.7%) have no path</text>
+<text x="600" y="466" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">T ≤ 10⁷: 95.54% of 1,837,762 have none</text>
+<text x="600" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">Source: tkmt-lab a3-gsw-classification (Theorem 1)</text>
+</svg><figcaption>Parameter triangle showing how the remainder rule separates twisted carbon cages with a straight path from those without one</figcaption></figure>
+<p>A fullerene is a hollow carbon molecule shaped like a soccer ball. Its surface consists solely of pentagons and hexagons, with the 60-atom C₆₀ cage as the best-known example. No matter how large the cage grows, it always has exactly 12 pentagons; only the number of hexagons increases.</p>
+<p>One standard way to rearrange the bonds of such a cage is the generalized Stone-Wales operation. Performing it requires a special path on the surface: starting from one pentagon, stepping into a neighboring hexagon, and continuing straight in a zigzag across faces without visiting any face twice, until reaching another pentagon on an even-numbered face.</p>
+<p>Which cages have such a path, and which do not? A paper from tkmt-lab gives a complete answer for an infinite family of cages built by subdividing and twisting the mesh of a regular dodecahedron (C₂₀, which consists of 12 pentagons alone) using 2 integers. Whether a twisted carbon cage has a straight path connecting two pentagons depends only on the remainders of integer division.</p>
+<h2>Whose question</h2>
+<p>The original operation, which rearranges bonds across just 4 faces, was introduced in 1986 by A. J. Stone and D. J. Wales. In 1995, D. Babić and colleagues extended it to strips of arbitrary length; finding only 1 exception among cages with fewer than 70 atoms, they suggested that this operation might suffice to generate almost all fullerenes.</p>
+<p>Artur Bille, Victor Buchstaber, and Evgeny Spodarev overturned that view. In their paper <em>Some Open Mathematical Problems on Fullerenes</em>, posted in 2024 and published in 2025, the 3 authors proved that infinitely many fullerenes do not admit the generalized Stone-Wales operation, and posed an open problem: identify all fullerenes that forbid it.</p>
+<p>The family studied by tkmt-lab comes from a construction going back to M. Goldberg and H. S. M. Coxeter. Each cage is formed by subdividing the faces of a regular dodecahedron into triangles according to 2 integers k and l (k &gt; l &gt; 0) that set the fineness and twist. The theory of this construction and its zigzag lines was developed by M. Dutour Sikirić, M. Deza, and their collaborators.</p>
+<p>Deciding whether a path exists is hard because of a race on the cage surface. Walking straight out of a pentagon, one must tell whether the path reaches another pentagon on an even step first, or runs into a face it has already visited. Scaled copies of smaller cages (where k and l share a common divisor greater than 1) are known to have no such path, yet among "primitive" cages that are not scaled copies, every small example has one. No clear rule was known for where the paths disappear.</p>
+<h2>The answer: two stages of remainders separate every case</h2>
+<p>The tkmt-lab paper gives a complete criterion that decides, for every cage in this twisted family, whether a straight path exists.</p>
+<p>The test takes at most 2 stages of remainder arithmetic. First, if k and l have a common divisor greater than 1, no path exists. If their greatest common divisor is 1, let m be the smaller of l and k − l. If m = 1, a path exists. If the quotient of k divided by m is at least 3, a path exists if and only if the remainder is 1 or m − 1. If the quotient is 2, divide once more by that remainder r (= k − 2m): a path exists if and only if r = 1 or the remainder of m divided by r is 1 or r − 1; in all other cases, no path exists.</p>
+<figure class="fig"><svg role="img" aria-label="Comparison between a straight path reaching another pentagon and self-intersection, alongside concrete examples of the two-stage remainder rule" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#1f2933">A two-stage remainder rule decides whether a straight path exists</text>
+<text x="40" y="68" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">Left: reaching another pentagon vs. self-intersection   Right: concrete examples of Theorem 1</text>
+<rect x="40" y="90" width="420" height="380" rx="8" fill="#f8fafb" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="60" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="14.5" font-weight="700" fill="#1f2933">Race on the surface: reach a pentagon or collide</text>
+<text x="60" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a9d8f">Path exists: reaches another pentagon (even faces)</text>
+<polygon points="86.0,224.0 126.8,180.0 167.6,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="126.8,180.0 167.6,224.0 208.4,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="167.6,224.0 208.4,180.0 249.2,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="208.4,180.0 249.2,224.0 290.0,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="249.2,224.0 290.0,180.0 330.8,224.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polygon points="290.0,180.0 330.8,224.0 371.6,180.0" fill="#e6f5f3" stroke="#9ad5ce" stroke-width="1.4"/>
+<polyline points="86.0,224.0 126.8,180.0 167.6,224.0 208.4,180.0 249.2,224.0 290.0,180.0 330.8,224.0 371.6,180.0" fill="none" stroke="#2a9d8f" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="86.0,214.0 95.5,220.9 91.9,232.1 80.1,232.1 76.5,220.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<circle cx="126.8" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="167.6" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="208.4" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="249.2" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="290.0" cy="180.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<circle cx="330.8" cy="224.0" r="6" fill="#ffffff" stroke="#2a9d8f" stroke-width="2"/>
+<polygon points="371.6,170.0 381.1,176.9 377.5,188.1 365.7,188.1 362.1,176.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<text x="94.0" y="248.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Pentagon (start)</text>
+<text x="126.8" y="166.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="middle">Hexagon</text>
+<text x="369.6" y="164.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Pentagon (end)</text>
+<text x="250" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="middle">Straight strip where every 3 adjacent faces meet</text>
+<line x1="60" y1="286" x2="440" y2="286" stroke="#e5e9ee" stroke-width="1.2"/>
+<text x="60" y="312" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#d95f43">No path: hits its own track before another pentagon</text>
+<path d="M 96 418 L 138 404 L 180 396 L 222 392 L 266 390 L 310 386 L 344 368 L 346 344 L 312 334 L 270 344 L 238 364 L 222 392" fill="none" stroke="#d95f43" stroke-width="3" stroke-dasharray="6,4" stroke-linejoin="round"/>
+<polyline points="96,418 138,404 180,396 222,392 266,390" fill="none" stroke="#d95f43" stroke-width="3.2"/>
+<polygon points="96.0,408.0 105.5,414.9 101.9,426.1 90.1,426.1 86.5,414.9" fill="#e9a825" stroke="#1f2933" stroke-width="1.5"/>
+<circle cx="222" cy="392" r="9" fill="#ffffff" stroke="#d95f43" stroke-width="2.6"/>
+<line x1="217" y1="387" x2="227" y2="397" stroke="#d95f43" stroke-width="2.4"/>
+<line x1="227" y1="387" x2="217" y2="397" stroke="#d95f43" stroke-width="2.4"/>
+<polygon points="408.0,409.0 416.6,415.2 413.3,425.3 402.7,425.3 399.4,415.2" fill="#f3e5c3" stroke="#5b6770" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="102" y="446" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Pentagon (start)</text>
+<text x="228" y="426" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#d95f43" text-anchor="middle">Revisits a face</text>
+<text x="228" y="444" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">(disqualified here)</text>
+<text x="394" y="446" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">Unreached pentagon</text>
+<text x="400" y="346" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">Wraps around</text>
+<text x="400" y="362" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">and returns</text>
+<rect x="486" y="90" width="434" height="380" rx="8" fill="#ffffff" stroke="#e5e9ee" stroke-width="1.5"/>
+<text x="506" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="15" font-weight="700" fill="#1f2933">Two-stage remainder examples (gcd(k, l) = 1)</text>
+<text x="506" y="142" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">Set m = min(l, k − l), then divide k by m</text>
+<rect x="504" y="160" width="398" height="64" rx="6" fill="#eef8f6" stroke="#2a9d8f" stroke-width="1.2"/>
+<text x="516" y="181" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f">Stage 1 (q ≥ 3)</text>
+<text x="622" y="181" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">(16, 5)  →  m = 5</text>
+<rect x="828" y="168" width="64" height="22" rx="4" fill="#2a9d8f"/>
+<text x="860" y="183" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Path</text>
+<text x="516" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">16 ÷ 5 = 3 rem 1  (rem is 1 or m − 1)</text>
+<text x="516" y="217" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">7,220 carbon atoms</text>
+<rect x="504" y="234" width="398" height="64" rx="6" fill="#fdf2ef" stroke="#d95f43" stroke-width="1.2"/>
+<text x="516" y="255" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#d95f43">Stage 1 (q ≥ 3)</text>
+<text x="622" y="255" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">(17, 5)  →  m = 5</text>
+<rect x="828" y="242" width="64" height="22" rx="4" fill="#d95f43"/>
+<text x="860" y="257" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">No path</text>
+<text x="516" y="276" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">17 ÷ 5 = 3 rem 2  (neither 1 nor 4)</text>
+<text x="516" y="291" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Smallest primitive exception · 7,980 atoms</text>
+<rect x="504" y="308" width="398" height="64" rx="6" fill="#eef8f6" stroke="#2a9d8f" stroke-width="1.2"/>
+<text x="516" y="329" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f">Stage 2 (q = 2)</text>
+<text x="622" y="329" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">(23, 15) → m = 8, r = 7</text>
+<rect x="828" y="316" width="64" height="22" rx="4" fill="#2a9d8f"/>
+<text x="860" y="331" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Path</text>
+<text x="516" y="350" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">23 ÷ 8 = 2 rem 7 → 8 ÷ 7 = rem 1</text>
+<text x="516" y="365" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">T = 1099 · 21,980 carbon atoms</text>
+<rect x="504" y="382" width="398" height="64" rx="6" fill="#fdf2ef" stroke="#d95f43" stroke-width="1.2"/>
+<text x="516" y="403" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#d95f43">Stage 2 (q = 2)</text>
+<text x="622" y="403" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">(27, 10) → m = 10, r = 7</text>
+<rect x="828" y="390" width="64" height="22" rx="4" fill="#d95f43"/>
+<text x="860" y="405" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">No path</text>
+<text x="516" y="424" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">27 ÷ 10 = 2 rem 7 → 10 ÷ 7 = rem 3</text>
+<text x="516" y="439" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Same T = 1099 · 21,980 carbon atoms</text>
+</svg><figcaption>Comparison between a straight path reaching another pentagon and self-intersection, alongside concrete examples of the two-stage remainder rule</figcaption></figure>
+<p>This rule yields concrete consequences. First, the smallest primitive cage with no path is (k, l) = (17, 5). Dividing 17 by 5 gives quotient 3 and remainder 2, which is neither 1 nor 4, so no path exists. This cage contains 7,980 carbon atoms. All 70 smaller primitive cages have a path, which explains why checking small examples never turned up an exception.</p>
+<p>For larger cages, however, the picture reverses. Pairs whose remainder lands on 1 or 1 below the divisor become rarer as the integers grow. Measuring cage size by T (= k² + kl + l²), among the 1,837,762 primitive pairs with T up to 10 million, 1,755,816 have no path, or 95.54%. Every small primitive cage has a path, yet at larger sizes cages without one make up the vast majority.</p>
+<figure class="fig"><svg role="img" aria-label="Graph showing the share of primitive cages with no path rising from 0% to 95.54% as the size bound grows" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510">
+<rect width="960" height="510" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#1f2933">Every small cage has a path, yet larger cages mostly have none</text>
+<text x="40" y="68" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">Share of primitive pairs with no path for size T (= k² + kl + l²) ≤ X (log horizontal scale)</text>
+<line x1="84" y1="412.0" x2="908" y2="412.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="72" y="416.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">0%</text>
+<line x1="84" y1="348.8" x2="908" y2="348.8" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="352.8" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">20%</text>
+<line x1="84" y1="285.6" x2="908" y2="285.6" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="289.6" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">40%</text>
+<line x1="84" y1="222.4" x2="908" y2="222.4" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="226.4" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">60%</text>
+<line x1="84" y1="159.2" x2="908" y2="159.2" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="163.2" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">80%</text>
+<line x1="84" y1="96.0" x2="908" y2="96.0" stroke="#e5e9ee" stroke-width="1"/>
+<text x="72" y="100.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770" text-anchor="end">100%</text>
+<line x1="256.4" y1="96" x2="256.4" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="256.4" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10³</text>
+<line x1="413.6" y1="96" x2="413.6" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="413.6" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁴</text>
+<line x1="570.7" y1="96" x2="570.7" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="570.7" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁵</text>
+<line x1="727.9" y1="96" x2="727.9" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="727.9" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁶</text>
+<line x1="885.0" y1="96" x2="885.0" y2="412" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="885.0" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770" text-anchor="middle">10⁷</text>
+<text x="496.0" y="466" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle">Size bound X (T ≤ X; carbon atoms = 20T)</text>
+<text x="24" y="254.0" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#1f2933" text-anchor="middle" transform="rotate(-90 24 254.0)">Share with no path (%)</text>
+<rect x="84" y="96" width="109.5" height="316" fill="#eef8f6"/>
+<line x1="193.5" y1="96" x2="193.5" y2="412" stroke="#2a9d8f" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="138.8" y="130" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#2a9d8f" text-anchor="middle">T &lt; 399</text>
+<text x="138.8" y="150" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2a9d8f" text-anchor="middle">All 70 pairs</text>
+<text x="138.8" y="168" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2a9d8f" text-anchor="middle">have a path (0%)</text>
+<polygon points="84.0,412.0 193.5,412.0 193.7,407.6 229.4,394.0 256.4,382.5 303.7,348.5 366.2,302.5 413.6,268.3 488.5,220.0 570.7,178.9 645.7,151.8 727.9,131.3 885.0,110.1 885.0,412.0" fill="#d95f43" fill-opacity="0.10"/>
+<polyline points="84.0,412.0 193.5,412.0 193.7,407.6 229.4,394.0 256.4,382.5 303.7,348.5 366.2,302.5 413.6,268.3 488.5,220.0 570.7,178.9 645.7,151.8 727.9,131.3 885.0,110.1" fill="none" stroke="#d95f43" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="193.5" cy="412.0" r="3" fill="#d95f43"/>
+<circle cx="193.7" cy="407.6" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<line x1="193.7" y1="400.6" x2="193.7" y2="305.6" stroke="#1f2933" stroke-width="1.2"/>
+<text x="201.7" y="291.6" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#d95f43" text-anchor="start">First exception (17, 5)</text>
+<text x="201.7" y="309.6" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="start">T = 399 (7,980 atoms)</text>
+<circle cx="229.4" cy="394.0" r="3" fill="#d95f43"/>
+<circle cx="256.4" cy="382.5" r="3" fill="#d95f43"/>
+<circle cx="303.7" cy="348.5" r="3" fill="#d95f43"/>
+<circle cx="366.2" cy="302.5" r="3" fill="#d95f43"/>
+<circle cx="413.6" cy="268.3" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="403.6" y="254.3" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">45.5%</text>
+<circle cx="488.5" cy="220.0" r="3" fill="#d95f43"/>
+<circle cx="570.7" cy="178.9" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="560.7" y="164.9" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">73.8%</text>
+<circle cx="645.7" cy="151.8" r="3" fill="#d95f43"/>
+<circle cx="727.9" cy="131.3" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="717.9" y="117.3" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">88.8%</text>
+<circle cx="885.0" cy="110.1" r="5.5" fill="#d95f43" stroke="#ffffff" stroke-width="2"/>
+<text x="873.0" y="134.1" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#d95f43" text-anchor="end">95.54%</text>
+<text x="873.0" y="152.1" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770" text-anchor="end">1,755,816 / 1,837,762 pairs</text>
+<text x="908" y="496" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="end">Source: tkmt-lab a3-gsw-classification (Theorem 1, Sec. 11.1)</text>
+</svg><figcaption>Graph showing the share of primitive cages with no path rising from 0% to 95.54% as the size bound grows</figcaption></figure>
+<p>Moving (k, l) along any integer-coefficient line also produces a pattern of "path" and "no path" that eventually repeats periodically. This 2-stage classification, the minimality of (17, 5), and the existence of periodicity along lines are formally proved in the Lean 4 proof assistant, and 6 independent checker kernels have accepted the verification against independently stated theorems.</p>
+<h2>What we can say now, and what remains open</h2>
+<p>With this classification, one can determine whether a path exists using at most 2 divisions, without constructing cages of tens of thousands of atoms and searching them directly. It also turns up pairs of cages of the same size (21,980 carbon atoms) that share the same number of zigzags, the same zigzag length, and the same sequence of pentagon contacts, yet one has a path and the other does not, showing that coarse zigzag invariants alone cannot tell them apart.</p>
+<p>At the same time, several questions remain open. This classification applies only to the twisted family derived from the regular dodecahedron (k &gt; l &gt; 0), leaving countless other fullerene families outside the result within the "all fullerenes" problem posed by Bille, Buchstaber, and Spodarev. The paths considered are also restricted to literal linear paths under their Definition 1(a) (which may pass through intermediate pentagons), excluding reaction energy barriers, operations allowing heptagons, and radial operations.</p>
+<p>The level of verification varies across the results as well. The limit statement that the share of cages without a path approaches 1 as size grows remains a prose proof draft, neither formally proved nor independently verified in full. Periodicity along lines is formally proved to exist, but no certified procedure is provided to compute the starting point and period automatically. Whether the classification can be derived briefly from the broader intersection theory of Deza, Dutour, and Fowler also remains open, so novelty is not settled.</p>
+<p>Even so, for twisted carbon cages built from the regular dodecahedron, whether a straight path connects two pentagons is now established to depend only on remainders.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<p>This essay is based on the paper and verification packet published by tkmt-lab (v1.1.0, paper v9.0) and on published prior work. The main theorem (Theorem 1: the 2-stage classification), the smallest primitive counterexample (Corollary 2: (17, 5), T = 399, C₇₉₈₀), and the existence of eventual periodicity along integer affine half-lines (Corollary 4) are formally proved in Lean 4 using only standard axioms, and Comparator verification against independently stated propositions has been accepted by 6 kernels.</p>
+<p>The T ≤ 10⁷ figures cited in the text (1,837,762 primitive pairs: 81,946 positive and 1,755,816 negative, a 95.54% negative rate) come from a finite computation checked by matching 2 independent arithmetic implementations. The equal-size contrast pair is (23, 15) and (27, 10) at T = 1099 (C₂₁₉₈₀): both have 6 closed zigzags of length 10,990 and the same sequence of pentagon contacts, yet the former has a 290-vertex path while the latter has none (their self-intersection counts by type differ: (320, 590) versus (270, 640)). The appendix of the paper also includes a finite census of isolated-pentagon-rule (IPR) fullerenes from C₆₀ to C₂₀₀ (71 sizes, 120,622,224 graphs per generator), where all 816 negative isomorphism classes are accounted for by GC(2, 0) images (812 classes), GC(3, 0)[C₂₀] (1 class), and 3 classes from known separate families (C1 and O2).</p>
+<p>This paper and its proofs have not been peer-reviewed by human experts. Exploration, proof drafting, independent checking, formalization, and writing were carried out under the author's direction using a team of AI systems (OpenAI Codex and Anthropic Claude Code).</p>
+<h4>Sources</h4>
+<ul>
+<li>Tatsuhiko Takimoto, <em>A two-stage classification of linear generalized Stone–Wales paths in Goldberg–Coxeter images of the dodecahedron</em>, Version 9.0 / Verification packet v1.1.0 (2026-10-21). DOI: <code>10.5281/zenodo.23515012</code> (Concept DOI: <code>10.5281/zenodo.23491202</code>), repository: <code>https://github.com/tkmt-lab/a3-gsw-classification</code> (text, figures, and data: CC BY 4.0; code and Lean source: Apache-2.0).</li>
+<li>Artur Bille, Victor Buchstaber, and Evgeny Spodarev, <em>Some Open Mathematical Problems on Fullerenes</em>, arXiv:2410.19322 (2024); <em>Journal of Chemical Information and Modeling</em> (2025), DOI: <code>10.1021/acs.jcim.4c01997</code>.</li>
+<li>Michel Dutour and Michel Deza, <em>Goldberg–Coxeter Construction for 3- and 4-valent Plane Graphs</em>, <em>The Electronic Journal of Combinatorics</em> (2004), DOI: <code>10.37236/1773</code>.</li>
+<li>Michel Deza, Michel Dutour, and Patrick W. Fowler, <em>Zigzags, Railroads, and Knots in Fullerenes</em>, <em>Journal of Chemical Information and Computer Sciences</em> (2004), DOI: <code>10.1021/ci049955h</code>.</li>
+</ul>
+</section>
+</article>
+</main>
+</body>
+</html>

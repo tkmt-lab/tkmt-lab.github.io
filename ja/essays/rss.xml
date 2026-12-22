@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>ねじれた炭素のかごに道が通るかは、割り算の余りだけで決まる</title>
+<link>https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/</guid>
+<description>正十二面体から作られるねじれたフラーレンの家族で、一般化ストーン・ウェールズ操作に必要なまっすぐな道があるかどうかは2段階の割り算の余りで完全に決まる。最小の原始的反例は炭素7,980個の(17, 5)で、Lean 4で形式証明された。</description>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>隣だけ聞いていては、均等なリズムに届かない ── 長音階とサンバに要る「耳の距離」</title>
 <link>https://tkmt-lab.github.io/ja/essays/drummer-hearing-range/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/drummer-hearing-range/</guid>
