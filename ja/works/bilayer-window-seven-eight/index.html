@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七点と八点の均衡した完全二層の最小化窓 — tkmt-lab</title>
+<meta name="description" content="Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/bilayer-window-seven-eight/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/bilayer-window-seven-eight/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/bilayer-window-seven-eight/">
+<link rel="alternate" type="application/json" href="../../../works/bilayer-window-seven-eight/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 \u003c e \u003c= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n \u003e= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-21",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/bilayer-window-seven-eight/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25470321"
+ },
+ "inLanguage": "ja",
+ "name": "Minimization windows for balanced complete bilayers on seven and eight points",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25470321",
+  "https://github.com/tkmt-lab/bilayer-window-seven-eight"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/bilayer-window-seven-eight/"
+}
+</script>
+<style>
+  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
+  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:760px;margin:0 auto;padding:24px 16px}
+  a{color:var(--link)}
+  .muted{color:var(--muted)}
+  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+</style>
+<style>
+  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
+  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
+  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<p><a href="../../../ja/research.html#bilayer-window-seven-eight">← 研究</a></p>
+<article>
+<h1>七点と八点の均衡した完全二層の最小化窓</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-12-21</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25470321">10.5281/zenodo.25470321</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight">https://github.com/tkmt-lab/bilayer-window-seven-eight</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/bilayer-window-seven-eight/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>二次元の平滑化 Benincasa–Dowker 作用は、有限の半順序のそれぞれに、平滑化パラメータ e（0 &lt; e ≤ 1）によって変わる値を与えます。n = 7 点または n = 8 点の狭義半順序をすべて比べたとき、下に ⌊n/2⌋ 点、上に ⌈n/2⌉ 点を置いた均衡した完全二層が作用を最小にするのは e がどの範囲のときか。また、同じ最小値をとる順序はどれか。</dd></div>
+      <div><dt>分かったこと</dt><dd>完全二層が作用を最小にするのは、ちょうど一つの閉区間の上です。七点では [(4−√6)/10, (5+√10)/15]、八点では [(5−√10)/15, (5+√10)/15] です。層の点の数を下から並べて (a, b, …) と書き、どの点も、より上の層のすべての点より下にあるとします。区間の内部で最小にするのは、七点では (3,4) とその双対 (4,3) だけ、八点では (4,4) だけです。七点では、左端で (1,3,3)、(3,3,1)、(2,3,2) が、右端で (1,4,2)、(2,4,1) が加わります。八点では、両端で (1,4,3)、(3,4,1)、(2,4,2) が加わります。e = 1 で最小にする順序はこれらと異なり、七点では (2,2,3)、(3,2,2)、(1,2,2,2)、(2,2,2,1) で作用は −100、八点では (3,2,3) だけで作用は −136 です。</dd></div>
+      <div><dt>確かめ方</dt><dd>証明では、七点の 2,045 個、八点の 16,999 個の順序の型をすべて、区間の個数が同じものをまとめた 371 行と 1,770 行に分け、多項式を厳密に比べます。独立した盲検の導出と、続く第二段の照合が、区間、同じ最小値をとる順序、e = 1 の最小値について一致しました。同梱の <code>check_packet.py</code> は、<code>python3 -B</code> と <code>python3 -OB</code> の両方で、証明書から表を作り直してバイト単位で比べます。</dd></div>
+    </dl>
+    <p class="plain">有限の半順序（因果集合）は、どの点がどの点より先にあるかを記録したものです。完全二層では、下のどの点も、上のすべての点より先にあります。作用は、点の数と、前後の関係にある二点の組を重みつきで数えたものを組み合わせた値です。重みは、e と、二点のあいだにある点の数で決まります。この論文は、<a href="https://arxiv.org/abs/1110.6244v1">Surya</a>、<a href="https://arxiv.org/abs/1706.06432v2">Glaser・O’Connor・Surya</a>、<a href="https://arxiv.org/abs/2605.27514v1">Eichhorn・Mack・Le・Wagner</a> による平滑化した作用と有限の順序の研究を踏まえています。</p>
+    <figure><svg viewBox="0 0 416 294" role="img" aria-label="均衡した完全二層が作用を最小にする平滑化パラメータ e の閉区間。n = 7：(4−√6)/10（約 0.1551）から (5+√10)/15（約 0.5442）まで。最小にする順序は、左端で (3,4), (4,3), (1,3,3), (2,3,2), (3,3,1)、内部で (3,4), (4,3)、右端で (3,4), (4,3), (1,4,2), (2,4,1)。n = 8：(5−√10)/15（約 0.1225）から (5+√10)/15（約 0.5442）まで。最小にする順序は、左端で (4,4), (1,4,3), (2,4,2), (3,4,1)、内部で (4,4)、右端で (4,4), (1,4,3), (2,4,2), (3,4,1)。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="20" font-size="15" fill="var(--fg)">n = 7：[(4−√6)/10, (5+√10)/15]</text>
+<line x1="14" y1="42" x2="402" y2="42" stroke="var(--muted)" stroke-width="1"/>
+<rect x="74.16" y="37" width="150.97" height="10" fill="var(--fig-yes)"/>
+<circle cx="74.16" cy="42" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<circle cx="225.13" cy="42" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<line x1="402" y1="37" x2="402" y2="47" stroke="var(--muted)"/>
+<circle cx="14" cy="42" r="4" fill="none" stroke="var(--muted)"/>
+<text x="14" y="65" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="74.1598" y="65" font-size="13" fill="var(--fg)" text-anchor="middle">0.1551</text>
+<text x="225.131" y="65" font-size="13" fill="var(--fg)" text-anchor="middle">0.5442</text>
+<text x="402" y="65" font-size="13" fill="var(--muted)" text-anchor="end">e = 1</text>
+<text x="8" y="89" font-size="14" fill="var(--muted)">左端</text>
+<text x="90" y="89" font-size="14" fill="var(--fg)">(3,4), (4,3), (1,3,3), (2,3,2), (3,3,1)</text>
+<text x="8" y="109" font-size="14" fill="var(--muted)">内部</text>
+<text x="90" y="109" font-size="14" fill="var(--fg)">(3,4), (4,3)</text>
+<text x="8" y="129" font-size="14" fill="var(--muted)">右端</text>
+<text x="90" y="129" font-size="14" fill="var(--fg)">(3,4), (4,3), (1,4,2), (2,4,1)</text>
+<text x="8" y="170" font-size="15" fill="var(--fg)">n = 8：[(5−√10)/15, (5+√10)/15]</text>
+<line x1="14" y1="192" x2="402" y2="192" stroke="var(--muted)" stroke-width="1"/>
+<rect x="61.54" y="187" width="163.60" height="10" fill="var(--fig-yes)"/>
+<circle cx="61.54" cy="192" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<circle cx="225.13" cy="192" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<line x1="402" y1="187" x2="402" y2="197" stroke="var(--muted)"/>
+<circle cx="14" cy="192" r="4" fill="none" stroke="var(--muted)"/>
+<text x="14" y="215" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="61.5358" y="215" font-size="13" fill="var(--fg)" text-anchor="middle">0.1225</text>
+<text x="225.131" y="215" font-size="13" fill="var(--fg)" text-anchor="middle">0.5442</text>
+<text x="402" y="215" font-size="13" fill="var(--muted)" text-anchor="end">e = 1</text>
+<text x="8" y="239" font-size="14" fill="var(--muted)">左端</text>
+<text x="90" y="239" font-size="14" fill="var(--fg)">(4,4), (1,4,3), (2,4,2), (3,4,1)</text>
+<text x="8" y="259" font-size="14" fill="var(--muted)">内部</text>
+<text x="90" y="259" font-size="14" fill="var(--fg)">(4,4)</text>
+<text x="8" y="279" font-size="14" fill="var(--muted)">右端</text>
+<text x="90" y="279" font-size="14" fill="var(--fg)">(4,4), (1,4,3), (2,4,2), (3,4,1)</text>
+</svg><figcaption>均衡した完全二層は色のついた閉区間でちょうど作用を最小にし、下の一覧は最小にする順序のすべてを、層の点の数を下から並べて示します。</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25470321">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25470320">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/commit/a90bb4e4fbf31f79179fa48a04c2f80351278d04"><code>a90bb4e4fbf3</code></a>) · 公開日 2026-12-21 · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/VERIFICATION-RECORD.md">検証記録</a> · <a href="https://www.alphaxiv.org/abs/2612.minimization-windows-balanced-bilayers-seven-eight-points">alphaXiv</a></div>
+    <p class="note">定理の対象は n = 7 と n = 8 だけです。順序次元は制限せず、双対は、同型でなければ別の型として数えます。区間の外側の開区間については、作用が真に小さい順序を示しますが、最小にする順序をすべて挙げてはいません。e = 1 の値は重みを多項式として延長したもので、物理的な意味は主張しません。n ≥ 9、熱平均、物理的な境界条件、連続極限は対象外です。有限の定理に、機械で検査した証明はありません。同梱の Lean ファイルは、有限の証拠を仮定した帰着の証明スクリプトです。ファイル全体の型検査はしておらず、変更を加えた抜粋だけを Lean 4.35.0 で検査しました。</p>
+</div>
+<h2>目録の記載</h2>
+<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<h2>要約</h2>
+<div lang="en">
+<p>Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1. Documented checks: Exact Sturm and production certificates (2,045 and 16,999 classes, 371 and 1,770 interval-count rows) with rational root isolators; independent blind two-stage verification of the windows, equality types and e = 1 minima; bundled check_packet.py regenerates all tables byte for byte under python3 -B and -OB. Limits: Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs. Details: Read paper.pdf for the proof and claims.json for the scope. Run python3 -B check_packet.py in the root of tkmt-lab/bilayer-window-seven-eight at v1.0.0, commit a90bb4e4fbf31f79179fa48a04c2f80351278d04. Version DOI 10.5281/zenodo.25470321, concept DOI 10.5281/zenodo.25470320, released 2026-12-21.</p>
+</div>
+<h2>主張</h2>
+<div lang="en">
+<ul>
+<li><code>C1</code> Window theorem for n = 7: the set of e in (0,1] with A_e(T_7) &lt;= A_e(P) for every 7-point strict order P is the closed interval [(4 - sqrt 6)/10, (5 + sqrt 10)/15]; on it the minimum is 4e(7 - 2e*12).</li>
+<li><code>C2</code> Window theorem for n = 8: the corresponding set is the closed interval [(5 - sqrt 10)/15, (5 + sqrt 10)/15]; on it the minimum is 4e(8 - 2e*16).</li>
+<li><code>C3</code> All minimizing directed order types inside the window.</li>
+<li><code>C4</code> Minimum and all minimizers at the domain endpoint e = 1 (polynomial extension).</li>
+<li><code>C5</code> Strict exterior witnesses: T_n is not a minimizer anywhere in (0,1] outside [L_n, U_n].</li>
+<li><code>C6</code> Bundled replay.</li>
+</ul>
+</div>
+<h2>範囲</h2>
+<div lang="en">
+<ul>
+<li>All strict partial orders on n = 7 and n = 8 points up to directed isomorphism (any order dimension, nonisomorphic duals separate), smoothing parameter 0 &lt; e &lt;= 1, two-dimensional smoothed Benincasa-Dowker action A_e = 4e B_e with e = 1 by polynomial extension. Exact minimization windows of the balanced complete bilayer and all minimizing directed types at both endpoints, in the interior and at e = 1.</li>
+</ul>
+</div>
+<h2>主張しないこと</h2>
+<div lang="en">
+<ul>
+<li>Minimizer sets on the open exterior intervals (only strict witnesses are given), any n &gt;= 9, thermal averages, physical boundary conditions or continuum limits, a physical meaning of e = 1, and a machine-checked proof of the finite theorem. formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs.</li>
+</ul>
+</div>
+<h2>検証</h2>
+<div lang="en">
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>python3 -B check_packet.py
+python3 -OB check_packet.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
+<pre><code>SOURCE_DATE_EPOCH=1766102400 FORCE_SOURCE_DATE=1 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex</code></pre>
+</div>
+<h2>引用</h2>
+<pre><code>@misc{bilayer-window-seven-eight,
+  title = {{Minimization windows for balanced complete bilayers on seven and eight points}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25470321},
+  url = {https://doi.org/10.5281/zenodo.25470321}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

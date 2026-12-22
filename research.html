@@ -189,6 +189,7 @@
 <li><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">Up to how many vertices on a parabola do triangle areas alone determine the gap pairs of a triangulation?</span><span class="index-field">Discrete geometry</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">Does the complete affine null-energy integral along rays through a quartic wormhole throat change sign as the impact parameter varies?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">What are the two largest endpoints of addition chains with a fixed number of nondoubling blocks, and which chains reach them?</span><span class="index-field">Addition chains</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">For which smoothing parameters does the balanced complete bilayer minimize the smoothed Benincasa–Dowker action on seven and eight points, and which orders tie with it?</span><span class="index-field">Causal sets</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>Data &amp; tools</h3>
     <ul class="index-list">
@@ -204,6 +205,7 @@
       <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">Why can changing the scale of the weights change the returned quantile?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">When conda and pip select the same package name in a lockfile, do the files at shared paths differ?</span><span class="index-field">Package management</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">How far apart should two Cauchy windows be when their relative weights are uncertain?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">How does SciPy’s convolve1d treat boundaries, origins and nearly symmetric kernels?</span><span class="index-field">Numerical software</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
@@ -427,6 +429,14 @@
     <p class="more"><a href="works/addition-chain-block-extrema/">Details, figures and links →</a></p>
   </div>
 
+  <div class="work" id="bilayer-window-seven-eight">
+    <div class="num">Paper 29 · 2026</div>
+    <h3 class="t">Minimization windows for balanced complete bilayers on seven and eight points</h3>
+    <p class="meta">Released 2026-12-21</p>
+    <p class="plain">Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1.</p>
+    <p class="more"><a href="works/bilayer-window-seven-eight/">Details, figures and links →</a></p>
+  </div>
+
   <h2 id="data-tools">Data &amp; tools</h2>
   <p>Checked data sets and tools that are not papers, each released with a repository, a DOI and a list of what is and is not claimed.</p>
   <div class="work" id="rna-undesign-minimum-rivals">
@@ -522,6 +532,14 @@
     <p class="meta">Released 2026-12-16</p>
     <p class="plain">When the relative weights are uncertain, how far apart should two Cauchy windows be? For equal widths and weights between 0.4 and 0.6, the optimal distance between centers is about 1.92744 times the half-width at half-maximum. The benchmark includes 24 problems, reference answers and four reproducible tables.</p>
     <p class="more"><a href="works/cauchy-pair-spacing-benchmark/">Details, figures and links →</a></p>
+  </div>
+
+  <div class="work" id="scipy-convolve1d-boundaries-origins">
+    <div class="num">Data and tool T13 · 2026</div>
+    <h3 class="t">SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels</h3>
+    <p class="meta">Released 2026-12-22</p>
+    <p class="plain">Saved inputs and CPU returns let developers compare implementations of scipy.ndimage.convolve1d with exact sums for five boundary extensions. In SciPy 1.17.0 and 1.18.1, reversing a one-sided kernel at the near-symmetry threshold can turn a missing contribution into an extra one at the same coordinate. The Python tools replay the saved examples without SciPy.</p>
+    <p class="more"><a href="works/scipy-convolve1d-boundaries-origins/">Details, figures and links →</a></p>
   </div>
 
   <p><a href="about.html">Process, acknowledgements and contact</a></p></main></body></html>

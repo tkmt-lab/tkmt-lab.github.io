@@ -1,9 +1,9 @@
 {
   "$schema": "https://tkmt-lab.github.io/catalog.schema.json",
   "version": "1.2",
-  "generated_at": "2026-12-21T12:33:10+09:00",
+  "generated_at": "2026-12-22T09:45:01+09:00",
   "sources": {
-    "releases": "docs/releases.json (lab research repository, updated 2026-12-21T12:31:59+09:00)",
+    "releases": "docs/releases.json (lab research repository, updated 2026-12-22T09:32:35+09:00)",
     "repositories": "Files read at the exact release commits recorded in work.source_revision. Its ref names belong to the selected local input repositories; when release-pinned offline snapshots are used, origin/main denotes the snapshot-local ref, not a receipt of the current public remote ref. Public-history checks and observed remote refs are recorded separately in the post-release input manifest.",
     "homepage_editorial": "Work summaries and work-level exclusions copied from llms.txt; claim statements, evidence, scope, raw remaining obligations and execution flags retain their source records."
   },
@@ -13383,6 +13383,137 @@
           "evidence": [],
           "evidence_kinds": [],
           "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+        }
+      ]
+    },
+    {
+      "id": "tkmt-lab/scipy-convolve1d-boundaries-origins",
+      "source_revision": {
+        "ref": "origin/main",
+        "commit": "d1db98ef313a2f57964e3709b330abba41a9534b",
+        "matches_release": true
+      },
+      "work_type": "data-tool",
+      "title": "SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels",
+      "packet_version": "1.0.0",
+      "authors": [
+        {
+          "name": "Tatsuhiko Takimoto",
+          "affiliation": "Independent researcher"
+        }
+      ],
+      "summary": "Saved inputs and CPU returns let developers compare implementations of scipy.ndimage.convolve1d with exact sums for five boundary extensions. In SciPy 1.17.0 and 1.18.1, reversing a one-sided kernel at the near-symmetry threshold can turn a missing contribution into an extra one at the same coordinate. The Python tools replay the saved examples without SciPy. Documented checks: Stage-1 and stage-2 verification by separate verifiers; only accepted stage-2 ranges are claimed (10 accepted, 2 conditional, 1 not applicable, 11 not received across the 24 stage-2 rows of the bundled stage table). Bundled check_packet.py regenerates seven tables and 15 metrics (periodic data include convolve1d and correlate1d, wrap and grid-wrap), checks the integer matrices, recounts boundary schedules and full-length origin declarations, and replays proof examples and the 39 saved threshold and control rows under python3 -B and -OB, without calling SciPy. It computes E/L model differences. The 166/166 return matches per version are cited from stage 2. Limits: Sign reversal with exact intermediates and residue-class cancellation are first-stage reference examples only. Mode fingerprints, minimal saved sets, origin R and the 19 regression cells / 69 coordinates are not claimed. SciPy 1.18.1 additional measurements are missing (0/180 components, 0/22 coordinates). Ordinary API use is unmeasured. Linux x86_64 NumPy/CPU float64 only; no formalization. Details: Read claims.json for the scope and VERIFICATION-RECORD.md for the stages. Run python3 -B check_packet.py and python3 -OB check_packet.py in the root of tkmt-lab/scipy-convolve1d-boundaries-origins at v1.0.0, commit d1db98ef313a2f57964e3709b330abba41a9534b. Version DOI 10.5281/zenodo.25508683, concept DOI 10.5281/zenodo.25508682 (all versions), released 2026-12-22.",
+      "release": {
+        "tag": "v1.0.0",
+        "date": "2026-12-22",
+        "commit": "d1db98ef313a2f57964e3709b330abba41a9534b",
+        "github_release": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/releases/tag/v1.0.0",
+        "version_doi": "10.5281/zenodo.25508683",
+        "concept_doi": "10.5281/zenodo.25508682",
+        "doi_status": "minted"
+      },
+      "repo_url": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins",
+      "entry_points": {
+        "agents_md": [
+          {
+            "path": "AGENTS.md",
+            "url": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/v1.0.0/AGENTS.md"
+          }
+        ],
+        "claims_json": {
+          "path": "claims.json",
+          "url": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/v1.0.0/claims.json",
+          "raw_url": "https://raw.githubusercontent.com/tkmt-lab/scipy-convolve1d-boundaries-origins/v1.0.0/claims.json"
+        },
+        "readme": {
+          "path": "README.md",
+          "url": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/v1.0.0/README.md"
+        },
+        "citation_cff": {
+          "path": "CITATION.cff",
+          "url": "https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/v1.0.0/CITATION.cff"
+        }
+      },
+      "scope": [
+        {
+          "text": "The real-operator results cover five boundary extensions, periodic transposition and mirror weights. Integer checks and identification of modes and origins use the specified SciPy 1.17.0 family. Origin Q requires a complete schedule. The coefficient comparison covers odd-length kernels on the one-dimensional NumPy/CPU float64 path with wrap and axis 0 in SciPy 1.17.0 and 1.18.1. Both directions and all legal origins give 74 inputs per version. E uses one end tap 2^-d at d=51,52,53 (18 coordinates each). L uses length-seven kernels with b=±h, h=2^-52 (56 each). Predictions match 166/166 returns and 40/166 differ from the definition sum per version. The E subset with centre origin has 6 inputs / 18 coordinates per version. The scientific claims stay within the accepted stage-2 ranges. The 166 coordinates per version cover the symmetric and general branches only. The antisymmetric branch is described from source and has no measured coordinate in this comparison.",
+          "lang": "en",
+          "source": "docs/releases.json"
+        }
+      ],
+      "not_claimed": [
+        {
+          "text": "Sign reversal with exact intermediates and residue-class cancellation are first-stage reference examples only. Mode fingerprints, minimal saved sets, origin R and the 19 regression cells / 69 coordinates are not claimed. SciPy 1.18.1 additional measurements are missing (0/180 components, 0/22 coordinates). Ordinary API use is unmeasured. Linux x86_64 NumPy/CPU float64 only; no formalization.",
+          "lang": "en",
+          "source": "llms.txt"
+        }
+      ],
+      "verification": [
+        {
+          "source": "README.md#Reproduction",
+          "working_directory": ".",
+          "shell": "sh",
+          "script": "python3 -B check_packet.py\npython3 -OB check_packet.py",
+          "expected_output": "PASS: manifest, seven tables, 15 metrics, proofs, links, claims and d=52 attack",
+          "expected_output_status": "documented-example"
+        }
+      ],
+      "claims": [
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C1",
+          "local_id": "C1",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C1: 15120 vectors, 62720 coordinates'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C2",
+          "local_id": "C2",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C2: 672 transpose pairs, 10192 entry pairs'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C3",
+          "local_id": "C3",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C3: 30 mirror matrices, 540 entry pairs'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C4",
+          "local_id": "C4",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C4 model only: E 0/18 6/18 6/18, L 0/56 28/56, total 40/166'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C5",
+          "local_id": "C5",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'attack d=52: pair rule matched 39/39 saved rows; single-coefficient exclusion matched 8/12 d=52 coordinates'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C6",
+          "local_id": "C6",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C6: 3024 inputs, 86016 schedules, 908 feasible, 2116 infeasible, 1132 minimum schedules, 9338 merge witnesses'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C7",
+          "local_id": "C7",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, line 'C7: 3645 groups, 12566 classes, 24112 unequal pairs, 71820 full-length declarations, 23596 compatible, 48224 contradicted'"
+        },
+        {
+          "id": "tkmt-lab/scipy-convolve1d-boundaries-origins#C8",
+          "local_id": "C8",
+          "evidence": [],
+          "evidence_kinds": [],
+          "reproduce": "python3 -B check_packet.py  # exit 0, last line starts with PASS\npython3 -OB check_packet.py  # same stdout and exit code as -B"
         }
       ]
     }

@@ -1,0 +1,44 @@
+<h3 class="t">SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels</h3>
+    <dl class="work-summary">
+      <div><dt>Data and use</dt><dd>Developers writing a compatible implementation of <code>scipy.ndimage.convolve1d</code> can use these saved inputs and CPU return values as regression data. The records compare SciPy’s output with exact sums for five boundary extensions on short integer signals, and show what happens when a one-sided kernel is reversed near the symmetry threshold. The Python tools replay the saved records without calling SciPy.</dd></div>
+      <div><dt>Saved results</dt><dd>On the specified small-integer family, SciPy 1.17.0 returned the exact sum at all 62,720 output coordinates. A separate comparison covers odd-length kernels with <code>wrap</code> in SciPy 1.17.0 and 1.18.1. If the two coefficients of every left/right pair differ by at most 2<sup>−52</sup>, both versions use the right coefficient on both sides. Predictions from the source code matched all 166 compared coordinates in each version, and 40 of the 166 differ from the exact sum. For example, with the signal (0, 2<sup>52</sup>, 0), the kernel (2<sup>−52</sup>, 0, 0) has exact sum 1 at coordinate 0 and SciPy returned 0; the reversed kernel has exact sum 0 there and SciPy returned 1.</dd></div>
+      <div><dt>Checks</dt><dd>One verifier fixed predictions without seeing the research records, and a second compared them with the saved values. Only ranges accepted in that second comparison, with their stated conditions, are claimed. Under both <code>python3 -B</code> and <code>python3 -OB</code>, <code>check_packet.py</code> recomputes the exact sums, regenerates seven tables and 15 metrics, and checks 39 saved threshold and control rows. The match at 166 coordinates is quoted from the second comparison, because its full record of return values is not in the package.</dd></div>
+    </dl>
+    <p class="plain">A convolution slides a short list of weights, the kernel, along a signal and adds the weighted values. The boundary mode decides which values are read beyond the ends of the signal, and the origin shifts the kernel. When a kernel is treated as symmetric, one coefficient of each pair stands for both, so a tiny coefficient on one side can be dropped or copied to the other side. Multiplied by a large signal value, that change becomes visible. The data also cover the transpose of periodic convolution, the endpoint weights for <code>mirror</code>, and which boundary modes and origins remain compatible with saved outputs.</p>
+    <figure><svg viewBox="0 0 416 204" role="img" aria-label="Output at coordinate 0 for the signal (0, 2^52, 0) with wrap, for h = 2^-51, 2^-52 and 2^-53. Kernel (h, 0, 0): exact sums 2, 1, 1/2; returned values 2, 0, 0. Kernel (0, 0, h): exact sums 0, 0, 0; returned values 0, 1, 1/2. SciPy 1.17.0 and 1.18.1 returned the same values." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="18" font-size="15" fill="var(--fg)">Output at coordinate 0 for three values of h</text>
+<rect x="8" y="30" width="13" height="13" fill="var(--fig-yes)"/>
+<text x="27" y="42" font-size="14" fill="var(--fg)">Exact sum</text>
+<rect x="118" y="30" width="13" height="13" fill="var(--fig-no)"/>
+<text x="137" y="42" font-size="14" fill="var(--fg)">Value returned by SciPy</text>
+<text x="8" y="68" font-size="14" fill="var(--fg)">Kernel (h, 0, 0)</text>
+<line x1="8" y1="170" x2="200" y2="170" stroke="var(--muted)"/>
+<rect x="16" y="98" width="22" height="72" fill="var(--fig-yes)"/>
+<text x="27" y="93" font-size="14" fill="var(--fg)" text-anchor="middle">2</text>
+<rect x="42" y="98" width="22" height="72" fill="var(--fig-no)"/>
+<text x="53" y="93" font-size="14" fill="var(--fg)" text-anchor="middle">2</text>
+<text x="40" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−51</tspan></text>
+<rect x="78" y="134" width="22" height="36" fill="var(--fig-yes)"/>
+<text x="89" y="129" font-size="14" fill="var(--fg)" text-anchor="middle">1</text>
+<text x="115" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="102" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−52</tspan></text>
+<rect x="140" y="152" width="22" height="18" fill="var(--fig-yes)"/>
+<text x="151" y="147" font-size="14" fill="var(--fg)" text-anchor="middle">1/2</text>
+<text x="177" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="164" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−53</tspan></text>
+<text x="216" y="68" font-size="14" fill="var(--fg)">Kernel (0, 0, h)</text>
+<line x1="216" y1="170" x2="408" y2="170" stroke="var(--muted)"/>
+<text x="235" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="261" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="248" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−51</tspan></text>
+<text x="297" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<rect x="312" y="134" width="22" height="36" fill="var(--fig-no)"/>
+<text x="323" y="129" font-size="14" fill="var(--fg)" text-anchor="middle">1</text>
+<text x="310" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−52</tspan></text>
+<text x="359" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<rect x="374" y="152" width="22" height="18" fill="var(--fig-no)"/>
+<text x="385" y="147" font-size="14" fill="var(--fg)" text-anchor="middle">1/2</text>
+<text x="372" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−53</tspan></text>
+</svg><figcaption>For the signal (0, 2<sup>52</sup>, 0) with <code>wrap</code>, the contribution at coordinate 0 disappears or appears at h = 2<sup>−52</sup> and 2<sup>−53</sup> but not at 2<sup>−51</sup>; SciPy 1.17.0 and 1.18.1 returned the same values.</figcaption></figure>
+    <p class="note">All return values were measured on the one-dimensional NumPy/CPU float64 path on Linux x86_64. The small-integer comparison and the identification of modes and origins cover only the specified SciPy 1.17.0 inputs, and deciding whether a declared origin is compatible requires every scheduled coordinate. The 166 coordinates cover the symmetric and general branches; the antisymmetric branch is described from the source and was not measured there. Whether the coefficient rule matters in ordinary use was not measured. Sign reversal and residue-class cancellation are reference examples that passed only the first stage. The general identities have prose proofs only.</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25508683">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25508682">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/releases/tag/v1.0.0">v1.0.0</a> · 2026-12-22 · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/commit/d1db98ef313a2f57964e3709b330abba41a9534b"><code>d1db98ef313a</code></a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/claims.json">Claims and evidence</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/VERIFICATION-RECORD.md">Verification record</a></div>

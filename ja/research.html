@@ -191,6 +191,7 @@
 <li><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">放物線上の頂点が何個までなら、三角形の面積だけから三角形分割の間隔の組が決まるか。</span><span class="index-field">離散幾何</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">四次のワームホールの喉を貫く光線に沿った完全なアフィンのヌルエネルギー積分は、衝突径数を変えると符号を変えるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 <li><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">倍増でない区間の個数を固定した加算鎖で、大きい方から二つの終点は何か。どの鎖がそこに達するか。</span><span class="index-field">加算鎖</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">七点と八点の順序で、均衡した完全二層が平滑化 Benincasa–Dowker 作用を最小にするのは、パラメータがどの範囲のときか。同じ最小値をとる順序はどれか。</span><span class="index-field">因果集合</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
@@ -206,6 +207,7 @@
       <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">重みの比が同じでも、なぜ分位点の返り値が変わるのか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">ロックで conda と pip が同じ名前のパッケージを選ぶとき、共通の配置先のファイルは同じか。</span><span class="index-field">パッケージ管理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
       <li><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">二つの Cauchy 窓の相対的な重みが不確かなとき、間隔をどれだけ離すのがよいか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">SciPy の convolve1d は、境界、原点、ほぼ対称な核をどう扱うか。</span><span class="index-field">数値計算</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
@@ -430,6 +432,14 @@
     <p class="more"><a href="works/addition-chain-block-extrema/">詳細・図・リンク →</a></p>
   </div>
 
+  <div class="work" id="bilayer-window-seven-eight">
+    <div class="num">論文 29 · 2026</div>
+    <h3 class="t">七点と八点の均衡した完全二層の最小化窓</h3>
+    <p class="meta">公開日 2026-12-21</p>
+    <p class="plain">二次元の平滑化 Benincasa–Dowker 作用は、有限の半順序のそれぞれに、平滑化パラメータ e（0 &lt; e ≤ 1）によって変わる値を与えます。n = 7 点または n = 8 点の狭義半順序をすべて比べたとき、下に ⌊n/2⌋ 点、上に ⌈n/2⌉ 点を置いた均衡した完全二層が作用を最小にするのは e がどの範囲のときか。また、同じ最小値をとる順序はどれか。</p>
+    <p class="more"><a href="works/bilayer-window-seven-eight/">詳細・図・リンク →</a></p>
+  </div>
+
   <h2 id="data-tools">データと道具</h2>
   <p>論文ではありませんが、確かめたうえで公開したデータと道具です。それぞれにリポジトリと DOI があり、主張することと主張しないことを書いています。</p>
   <div class="work" id="rna-undesign-minimum-rivals">
@@ -525,6 +535,14 @@
     <p class="meta">公開日 2026-12-16</p>
     <p class="plain">幅が等しい、またはわずかに異なる二つの Cauchy 窓の間隔を選ぶための、24 問の課題・参照解・Python のスクリプトです。各課題は、指定した範囲の重みのもとで、二つの中心を一緒に平行移動したときの Fisher 情報量の最大値を最小にします。この量を自分で計算した結果を、参照解で確かめられます。</p>
     <p class="more"><a href="works/cauchy-pair-spacing-benchmark/">詳細・図・リンク →</a></p>
+  </div>
+
+  <div class="work" id="scipy-convolve1d-boundaries-origins">
+    <div class="num">データと道具 T13 · 2026</div>
+    <h3 class="t">SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール</h3>
+    <p class="meta">公開日 2026-12-22</p>
+    <p class="plain"><code>scipy.ndimage.convolve1d</code> と互換の実装を作る開発者が回帰試験に使える、入力と CPU の返値の保存データです。短い整数の信号について、五つの境界の延長での SciPy の出力を厳密な和と比べ、片側だけに係数がある核を対称判定の閾値の近くで反転すると何が起きるかを示します。Python の道具は、SciPy を呼び出さずに保存した記録を再生します。</p>
+    <p class="more"><a href="works/scipy-convolve1d-boundaries-origins/">詳細・図・リンク →</a></p>
   </div>
 
   <p><a href="about.html">研究の進め方・感謝・連絡</a></p></main></body></html>

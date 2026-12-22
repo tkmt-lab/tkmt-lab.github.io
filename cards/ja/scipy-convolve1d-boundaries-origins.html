@@ -1,0 +1,44 @@
+<h3 class="t">SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール</h3>
+    <dl class="work-summary">
+      <div><dt>データと用途</dt><dd><code>scipy.ndimage.convolve1d</code> と互換の実装を作る開発者が回帰試験に使える、入力と CPU の返値の保存データです。短い整数の信号について、五つの境界の延長での SciPy の出力を厳密な和と比べ、片側だけに係数がある核を対称判定の閾値の近くで反転すると何が起きるかを示します。Python の道具は、SciPy を呼び出さずに保存した記録を再生します。</dd></div>
+      <div><dt>記録した結果</dt><dd>指定した小さい整数の入力では、SciPy 1.17.0 の返値は 62,720 個の出力座標のすべてで厳密な和と一致しました。これとは別に、SciPy 1.17.0 と 1.18.1 で、<code>wrap</code> と奇数長の核の場合を比べました。左右の対のどれも係数の差が 2<sup>−52</sup> 以下なら、両版とも、右側の係数を両側に使います。ソースコードから立てた予測は、各版で比べた 166 座標のすべてで返値と一致し、そのうち 40 座標は厳密な和と異なります。たとえば信号 (0, 2<sup>52</sup>, 0) では、核 (2<sup>−52</sup>, 0, 0) の座標 0 での厳密な和は 1 ですが、SciPy の返値は 0 でした。反転した核では、同じ座標の厳密な和は 0 ですが、返値は 1 でした。</dd></div>
+      <div><dt>確かめ方</dt><dd>一人目の検証者が研究側の記録を見ずに予測を固定し、二人目がそれを保存した値と照合しました。主張するのは、この第二段の照合で受け入れた範囲だけで、条件があるものは条件つきです。<code>check_packet.py</code> は、<code>python3 -B</code> と <code>python3 -OB</code> の両方で、厳密な和を計算し直し、七つの表と 15 の指標を作り直し、閾値と対照の保存値 39 行を検査します。166 座標の一致は第二段の照合の結果を引いたもので、その返値の全記録は配布物に含まれていません。</dd></div>
+    </dl>
+    <p class="plain">畳み込みは、核と呼ぶ短い重みの列を信号に沿ってずらしながら、重みを掛けた値を足す計算です。境界のモードは信号の端の外で読む値を決め、原点は核の位置をずらします。核を対称とみなすと、左右の対の片方の係数を両方に使うため、片側だけにある小さな係数が消えたり、反対側に写ったりします。信号の値が大きいと、その違いが出力に現れます。データは、周期的な畳み込みの転置、<code>mirror</code> の端の重み、保存した出力と両立する境界のモードと原点も扱います。</p>
+    <figure><svg viewBox="0 0 416 204" role="img" aria-label="信号 (0, 2^52, 0)、wrap、h = 2^-51、2^-52、2^-53 のときの座標 0 の出力。核 (h, 0, 0)：厳密な和は 2, 1, 1/2、返値は 2, 0, 0。核 (0, 0, h)：厳密な和は 0, 0, 0、返値は 0, 1, 1/2。SciPy 1.17.0 と 1.18.1 の返値は同じ。" style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="18" font-size="15" fill="var(--fg)">三つの h での座標 0 の出力</text>
+<rect x="8" y="30" width="13" height="13" fill="var(--fig-yes)"/>
+<text x="27" y="42" font-size="14" fill="var(--fg)">厳密な和</text>
+<rect x="118" y="30" width="13" height="13" fill="var(--fig-no)"/>
+<text x="137" y="42" font-size="14" fill="var(--fg)">SciPy の返値</text>
+<text x="8" y="68" font-size="14" fill="var(--fg)">核 (h, 0, 0)</text>
+<line x1="8" y1="170" x2="200" y2="170" stroke="var(--muted)"/>
+<rect x="16" y="98" width="22" height="72" fill="var(--fig-yes)"/>
+<text x="27" y="93" font-size="14" fill="var(--fg)" text-anchor="middle">2</text>
+<rect x="42" y="98" width="22" height="72" fill="var(--fig-no)"/>
+<text x="53" y="93" font-size="14" fill="var(--fg)" text-anchor="middle">2</text>
+<text x="40" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−51</tspan></text>
+<rect x="78" y="134" width="22" height="36" fill="var(--fig-yes)"/>
+<text x="89" y="129" font-size="14" fill="var(--fg)" text-anchor="middle">1</text>
+<text x="115" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="102" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−52</tspan></text>
+<rect x="140" y="152" width="22" height="18" fill="var(--fig-yes)"/>
+<text x="151" y="147" font-size="14" fill="var(--fg)" text-anchor="middle">1/2</text>
+<text x="177" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="164" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−53</tspan></text>
+<text x="216" y="68" font-size="14" fill="var(--fg)">核 (0, 0, h)</text>
+<line x1="216" y1="170" x2="408" y2="170" stroke="var(--muted)"/>
+<text x="235" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="261" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<text x="248" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−51</tspan></text>
+<text x="297" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<rect x="312" y="134" width="22" height="36" fill="var(--fig-no)"/>
+<text x="323" y="129" font-size="14" fill="var(--fg)" text-anchor="middle">1</text>
+<text x="310" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−52</tspan></text>
+<text x="359" y="165" font-size="14" fill="var(--fg)" text-anchor="middle">0</text>
+<rect x="374" y="152" width="22" height="18" fill="var(--fig-no)"/>
+<text x="385" y="147" font-size="14" fill="var(--fg)" text-anchor="middle">1/2</text>
+<text x="372" y="192" font-size="13" fill="var(--muted)" text-anchor="middle">2<tspan font-size="11" dy="-5">−53</tspan></text>
+</svg><figcaption>信号 (0, 2<sup>52</sup>, 0) と <code>wrap</code> では、h = 2<sup>−52</sup> と 2<sup>−53</sup> で座標 0 の寄与が消えるか現れ、2<sup>−51</sup> では変わりません。SciPy 1.17.0 と 1.18.1 の返値は同じでした。</figcaption></figure>
+    <p class="note">返値はすべて、Linux x86_64 の NumPy/CPU float64 の一次元の経路で測ったものです。小さい整数の入力での照合と、モードや原点の識別は、SciPy 1.17.0 の指定した入力だけが対象です。申告した原点が両立するかの判定には、予定した座標がすべてそろっている必要があります。166 座標が扱うのは対称の枝と一般の枝で、反対称の枝はソースコードから記述したもので、この照合では測っていません。係数の規則が通常の利用で影響するかは測っていません。符号の逆転と剰余類での打ち消しは、第一段だけを通った参考例です。一般の恒等式の証明は文章によるものだけです。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25508683">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25508682">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/releases/tag/v1.0.0">v1.0.0</a> · 2026-12-22 · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/commit/d1db98ef313a2f57964e3709b330abba41a9534b"><code>d1db98ef313a</code></a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/claims.json">主張と検証記録</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/VERIFICATION-RECORD.md">検証の段階の記録</a></div>

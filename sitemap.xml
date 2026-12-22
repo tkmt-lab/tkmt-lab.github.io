@@ -9,7 +9,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/catalog.html</loc>
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/essays/</loc>
@@ -57,7 +57,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/catalog.html</loc>
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/essays/</loc>
@@ -99,7 +99,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/research.html</loc>
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/verification.html</loc>
@@ -131,6 +131,10 @@
 <url>
 <loc>https://tkmt-lab.github.io/ja/works/bell-facet-certificates/</loc>
 <lastmod>2026-10-22</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/ja/works/bilayer-window-seven-eight/</loc>
+<lastmod>2026-12-21</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/works/boolean-reduction-counterexamples/</loc>
@@ -233,6 +237,10 @@
 <lastmod>2026-11-20</lastmod>
 </url>
 <url>
+<loc>https://tkmt-lab.github.io/ja/works/scipy-convolve1d-boundaries-origins/</loc>
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
 <loc>https://tkmt-lab.github.io/ja/works/short-avoiding-words/</loc>
 <lastmod>2026-12-01</lastmod>
 </url>
@@ -266,7 +274,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/research.html</loc>
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/verification.html</loc>
@@ -402,6 +410,10 @@
 <url>
 <loc>https://tkmt-lab.github.io/works/schema-check/</loc>
 <lastmod>2026-11-20</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/works/scipy-convolve1d-boundaries-origins/</loc>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/works/short-avoiding-words/</loc>

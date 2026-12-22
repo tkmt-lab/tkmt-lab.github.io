@@ -1,0 +1,45 @@
+<h3 class="t">Minimization windows for balanced complete bilayers on seven and eight points</h3>
+    <dl class="work-summary">
+      <div><dt>Question</dt><dd>The two-dimensional smoothed Benincasa–Dowker action gives each finite partial order a value that depends on a smoothing parameter 0 &lt; e ≤ 1. Compare all strict partial orders on n = 7 or n = 8 points. For which e does the balanced complete bilayer, with ⌊n/2⌋ points below ⌈n/2⌉ points, minimize the action, and which orders tie with it?</dd></div>
+      <div><dt>Findings</dt><dd>The bilayer is a minimizer exactly on a closed interval: [(4−√6)/10, (5+√10)/15] for seven points and [(5−√10)/15, (5+√10)/15] for eight. Write (a, b, …) for layers of these sizes from bottom to top, with every point below all points in higher layers. Inside the interval, the only minimizers are (3,4) and its dual (4,3) on seven points, and (4,4) on eight. On seven points, (1,3,3), (3,3,1) and (2,3,2) join them at the left end, and (1,4,2) and (2,4,1) at the right end. On eight points, (1,4,3), (3,4,1) and (2,4,2) join at both ends. At e = 1 the minimizers are different: (2,2,3), (3,2,2), (1,2,2,2) and (2,2,2,1) with action −100 on seven points, and only (3,2,3) with action −136 on eight.</dd></div>
+      <div><dt>Evidence</dt><dd>The proof compares exact polynomials over all 2,045 order types on seven points and all 16,999 on eight, grouped into 371 and 1,770 rows of interval counts. Independent blind derivations, followed by a second-stage comparison, agreed on the intervals, the tying orders and the minima at e = 1. The bundled <code>check_packet.py</code> regenerates the tables from the certificates and compares them byte for byte under both <code>python3 -B</code> and <code>python3 -OB</code>.</dd></div>
+    </dl>
+    <p class="plain">A finite partial order, or causal set, records which points come before which. In a complete bilayer, every lower point comes before every upper point. The action combines the number of points with a weighted count of related pairs, where the weight depends on e and on how many points lie between the pair. We build on the smoothed action and finite-order studies of <a href="https://arxiv.org/abs/1110.6244v1">Surya</a>, <a href="https://arxiv.org/abs/1706.06432v2">Glaser, O’Connor and Surya</a>, and <a href="https://arxiv.org/abs/2605.27514v1">Eichhorn, Mack, Le and Wagner</a>.</p>
+    <figure><svg viewBox="0 0 416 294" role="img" aria-label="Closed windows of the smoothing parameter e in which the balanced complete bilayer minimizes the action. n = 7: from (4−√6)/10, about 0.1551, to (5+√10)/15, about 0.5442; minimizers at the left end (3,4), (4,3), (1,3,3), (2,3,2), (3,3,1), inside (3,4), (4,3), at the right end (3,4), (4,3), (1,4,2), (2,4,1). n = 8: from (5−√10)/15, about 0.1225, to (5+√10)/15, about 0.5442; minimizers at the left end (4,4), (1,4,3), (2,4,2), (3,4,1), inside (4,4), at the right end (4,4), (1,4,3), (2,4,2), (3,4,1)." style="width:100%;max-width:440px;height:auto;display:block">
+<text x="8" y="20" font-size="15" fill="var(--fg)">n = 7: [(4−√6)/10, (5+√10)/15]</text>
+<line x1="14" y1="42" x2="402" y2="42" stroke="var(--muted)" stroke-width="1"/>
+<rect x="74.16" y="37" width="150.97" height="10" fill="var(--fig-yes)"/>
+<circle cx="74.16" cy="42" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<circle cx="225.13" cy="42" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<line x1="402" y1="37" x2="402" y2="47" stroke="var(--muted)"/>
+<circle cx="14" cy="42" r="4" fill="none" stroke="var(--muted)"/>
+<text x="14" y="65" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="74.1598" y="65" font-size="13" fill="var(--fg)" text-anchor="middle">0.1551</text>
+<text x="225.131" y="65" font-size="13" fill="var(--fg)" text-anchor="middle">0.5442</text>
+<text x="402" y="65" font-size="13" fill="var(--muted)" text-anchor="end">e = 1</text>
+<text x="8" y="89" font-size="14" fill="var(--muted)">Left end</text>
+<text x="90" y="89" font-size="14" fill="var(--fg)">(3,4), (4,3), (1,3,3), (2,3,2), (3,3,1)</text>
+<text x="8" y="109" font-size="14" fill="var(--muted)">Inside</text>
+<text x="90" y="109" font-size="14" fill="var(--fg)">(3,4), (4,3)</text>
+<text x="8" y="129" font-size="14" fill="var(--muted)">Right end</text>
+<text x="90" y="129" font-size="14" fill="var(--fg)">(3,4), (4,3), (1,4,2), (2,4,1)</text>
+<text x="8" y="170" font-size="15" fill="var(--fg)">n = 8: [(5−√10)/15, (5+√10)/15]</text>
+<line x1="14" y1="192" x2="402" y2="192" stroke="var(--muted)" stroke-width="1"/>
+<rect x="61.54" y="187" width="163.60" height="10" fill="var(--fig-yes)"/>
+<circle cx="61.54" cy="192" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<circle cx="225.13" cy="192" r="6" fill="var(--fig-yes)" stroke="var(--fg)"/>
+<line x1="402" y1="187" x2="402" y2="197" stroke="var(--muted)"/>
+<circle cx="14" cy="192" r="4" fill="none" stroke="var(--muted)"/>
+<text x="14" y="215" font-size="13" fill="var(--muted)" text-anchor="middle">0</text>
+<text x="61.5358" y="215" font-size="13" fill="var(--fg)" text-anchor="middle">0.1225</text>
+<text x="225.131" y="215" font-size="13" fill="var(--fg)" text-anchor="middle">0.5442</text>
+<text x="402" y="215" font-size="13" fill="var(--muted)" text-anchor="end">e = 1</text>
+<text x="8" y="239" font-size="14" fill="var(--muted)">Left end</text>
+<text x="90" y="239" font-size="14" fill="var(--fg)">(4,4), (1,4,3), (2,4,2), (3,4,1)</text>
+<text x="8" y="259" font-size="14" fill="var(--muted)">Inside</text>
+<text x="90" y="259" font-size="14" fill="var(--fg)">(4,4)</text>
+<text x="8" y="279" font-size="14" fill="var(--muted)">Right end</text>
+<text x="90" y="279" font-size="14" fill="var(--fg)">(4,4), (1,4,3), (2,4,2), (3,4,1)</text>
+</svg><figcaption>The balanced complete bilayer minimizes the action exactly on the colored closed intervals; the lists give every minimizing order, with layer sizes from bottom to top.</figcaption></figure>
+    <div class="links"><a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25470321">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25470320">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/commit/a90bb4e4fbf31f79179fa48a04c2f80351278d04"><code>a90bb4e4fbf3</code></a>) · Released 2026-12-21 · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/bilayer-window-seven-eight/blob/a90bb4e4fbf31f79179fa48a04c2f80351278d04/VERIFICATION-RECORD.md">Verification record</a> · <a href="https://www.alphaxiv.org/abs/2612.minimization-windows-balanced-bilayers-seven-eight-points">alphaXiv</a></div>
+    <p class="note">The theorem covers n = 7 and n = 8 only, with no restriction on order dimension; an order and its dual count separately unless they are isomorphic. On the open intervals outside the windows, the paper gives orders with strictly smaller action but does not list all minimizers. The value e = 1 uses a polynomial extension of the weights, and no physical meaning is claimed for it. Sizes n ≥ 9, thermal averages, physical boundary conditions and continuum limits are outside scope. The finite theorem has no machine-checked proof. The bundled Lean file contains proof scripts for a reduction that assumes the finite evidence; the full file has not been type-checked, and only a modified excerpt was checked with Lean 4.35.0.</p>
