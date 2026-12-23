@@ -134,6 +134,34 @@
 </style>
 <link rel="alternate" type="application/json" href="catalog.json" title="Catalog of results (JSON)">
 <link rel="alternate" type="application/json" href="catalog-index.json" title="Catalog navigation index (JSON)">
+<!-- archive-style:begin -->
+<style>
+  .archive-filter { margin:18px 0 24px; padding:14px 16px; border:1px solid var(--line); border-radius:8px; }
+  .archive-filter .af-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 10px; }
+  .archive-filter .af-row:last-of-type { margin-bottom:0; }
+  .archive-filter .af-label { font-size:.78rem; font-weight:650; color:var(--muted); min-width:5.4rem; }
+  .archive-filter .af-btn { appearance:none; border:1px solid var(--line); background:transparent; color:var(--fg); font:inherit; font-size:.82rem; line-height:1.35; padding:4px 10px; border-radius:999px; cursor:pointer; }
+  .archive-filter .af-btn:hover, .archive-filter .af-btn:focus-visible { border-color:var(--link); color:var(--link); outline:none; }
+  .archive-filter .af-btn[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .archive-filter .af-btn .af-cnt { opacity:.72; font-size:.76rem; margin-left:3px; }
+  .archive-filter .af-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); }
+  .archive-filter .af-reset { appearance:none; border:1px solid var(--line); background:transparent; color:var(--link); font:inherit; font-size:.8rem; padding:2px 9px; border-radius:6px; cursor:pointer; }
+  .archive-filter .af-reset[hidden] { display:none; }
+  .archive-filter .af-legend { margin:10px 0 0; font-size:.8rem; color:var(--muted); }
+  .archive-filter .af-legend summary { cursor:pointer; }
+  .archive-filter .af-legend ul { margin:6px 0 0; padding-left:1.1rem; line-height:1.55; }
+  .work-badges { display:flex; flex-wrap:wrap; gap:5px 6px; margin:4px 0 8px; }
+  .wbadge { display:inline-block; font-size:.74rem; line-height:1.35; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .wbadge-verify-lean { border-color:var(--fig-yes); color:var(--fig-yes); font-weight:600; }
+  .wbadge-verify-certificate { border-color:var(--link); color:var(--link); font-weight:600; }
+  .wbadge-verify-prose { border-color:var(--line); color:var(--fg); }
+  .wbadge-verify-data-tool { border-color:var(--line); color:var(--muted); }
+  .wbadge-selected { border-color:var(--fig-no); color:var(--fig-no); font-weight:600; }
+  .wbadge-conjecture { border-color:var(--fig-yes); background:rgba(42,157,143,0.09); color:var(--fg); font-weight:550; }
+  .af-hidden { display:none !important; }
+  .af-empty { padding:14px 16px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); font-size:.9rem; margin:16px 0; }
+</style>
+<!-- archive-style:end -->
 </head>
 <body><main><p><a href="./">Home</a> · <a href="about.html#process">Process & acknowledgements</a></p>
   <header>
@@ -155,282 +183,321 @@
     <p class="check-sections"><a href="#papers">Papers</a> · <a href="#data-tools">Data &amp; tools</a></p>
   </nav>
   <!-- check-nav:end -->
+  <!-- archive-filter:begin -->
+  <section class="archive-filter" aria-label="Filter works" data-lang="en" data-total="42">
+    <div class="af-row"><span class="af-label">Field</span><button type="button" class="af-btn" data-af-group="field" data-af-val="all" aria-pressed="true">All<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="discrete" aria-pressed="false">Discrete math &amp; graphs<span class="af-cnt">(15)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="physics" aria-pressed="false">Mathematical physics<span class="af-cnt">(8)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="bio-chem" aria-pressed="false">Epidemiology, chemistry &amp; biology<span class="af-cnt">(12)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="software-stats" aria-pressed="false">Software, optimization &amp; statistics<span class="af-cnt">(7)</span></button></div>
+    <div class="af-row"><span class="af-label">Verification</span><button type="button" class="af-btn" data-af-group="verify" data-af-val="all" aria-pressed="true">All<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="lean" aria-pressed="false">Lean proof<span class="af-cnt">(3)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="certificate" aria-pressed="false">Exact certificate / interval<span class="af-cnt">(6)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="prose" aria-pressed="false">Prose proof + exact checks<span class="af-cnt">(20)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="data-tool" aria-pressed="false">Data &amp; reproducible tool<span class="af-cnt">(13)</span></button></div>
+    <div class="af-row"><span class="af-label">Highlights</span><button type="button" class="af-btn" data-af-group="highlight" data-af-val="all" aria-pressed="true">All<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="highlight" data-af-val="selected" aria-pressed="false">Selected<span class="af-cnt">(3)</span></button><button type="button" class="af-btn" data-af-group="highlight" data-af-val="conjecture" aria-pressed="false">Literature problem<span class="af-cnt">(7)</span></button></div>
+    <div class="af-status"><span class="af-count" aria-live="polite">Showing all 42 works</span><button type="button" class="af-reset" hidden>Clear filters</button></div>
+    <details class="af-legend"><summary>What each verification badge means</summary><ul><li><strong>Lean proof</strong>: Main formal theorem or SAT-encoding soundness checked in Lean 4.</li><li><strong>Exact certificate / interval</strong>: Core claim verified deterministically via exact checkers, rational interval enclosures, or exhaustive finite search.</li><li><strong>Prose proof + exact checks</strong>: Analytic or prose proof for an infinite family, paired with reproducible finite exact checks and staged audits.</li><li><strong>Data &amp; reproducible tool</strong>: Saved regression data, counterexample suites, or standalone checking tools.</li></ul></details>
+    <p class="af-empty af-hidden">No works match the current filters. Clear filters to show all works.</p>
+  </section>
+  <!-- archive-filter:end -->
 
   <nav class="work-index" aria-labelledby="work-index-title">
     <h2 id="work-index-title">Research at a glance</h2>
     <h3>Papers</h3>
     <ul class="index-list">
-      <li><a href="#a3-gsw-classification"><span class="index-num" aria-hidden="true">01</span><span class="index-question">Which fullerene cages have a straight pentagon-to-pentagon path?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#gsw-ray-periodicity"><span class="index-num" aria-hidden="true">02</span><span class="index-question">Which affine fullerene families have eventually periodic path existence?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#bell-facet-certificates"><span class="index-num" aria-hidden="true">03</span><span class="index-question">Can two qubits violate every nontrivial facet in two fixed lists?</span><span class="index-field">Quantum</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#hawking-dispersive-offset"><span class="index-num" aria-hidden="true">04</span><span class="index-question">How does dispersion shift a sonic horizon’s Hawking temperature?</span><span class="index-field">Physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#behavioral-sir-identifiability"><span class="index-num" aria-hidden="true">05</span><span class="index-question">Can an infection curve identify a behavioral SIR model?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#heesch-certificates"><span class="index-num" aria-hidden="true">06</span><span class="index-question">Can the layer counts (Heesch numbers) of selected shapes be certified?</span><span class="index-field">Tiling</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#minimal-terms-quadratic-mass-action"><span class="index-num" aria-hidden="true">07</span><span class="index-question">How few terms realize nine chemical line-type configurations?</span><span class="index-field">Chemistry</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-    <li><a href="#maxstacks-two-bp-helices"><span class="index-num" aria-hidden="true">08</span><span class="index-question">Where is the designability limit for one family of two-base-pair RNA helices?</span><span class="index-field">RNA model</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#multistationarity-375-networks-bound"><span class="index-num" aria-hidden="true">09</span><span class="index-question">At most three positive steady states for each of 375 fixed reaction networks, at every positive rate vector</span><span class="index-field">Reaction networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-    <li><a href="#three-body-brake-orbit-certificates"><span class="index-num" aria-hidden="true">10</span><span class="index-question">Do the selected published numerical candidates have true periodic solutions nearby?</span><span class="index-field">Celestial mechanics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#majumdar-papapetrou-covering-certificates"><span class="index-num" aria-hidden="true">11</span><span class="index-question">Can light rays around two equal masses have complex return dynamics?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#sinr-incidence-identifiability"><span class="index-num" aria-hidden="true">12</span><span class="index-question">Can incidence data identify a staged-infection SIR model for any number of stages?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#alcubierre-tidal-energy-asymptotics"><span class="index-num" aria-hidden="true">13</span><span class="index-question">How does a fixed wall's least negative energy magnitude depend on an Eulerian tidal bound?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="1"><a href="#a3-gsw-classification"><span class="index-num" aria-hidden="true">01</span><span class="index-question">Which fullerene cages have a straight pentagon-to-pentagon path?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0"><a href="#gsw-ray-periodicity"><span class="index-num" aria-hidden="true">02</span><span class="index-question">Which affine fullerene families have eventually periodic path existence?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#bell-facet-certificates"><span class="index-num" aria-hidden="true">03</span><span class="index-question">Can two qubits violate every nontrivial facet in two fixed lists?</span><span class="index-field">Quantum</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#hawking-dispersive-offset"><span class="index-num" aria-hidden="true">04</span><span class="index-question">How does dispersion shift a sonic horizon’s Hawking temperature?</span><span class="index-field">Physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#behavioral-sir-identifiability"><span class="index-num" aria-hidden="true">05</span><span class="index-question">Can an infection curve identify a behavioral SIR model?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0"><a href="#heesch-certificates"><span class="index-num" aria-hidden="true">06</span><span class="index-question">Can the layer counts (Heesch numbers) of selected shapes be certified?</span><span class="index-field">Tiling</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#minimal-terms-quadratic-mass-action"><span class="index-num" aria-hidden="true">07</span><span class="index-question">How few terms realize nine chemical line-type configurations?</span><span class="index-field">Chemistry</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+    <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#maxstacks-two-bp-helices"><span class="index-num" aria-hidden="true">08</span><span class="index-question">Where is the designability limit for one family of two-base-pair RNA helices?</span><span class="index-field">RNA model</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#multistationarity-375-networks-bound"><span class="index-num" aria-hidden="true">09</span><span class="index-question">At most three positive steady states for each of 375 fixed reaction networks, at every positive rate vector</span><span class="index-field">Reaction networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+    <li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#three-body-brake-orbit-certificates"><span class="index-num" aria-hidden="true">10</span><span class="index-question">Do the selected published numerical candidates have true periodic solutions nearby?</span><span class="index-field">Celestial mechanics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#majumdar-papapetrou-covering-certificates"><span class="index-num" aria-hidden="true">11</span><span class="index-question">Can light rays around two equal masses have complex return dynamics?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#sinr-incidence-identifiability"><span class="index-num" aria-hidden="true">12</span><span class="index-question">Can incidence data identify a staged-infection SIR model for any number of stages?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#alcubierre-tidal-energy-asymptotics"><span class="index-num" aria-hidden="true">13</span><span class="index-question">How does a fixed wall's least negative energy magnitude depend on an Eulerian tidal bound?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 
-<li><a href="#elastic-buchdahl-ball-certificates"><span class="index-num" aria-hidden="true">14</span><span class="index-question">Can one elastic ball be certified beyond the compactness value 8/9?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#behavioral-sir-minimal-jets"><span class="index-num" aria-hidden="true">15</span><span class="index-question">How many exact derivatives distinguish nearby states from all positive alternatives?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#staged-chain-unknown-order-identifiability"><span class="index-num" aria-hidden="true">16</span><span class="index-question">Can incidence identify the number of infection stages as well as their infectivity weights?</span><span class="index-field">Infection models</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">When does the proposed hyperplane force rank loss in a directed-cycle compartmental model?</span><span class="index-field">Compartmental models</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">How many leading columns can be reversed so that a walk on an odd torus visits every marked cell before returning?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">How short can a word be that avoids a fixed state in a two-letter automaton whose other states form a cycle?</span><span class="index-field">Automata theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">Which circulant graphs of degree five, six or seven can be represented by a word?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">What is the least circumference from which every cylindrical grid has a six-colour star edge-colouring?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">How few colors suffice, for every outerplanar graph, to give each neighborhood a color occurring exactly once, or a largest color occurring exactly once?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#torus-star-edge-coloring"><span class="index-num" aria-hidden="true">23</span><span class="index-question">For which pairs of circumferences does a torus have a six-color star edge-coloring, and how many colors do the others need?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#ternary-abelian-square-endpoints"><span class="index-num" aria-hidden="true">24</span><span class="index-question">How often must a short abelian square end in a ternary word, and how many marked positions does every word of each length need?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#one-full-orbit-multiplication"><span class="index-num" aria-hidden="true">25</span><span class="index-question">How many degrees allow a finite field product to be recovered from forms containing exactly one full Frobenius orbit, and how few forms does degree six need?</span><span class="index-field">Finite fields</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">Up to how many vertices on a parabola do triangle areas alone determine the gap pairs of a triangulation?</span><span class="index-field">Discrete geometry</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">Does the complete affine null-energy integral along rays through a quartic wormhole throat change sign as the impact parameter varies?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">What are the two largest endpoints of addition chains with a fixed number of nondoubling blocks, and which chains reach them?</span><span class="index-field">Addition chains</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">For which smoothing parameters does the balanced complete bilayer minimize the smoothed Benincasa–Dowker action on seven and eight points, and which orders tie with it?</span><span class="index-field">Causal sets</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="1" data-conjecture="0"><a href="#elastic-buchdahl-ball-certificates"><span class="index-num" aria-hidden="true">14</span><span class="index-question">Can one elastic ball be certified beyond the compactness value 8/9?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#behavioral-sir-minimal-jets"><span class="index-num" aria-hidden="true">15</span><span class="index-question">How many exact derivatives distinguish nearby states from all positive alternatives?</span><span class="index-field">Epidemiology</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="0"><a href="#staged-chain-unknown-order-identifiability"><span class="index-num" aria-hidden="true">16</span><span class="index-question">Can incidence identify the number of infection stages as well as their infectivity weights?</span><span class="index-field">Infection models</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="1"><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">When does the proposed hyperplane force rank loss in a directed-cycle compartmental model?</span><span class="index-field">Compartmental models</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">How many leading columns can be reversed so that a walk on an odd torus visits every marked cell before returning?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">How short can a word be that avoids a fixed state in a two-letter automaton whose other states form a cycle?</span><span class="index-field">Automata theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">Which circulant graphs of degree five, six or seven can be represented by a word?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">What is the least circumference from which every cylindrical grid has a six-colour star edge-colouring?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">How few colors suffice, for every outerplanar graph, to give each neighborhood a color occurring exactly once, or a largest color occurring exactly once?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#torus-star-edge-coloring"><span class="index-num" aria-hidden="true">23</span><span class="index-question">For which pairs of circumferences does a torus have a six-color star edge-coloring, and how many colors do the others need?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#ternary-abelian-square-endpoints"><span class="index-num" aria-hidden="true">24</span><span class="index-question">How often must a short abelian square end in a ternary word, and how many marked positions does every word of each length need?</span><span class="index-field">Combinatorics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#one-full-orbit-multiplication"><span class="index-num" aria-hidden="true">25</span><span class="index-question">How many degrees allow a finite field product to be recovered from forms containing exactly one full Frobenius orbit, and how few forms does degree six need?</span><span class="index-field">Finite fields</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">Up to how many vertices on a parabola do triangle areas alone determine the gap pairs of a triangulation?</span><span class="index-field">Discrete geometry</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">Does the complete affine null-energy integral along rays through a quartic wormhole throat change sign as the impact parameter varies?</span><span class="index-field">Mathematical physics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">What are the two largest endpoints of addition chains with a fixed number of nondoubling blocks, and which chains reach them?</span><span class="index-field">Addition chains</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">For which smoothing parameters does the balanced complete bilayer minimize the smoothed Benincasa–Dowker action on seven and eight points, and which orders tie with it?</span><span class="index-field">Causal sets</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>Data &amp; tools</h3>
     <ul class="index-list">
-      <li><a href="#rna-undesign-minimum-rivals"><span class="index-num" aria-hidden="true">T1</span><span class="index-question">How many rival structures suffice to certify undesignability for each of 108 fixed RNA motifs?</span><span class="index-field">RNA design</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#associahedron-a7-matching-certificates"><span class="index-num" aria-hidden="true">T2</span><span class="index-question">How small can a maximal matching in A7 be?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#periodic-net-wl-tests"><span class="index-num" aria-hidden="true">T3</span><span class="index-question">How far must graph colour refinement (1-WL) look to distinguish selected rooted nets?</span><span class="index-field">Crystal nets</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#boolean-reduction-counterexamples"><span class="index-num" aria-hidden="true">T4</span><span class="index-question">Can eliminating one Boolean-network variable create a motif-avoidant attractor under simple safety conditions?</span><span class="index-field">Boolean networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#exception-networks-stability-certificates"><span class="index-num" aria-hidden="true">T5</span><span class="index-question">Exact test inputs for steady-state and stability calculations on two exceptional reaction networks</span><span class="index-field">Reaction networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#boolean-release-observation-certificates"><span class="index-num" aria-hidden="true">T6</span><span class="index-question">A Boolean-network benchmark for checking when fixed controls can be released</span><span class="index-field">Boolean networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#job-shop-repair-frontier"><span class="index-num" aria-hidden="true">T7</span><span class="index-question">After a machine outage, how many start times must change to finish earlier?</span><span class="index-field">Scheduling</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">How small can the expected loss be with a fixed number of random bits and a privacy constraint?</span><span class="index-field">Differential privacy</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">How many more bytes does a partial JSON document need to satisfy a schema?</span><span class="index-field">Structured output</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">Why can changing the scale of the weights change the returned quantile?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">When conda and pip select the same package name in a lockfile, do the files at shared paths differ?</span><span class="index-field">Package management</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">How far apart should two Cauchy windows be when their relative weights are uncertain?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">How does SciPy’s convolve1d treat boundaries, origins and nearly symmetric kernels?</span><span class="index-field">Numerical software</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#rna-undesign-minimum-rivals"><span class="index-num" aria-hidden="true">T1</span><span class="index-question">How many rival structures suffice to certify undesignability for each of 108 fixed RNA motifs?</span><span class="index-field">RNA design</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#associahedron-a7-matching-certificates"><span class="index-num" aria-hidden="true">T2</span><span class="index-question">How small can a maximal matching in A7 be?</span><span class="index-field">Graph theory</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#periodic-net-wl-tests"><span class="index-num" aria-hidden="true">T3</span><span class="index-question">How far must graph colour refinement (1-WL) look to distinguish selected rooted nets?</span><span class="index-field">Crystal nets</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="1"><a href="#boolean-reduction-counterexamples"><span class="index-num" aria-hidden="true">T4</span><span class="index-question">Can eliminating one Boolean-network variable create a motif-avoidant attractor under simple safety conditions?</span><span class="index-field">Boolean networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#exception-networks-stability-certificates"><span class="index-num" aria-hidden="true">T5</span><span class="index-question">Exact test inputs for steady-state and stability calculations on two exceptional reaction networks</span><span class="index-field">Reaction networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#boolean-release-observation-certificates"><span class="index-num" aria-hidden="true">T6</span><span class="index-question">A Boolean-network benchmark for checking when fixed controls can be released</span><span class="index-field">Boolean networks</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#job-shop-repair-frontier"><span class="index-num" aria-hidden="true">T7</span><span class="index-question">After a machine outage, how many start times must change to finish earlier?</span><span class="index-field">Scheduling</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">How small can the expected loss be with a fixed number of random bits and a privacy constraint?</span><span class="index-field">Differential privacy</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">How many more bytes does a partial JSON document need to satisfy a schema?</span><span class="index-field">Structured output</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">Why can changing the scale of the weights change the returned quantile?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">When conda and pip select the same package name in a lockfile, do the files at shared paths differ?</span><span class="index-field">Package management</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">How far apart should two Cauchy windows be when their relative weights are uncertain?</span><span class="index-field">Statistics</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">How does SciPy’s convolve1d treat boundaries, origins and nearly symmetric kernels?</span><span class="index-field">Numerical software</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
   <h2 id="papers">Works</h2>
-  <div class="work" id="a3-gsw-classification">
+  <div class="work" id="a3-gsw-classification" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="1">
     <div class="num">Paper 1 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean proof</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">A two-stage classification of linear generalized Stone–Wales paths in Goldberg–Coxeter images of the dodecahedron</h3>
     <p class="meta">Released 2026-10-21</p>
     <p class="plain">This work classifies when a literal linear generalized Stone–Wales path exists in Goldberg–Coxeter images of the dodecahedron.</p>
     <p class="more"><a href="works/a3-gsw-classification/">Details, figures and links →</a></p>
   </div>
-  <div class="work" id="gsw-ray-periodicity">
+  <div class="work" id="gsw-ray-periodicity" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0">
     <div class="num">Paper 2 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean proof</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Eventual periodicity of linear generalized Stone–Wales paths in affine fullerene families with convex lattice-face decompositions</h3>
     <p class="meta">Released 2026-11-09</p>
     <p class="plain">This work proves eventual periodicity of literal generalized Stone–Wales path existence along integer affine rays in specified fullerene families.</p>
     <p class="more"><a href="works/gsw-ray-periodicity/">Details, figures and links →</a></p>
   </div>
-  <div class="work" id="bell-facet-certificates">
+  <div class="work" id="bell-facet-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">Paper 3 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Rational two-qubit certificates for two published Bell-facet lists</h3>
     <p class="meta">Released 2026-10-22</p>
     <p class="plain">This package supplies exact rational two-qubit witnesses and facet certificates for two fixed Bell-inequality lists published by C. Staufenbiel.</p>
     <p class="more"><a href="works/bell-facet-certificates/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="hawking-dispersive-offset">
+  <div class="work" id="hawking-dispersive-offset" data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 4 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering</h3>
     <p class="meta">Released 2026-10-22</p>
     <p class="plain">This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model.</p>
     <p class="more"><a href="works/hawking-dispersive-offset/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="behavioral-sir-identifiability">
+  <div class="work" id="behavioral-sir-identifiability" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 5 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Global identifiability of a behavioral SIR model with an unknown positive saturation exponent</h3>
     <p class="meta">Released 2026-11-06</p>
     <p class="plain">This work proves when an exact infection curve identifies the exponent, rates and hidden populations of a behavioral SIR model at every positive true point.</p>
     <p class="more"><a href="works/behavioral-sir-identifiability/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="heesch-certificates">
+  <div class="work" id="heesch-certificates" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0">
     <div class="num">Paper 6 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean proof</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Heesch numbers and maximal coronas of small polyforms with certificates and a Lean-verified SAT encoding</h3>
     <p class="meta">Released 2026-11-09</p>
     <p class="plain">This package certifies the reported Heesch numbers for a fixed selection of 3,964 polyforms from C. S. Kaplan’s tables.</p>
     <p class="more"><a href="works/heesch-certificates/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="minimal-terms-quadratic-mass-action">
+  <div class="work" id="minimal-terms-quadratic-mass-action" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 7 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Term-minimal realizations of nine line-type configurations in quadratic mass-action systems</h3>
     <p class="meta">Released 2026-10-24</p>
     <p class="plain">This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems.</p>
     <p class="more"><a href="works/minimal-terms-quadratic-mass-action/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="maxstacks-two-bp-helices">
+  <div class="work" id="maxstacks-two-bp-helices" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 8 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Twelve two-base-pair helices: an exact designability bound for a fixed family in the maxStacks model</h3>
     <p class="meta">Released 2026-11-25</p>
     <p class="plain">How many two-base-pair helices can an RNA sequence uniquely favor in the maxStacks model? In the fixed target family with one-base hairpins and one-base separators, the maximum is 12. Removing the separators gives a different family whose maximum is 25.</p>
     <p class="more"><a href="works/maxstacks-two-bp-helices/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="multistationarity-375-networks-bound">
+  <div class="work" id="multistationarity-375-networks-bound" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 9 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">A certified three-equilibrium bound for 375 fixed quadratic zero-one reaction networks</h3>
     <p class="meta">Released 2026-10-28</p>
     <p class="plain">This work proves a bound of three distinct positive equilibria for every network in Tang–Zhang’s fixed 375-network list at every strictly positive rate vector.</p>
     <p class="more"><a href="works/multistationarity-375-networks-bound/">Details, figures and links →</a></p>
   </div>
-  <div class="work" id="three-body-brake-orbit-certificates">
+  <div class="work" id="three-body-brake-orbit-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">Paper 10 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Interval certification of selected equal-mass three-body periodic brake orbits</h3>
     <p class="meta">Released 2026-10-31</p>
     <p class="plain">This work certifies periodic solutions of the planar equal-mass three-body equations in thirteen parameter boxes around published numerical candidates.</p>
     <p class="more"><a href="works/three-body-brake-orbit-certificates/">Details, figures and links →</a></p>
   </div>
-  <div class="work" id="majumdar-papapetrou-covering-certificates">
+  <div class="work" id="majumdar-papapetrou-covering-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">Paper 11 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">A five-strip covering certificate for planar null geodesics in an equal-mass Majumdar–Papapetrou spacetime</h3>
     <p class="meta">Released 2026-11-01</p>
     <p class="plain">Five explicit strips in a planar light-ray return section satisfy covering relations, giving a compact invariant set with topological entropy at least log((1+sqrt(5))/2) per return.</p>
     <p class="more"><a href="works/majumdar-papapetrou-covering-certificates/">Details, figures and links →</a></p>
   </div>
-  <div class="work" id="sinr-incidence-identifiability">
+  <div class="work" id="sinr-incidence-identifiability" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">Paper 12 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">Global identifiability for the staged-infection SIR model</h3>
     <p class="meta">Released 2026-11-03</p>
     <p class="plain">This work proves that, for each known number of infection stages n ≥ 1 and known total population, exact incidence near one time determines both rates and all initial states of the staged-infection SIR model for a generic true real point, against every real competitor.</p>
     <p class="more"><a href="works/sinr-incidence-identifiability/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="alcubierre-tidal-energy-asymptotics">
+  <div class="work" id="alcubierre-tidal-energy-asymptotics" data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 13 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles</h3>
     <p class="meta">Released 2026-11-05</p>
     <p class="plain">This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound.</p>
     <p class="more"><a href="works/alcubierre-tidal-energy-asymptotics/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="elastic-buchdahl-ball-certificates">
+  <div class="work" id="elastic-buchdahl-ball-certificates" data-field="physics" data-verify="certificate" data-selected="1" data-conjecture="0">
     <div class="num">Paper 14 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span><span class="wbadge wbadge-selected">Selected</span></div><!-- archive-badges:end -->
     <h3 class="t">An interval certificate for a relativistic elastic ball beyond the Buchdahl compactness value</h3>
     <p class="meta">Released 2026-11-09</p>
     <p class="plain">For one fixed material and central value δc = 8, interval certificates establish a regular finite elastic ball with 0.91089951 &lt; 2M/R &lt; 0.91180552, above 8/9; physical material viability and stability are outside the claim.</p>
     <p class="more"><a href="works/elastic-buchdahl-ball-certificates/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="behavioral-sir-minimal-jets">
+  <div class="work" id="behavioral-sir-minimal-jets" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 15 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Minimal jet orders in a positive behavioral SIR model</h3>
     <p class="meta">Released 2026-11-10</p>
     <p class="plain">For each fixed known k = 2, 3, 5/2 and known N0 &gt; 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points.</p>
     <p class="more"><a href="works/behavioral-sir-minimal-jets/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="staged-chain-unknown-order-identifiability">
+  <div class="work" id="staged-chain-unknown-order-identifiability" data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="0">
     <div class="num">Paper 16 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span><span class="wbadge wbadge-selected">Selected</span></div><!-- archive-badges:end -->
     <h3 class="t">Identifying infection stages, infectivity weights, and initial states from incidence</h3>
     <p class="meta">Released 2026-12-08</p>
     <p class="plain">For a single staged SIR chain with a common progression rate, complete noiseless incidence near one time and known population determine the unknown finite stage number, both rates, normalized infectivity weights and all initial states, throughout the strictly positive family. Version 1.2.0 closes the one-versus-five finite-jet interval to the sharp order B_N(1,5) = 18 for every common known population N &gt; 0, alongside the v1.1.0 derivative orders for (1,1)–(1,4) and bounds for (2,2) and (2,3).</p>
     <p class="more"><a href="works/staged-chain-unknown-order-identifiability/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="cycle-singular-hyperplane-refinement">
+  <div class="work" id="cycle-singular-hyperplane-refinement" data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="1">
     <div class="num">Paper 17 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span><span class="wbadge wbadge-selected">Selected</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">A quantifier refinement for singular hyperplanes in directed-cycle compartmental models</h3>
     <p class="meta">Released 2026-11-17</p>
     <p class="plain">For generically locally identifiable directed-cycle compartmental models, the hyperplane inclusion in Ahmed et al.'s Conjecture 4.6 holds when the leak lies strictly before the output, for every cycle size n ≥ 3 and every real point on the hyperplane. A positive three-compartment counterexample disproves the universal inclusion at the output endpoint.</p>
     <p class="more"><a href="works/cycle-singular-hyperplane-refinement/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="toroidal-tour-reversed-prefixes">
+  <div class="work" id="toroidal-tour-reversed-prefixes" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 18 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Choosing a prefix of reversed columns for a toroidal tour</h3>
     <p class="meta">Released 2026-11-30</p>
     <p class="plain">Mark k consecutive cyclic diagonals on a square torus of side n with odd n &gt; k ≥ 3, send every row right and reverse the first s columns. The paper counts the cycles of this walk exactly for gcd(n,k−1) ≤ s &lt; n from at most five integer widths and uses the count to choose a prefix length from the board parameters.</p>
     <p class="more"><a href="works/toroidal-tour-reversed-prefixes/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="short-avoiding-words">
+  <div class="work" id="short-avoiding-words" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 19 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Short avoiding words for binary automata with a fixed state and a cyclic complement</h3>
     <p class="meta">Released 2026-12-01</p>
     <p class="plain">Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization.</p>
     <p class="more"><a href="works/short-avoiding-words/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="circulant-word-representations">
+  <div class="work" id="circulant-word-representations" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 20 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Word representations of circulant graphs of degrees five, six and seven</h3>
     <p class="meta">Released 2026-12-10</p>
     <p class="plain">A word represents a graph when each pair of distinct letters alternates exactly when the vertices are adjacent. The paper classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle; version 1.1.0 adds Theorem 6 classifying all connected simple seven-regular circulants of every even order at least 8.</p>
     <p class="more"><a href="works/circulant-word-representations/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="cylinder-star-edge-coloring">
+  <div class="work" id="cylinder-star-edge-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">Paper 21 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids</h3>
     <p class="meta">Released 2026-12-03</p>
     <p class="plain">A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three.</p>
     <p class="more"><a href="works/cylinder-star-edge-coloring/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="outerplanar-neighborhood-coloring">
+  <div class="work" id="outerplanar-neighborhood-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">Paper 22 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">Sharp neighborhood coloring bounds for outerplanar graphs</h3>
     <p class="meta">Released 2026-12-04</p>
     <p class="plain">A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds.</p>
     <p class="more"><a href="works/outerplanar-neighborhood-coloring/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="torus-star-edge-coloring">
+  <div class="work" id="torus-star-edge-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">Paper 23 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">The star chromatic index of every product of two cycles</h3>
     <p class="meta">Released 2026-12-07</p>
     <p class="plain">A star edge-coloring is a proper edge-coloring in which every simple four-edge path and every four-cycle uses at least three colors. The paper determines, for every pair of integers w,n ≥ 3, whether the torus C_w □ C_n has a star edge-coloring with six colors; every other torus needs exactly seven.</p>
     <p class="more"><a href="works/torus-star-edge-coloring/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="ternary-abelian-square-endpoints">
+  <div class="work" id="ternary-abelian-square-endpoints" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 24 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">How often must a short abelian square end in a ternary word?</h3>
     <p class="meta">Released 2026-12-11</p>
     <p class="plain">Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23.</p>
     <p class="more"><a href="works/ternary-abelian-square-endpoints/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="one-full-orbit-multiplication">
+  <div class="work" id="one-full-orbit-multiplication" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 25 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Finite field multiplication with one full Frobenius orbit</h3>
     <p class="meta">Released 2026-12-14</p>
     <p class="plain">When can one full Frobenius orbit of input forms, together with shorter orbits, recover every product in a finite field extension? In the split case this is possible exactly in degrees 2, 3 and 6.</p>
     <p class="more"><a href="works/one-full-orbit-multiplication/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="parabola-area-collisions">
+  <div class="work" id="parabola-area-collisions" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 26 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">When triangle areas determine gap pairs on a parabola</h3>
     <p class="meta">Released 2026-12-15</p>
     <p class="plain">A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations.</p>
     <p class="more"><a href="works/parabola-area-collisions/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="quartic-throat-null-integral">
+  <div class="work" id="quartic-throat-null-integral" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">Paper 27 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Sign change of the affine null-energy integral across a quartic wormhole throat</h3>
     <p class="meta">Released 2026-12-17</p>
     <p class="plain">Along a radial null geodesic through an ultrastatic wormhole throat, the total stress tensor has a strictly negative complete affine integral. Does tilting the ray change the sign? Fixing the m=4 generalized Ellis-Bronnikov spacetime with unit throat radius and varying the impact parameter b over D=[0, 99/100], we prove that the complete affine null-energy integral I(b) increases strictly with a unique simple zero beta in (9483/10000, 9487/10000).</p>
     <p class="more"><a href="works/quartic-throat-null-integral/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="addition-chain-block-extrema">
+  <div class="work" id="addition-chain-block-extrema" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">Paper 28 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">Prose proof + exact checks</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Top two endpoints of addition chains with a fixed number of nondoubling blocks</h3>
     <p class="meta">Released 2026-12-18</p>
     <p class="plain">Fix the number of doublings d, nondoublings f, and maximal contiguous nondoubling blocks b &gt;= 2 in an addition chain starting at 1. Across all feasible cells (d &gt;= b &gt;= 2, f &gt;= b), we classify the largest endpoint M, the second-largest distinct endpoint S, and every achieving chain counted by step words, value sequences, and parent histories. In the uniform band b+2 &lt;= f &lt;= 2b, S = 24M/25 uniformly and all achieving chains are greedy; for f=b and f=b+1, S = 8M/9 and 14M/15 arise from a unique non-greedy step. A sharp fixed-word theorem proves 15X &lt;= 14 G(W) for any non-greedy chain realizing W.</p>
     <p class="more"><a href="works/addition-chain-block-extrema/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="bilayer-window-seven-eight">
+  <div class="work" id="bilayer-window-seven-eight" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">Paper 29 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">Exact certificate / interval</span><span class="wbadge wbadge-field">Mathematical physics</span></div><!-- archive-badges:end -->
     <h3 class="t">Minimization windows for balanced complete bilayers on seven and eight points</h3>
     <p class="meta">Released 2026-12-21</p>
     <p class="plain">Over all strict partial orders on seven and eight points (any order dimension, duals counted separately) and smoothing parameters 0 &lt; e &lt;= 1, the balanced complete bilayer minimizes the two-dimensional smoothed Benincasa-Dowker action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] and [(5-sqrt10)/15, (5+sqrt10)/15]. All minimizing directed types are listed at both endpoints, in the interior and at e = 1.</p>
@@ -439,107 +506,207 @@
 
   <h2 id="data-tools">Data &amp; tools</h2>
   <p>Checked data sets and tools that are not papers, each released with a repository, a DOI and a list of what is and is not claimed.</p>
-  <div class="work" id="rna-undesign-minimum-rivals">
+  <div class="work" id="rna-undesign-minimum-rivals" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T1 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Minimum rival covers for 108 RNA-Undesign motifs</h3>
     <p class="meta">Released 2026-11-12</p>
     <p class="plain">Researchers studying RNA undesignability can use these upper-cover and lower-witness certificates to check the minimum number of rival structures for 108 fixed RNA-Undesign motif instances.</p>
     <p class="more"><a href="works/rna-undesign-minimum-rivals/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="associahedron-a7-matching-certificates">
+  <div class="work" id="associahedron-a7-matching-certificates" data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T2 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Maximal matchings in the associahedron A7: witnesses and certificates</h3>
     <p class="meta">Released 2026-11-01</p>
     <p class="plain">The A7 graph and maximal-matching witnesses and certificates record 134 ≤ M(A7) ≤ 143; 144 is the minimum under all nine rotations.</p>
     <p class="more"><a href="works/associahedron-a7-matching-certificates/">Details, figures and links →</a></p>
   </div>
-<div class="work" id="periodic-net-wl-tests">
+<div class="work" id="periodic-net-wl-tests" data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T3 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Discrete math &amp; graphs</span></div><!-- archive-badges:end -->
     <h3 class="t">Rooted periodic-net identification tests (RCSR, 1-WL)</h3>
     <p class="meta">Released 2026-10-23</p>
     <p class="plain">This package contains 99 rooted periodic-net test cases comparing exact ball isomorphism with stable one-dimensional Weisfeiler–Leman refinement.</p>
     <p class="more"><a href="works/periodic-net-wl-tests/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="boolean-reduction-counterexamples">
+  <div class="work" id="boolean-reduction-counterexamples" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="1">
     <div class="num">Data and tool T4 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span><span class="wbadge wbadge-conjecture">Literature problem</span></div><!-- archive-badges:end -->
     <h3 class="t">Counterexamples for Boolean-network variable elimination</h3>
     <p class="meta">Released 2026-10-25</p>
     <p class="plain">This package provides regression inputs for implementations of asynchronous Boolean-network variable elimination.</p>
     <p class="more"><a href="works/boolean-reduction-counterexamples/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="exception-networks-stability-certificates">
+  <div class="work" id="exception-networks-stability-certificates" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T5 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Stability certificates for two exceptional reaction networks</h3>
     <p class="meta">Released 2026-10-26</p>
     <p class="plain">This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4.</p>
     <p class="more"><a href="works/exception-networks-stability-certificates/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="boolean-release-observation-certificates">
+  <div class="work" id="boolean-release-observation-certificates" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T6 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Epidemiology, chemistry &amp; biology</span></div><!-- archive-badges:end -->
     <h3 class="t">Fourteen observation bits for a fixed Boolean release protocol</h3>
     <p class="meta">Released 2026-11-04</p>
     <p class="plain">This Boolean-network benchmark can be used to check when fixed controls can be released using current-state observations, with matching lower and upper certificates for one specified guard.</p>
     <p class="more"><a href="works/boolean-release-observation-certificates/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="job-shop-repair-frontier">
+  <div class="work" id="job-shop-repair-frontier" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T7 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">Repairing a job-shop schedule after a machine outage</h3>
     <p class="meta">Released 2026-11-18</p>
     <p class="plain">Scheduling researchers can use these data and command-line tools to see how many operations must change start time to finish earlier after a machine outage. The repair tool minimizes completion time under a cap K on the number of changes. The frontier tool lists the trade-offs between changed start times R and completion time M.</p>
     <p class="more"><a href="works/job-shop-repair-frontier/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="fixed-bit-dp-noise-tables">
+  <div class="work" id="fixed-bit-dp-noise-tables" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T8 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">Differential privacy with a fixed budget of random bits</h3>
     <p class="meta">Released 2026-11-19</p>
     <p class="plain">Privacy researchers and engineers can use these tables and Python and C samplers to check how a fixed budget of random bits affects the minimum expected loss under pure differential privacy. On the synthetic benchmark, 52 of 54 conditions have certified minimum loss, including a corrected table for k=5,b=11.</p>
     <p class="more"><a href="works/fixed-bit-dp-noise-tables/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="schema-check">
+  <div class="work" id="schema-check" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T9 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">Checking whether a partial JSON document can be completed</h3>
     <p class="meta">Released 2026-11-20</p>
     <p class="plain">Developers building structured-output generators can use schema-check to ask whether a supported schema admits any canonical JSON value and whether a given sequence of bytes can be completed to one. When a completion exists, the tool returns a shortest suffix in UTF-8 bytes.</p>
     <p class="more"><a href="works/schema-check/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="weighted-quantile-audit">
+  <div class="work" id="weighted-quantile-audit" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T10 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">Checking a weighted quantile at two weight scales</h3>
     <p class="meta">Released 2026-11-27</p>
     <p class="plain">Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input.</p>
     <p class="more"><a href="works/weighted-quantile-audit/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="conda-pip-overlap">
+  <div class="work" id="conda-pip-overlap" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T11 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">conda-pip-overlap: conda and pip file comparison for unified locks</h3>
     <p class="meta">Released 2026-12-09</p>
     <p class="plain">A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing.</p>
     <p class="more"><a href="works/conda-pip-overlap/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="cauchy-pair-spacing-benchmark">
+  <div class="work" id="cauchy-pair-spacing-benchmark" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T12 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">cauchy-pair-spacing-benchmark: spacing of two Cauchy windows with uncertain weights</h3>
     <p class="meta">Released 2026-12-16</p>
     <p class="plain">When the relative weights are uncertain, how far apart should two Cauchy windows be? For equal widths and weights between 0.4 and 0.6, the optimal distance between centers is about 1.92744 times the half-width at half-maximum. The benchmark includes 24 problems, reference answers and four reproducible tables.</p>
     <p class="more"><a href="works/cauchy-pair-spacing-benchmark/">Details, figures and links →</a></p>
   </div>
 
-  <div class="work" id="scipy-convolve1d-boundaries-origins">
+  <div class="work" id="scipy-convolve1d-boundaries-origins" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">Data and tool T13 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">Data &amp; reproducible tool</span><span class="wbadge wbadge-field">Software, optimization &amp; statistics</span></div><!-- archive-badges:end -->
     <h3 class="t">SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels</h3>
     <p class="meta">Released 2026-12-22</p>
     <p class="plain">Saved inputs and CPU returns let developers compare implementations of scipy.ndimage.convolve1d with exact sums for five boundary extensions. In SciPy 1.17.0 and 1.18.1, reversing a one-sided kernel at the near-symmetry threshold can turn a missing contribution into an extra one at the same coordinate. The Python tools replay the saved examples without SciPy.</p>
     <p class="more"><a href="works/scipy-convolve1d-boundaries-origins/">Details, figures and links →</a></p>
   </div>
 
-  <p><a href="about.html">Process, acknowledgements and contact</a></p></main></body></html>
+  <p><a href="about.html">Process, acknowledgements and contact</a></p></main><!-- archive-script:begin -->
+<script>
+(function(){
+  var box = document.querySelector('.archive-filter');
+  if (!box) return;
+  var lang = box.getAttribute('data-lang') || 'en';
+  var total = parseInt(box.getAttribute('data-total') || '0', 10);
+  var state = { field: 'all', verify: 'all', highlight: 'all' };
+  var btns = Array.prototype.slice.call(box.querySelectorAll('.af-btn'));
+  var resetBtn = box.querySelector('.af-reset');
+  var countEl = box.querySelector('.af-count');
+  var emptyEl = box.querySelector('.af-empty');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work[data-field]'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.work-index li[data-field]'));
+  var navLists = Array.prototype.slice.call(document.querySelectorAll('.work-index .index-list'));
+  var params = new URLSearchParams(location.search);
+  ['field', 'verify', 'highlight'].forEach(function(g){
+    var v = params.get(g);
+    if (v && btns.some(function(b){ return b.getAttribute('data-af-group') === g && b.getAttribute('data-af-val') === v; })) {
+      state[g] = v;
+    }
+  });
+  function matches(el){
+    if (state.field !== 'all' && el.getAttribute('data-field') !== state.field) return false;
+    if (state.verify !== 'all' && el.getAttribute('data-verify') !== state.verify) return false;
+    if (state.highlight === 'selected' && el.getAttribute('data-selected') !== '1') return false;
+    if (state.highlight === 'conjecture' && el.getAttribute('data-conjecture') !== '1') return false;
+    return true;
+  }
+  function apply(syncUrl){
+    btns.forEach(function(b){
+      var g = b.getAttribute('data-af-group');
+      var v = b.getAttribute('data-af-val');
+      b.setAttribute('aria-pressed', state[g] === v ? 'true' : 'false');
+    });
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = matches(c);
+      c.classList.toggle('af-hidden', !ok);
+      if (ok) shown += 1;
+    });
+    navItems.forEach(function(li){
+      li.classList.toggle('af-hidden', !matches(li));
+    });
+    navLists.forEach(function(ul){
+      var vis = ul.querySelectorAll('li:not(.af-hidden)').length;
+      ul.classList.toggle('af-hidden', vis === 0);
+      var prev = ul.previousElementSibling;
+      if (prev && prev.tagName === 'H3') prev.classList.toggle('af-hidden', vis === 0);
+    });
+    var active = state.field !== 'all' || state.verify !== 'all' || state.highlight !== 'all';
+    if (resetBtn) resetBtn.hidden = !active;
+    if (emptyEl) emptyEl.classList.toggle('af-hidden', shown !== 0);
+    if (countEl) {
+      if (!active) {
+        countEl.textContent = lang === 'ja' ? ('全 ' + total + ' 件を表示中') : ('Showing all ' + total + ' works');
+      } else {
+        countEl.textContent = lang === 'ja' ? (shown + ' / ' + total + ' 件が一致') : ('Showing ' + shown + ' of ' + total + ' works');
+      }
+    }
+    if (syncUrl && history && history.replaceState) {
+      var q = new URLSearchParams();
+      if (state.field !== 'all') q.set('field', state.field);
+      if (state.verify !== 'all') q.set('verify', state.verify);
+      if (state.highlight !== 'all') q.set('highlight', state.highlight);
+      var qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var g = b.getAttribute('data-af-group');
+      var v = b.getAttribute('data-af-val');
+      state[g] = (state[g] === v && v !== 'all') ? 'all' : v;
+      apply(true);
+    });
+  });
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      state.field = 'all'; state.verify = 'all'; state.highlight = 'all';
+      apply(true);
+    });
+  }
+  apply(false);
+})();
+</script>
+<!-- archive-script:end -->
+</body></html>

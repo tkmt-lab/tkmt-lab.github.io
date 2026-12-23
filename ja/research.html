@@ -135,6 +135,34 @@
 </style>
 <link rel="alternate" type="application/json" href="../catalog.json" title="Catalog of results (JSON)">
 <link rel="alternate" type="application/json" href="../catalog-index.json" title="Catalog navigation index (JSON)">
+<!-- archive-style:begin -->
+<style>
+  .archive-filter { margin:18px 0 24px; padding:14px 16px; border:1px solid var(--line); border-radius:8px; }
+  .archive-filter .af-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 10px; }
+  .archive-filter .af-row:last-of-type { margin-bottom:0; }
+  .archive-filter .af-label { font-size:.78rem; font-weight:650; color:var(--muted); min-width:5.4rem; }
+  .archive-filter .af-btn { appearance:none; border:1px solid var(--line); background:transparent; color:var(--fg); font:inherit; font-size:.82rem; line-height:1.35; padding:4px 10px; border-radius:999px; cursor:pointer; }
+  .archive-filter .af-btn:hover, .archive-filter .af-btn:focus-visible { border-color:var(--link); color:var(--link); outline:none; }
+  .archive-filter .af-btn[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .archive-filter .af-btn .af-cnt { opacity:.72; font-size:.76rem; margin-left:3px; }
+  .archive-filter .af-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:.84rem; color:var(--muted); }
+  .archive-filter .af-reset { appearance:none; border:1px solid var(--line); background:transparent; color:var(--link); font:inherit; font-size:.8rem; padding:2px 9px; border-radius:6px; cursor:pointer; }
+  .archive-filter .af-reset[hidden] { display:none; }
+  .archive-filter .af-legend { margin:10px 0 0; font-size:.8rem; color:var(--muted); }
+  .archive-filter .af-legend summary { cursor:pointer; }
+  .archive-filter .af-legend ul { margin:6px 0 0; padding-left:1.1rem; line-height:1.55; }
+  .work-badges { display:flex; flex-wrap:wrap; gap:5px 6px; margin:4px 0 8px; }
+  .wbadge { display:inline-block; font-size:.74rem; line-height:1.35; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .wbadge-verify-lean { border-color:var(--fig-yes); color:var(--fig-yes); font-weight:600; }
+  .wbadge-verify-certificate { border-color:var(--link); color:var(--link); font-weight:600; }
+  .wbadge-verify-prose { border-color:var(--line); color:var(--fg); }
+  .wbadge-verify-data-tool { border-color:var(--line); color:var(--muted); }
+  .wbadge-selected { border-color:var(--fig-no); color:var(--fig-no); font-weight:600; }
+  .wbadge-conjecture { border-color:var(--fig-yes); background:rgba(42,157,143,0.09); color:var(--fg); font-weight:550; }
+  .af-hidden { display:none !important; }
+  .af-empty { padding:14px 16px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); font-size:.9rem; margin:16px 0; }
+</style>
+<!-- archive-style:end -->
 </head>
 <body><main><p><a href="./">トップへ</a> · <a href="about.html#process">進め方と感謝</a></p>
   <header>
@@ -157,283 +185,322 @@
     <p class="check-sections"><a href="#papers">論文</a> · <a href="#data-tools">データと道具</a></p>
   </nav>
   <!-- check-nav:end -->
+  <!-- archive-filter:begin -->
+  <section class="archive-filter" aria-label="研究の絞り込み" data-lang="ja" data-total="42">
+    <div class="af-row"><span class="af-label">分野</span><button type="button" class="af-btn" data-af-group="field" data-af-val="all" aria-pressed="true">すべて<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="discrete" aria-pressed="false">離散数学・組合せ<span class="af-cnt">(15)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="physics" aria-pressed="false">数理物理・量子・力学<span class="af-cnt">(8)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="bio-chem" aria-pressed="false">疫学・化学反応・生命<span class="af-cnt">(12)</span></button><button type="button" class="af-btn" data-af-group="field" data-af-val="software-stats" aria-pressed="false">計算・統計・検証ツール<span class="af-cnt">(7)</span></button></div>
+    <div class="af-row"><span class="af-label">検証方式</span><button type="button" class="af-btn" data-af-group="verify" data-af-val="all" aria-pressed="true">すべて<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="lean" aria-pressed="false">Lean 形式証明<span class="af-cnt">(3)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="certificate" aria-pressed="false">厳密証明書・区間認証<span class="af-cnt">(6)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="prose" aria-pressed="false">文章証明＋厳密検算<span class="af-cnt">(20)</span></button><button type="button" class="af-btn" data-af-group="verify" data-af-val="data-tool" aria-pressed="false">データ・再現ツール<span class="af-cnt">(13)</span></button></div>
+    <div class="af-row"><span class="af-label">目印</span><button type="button" class="af-btn" data-af-group="highlight" data-af-val="all" aria-pressed="true">すべて<span class="af-cnt">(42)</span></button><button type="button" class="af-btn" data-af-group="highlight" data-af-val="selected" aria-pressed="false">代表作<span class="af-cnt">(3)</span></button><button type="button" class="af-btn" data-af-group="highlight" data-af-val="conjecture" aria-pressed="false">既存予想・文献問題<span class="af-cnt">(7)</span></button></div>
+    <div class="af-status"><span class="af-count" aria-live="polite">全 42 件を表示中</span><button type="button" class="af-reset" hidden>絞り込みを解除</button></div>
+    <details class="af-legend"><summary>検証方式の目安</summary><ul><li><strong>Lean 形式証明</strong>：主定理または SAT 符号化の健全性を Lean 4 で形式検証。</li><li><strong>厳密証明書・区間認証</strong>：厳密検証器・有理区間算術・有限全探索など決定論的計算で主結果を認証。</li><li><strong>文章証明＋厳密検算</strong>：無限族への文章・解析証明に、再現可能な有限ケースの厳密検算と段階的点検を併用。</li><li><strong>データ・再現ツール</strong>：保存済み回帰データ・反例集・独立検証ツール。</li></ul></details>
+    <p class="af-empty af-hidden">条件に一致する成果はありません。「絞り込みを解除」で全件に戻せます。</p>
+  </section>
+  <!-- archive-filter:end -->
 
   <nav class="work-index" aria-labelledby="work-index-title">
     <h2 id="work-index-title">研究の一覧</h2>
     <h3>論文</h3>
     <ul class="index-list">
-      <li><a href="#a3-gsw-classification"><span class="index-num" aria-hidden="true">01</span><span class="index-question">どのフラーレンに、五角形どうしを結ぶ直線の経路があるか。</span><span class="index-field">組合せ</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#gsw-ray-periodicity"><span class="index-num" aria-hidden="true">02</span><span class="index-question">大きさを決める値を直線的に変えるフラーレン族で、経路の有無は十分先から周期的になるか。</span><span class="index-field">組合せ</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#bell-facet-certificates"><span class="index-num" aria-hidden="true">03</span><span class="index-question">二つの固定リストにある、面をなす非自明な Bell 不等式をすべて、二量子ビットで破れるか。</span><span class="index-field">量子</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#hawking-dispersive-offset"><span class="index-num" aria-hidden="true">04</span><span class="index-question">分散は、音の地平線の Hawking 温度をどれだけ変えるか。</span><span class="index-field">物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#behavioral-sir-identifiability"><span class="index-num" aria-hidden="true">05</span><span class="index-question">感染者数の曲線から、行動を含む SIR モデルのパラメータが分かるか。</span><span class="index-field">疫学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#heesch-certificates"><span class="index-num" aria-hidden="true">06</span><span class="index-question">選んだ形の囲める層の数（Heesch 数）を、証拠で確かめられるか。</span><span class="index-field">敷き詰め</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#minimal-terms-quadratic-mass-action"><span class="index-num" aria-hidden="true">07</span><span class="index-question">化学反応の式で、九つの直線の型を最少何項で実現できるか。</span><span class="index-field">化学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-    <li><a href="#maxstacks-two-bp-helices"><span class="index-num" aria-hidden="true">08</span><span class="index-question">二塩基対のRNAらせんの、一つの族の設計可能性の限界は？</span><span class="index-field">RNAモデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#multistationarity-375-networks-bound"><span class="index-num" aria-hidden="true">09</span><span class="index-question">固定された375の反応網で、正の定常点は速度をどう選んでも高々3個。</span><span class="index-field">化学反応網</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-    <li><a href="#three-body-brake-orbit-certificates"><span class="index-num" aria-hidden="true">10</span><span class="index-question">既に数値的に見つかった候補の近くに、真の周期解が存在するか。</span><span class="index-field">天体力学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#majumdar-papapetrou-covering-certificates"><span class="index-num" aria-hidden="true">11</span><span class="index-question">二つの等質量の周りを進む光線に、複雑な戻り方をする軌道はあるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#sinr-incidence-identifiability"><span class="index-num" aria-hidden="true">12</span><span class="index-question">新規感染の発生数から、段階的な感染の SIR モデルを段階の数によらず識別できるか。</span><span class="index-field">疫学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#alcubierre-tidal-energy-asymptotics"><span class="index-num" aria-hidden="true">13</span><span class="index-question">固定した壁で、負のエネルギー積分の大きさの下限は潮汐の制約にどう依存するか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="1"><a href="#a3-gsw-classification"><span class="index-num" aria-hidden="true">01</span><span class="index-question">どのフラーレンに、五角形どうしを結ぶ直線の経路があるか。</span><span class="index-field">組合せ</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0"><a href="#gsw-ray-periodicity"><span class="index-num" aria-hidden="true">02</span><span class="index-question">大きさを決める値を直線的に変えるフラーレン族で、経路の有無は十分先から周期的になるか。</span><span class="index-field">組合せ</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#bell-facet-certificates"><span class="index-num" aria-hidden="true">03</span><span class="index-question">二つの固定リストにある、面をなす非自明な Bell 不等式をすべて、二量子ビットで破れるか。</span><span class="index-field">量子</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#hawking-dispersive-offset"><span class="index-num" aria-hidden="true">04</span><span class="index-question">分散は、音の地平線の Hawking 温度をどれだけ変えるか。</span><span class="index-field">物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#behavioral-sir-identifiability"><span class="index-num" aria-hidden="true">05</span><span class="index-question">感染者数の曲線から、行動を含む SIR モデルのパラメータが分かるか。</span><span class="index-field">疫学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0"><a href="#heesch-certificates"><span class="index-num" aria-hidden="true">06</span><span class="index-question">選んだ形の囲める層の数（Heesch 数）を、証拠で確かめられるか。</span><span class="index-field">敷き詰め</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#minimal-terms-quadratic-mass-action"><span class="index-num" aria-hidden="true">07</span><span class="index-question">化学反応の式で、九つの直線の型を最少何項で実現できるか。</span><span class="index-field">化学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+    <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#maxstacks-two-bp-helices"><span class="index-num" aria-hidden="true">08</span><span class="index-question">二塩基対のRNAらせんの、一つの族の設計可能性の限界は？</span><span class="index-field">RNAモデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#multistationarity-375-networks-bound"><span class="index-num" aria-hidden="true">09</span><span class="index-question">固定された375の反応網で、正の定常点は速度をどう選んでも高々3個。</span><span class="index-field">化学反応網</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+    <li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#three-body-brake-orbit-certificates"><span class="index-num" aria-hidden="true">10</span><span class="index-question">既に数値的に見つかった候補の近くに、真の周期解が存在するか。</span><span class="index-field">天体力学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#majumdar-papapetrou-covering-certificates"><span class="index-num" aria-hidden="true">11</span><span class="index-question">二つの等質量の周りを進む光線に、複雑な戻り方をする軌道はあるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#sinr-incidence-identifiability"><span class="index-num" aria-hidden="true">12</span><span class="index-question">新規感染の発生数から、段階的な感染の SIR モデルを段階の数によらず識別できるか。</span><span class="index-field">疫学</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#alcubierre-tidal-energy-asymptotics"><span class="index-num" aria-hidden="true">13</span><span class="index-question">固定した壁で、負のエネルギー積分の大きさの下限は潮汐の制約にどう依存するか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 
-<li><a href="#elastic-buchdahl-ball-certificates"><span class="index-num" aria-hidden="true">14</span><span class="index-question">一つの弾性球がコンパクトネス 8/9 を超えることを、全域で認証できるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#behavioral-sir-minimal-jets"><span class="index-num" aria-hidden="true">15</span><span class="index-question">近くの状態と、すべての正の別候補を見分けるには、厳密な微分が何階まで必要か。</span><span class="index-field">感染症モデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#staged-chain-unknown-order-identifiability"><span class="index-num" aria-hidden="true">16</span><span class="index-question">新規感染の発生数から、未知の段数と各段の感染力も見分けられるか。</span><span class="index-field">感染症モデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">有向円環の区画模型で、予想された超平面上の階数欠損はどの漏出位置で成り立つか。</span><span class="index-field">区画模型</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">奇数のトーラス盤で、先頭の何列を反転すれば印のある全マスを一巡できるか。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">一点を固定し残りを巡回する二文字オートマトンで、その一点を避ける語はどこまで短くできるか。</span><span class="index-field">オートマトン理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">次数 5・6・7 の巡回グラフのうち、どれが語で表現できるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">円筒格子のどれにも 6 色のスター辺彩色があるのは、周の長さがいくつ以上のときか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">外平面グラフのどの近傍にも、一度だけ現れる色や一度だけ現れる最大色を作るには、何色あれば足りるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#torus-star-edge-coloring"><span class="index-num" aria-hidden="true">23</span><span class="index-question">トーラスが 6 色のスター辺彩色を持つのは、周の長さがどの組のときで、それ以外には何色が必要か。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#ternary-abelian-square-endpoints"><span class="index-num" aria-hidden="true">24</span><span class="index-question">三文字の語で、短いアーベル平方が終わる位置は最低どのくらいの割合で必要か。また、各長さの語に印は最低いくつ必要か。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#one-full-orbit-multiplication"><span class="index-num" aria-hidden="true">25</span><span class="index-question">全長のフロベニウス軌道を一つだけ含む線形形式から有限体の積を復元できるのは何次か。六次では形式がいくつ必要か。</span><span class="index-field">有限体</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">放物線上の頂点が何個までなら、三角形の面積だけから三角形分割の間隔の組が決まるか。</span><span class="index-field">離散幾何</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">四次のワームホールの喉を貫く光線に沿った完全なアフィンのヌルエネルギー積分は、衝突径数を変えると符号を変えるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">倍増でない区間の個数を固定した加算鎖で、大きい方から二つの終点は何か。どの鎖がそこに達するか。</span><span class="index-field">加算鎖</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">七点と八点の順序で、均衡した完全二層が平滑化 Benincasa–Dowker 作用を最小にするのは、パラメータがどの範囲のときか。同じ最小値をとる順序はどれか。</span><span class="index-field">因果集合</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="1" data-conjecture="0"><a href="#elastic-buchdahl-ball-certificates"><span class="index-num" aria-hidden="true">14</span><span class="index-question">一つの弾性球がコンパクトネス 8/9 を超えることを、全域で認証できるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#behavioral-sir-minimal-jets"><span class="index-num" aria-hidden="true">15</span><span class="index-question">近くの状態と、すべての正の別候補を見分けるには、厳密な微分が何階まで必要か。</span><span class="index-field">感染症モデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="0"><a href="#staged-chain-unknown-order-identifiability"><span class="index-num" aria-hidden="true">16</span><span class="index-question">新規感染の発生数から、未知の段数と各段の感染力も見分けられるか。</span><span class="index-field">感染症モデル</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="1"><a href="#cycle-singular-hyperplane-refinement"><span class="index-num" aria-hidden="true">17</span><span class="index-question">有向円環の区画模型で、予想された超平面上の階数欠損はどの漏出位置で成り立つか。</span><span class="index-field">区画模型</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#toroidal-tour-reversed-prefixes"><span class="index-num" aria-hidden="true">18</span><span class="index-question">奇数のトーラス盤で、先頭の何列を反転すれば印のある全マスを一巡できるか。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#short-avoiding-words"><span class="index-num" aria-hidden="true">19</span><span class="index-question">一点を固定し残りを巡回する二文字オートマトンで、その一点を避ける語はどこまで短くできるか。</span><span class="index-field">オートマトン理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#circulant-word-representations"><span class="index-num" aria-hidden="true">20</span><span class="index-question">次数 5・6・7 の巡回グラフのうち、どれが語で表現できるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#cylinder-star-edge-coloring"><span class="index-num" aria-hidden="true">21</span><span class="index-question">円筒格子のどれにも 6 色のスター辺彩色があるのは、周の長さがいくつ以上のときか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#outerplanar-neighborhood-coloring"><span class="index-num" aria-hidden="true">22</span><span class="index-question">外平面グラフのどの近傍にも、一度だけ現れる色や一度だけ現れる最大色を作るには、何色あれば足りるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1"><a href="#torus-star-edge-coloring"><span class="index-num" aria-hidden="true">23</span><span class="index-question">トーラスが 6 色のスター辺彩色を持つのは、周の長さがどの組のときで、それ以外には何色が必要か。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#ternary-abelian-square-endpoints"><span class="index-num" aria-hidden="true">24</span><span class="index-question">三文字の語で、短いアーベル平方が終わる位置は最低どのくらいの割合で必要か。また、各長さの語に印は最低いくつ必要か。</span><span class="index-field">組合せ論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#one-full-orbit-multiplication"><span class="index-num" aria-hidden="true">25</span><span class="index-question">全長のフロベニウス軌道を一つだけ含む線形形式から有限体の積を復元できるのは何次か。六次では形式がいくつ必要か。</span><span class="index-field">有限体</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#parabola-area-collisions"><span class="index-num" aria-hidden="true">26</span><span class="index-question">放物線上の頂点が何個までなら、三角形の面積だけから三角形分割の間隔の組が決まるか。</span><span class="index-field">離散幾何</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#quartic-throat-null-integral"><span class="index-num" aria-hidden="true">27</span><span class="index-question">四次のワームホールの喉を貫く光線に沿った完全なアフィンのヌルエネルギー積分は、衝突径数を変えると符号を変えるか。</span><span class="index-field">数理物理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0"><a href="#addition-chain-block-extrema"><span class="index-num" aria-hidden="true">28</span><span class="index-question">倍増でない区間の個数を固定した加算鎖で、大きい方から二つの終点は何か。どの鎖がそこに達するか。</span><span class="index-field">加算鎖</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0"><a href="#bilayer-window-seven-eight"><span class="index-num" aria-hidden="true">29</span><span class="index-question">七点と八点の順序で、均衡した完全二層が平滑化 Benincasa–Dowker 作用を最小にするのは、パラメータがどの範囲のときか。同じ最小値をとる順序はどれか。</span><span class="index-field">因果集合</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
 </ul>
     <h3>データと道具</h3>
     <ul class="index-list">
-      <li><a href="#rna-undesign-minimum-rivals"><span class="index-num" aria-hidden="true">T1</span><span class="index-question">固定した108個のRNAモチーフで、設計不能を示す競合構造は最少でいくつ必要か。</span><span class="index-field">RNA設計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#associahedron-a7-matching-certificates"><span class="index-num" aria-hidden="true">T2</span><span class="index-question">A7の極大マッチングは何辺まで小さくできるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-<li><a href="#periodic-net-wl-tests"><span class="index-num" aria-hidden="true">T3</span><span class="index-question">選んだ根つき結晶ネットを、色分けによる比較（1-WL）はどこまで調べると見分けられるか。</span><span class="index-field">結晶ネット</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#boolean-reduction-counterexamples"><span class="index-num" aria-hidden="true">T4</span><span class="index-question">単純な安全の条件のもとで、ブールネットワークの変数を一つ消すとモチーフを避けるアトラクターが生まれるか。</span><span class="index-field">ブールネットワーク</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#exception-networks-stability-certificates"><span class="index-num" aria-hidden="true">T5</span><span class="index-question">例外の2反応網の定常点と安定性を、正解つき入力で照合する。</span><span class="index-field">化学反応網</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#boolean-release-observation-certificates"><span class="index-num" aria-hidden="true">T6</span><span class="index-question">固定した制御の解除を確かめる、ブールネットワークの観測ベンチマーク</span><span class="index-field">ブールネットワーク</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#job-shop-repair-frontier"><span class="index-num" aria-hidden="true">T7</span><span class="index-question">機械が止まった後、いくつの作業の開始時刻を変えれば、全体の遅れを縮められるか。</span><span class="index-field">スケジューリング</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">使える乱数ビット数を決めると、差分プライバシーを保ちながら期待損失をどこまで小さくできるか。</span><span class="index-field">差分プライバシー</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">書きかけの JSON をスキーマに従って完成させるには、あと何バイト必要か。</span><span class="index-field">構造化出力</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">重みの比が同じでも、なぜ分位点の返り値が変わるのか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">ロックで conda と pip が同じ名前のパッケージを選ぶとき、共通の配置先のファイルは同じか。</span><span class="index-field">パッケージ管理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">二つの Cauchy 窓の相対的な重みが不確かなとき、間隔をどれだけ離すのがよいか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
-      <li><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">SciPy の convolve1d は、境界、原点、ほぼ対称な核をどう扱うか。</span><span class="index-field">数値計算</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#rna-undesign-minimum-rivals"><span class="index-num" aria-hidden="true">T1</span><span class="index-question">固定した108個のRNAモチーフで、設計不能を示す競合構造は最少でいくつ必要か。</span><span class="index-field">RNA設計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#associahedron-a7-matching-certificates"><span class="index-num" aria-hidden="true">T2</span><span class="index-question">A7の極大マッチングは何辺まで小さくできるか。</span><span class="index-field">グラフ理論</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+<li data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#periodic-net-wl-tests"><span class="index-num" aria-hidden="true">T3</span><span class="index-question">選んだ根つき結晶ネットを、色分けによる比較（1-WL）はどこまで調べると見分けられるか。</span><span class="index-field">結晶ネット</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="1"><a href="#boolean-reduction-counterexamples"><span class="index-num" aria-hidden="true">T4</span><span class="index-question">単純な安全の条件のもとで、ブールネットワークの変数を一つ消すとモチーフを避けるアトラクターが生まれるか。</span><span class="index-field">ブールネットワーク</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#exception-networks-stability-certificates"><span class="index-num" aria-hidden="true">T5</span><span class="index-question">例外の2反応網の定常点と安定性を、正解つき入力で照合する。</span><span class="index-field">化学反応網</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#boolean-release-observation-certificates"><span class="index-num" aria-hidden="true">T6</span><span class="index-question">固定した制御の解除を確かめる、ブールネットワークの観測ベンチマーク</span><span class="index-field">ブールネットワーク</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#job-shop-repair-frontier"><span class="index-num" aria-hidden="true">T7</span><span class="index-question">機械が止まった後、いくつの作業の開始時刻を変えれば、全体の遅れを縮められるか。</span><span class="index-field">スケジューリング</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#fixed-bit-dp-noise-tables"><span class="index-num" aria-hidden="true">T8</span><span class="index-question">使える乱数ビット数を決めると、差分プライバシーを保ちながら期待損失をどこまで小さくできるか。</span><span class="index-field">差分プライバシー</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#schema-check"><span class="index-num" aria-hidden="true">T9</span><span class="index-question">書きかけの JSON をスキーマに従って完成させるには、あと何バイト必要か。</span><span class="index-field">構造化出力</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#weighted-quantile-audit"><span class="index-num" aria-hidden="true">T10</span><span class="index-question">重みの比が同じでも、なぜ分位点の返り値が変わるのか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#conda-pip-overlap"><span class="index-num" aria-hidden="true">T11</span><span class="index-question">ロックで conda と pip が同じ名前のパッケージを選ぶとき、共通の配置先のファイルは同じか。</span><span class="index-field">パッケージ管理</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#cauchy-pair-spacing-benchmark"><span class="index-num" aria-hidden="true">T12</span><span class="index-question">二つの Cauchy 窓の相対的な重みが不確かなとき、間隔をどれだけ離すのがよいか。</span><span class="index-field">統計</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
+      <li data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0"><a href="#scipy-convolve1d-boundaries-origins"><span class="index-num" aria-hidden="true">T13</span><span class="index-question">SciPy の convolve1d は、境界、原点、ほぼ対称な核をどう扱うか。</span><span class="index-field">数値計算</span><span class="index-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
   </nav>
 
 
   <h2 id="papers">研究</h2>
-  <div class="work" id="a3-gsw-classification">
+  <div class="work" id="a3-gsw-classification" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="1">
     <div class="num">論文 1 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean 形式証明</span><span class="wbadge wbadge-field">離散数学・組合せ</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">十二面体から作るフラーレンでの、経路の二段の分類</h3>
     <p class="meta">公開日 2026-10-21</p>
     <p class="plain">GC(k,l)[C20]（k &gt; l &gt; 0）のかごで、五角形どうしを結ぶ直線の経路はいつあるか。</p>
     <p class="more"><a href="works/a3-gsw-classification/">詳細・図・リンク →</a></p>
   </div>
-  <div class="work" id="gsw-ray-periodicity">
+  <div class="work" id="gsw-ray-periodicity" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0">
     <div class="num">論文 2 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean 形式証明</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">形を大きくしていくと、答えはいずれくり返す</h3>
     <p class="meta">公開日 2026-11-09</p>
     <p class="plain">線形に成長するフラーレンの族で、直線の経路の有無は周期的になるか。</p>
     <p class="more"><a href="works/gsw-ray-periodicity/">詳細・図・リンク →</a></p>
   </div>
-  <div class="work" id="bell-facet-certificates">
+  <div class="work" id="bell-facet-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">論文 3 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">公開された二つの Bell 不等式の面のリストへの、有理数の 2 量子ビットの証明書</h3>
     <p class="meta">公開日 2026-10-22</p>
     <p class="plain">二つの固定リストにある、面をなす非自明な Bell 不等式をすべて、二量子ビットで破れるか。</p>
     <p class="more"><a href="works/bell-facet-certificates/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="hawking-dispersive-offset">
+  <div class="work" id="hawking-dispersive-offset" data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 4 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">定常な 4 乗の超光速分散のもとでの Hawking 散乱における、有限の分散による温度の補正</h3>
     <p class="meta">公開日 2026-10-22</p>
     <p class="plain">四次の分散は、音の地平線の零周波数の Hawking 温度をどれだけ変えるか。</p>
     <p class="more"><a href="works/hawking-dispersive-offset/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="behavioral-sir-identifiability">
+  <div class="work" id="behavioral-sir-identifiability" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 5 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">未知の正の飽和指数をもつ行動変容SIRモデルの大域的な識別可能性</h3>
     <p class="meta">公開日 2026-11-06</p>
     <p class="plain">感染曲線から、指数と三つの速さ、見えない人数を区別できるか。</p>
     <p class="more"><a href="works/behavioral-sir-identifiability/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="heesch-certificates">
+  <div class="work" id="heesch-certificates" data-field="discrete" data-verify="lean" data-selected="0" data-conjecture="0">
     <div class="num">論文 6 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-lean">Lean 形式証明</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">小さなポリフォームの Heesch 数と最大のコロナ：証明書と、Lean で検証した SAT 符号化</h3>
     <p class="meta">公開日 2026-11-09</p>
     <p class="plain">Kaplan の表から選んだ形の Heesch 数に、確かめられる証拠を付けられるか。</p>
     <p class="more"><a href="works/heesch-certificates/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="minimal-terms-quadratic-mass-action">
+  <div class="work" id="minimal-terms-quadratic-mass-action" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 7 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">二次の質量作用系における九つの不変直線配置の最少項実現</h3>
     <p class="meta">公開日 2026-10-24</p>
     <p class="plain">二種類の物質の二次の質量作用系で、九つの不変直線の型を最低何項で実現できるか。</p>
     <p class="more"><a href="works/minimal-terms-quadratic-mass-action/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="maxstacks-two-bp-helices">
+  <div class="work" id="maxstacks-two-bp-helices" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 8 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">maxStacksモデルの固定族で、二塩基対らせんの設計可能性の限界は12個</h3>
     <p class="meta">公開日 2026-11-25</p>
     <p class="plain">固定した標的の族T_Dで、二塩基対のらせんを何個まで一意に設計できるか。</p>
     <p class="more"><a href="works/maxstacks-two-bp-helices/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="multistationarity-375-networks-bound">
+  <div class="work" id="multistationarity-375-networks-bound" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 9 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">固定された375の反応網で、正の定常点は高々3個</h3>
     <p class="meta">公開日 2026-10-28</p>
     <p class="plain">固定された375網のそれぞれで、全ての速度定数が正なら、相異なる正の平衡点は高々3個。退化した平衡点も含みます。</p>
     <p class="more"><a href="works/multistationarity-375-networks-bound/">詳細・図・リンク →</a></p>
   </div>
-  <div class="work" id="three-body-brake-orbit-certificates">
+  <div class="work" id="three-body-brake-orbit-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">論文 10 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">等質量三体問題の、選んだ周期ブレーキ軌道の区間認証</h3>
     <p class="meta">公開日 2026-10-31</p>
     <p class="plain">既に数値的に見つかった候補の近くに、真の周期解が存在するか。</p>
     <p class="more"><a href="works/three-body-brake-orbit-certificates/">詳細・図・リンク →</a></p>
   </div>
-  <div class="work" id="majumdar-papapetrou-covering-certificates">
+  <div class="work" id="majumdar-papapetrou-covering-certificates" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">論文 11 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">等質量マユムダール–パパペトル時空の平面内の光線測地線に対する、五つの帯による被覆証明</h3>
     <p class="meta">公開日 2026-11-01</p>
     <p class="plain">二つの等質量の周りを進む光線に、複雑な戻り方をする軌道はあるか。</p>
     <p class="more"><a href="works/majumdar-papapetrou-covering-certificates/">詳細・図・リンク →</a></p>
   </div>
-  <div class="work" id="sinr-incidence-identifiability">
+  <div class="work" id="sinr-incidence-identifiability" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">論文 12 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">段階的な感染の SIR モデルの大域的な識別可能性</h3>
     <p class="meta">公開日 2026-11-03</p>
     <p class="plain">正確な新規感染の発生数から、段階的な感染の SIR モデルの速さと初期状態が、段階の数によらず分かるか。</p>
     <p class="more"><a href="works/sinr-incidence-identifiability/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="alcubierre-tidal-energy-asymptotics">
+  <div class="work" id="alcubierre-tidal-energy-asymptotics" data-field="physics" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 13 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">有限の壁を持つ Alcubierre 型の形状：Eulerian 観測者の潮汐制約の下でのエネルギーの一次補正</h3>
     <p class="meta">公開日 2026-11-05</p>
     <p class="plain">固定した球対称の壁で、一人の観測者の潮汐テンソルを制限すると、負のエネルギー積分の大きさの下限はどう変わるか。</p>
     <p class="more"><a href="works/alcubierre-tidal-energy-asymptotics/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="elastic-buchdahl-ball-certificates">
+  <div class="work" id="elastic-buchdahl-ball-certificates" data-field="physics" data-verify="certificate" data-selected="1" data-conjecture="0">
     <div class="num">論文 14 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span><span class="wbadge wbadge-selected">代表作</span></div><!-- archive-badges:end -->
     <h3 class="t">Buchdahl の圧縮度の限界を超える相対論的な弾性球の区間証明書</h3>
     <p class="meta">公開日 2026-11-09</p>
     <p class="plain">一つの弾性球がコンパクトネス 8/9 を超えることを、全域で認証できるか。</p>
     <p class="more"><a href="works/elastic-buchdahl-ball-certificates/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="behavioral-sir-minimal-jets">
+  <div class="work" id="behavioral-sir-minimal-jets" data-field="bio-chem" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 15 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">Minimal jet orders in a positive behavioral SIR model</h3>
     <p class="meta">公開日 2026-11-10</p>
     <p class="plain">近くの状態と、すべての正の別候補を見分けるには、厳密な微分が何階まで必要か。</p>
     <p class="more"><a href="works/behavioral-sir-minimal-jets/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="staged-chain-unknown-order-identifiability">
+  <div class="work" id="staged-chain-unknown-order-identifiability" data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="0">
     <div class="num">論文 16 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span><span class="wbadge wbadge-selected">代表作</span></div><!-- archive-badges:end -->
     <h3 class="t">発生数から感染の段数・感染力の重み・初期状態を識別する</h3>
     <p class="meta">公開日 2026-12-08</p>
     <p class="plain">新規感染の発生数から、未知の段数と各段の感染力も見分けられるか。</p>
     <p class="more"><a href="works/staged-chain-unknown-order-identifiability/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="cycle-singular-hyperplane-refinement">
+  <div class="work" id="cycle-singular-hyperplane-refinement" data-field="bio-chem" data-verify="prose" data-selected="1" data-conjecture="1">
     <div class="num">論文 17 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span><span class="wbadge wbadge-selected">代表作</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">円環の区画模型における特異超平面の量化の精密化</h3>
     <p class="meta">公開日 2026-11-17</p>
     <p class="plain">有向円環の区画模型で、予想された超平面上の階数欠損はどの漏出位置で成り立つか。</p>
     <p class="more"><a href="works/cycle-singular-hyperplane-refinement/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="toroidal-tour-reversed-prefixes">
+  <div class="work" id="toroidal-tour-reversed-prefixes" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 18 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">先頭の何列を反転すればトーラス盤を一巡できるか</h3>
     <p class="meta">公開日 2026-11-30</p>
     <p class="plain">一辺 n の正方形のトーラス盤に連続する k 本の対角線の印を付けたとき（奇数 n &gt; k ≥ 3）、先頭の何列を反転すれば、印のある全マスを訪れてから戻る一巡になるか。</p>
     <p class="more"><a href="works/toroidal-tour-reversed-prefixes/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="short-avoiding-words">
+  <div class="work" id="short-avoiding-words" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 19 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">一点を固定し残りを巡回する二文字オートマトンの短い回避語</h3>
     <p class="meta">公開日 2026-12-01</p>
     <p class="plain">文字 b が印の状態を固定して残りの m 状態を巡回させ、文字 a が階数 n−2 で印の状態への逆像をちょうど三つ持つ二文字オートマトンで、印の状態を避ける語はどこまで短くできるか。</p>
     <p class="more"><a href="works/short-avoiding-words/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="circulant-word-representations">
+  <div class="work" id="circulant-word-representations" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 20 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">巡回グラフの語表現と次数 5・6・7 の分類</h3>
     <p class="meta">公開日 2026-12-10</p>
     <p class="plain">語がグラフを表現するとは、異なる二文字だけを残すと交互に並ぶことと、その二頂点が隣接することが一致する場合をいいます。跳びに円周上の両方向を含めるとき、次数 5・6・7 の巡回グラフのうち、どれがそのような語を持つか。</p>
     <p class="more"><a href="works/circulant-word-representations/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="cylinder-star-edge-coloring">
+  <div class="work" id="cylinder-star-edge-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">論文 21 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">円筒格子の 6 色スター辺彩色が成り立つ周の長さの最適な下限</h3>
     <p class="meta">公開日 2026-12-03</p>
     <p class="plain">スター辺彩色とは、隣り合う辺が異なる色で、辺 4 本の単純な道と長さ 4 の閉路のどれもが少なくとも 3 色を使う辺彩色をいいます。Holub、Lužar、Mihaliková、Mockovčiaková、Soták の予想 1 が問うように、円筒格子 C<sub>m</sub> □ P<sub>n</sub> のすべてが 6 色のスター辺彩色を持つのは、周の長さ m がいくつ以上のときか。</p>
     <p class="more"><a href="works/cylinder-star-edge-coloring/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="outerplanar-neighborhood-coloring">
+  <div class="work" id="outerplanar-neighborhood-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">論文 22 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">外平面グラフの近傍彩色に必要な色数</h3>
     <p class="meta">公開日 2026-12-04</p>
     <p class="plain">彩色が近傍で conflict-free であるとは、その近傍に一度だけ現れる色があることをいい、一意最大であるとは、その近傍の最大色が一度だけ現れることをいいます。全頂点に色を付け、隣接頂点が同じ色を取ることを許します。開近傍は頂点に隣接する頂点からなり、閉近傍は頂点自身も含みます。Fabrici、Lužar、Rindošová、Soták の予想 9.1 の (e)・(f)・(g) について、外平面グラフのどれにも足りる最小の色数はいくつか。</p>
     <p class="more"><a href="works/outerplanar-neighborhood-coloring/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="torus-star-edge-coloring">
+  <div class="work" id="torus-star-edge-coloring" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="1">
     <div class="num">論文 23 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">二つの閉路の積のスター彩色指数</h3>
     <p class="meta">公開日 2026-12-07</p>
     <p class="plain">スター辺彩色とは、隣り合う辺が異なる色で、辺 4 本の単純な道と長さ 4 の閉路のどれもが少なくとも 3 色を使う辺彩色をいいます。3 以上のすべての整数の組 w、n について、トーラス C<sub>w</sub> □ C<sub>n</sub> は 6 色のスター辺彩色を持つか。持たないトーラスには何色が必要か。</p>
     <p class="more"><a href="works/torus-star-edge-coloring/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="ternary-abelian-square-endpoints">
+  <div class="work" id="ternary-abelian-square-endpoints" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 24 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">三文字の語で、短いアーベル平方はどのくらいの頻度で終わらなければならないか</h3>
     <p class="meta">公開日 2026-12-11</p>
     <p class="plain">三つの文字からなる有限の語で、半長が h 以下のアーベル平方が終わる位置に印をつけます。アーベル平方とは、文字の個数が等しい隣り合う二つのブロックのことで、一つの位置で終わる平方が複数あっても印は一つです。上限 h が 1 から 7 のそれぞれについて、印のついた位置の漸近密度の最小値は何か。また、長さ n の語にある印の個数の厳密な最小値 M<sub>h</sub>(n) は何か。</p>
     <p class="more"><a href="works/ternary-abelian-square-endpoints/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="one-full-orbit-multiplication">
+  <div class="work" id="one-full-orbit-multiplication" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 25 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">有限体の乗算とフロベニウスの全長軌道一つ</h3>
     <p class="meta">公開日 2026-12-14</p>
     <p class="plain">q を素数冪、n ≥ 2 を q − 1 の約数とします。n 次拡大の二つの元 x, y に、基礎体上の同じ線形形式 f を適用し、二つの値を掛けて f(x)f(y) を得ます。定数倍を除いた形式の集合のうち、フロベニウスで保たれ、長さ n の軌道をちょうど一つ含むものを選び、短い軌道は自由に加えます。このとき、これらの積の線形結合で積 xy を必ず復元できるのは何次のときか。六次では何個の形式が必要か。</p>
     <p class="more"><a href="works/one-full-orbit-multiplication/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="parabola-area-collisions">
+  <div class="work" id="parabola-area-collisions" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 26 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">三角形の面積から放物線上の間隔の組が決まるのはいつか</h3>
     <p class="meta">公開日 2026-12-15</p>
     <p class="plain">放物線上の点 (i, i²)（i は 0 から n − 1）を頂点とする多角形を、交わらない対角線で分けます。横座標が i &lt; j &lt; k の三角形は、間隔 j − i と k − j の順序のない組を与えます。たとえば間隔が 1 と 5 の三角形と 2 と 3 の三角形は、面積がどちらも 15 で同じです。各面積とその出現回数だけが分かるとき、間隔の組の記録を復元できるか。</p>
     <p class="more"><a href="works/parabola-area-collisions/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="quartic-throat-null-integral">
+  <div class="work" id="quartic-throat-null-integral" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">論文 27 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">四次のワームホールの喉を貫く光線のアフィンのヌルエネルギー積分の符号変化</h3>
     <p class="meta">公開日 2026-12-17</p>
     <p class="plain">超静的なワームホールの喉を動径方向に貫くヌル測地線に沿った全応力テンソルの完全なアフィン積分は、厳密に負です。光線を傾けると符号は変わるか。喉の半径が 1 の m = 4 の一般化 Ellis–Bronnikov 時空で、喉を貫く赤道面のヌル測地線を考え、衝突径数 b が D = [0, 99/100] にあるときの積分を I(b) とします。</p>
     <p class="more"><a href="works/quartic-throat-null-integral/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="addition-chain-block-extrema">
+  <div class="work" id="addition-chain-block-extrema" data-field="discrete" data-verify="prose" data-selected="0" data-conjecture="0">
     <div class="num">論文 28 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-prose">文章証明＋厳密検算</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">非倍増区間の個数を固定した加算鎖の上位二つの終点</h3>
     <p class="meta">公開日 2026-12-18</p>
     <p class="plain">1 から始まる加算鎖で、倍増の回数 d、倍増でない手の回数 f、倍増でない手が続く極大の区間の個数 b ≥ 2 を固定します。各手では、それ以前の項から任意の二つを選べます。実現できるすべての組（d ≥ b ≥ 2、f ≥ b）について、最大の終点 M、二番目に大きい終点 S、およびそれらに達する鎖は何か。</p>
     <p class="more"><a href="works/addition-chain-block-extrema/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="bilayer-window-seven-eight">
+  <div class="work" id="bilayer-window-seven-eight" data-field="physics" data-verify="certificate" data-selected="0" data-conjecture="0">
     <div class="num">論文 29 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-certificate">厳密証明書・区間認証</span><span class="wbadge wbadge-field">数理物理・量子・力学</span></div><!-- archive-badges:end -->
     <h3 class="t">七点と八点の均衡した完全二層の最小化窓</h3>
     <p class="meta">公開日 2026-12-21</p>
     <p class="plain">二次元の平滑化 Benincasa–Dowker 作用は、有限の半順序のそれぞれに、平滑化パラメータ e（0 &lt; e ≤ 1）によって変わる値を与えます。n = 7 点または n = 8 点の狭義半順序をすべて比べたとき、下に ⌊n/2⌋ 点、上に ⌈n/2⌉ 点を置いた均衡した完全二層が作用を最小にするのは e がどの範囲のときか。また、同じ最小値をとる順序はどれか。</p>
@@ -442,107 +509,207 @@
 
   <h2 id="data-tools">データと道具</h2>
   <p>論文ではありませんが、確かめたうえで公開したデータと道具です。それぞれにリポジトリと DOI があり、主張することと主張しないことを書いています。</p>
-  <div class="work" id="rna-undesign-minimum-rivals">
+  <div class="work" id="rna-undesign-minimum-rivals" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T1 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">RNA-Undesign の108モチーフの最少競合被覆</h3>
     <p class="meta">公開日 2026-11-12</p>
     <p class="plain">固定した108個のRNAモチーフで、設計不能を示す競合構造は最少でいくつ必要か。</p>
     <p class="more"><a href="works/rna-undesign-minimum-rivals/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="associahedron-a7-matching-certificates">
+  <div class="work" id="associahedron-a7-matching-certificates" data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T2 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">アソシアヘドロン A7 の極大マッチング：構成例と証明書</h3>
     <p class="meta">公開日 2026-11-01</p>
     <p class="plain">A7の極大マッチングは何辺まで小さくできるか。</p>
     <p class="more"><a href="works/associahedron-a7-matching-certificates/">詳細・図・リンク →</a></p>
   </div>
-<div class="work" id="periodic-net-wl-tests">
+<div class="work" id="periodic-net-wl-tests" data-field="discrete" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T3 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">離散数学・組合せ</span></div><!-- archive-badges:end -->
     <h3 class="t">周期的なネットの根つき識別テスト（RCSR、1-WL）</h3>
     <p class="meta">公開日 2026-10-23</p>
     <p class="plain">選んだ根つき結晶ネットの組を見分けるのに、1-WL はどれだけ遠くまで見る必要があるか。</p>
     <p class="more"><a href="works/periodic-net-wl-tests/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="boolean-reduction-counterexamples">
+  <div class="work" id="boolean-reduction-counterexamples" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="1">
     <div class="num">データと道具 T4 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span><span class="wbadge wbadge-conjecture">既存予想・文献問題</span></div><!-- archive-badges:end -->
     <h3 class="t">ブールネットワークの変数消去の反例集</h3>
     <p class="meta">公開日 2026-10-25</p>
     <p class="plain">単純に見える安全の条件を満たしても、変数を一つ消すとモチーフを避けるアトラクターが生まれることはあるか。</p>
     <p class="more"><a href="works/boolean-reduction-counterexamples/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="exception-networks-stability-certificates">
+  <div class="work" id="exception-networks-stability-certificates" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T5 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">例外の2反応網の安定性の証明書</h3>
     <p class="meta">公開日 2026-10-26</p>
     <p class="plain">質量作用の化学反応網の例外2網で、定常点の個数と安定性の計算を照合するために使える、根の分離区間と安定性の厳密な証明書です。</p>
     <p class="more"><a href="works/exception-networks-stability-certificates/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="boolean-release-observation-certificates">
+  <div class="work" id="boolean-release-observation-certificates" data-field="bio-chem" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T6 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">疫学・化学反応・生命</span></div><!-- archive-badges:end -->
     <h3 class="t">固定したBoolean介入解除に必要な追加観測14bit</h3>
     <p class="meta">公開日 2026-11-04</p>
     <p class="plain">固定した制御をいつ解除できるか、現在の観測値で判断する指定の条件を検査するために使える、ブールネットワークのベンチマークです。</p>
     <p class="more"><a href="works/boolean-release-observation-certificates/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="job-shop-repair-frontier">
+  <div class="work" id="job-shop-repair-frontier" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T7 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">機械が止まった後のジョブショップの作業計画を組み直す</h3>
     <p class="meta">公開日 2026-11-18</p>
     <p class="plain">このジョブショップ用の道具では、機械が止まった後に開始時刻を変えてよい作業の数に上限を決め、その範囲で最も早く全作業を終えられる時刻を調べられます。</p>
     <p class="more"><a href="works/job-shop-repair-frontier/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="fixed-bit-dp-noise-tables">
+  <div class="work" id="fixed-bit-dp-noise-tables" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T8 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">固定した数の乱数ビットで差分プライバシーの表を作る</h3>
     <p class="meta">公開日 2026-11-19</p>
     <p class="plain">固定ビットの機構を調べる研究者や開発者が、指定した隣接入力間で純粋な差分プライバシーを満たす確率表を作り、その期待損失を検査できます。</p>
     <p class="more"><a href="works/fixed-bit-dp-noise-tables/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="schema-check">
+  <div class="work" id="schema-check" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T9 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">書きかけの JSON をスキーマに従って最後まで書けるか</h3>
     <p class="meta">公開日 2026-11-20</p>
     <p class="plain">構造化出力を扱う開発者が、対応する JSON Schema を満たす値があるかを調べ、書きかけのバイト列から最短の続きを求められます。対象は、鍵の順序や数の表記を定めた正準の UTF-8 参照言語です。</p>
     <p class="more"><a href="works/schema-check/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="weighted-quantile-audit">
+  <div class="work" id="weighted-quantile-audit" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T10 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">重みの尺度を変えて分位点を確かめる</h3>
     <p class="meta">公開日 2026-11-27</p>
     <p class="plain">statsmodels 0.15.0 の <code>DescrStatsW.quantile</code> を使う人が、関数の返り値を文書の規則どおりに計算した厳密値と照合できる道具です。入力と計算過程を JSON に保存して、別の人に検算してもらえます。</p>
     <p class="more"><a href="works/weighted-quantile-audit/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="conda-pip-overlap">
+  <div class="work" id="conda-pip-overlap" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T11 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">conda-pip-overlap：ロックファイルで conda と pip のファイルを比べる</h3>
     <p class="meta">公開日 2026-12-09</p>
     <p class="plain">conda-lock の unified v1 ロックを配る人が、導入の前に使えるコマンドラインの道具です。指定した platform の 1 つの prefix について、conda と pip が同じ名前で選んだパッケージの対を示します。<code>--verify-files</code> を付けると、導入せずに、共通の配置先にある通常ファイルのバイトも比べます。</p>
     <p class="more"><a href="works/conda-pip-overlap/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="cauchy-pair-spacing-benchmark">
+  <div class="work" id="cauchy-pair-spacing-benchmark" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T12 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">cauchy-pair-spacing-benchmark：重みが不確かな二つの Cauchy 窓の間隔</h3>
     <p class="meta">公開日 2026-12-16</p>
     <p class="plain">幅が等しい、またはわずかに異なる二つの Cauchy 窓の間隔を選ぶための、24 問の課題・参照解・Python のスクリプトです。各課題は、指定した範囲の重みのもとで、二つの中心を一緒に平行移動したときの Fisher 情報量の最大値を最小にします。この量を自分で計算した結果を、参照解で確かめられます。</p>
     <p class="more"><a href="works/cauchy-pair-spacing-benchmark/">詳細・図・リンク →</a></p>
   </div>
 
-  <div class="work" id="scipy-convolve1d-boundaries-origins">
+  <div class="work" id="scipy-convolve1d-boundaries-origins" data-field="software-stats" data-verify="data-tool" data-selected="0" data-conjecture="0">
     <div class="num">データと道具 T13 · 2026</div>
+    <!-- archive-badges:begin --><div class="work-badges"><span class="wbadge wbadge-verify-data-tool">データ・再現ツール</span><span class="wbadge wbadge-field">計算・統計・検証ツール</span></div><!-- archive-badges:end -->
     <h3 class="t">SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール</h3>
     <p class="meta">公開日 2026-12-22</p>
     <p class="plain"><code>scipy.ndimage.convolve1d</code> と互換の実装を作る開発者が回帰試験に使える、入力と CPU の返値の保存データです。短い整数の信号について、五つの境界の延長での SciPy の出力を厳密な和と比べ、片側だけに係数がある核を対称判定の閾値の近くで反転すると何が起きるかを示します。Python の道具は、SciPy を呼び出さずに保存した記録を再生します。</p>
     <p class="more"><a href="works/scipy-convolve1d-boundaries-origins/">詳細・図・リンク →</a></p>
   </div>
 
-  <p><a href="about.html">研究の進め方・感謝・連絡</a></p></main></body></html>
+  <p><a href="about.html">研究の進め方・感謝・連絡</a></p></main><!-- archive-script:begin -->
+<script>
+(function(){
+  var box = document.querySelector('.archive-filter');
+  if (!box) return;
+  var lang = box.getAttribute('data-lang') || 'en';
+  var total = parseInt(box.getAttribute('data-total') || '0', 10);
+  var state = { field: 'all', verify: 'all', highlight: 'all' };
+  var btns = Array.prototype.slice.call(box.querySelectorAll('.af-btn'));
+  var resetBtn = box.querySelector('.af-reset');
+  var countEl = box.querySelector('.af-count');
+  var emptyEl = box.querySelector('.af-empty');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work[data-field]'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.work-index li[data-field]'));
+  var navLists = Array.prototype.slice.call(document.querySelectorAll('.work-index .index-list'));
+  var params = new URLSearchParams(location.search);
+  ['field', 'verify', 'highlight'].forEach(function(g){
+    var v = params.get(g);
+    if (v && btns.some(function(b){ return b.getAttribute('data-af-group') === g && b.getAttribute('data-af-val') === v; })) {
+      state[g] = v;
+    }
+  });
+  function matches(el){
+    if (state.field !== 'all' && el.getAttribute('data-field') !== state.field) return false;
+    if (state.verify !== 'all' && el.getAttribute('data-verify') !== state.verify) return false;
+    if (state.highlight === 'selected' && el.getAttribute('data-selected') !== '1') return false;
+    if (state.highlight === 'conjecture' && el.getAttribute('data-conjecture') !== '1') return false;
+    return true;
+  }
+  function apply(syncUrl){
+    btns.forEach(function(b){
+      var g = b.getAttribute('data-af-group');
+      var v = b.getAttribute('data-af-val');
+      b.setAttribute('aria-pressed', state[g] === v ? 'true' : 'false');
+    });
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = matches(c);
+      c.classList.toggle('af-hidden', !ok);
+      if (ok) shown += 1;
+    });
+    navItems.forEach(function(li){
+      li.classList.toggle('af-hidden', !matches(li));
+    });
+    navLists.forEach(function(ul){
+      var vis = ul.querySelectorAll('li:not(.af-hidden)').length;
+      ul.classList.toggle('af-hidden', vis === 0);
+      var prev = ul.previousElementSibling;
+      if (prev && prev.tagName === 'H3') prev.classList.toggle('af-hidden', vis === 0);
+    });
+    var active = state.field !== 'all' || state.verify !== 'all' || state.highlight !== 'all';
+    if (resetBtn) resetBtn.hidden = !active;
+    if (emptyEl) emptyEl.classList.toggle('af-hidden', shown !== 0);
+    if (countEl) {
+      if (!active) {
+        countEl.textContent = lang === 'ja' ? ('全 ' + total + ' 件を表示中') : ('Showing all ' + total + ' works');
+      } else {
+        countEl.textContent = lang === 'ja' ? (shown + ' / ' + total + ' 件が一致') : ('Showing ' + shown + ' of ' + total + ' works');
+      }
+    }
+    if (syncUrl && history && history.replaceState) {
+      var q = new URLSearchParams();
+      if (state.field !== 'all') q.set('field', state.field);
+      if (state.verify !== 'all') q.set('verify', state.verify);
+      if (state.highlight !== 'all') q.set('highlight', state.highlight);
+      var qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var g = b.getAttribute('data-af-group');
+      var v = b.getAttribute('data-af-val');
+      state[g] = (state[g] === v && v !== 'all') ? 'all' : v;
+      apply(true);
+    });
+  });
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function(){
+      state.field = 'all'; state.verify = 'all'; state.highlight = 'all';
+      apply(true);
+    });
+  }
+  apply(false);
+})();
+</script>
+<!-- archive-script:end -->
+</body></html>
