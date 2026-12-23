@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/behavioral-sir-minimal-jets/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/behavioral-sir-minimal-jets/">English</a></span></nav>
 <p><a href="../../../ja/research.html#behavioral-sir-minimal-jets">← 研究</a></p>
 <article>
 <h1>Minimal jet orders in a positive behavioral SIR model</h1>
@@ -139,14 +151,13 @@
     <p class="note">補足の k = 7/2 と 1 + √2 の証明書は、主定理の範囲を広げません。全指数や例外的なファイバーの分類、すべての四階 jet での曖昧さ、未知の k や N0、雑音のあるデータからの推定、数値的な安定性は扱いません。</p>
     <p class="note">Pant、Saucedo、Pogudin の模型と補助状態の定式化、Demin、Pogudin、Rackauckas の五階上界に使う観測体の定理を土台にしています。関連論文の証明では Ovchinnikov、Pogudin、Thompson と、Hong、Ovchinnikov、Pogudin、Yap の識別可能性の理論を使っており、これらの模型と理論に感謝します。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>For each fixed known k = 2, 3, 5/2 and known N0 &gt; 0, exact infectious-population jets identify positive rates and states at minimal order four locally and five globally, for generic true points. Documented checks: Prose proof, supported by exact positive-branch certificates for the three exponents. The certificates were checked by two algebraic implementations. Limits: The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability. Details: Paper 15. In the positive behavioral SIR model, four exact derivatives of the infectious population, together with its value at one time, suffice locally; five are needed globally, for generic true points. Here k is fixed and known, separately at 2, 3 or 5/2, and the total population N0 &gt; 0 is known. Generic means an open dense set in the positive domain; global comparison includes every positive competitor with the same k and N0. Distinct regular positive points sharing the same fourth-order jet yield a nonempty open set of ambiguity. The certificates can be used to compare local identifiability with uniqueness throughout the positive domain.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>thm:main</code> <span class="muted">(thm:main)</span> For each fixed known k=2,3,5/2 and each known N0&gt;0, generic local minimal jet order is 4 and generic global minimal order against all positive same-k competitors is 5.</li>
 <li><code>prop:upper</code> <span class="muted">(prop:upper)</span> The observation field on the rational cover is generated by J5; its observable quantities recover all positive rates and states against every same-jet competitor at generic true points.</li>
@@ -155,26 +166,21 @@
 <li><code>sec:minimal</code> <span class="muted">(sec:minimal)</span> Dimension and constant rank exclude generic local identification below order four; positive scaling preserves the result at every N0&gt;0.</li>
 <li><code>sec:scope</code> <span class="muted">(sec:scope)</span> Additional interval certificates include k=7/2 and 1+sqrt(2), with a changed initial point; the main theorem is not extended to those exponents.</li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>For each fixed, known **k = 2, 3, 5/2** and known **N0 &gt; 0**, the infectious population I(t) and its exact derivatives at one time identify positive rates and states at minimal jet order **four locally and five globally**, for generic true points.
 Global comparison includes **every positive competitor with the same k and N0**.
 The positive fourth-order ambiguity certificates help researchers distinguish local identifiability from uniqueness throughout the positive domain.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The supplementary certificates at k = 7/2 and 1 + √2 do not extend the main theorem. The result does not classify all exponents or exceptional fibers, assert ambiguity at every fourth-order jet, or address unknown k or N0, noisy-data estimation or numerical stability.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md</p>
 <pre><code>python3 -B verify.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{behavioral-sir-minimal-jets,
   title = {{Minimal jet orders in a positive behavioral SIR model}},

@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/three-body-brake-orbit-certificates/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/three-body-brake-orbit-certificates/">English</a></span></nav>
 <p><a href="../../../ja/research.html#three-body-brake-orbit-certificates">← 研究</a></p>
 <article>
 <h1>等質量三体問題の、選んだ周期ブレーキ軌道の区間認証</h1>
@@ -91,37 +103,31 @@
 <div class="work card">
 <dl class="work-summary"><div><dt>問い</dt><dd>既に数値的に見つかった候補の近くに、真の周期解が存在するか。</dd></div><div><dt>分かったこと</dt><dd>13個の規格化した箱で非定数・無衝突の周期解を認証し、10個では二実装が同じ解を認証しました。</dd></div><div><dt>確かめ方</dt><dd>区間の流れとKrawczykの包含。既定の有理数検査は保存した流れ・微分の包含を前提とします。</dd></div></dl><p class="plain">三つの質点が、衝突せず同じ運動へ戻る周期解を、公開された数値候補の近くで区間演算により認証しました。23個の保存証明書と10組の同一解比較を配布し、有限の終端計算と論文の表を確かめられます。</p><figure><svg viewBox="0 0 360 298" role="img" aria-label="公開した13個の規格化した箱の証明書対応表。10個は二実装の同一解比較あり" style="width:100%;max-width:440px;height:auto;display:block"><text x="38" y="23" text-anchor="middle" fill="var(--fg)" font-size="14">箱</text><text x="124" y="23" text-anchor="middle" fill="var(--fg)" font-size="14">Arb</text><text x="210" y="23" text-anchor="middle" fill="var(--fg)" font-size="14">MPFR</text><text x="296" y="23" text-anchor="middle" fill="var(--fg)" font-size="14">CAPD</text><text x="38" y="52" text-anchor="middle" fill="var(--fg)" font-size="14">1</text><circle cx="124" cy="47" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="47" r="5" fill="var(--fig-no)" stroke="var(--fig-no)" stroke-width="1.5"/><circle cx="296" cy="47" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="68" text-anchor="middle" fill="var(--fg)" font-size="14">2</text><circle cx="124" cy="63" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="63" r="5" fill="var(--fig-no)" stroke="var(--fig-no)" stroke-width="1.5"/><circle cx="296" cy="63" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="84" text-anchor="middle" fill="var(--fg)" font-size="14">3</text><circle cx="124" cy="79" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="79" r="5" fill="var(--fig-no)" stroke="var(--fig-no)" stroke-width="1.5"/><circle cx="296" cy="79" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="100" text-anchor="middle" fill="var(--fg)" font-size="14">4</text><circle cx="124" cy="95" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="95" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="95" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="116" text-anchor="middle" fill="var(--fg)" font-size="14">5</text><circle cx="124" cy="111" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="111" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="111" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="132" text-anchor="middle" fill="var(--fg)" font-size="14">6</text><circle cx="124" cy="127" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="127" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="127" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="148" text-anchor="middle" fill="var(--fg)" font-size="14">10</text><circle cx="124" cy="143" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="143" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="143" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="164" text-anchor="middle" fill="var(--fg)" font-size="14">11</text><circle cx="124" cy="159" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="159" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="159" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="180" text-anchor="middle" fill="var(--fg)" font-size="14">12</text><circle cx="124" cy="175" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="175" r="5" fill="var(--fig-no)" stroke="var(--fig-no)" stroke-width="1.5"/><circle cx="296" cy="175" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="196" text-anchor="middle" fill="var(--fg)" font-size="14">13</text><circle cx="124" cy="191" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="191" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="191" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="212" text-anchor="middle" fill="var(--fg)" font-size="14">14</text><circle cx="124" cy="207" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="207" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="207" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.5"/><text x="38" y="228" text-anchor="middle" fill="var(--fg)" font-size="14">15</text><circle cx="124" cy="223" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="223" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="223" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="38" y="244" text-anchor="middle" fill="var(--fg)" font-size="14">16</text><circle cx="124" cy="239" r="5" fill="var(--fig-yes)" stroke="var(--fig-yes)" stroke-width="1.5"/><circle cx="210" cy="239" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="296" cy="239" r="5" fill="none" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="276" text-anchor="middle" fill="var(--muted)" font-size="14">23証明書 · 二実装で比較した箱は10個</text></svg><figcaption>点は保存した証明書の対応を示します。二実装の10組は、有理数の中心の一致、箱の包含、外側の箱での一意性により同じ解を比較しています。13個はパラメータ箱の数で、異なる形の軌道の数ではありません。</figcaption></figure><div class="links"><a href="https://github.com/tkmt-lab/three-body-brake-orbit-certificates/blob/6f43f9eb90e21f0ea8c5ad219f15f57e9355d53d/paper/article.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/three-body-brake-orbit-certificates">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.23830274">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.23830273">全版のDOI</a> · <a href="https://github.com/tkmt-lab/three-body-brake-orbit-certificates/blob/6f43f9eb90e21f0ea8c5ad219f15f57e9355d53d/claims.json">claims.json</a> · 公開日 2026-10-31</div><p class="note">13個は幾何学的に異なる軌道の数ではありません。最小周期・安定性・目録の完全性は未確定です。既定の検査はODEを再積分せず、模型と四分の一周期の対称性の議論は実装間で共有しています。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>This work certifies periodic solutions of the planar equal-mass three-body equations in thirteen parameter boxes around published numerical candidates. Documented checks: Interval-flow certificates, strict Krawczyk inclusion and local uniqueness; exact rational terminal checks of 23 saved certificates and ten same-zero comparisons. Default checks do not reintegrate the ODE. Limits: The finite checker assumes the saved flow and derivative enclosures. Thirteen boxes do not establish thirteen geometrically distinct orbits, least periods, stability or catalogue completeness. Details: Paper 10. Thirteen boxes for rows 1-6 and 10-16 contain nonconstant, collision-free periodic solutions. Arb supplies thirteen certificates; handwritten MPFR covers rows 1, 2, 3, 12 and CAPD covers 4, 5, 6, 10, 13, 14. Equal rational centers, nested boxes and outer-box uniqueness identify the same normalized zero in ten pairs. Rows 11, 15 and 16 are Arb-only; second routes for 11 and 16 remain on hold. The default checker proves finite terminal implications conditional on saved flow/derivative enclosures; it does not regenerate integrations or certify geometric distinctness, least period, stability or completeness. The numerical candidates are due to Hristov and collaborators.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>claims-0</code> Existence of a nonconstant collision-free periodic solution in each of 13 normalized parameter boxes, conditional on the stated validated-flow and symmetry premises.</li>
 <li><code>claims-1</code> Local uniqueness of the reduced zero in each box.</li>
 <li><code>claims-2</code> Exact matching centers and nested boxes identify the same reduced zero in ten implementation pairs.</li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Thirteen parameter boxes around published numerical candidates each contain a nonconstant, collision-free periodic solution of the planar equal-mass three-body equations; in ten boxes two flow implementations certify the same normalized solution. The finite checker is conditional on the saved flow and derivative enclosures.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The finite checker assumes the saved flow and derivative enclosures. Thirteen boxes do not establish thirteen geometrically distinct orbits, least periods, stability or catalogue completeness.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Check the records</p>
 <pre><code>python3 -B check_all.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{three-body-brake-orbit-certificates,
   title = {{Interval certification of selected equal-mass three-body periodic brake orbits}},

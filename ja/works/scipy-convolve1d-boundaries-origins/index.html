@@ -39,22 +39,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/scipy-convolve1d-boundaries-origins/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -71,7 +83,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/scipy-convolve1d-boundaries-origins/">English</a></span></nav>
 <p><a href="../../../ja/research.html#scipy-convolve1d-boundaries-origins">← 研究</a></p>
 <article>
 <h1>SciPy convolve1d の境界・原点・近対称核の回帰試験データと再生ツール</h1>
@@ -127,14 +139,13 @@
     <p class="note">返値はすべて、Linux x86_64 の NumPy/CPU float64 の一次元の経路で測ったものです。小さい整数の入力での照合と、モードや原点の識別は、SciPy 1.17.0 の指定した入力だけが対象です。申告した原点が両立するかの判定には、予定した座標がすべてそろっている必要があります。166 座標が扱うのは対称の枝と一般の枝で、反対称の枝はソースコードから記述したもので、この照合では測っていません。係数の規則が通常の利用で影響するかは測っていません。符号の逆転と剰余類での打ち消しは、第一段だけを通った参考例です。一般の恒等式の証明は文章によるものだけです。</p>
     <div class="links"><a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25508683">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25508682">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/releases/tag/v1.0.0">v1.0.0</a> · 2026-12-22 · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/commit/d1db98ef313a2f57964e3709b330abba41a9534b"><code>d1db98ef313a</code></a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/claims.json">主張と検証記録</a> · <a href="https://github.com/tkmt-lab/scipy-convolve1d-boundaries-origins/blob/d1db98ef313a2f57964e3709b330abba41a9534b/VERIFICATION-RECORD.md">検証の段階の記録</a></div>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>Saved inputs and CPU returns let developers compare implementations of scipy.ndimage.convolve1d with exact sums for five boundary extensions. In SciPy 1.17.0 and 1.18.1, reversing a one-sided kernel at the near-symmetry threshold can turn a missing contribution into an extra one at the same coordinate. The Python tools replay the saved examples without SciPy. Documented checks: Stage-1 and stage-2 verification by separate verifiers; only accepted stage-2 ranges are claimed (10 accepted, 2 conditional, 1 not applicable, 11 not received across the 24 stage-2 rows of the bundled stage table). Bundled check_packet.py regenerates seven tables and 15 metrics (periodic data include convolve1d and correlate1d, wrap and grid-wrap), checks the integer matrices, recounts boundary schedules and full-length origin declarations, and replays proof examples and the 39 saved threshold and control rows under python3 -B and -OB, without calling SciPy. It computes E/L model differences. The 166/166 return matches per version are cited from stage 2. Limits: Sign reversal with exact intermediates and residue-class cancellation are first-stage reference examples only. Mode fingerprints, minimal saved sets, origin R and the 19 regression cells / 69 coordinates are not claimed. SciPy 1.18.1 additional measurements are missing (0/180 components, 0/22 coordinates). Ordinary API use is unmeasured. Linux x86_64 NumPy/CPU float64 only; no formalization. Details: Read claims.json for the scope and VERIFICATION-RECORD.md for the stages. Run python3 -B check_packet.py and python3 -OB check_packet.py in the root of tkmt-lab/scipy-convolve1d-boundaries-origins at v1.0.0, commit d1db98ef313a2f57964e3709b330abba41a9534b. Version DOI 10.5281/zenodo.25508683, concept DOI 10.5281/zenodo.25508682 (all versions), released 2026-12-22.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>C1</code></li>
 <li><code>C2</code></li>
@@ -145,25 +156,20 @@
 <li><code>C7</code></li>
 <li><code>C8</code></li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>The real-operator results cover five boundary extensions, periodic transposition and mirror weights. Integer checks and identification of modes and origins use the specified SciPy 1.17.0 family. Origin Q requires a complete schedule. The coefficient comparison covers odd-length kernels on the one-dimensional NumPy/CPU float64 path with wrap and axis 0 in SciPy 1.17.0 and 1.18.1. Both directions and all legal origins give 74 inputs per version. E uses one end tap 2^-d at d=51,52,53 (18 coordinates each). L uses length-seven kernels with b=±h, h=2^-52 (56 each). Predictions match 166/166 returns and 40/166 differ from the definition sum per version. The E subset with centre origin has 6 inputs / 18 coordinates per version. The scientific claims stay within the accepted stage-2 ranges. The 166 coordinates per version cover the symmetric and general branches only. The antisymmetric branch is described from source and has no measured coordinate in this comparison.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>Sign reversal with exact intermediates and residue-class cancellation are first-stage reference examples only. Mode fingerprints, minimal saved sets, origin R and the 19 regression cells / 69 coordinates are not claimed. SciPy 1.18.1 additional measurements are missing (0/180 components, 0/22 coordinates). Ordinary API use is unmeasured. Linux x86_64 NumPy/CPU float64 only; no formalization.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduction</p>
 <pre><code>python3 -B check_packet.py
 python3 -OB check_packet.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{scipy-convolve1d-boundaries-origins,
   title = {{SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels}},

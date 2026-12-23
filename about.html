@@ -23,109 +23,38 @@
 <meta name="twitter:image" content="https://tkmt-lab.github.io/assets/og-1200x630.png">
 <meta name="twitter:image:alt" content="The tkmt-lab mark, a glowing blue pentagon woven from strips, on a dark background, with the text tkmt-lab">
 <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/about.html">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-  :root { --fig-yes:#2a9d8f; --fig-no:#e76f51; --fig-np:#d9d9d9; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#ffffff; --link:#1a5fb4; }
-  @media (prefers-color-scheme: dark) { :root { --fig-yes:#3fb8a9; --fig-no:#f08a6c; --fig-np:#727272; --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#141414; --link:#8ab4f8; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  .motto { font-size:.9rem; line-height:1.6; color:var(--muted); margin:0; }
-  .pagenote { font-size:0.85rem; color:var(--muted); }
-  .hero { display:block; flex:none; width:144px; height:auto; border-radius:8px; margin:0; }
-  h2 { font-size:1.1rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
-  p, li { color:var(--fg); }
-  .muted { color:var(--muted); }
-  a { color:var(--link); }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.55rem; margin:0 0 8px; }
+  h2 { font-size:1.1rem; margin:36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  p, li { color:var(--fg); overflow-wrap:anywhere; }
   ul { padding-left:1.2rem; }
-  .work { margin:28px 0 36px; padding:2px 0 2px 16px; border-left:3px solid var(--fig-yes); }
-  .work .num { font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
-  .work .t { font-size:1.2rem; line-height:1.4; font-weight:650; margin:0 0 8px; }
-  .work .links { font-size:.95rem; margin:10px 0 4px; }
-  .work .note { font-size:.9rem; color:var(--muted); margin:4px 0 0; }
+  li { margin:6px 0; }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  figure { margin:12px 0 8px; }
-  figcaption { color:var(--muted); font-size:.9rem; margin-top:4px; }
-  .plain { margin:6px 0 10px; }
-  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
-  .masthead { display:flex; align-items:center; gap:20px; }
-  .byline { margin:4px 0 0; font-size:.9rem; line-height:1.5; text-wrap:balance; }
-  .byline > span { display:block; }
-  .site-links { margin:16px 0 20px; font-size:.88rem; }
-  .axis { font-size:1.18rem; line-height:1.65; font-weight:550; margin:0 0 14px; }
-  .work-index { margin:28px 0 36px; }
-  .work-index h2 { margin-top:0; }
-  .work-index h3 { margin:16px 0 4px; font-size:.82rem; font-weight:650; color:var(--muted); }
-  .index-list { list-style:none; padding:0; margin:0; }
-  .index-list a { display:grid; grid-template-columns:3rem minmax(0,1fr); gap:8px; align-items:baseline; padding:8px 0; text-decoration:none; line-height:1.45; }
-  .index-list a:hover, .index-list a:focus-visible { text-decoration:underline; }
-  .index-num { font-size:.8rem; color:var(--muted); }
-  .work { scroll-margin-top:24px; }
-  .work-summary { margin:14px 0 16px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .work-summary > div { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:12px; margin:6px 0; }
-  .work-summary dt { font-size:.84rem; font-weight:650; color:var(--muted); line-height:1.9; }
-  .work-summary dd { margin:0; }
-  a:focus-visible { outline:2px solid var(--link); outline-offset:4px; border-radius:2px; }
-  @media (max-width:480px) {
-    main { padding-top:24px; }
-    .masthead { gap:14px; }
-    .hero { width:112px; }
-    .byline { font-size:.8rem; }
-    .axis { font-size:1.08rem; }
-    .work { padding-left:12px; }
-    .work-summary > div { display:block; margin:10px 0; }
-    .work-summary dt { display:inline; margin-right:8px; }
-    .work-summary dd { display:inline; }
-  }
-
-  /* Short banner: preserve the complete original mark and its lettering. */
-  .masthead { display:block; }
-  .hero-banner { height:190px; width:100%; margin:0 0 18px; overflow:hidden; background:#060c19; border-radius:6px; }
-  .hero { width:auto; max-width:100%; height:100%; margin:0 auto; border-radius:0; object-fit:contain; object-position:center; mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent); }
-  .byline > span { display:inline; }
-  .byline > span + span::before { content:" · "; }
-  .site-links { margin:10px 0 20px; }
-  .work-index { --index-bg:color-mix(in srgb,var(--fg) 2%,var(--bg)); --index-hover:color-mix(in srgb,var(--fg) 5%,var(--bg)); }
-  .work-index h2 { border-bottom:0; padding-bottom:0; margin-bottom:18px; }
-  .work-index h3 { margin:20px 0 10px; font-size:.75rem; font-weight:650; letter-spacing:.06em; }
-  .index-list { list-style:none; padding:0; margin:0; }
-  .index-list a { color:var(--fg); text-decoration:none; }
-  .index-list a:hover, .index-list a:focus-visible { text-decoration:none; }
-  .index-question { font-size:1rem; font-weight:500; line-height:1.5; }
-  .index-field, .index-meta { color:var(--muted); font-size:.75rem; line-height:1.5; font-weight:400; }
-  .index-arrow { font-size:1rem; color:var(--muted); font-weight:400; }
-  .index-list a:focus-visible { outline:2px solid var(--link); outline-offset:4px; }
-  @media (max-width:480px) {
-    .hero-banner { height:120px; margin-bottom:16px; }
-    .byline > span { display:block; }
-    .byline > span + span::before { content:none; }
-    .work-index h2 { margin-bottom:16px; }
-    .index-question { font-size:.98rem; }
-  }
-
-  /* B: numbered rows, restrained dividers and a field at the right. */
-  .index-list li { border-top:1px solid var(--line); }
-  .index-list li:last-child { border-bottom:1px solid var(--line); }
-  .index-list a { display:grid; grid-template-columns:2rem minmax(0,1fr) 7.2rem 1rem; gap:12px; align-items:start; padding:17px 8px; border-radius:3px; }
-  .index-num { padding-top:3px; font:400 .75rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--muted); }
-  .index-field { text-align:right; padding-top:3px; }
-  .index-arrow { text-align:right; }
-  .index-list a:hover { background:var(--index-hover); }
-  .index-list a:hover .index-question { text-decoration:underline; text-underline-offset:3px; }
-  @media (max-width:480px) {
-    .index-list a { grid-template-columns:1.6rem minmax(0,1fr) 1rem; column-gap:10px; row-gap:5px; padding:14px 4px; }
-    .index-num { grid-row:1 / 3; }
-    .index-field { grid-column:2; grid-row:2; text-align:left; padding-top:0; }
-    .index-arrow { grid-column:3; grid-row:1; }
-  }
-
-  figure { max-width:100%; }
+  td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  td:first-child { white-space:nowrap; padding-right:14px; font-weight:600; }
+  code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @media (max-width:520px) { td:first-child { white-space:normal; width:34%; } }
 </style>
 </head>
-<body><main><p><a href="./">tkmt-lab</a> · <a href="ja/about.html">日本語</a></p><h1>Process, acknowledgements and contact</h1>
+<body><main>
+  <header class="site-header">
+    <a class="site-brand" href="./"><img src="assets/favicon.svg" width="28" height="28" alt=""><span>tkmt-lab</span></a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="research.html">Research</a>
+      <a href="essays/">Essays</a>
+      <a href="verification.html">Verification</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+    <span class="site-lang" aria-label="Language"><span class="current-lang">English</span> · <a href="ja/about.html" lang="ja">日本語</a></span>
+  </header>
+  <h1>Process, acknowledgements and contact</h1>
   <p>I publish results with documented checks. These packages have not undergone human peer review; publication here does not establish novelty.</p><h2 id="checks">How the work is checked</h2>
   <p>Each release keeps different kinds of evidence apart, and says which applies to each claim:</p>
   <table>
-    <tr><td>Formal proof</td><td>Checked by the Lean 4 kernel. Separately, the Comparator tool checks that the proof proves exactly a statement written in advance by a different agent. Anyone can re-run the build; each repository's GitHub Actions workflow rebuilds the main modules and checks their axioms on every push. Any step from the paper to the formal statement that is not in Lean is said so in the repository.</td></tr>
+    <tr><td>Formal proof</td><td>Checked by the Lean 4 kernel. Separately, the Comparator tool checks that the proof proves exactly a statement written in advance by a different agent. Anyone can re-run the build; each repository's GitHub Actions workflow rebuilds the main modules and checks their axioms on every push. Any step from the paper to the formal statement that is not in Lean is stated explicitly in the repository.</td></tr>
     <tr><td>Independent derivation</td><td>A second proof written by a separate team that did not see the first proof or its code. This does not by itself mean that the statement, expected result or mathematical preparation was withheld. Each work records what was shared; a separate implementation and an AI reading are different checks.</td></tr>
     <tr><td>AI review</td><td>Prose read and recalculated by an AI reviewer.</td></tr>
     <tr><td>Finite computation</td><td>Exhaustive or sampled checks, with their exact ranges.</td></tr>

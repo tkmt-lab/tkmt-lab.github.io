@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/ternary-abelian-square-endpoints/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/ternary-abelian-square-endpoints/">English</a></span></nav>
 <p><a href="../../../ja/research.html#ternary-abelian-square-endpoints">← 研究</a></p>
 <article>
 <h1>三文字の語で、短いアーベル平方はどのくらいの頻度で終わらなければならないか</h1>
@@ -128,14 +140,13 @@
     <div class="links"><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25074896">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25074895">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/commit/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc"><code>730c25b0b45b</code></a>) · 公開日 2026-12-11 · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/VERIFY.md">検証の手順</a></div>
     <p class="note">論文は、上限 7 を超える場合や上限のない場合の数値的な密度、上限 7 の場合の末尾が始まる長さ（48）や周期（9）が最小であることを主張しません。七つの数値の例と最良の加法定数には Lean の証明項がなく、Lean のファイルは条件つきの主張の定義だけを与えます。すべての数値の行を両方向に確かめる単一の独立した検証もありません。先取権、人による査読も対象外です。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>model</code> Ternary finite linear words, including the empty word. Mark i exactly once if at least one abelian square ends at i wholly inside the word, with half-length 1 through h and equal counts of each letter in its two halves.</li>
 <li><code>uniform</code> For each fixed integer h from 1 to 7 and every integer n &gt;= 0, lambda*n-(2*h-1) &lt;= M_h(n) &lt;= floor(lambda*n). The limiting density equals lambda.</li>
@@ -159,21 +170,15 @@
 <li><code>literature</code> For references 1 to 3, periodization and a finite join check give all seven upper coefficients; the local lower coefficient at cap seven is 2/13.</li>
 <li><code>lean</code> L1: conditional finite-length bounds and the corresponding limit for any positive cap with an integer potential and an optimal labeled closed walk.</li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Finite linear ternary words over {0,1,2} with distinct marked right endpoints for abelian squares of half-length 1 &lt;= k &lt;= h and integer caps 1 &lt;= h &lt;= 7: proves limiting densities 0 (h=1..3), 2/13 (h=4..6, with M_4=M_5=M_6 and sharp 13 M_h(n) &gt;= 2n - 14), and 2/9 (h=7, periodic increment +2 every 9 letters from n &gt;= 48 and sharp 9 M_7(n) &gt;= 2n - 23 attained at n = 25 + 9q), backed by suffix-graph integer potentials, periodic witnesses, six reproduced tables, and conditional Lean statement definitions.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from README.md#Reproduce</p>
 <pre><code>set -eu
 python3 -B verify_manifest.py
@@ -188,6 +193,7 @@ cp paper.tex &quot;$work/&quot;
 cmp paper.pdf &quot;$work/paper.pdf&quot;
 python3 -B verify_manifest.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{ternary-abelian-square-endpoints,
   title = {{How often must a short abelian square end in a ternary word?}},

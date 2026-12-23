@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/outerplanar-neighborhood-coloring/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/outerplanar-neighborhood-coloring/">English</a></span></nav>
 <p><a href="../../../ja/research.html#outerplanar-neighborhood-coloring">← 研究</a></p>
 <article>
 <h1>外平面グラフの近傍彩色に必要な色数</h1>
@@ -95,35 +107,28 @@
     <div class="links"><a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/paper/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24789328">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24789327">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/commit/afe96bdaece6f65c6c1657025f27b527423ecd4a"><code>afe96bdaece6</code></a>) · 公開日 2026-12-04 · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/outerplanar-neighborhood-coloring/blob/afe96bdaece6f65c6c1657025f27b527423ecd4a/packet/checks/README.md">検査付録</a></div>
     <p class="note">予想 9.1(c) と平面グラフ全体の値は主張しません。新しい下界や、(g) の独自の上界も主張しません。任意のグラフを構成で覆うことと、部品を代表で置き換える帰納は紙上で証明したもので、Lean が検査するのは (f) の 4 色の固定表と小例だけです。先取権、人による査読も対象外です。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>A coloring is conflict-free on a neighborhood if some color occurs exactly once in it, and unique-maximum if its largest color occurs exactly once. The paper determines the least palette size that suffices for every graph in three families of outerplanar graphs, and in graphs of treewidth at most two, giving general upper bounds that match previously known lower bounds. Documented checks: Blind in-lab checks confirmed the three bounds with their own upper-bound tables and lower-bound witnesses; across the checks the upper bounds rest on two certificate designs and three implementations. The packet commands match every file against the manifest, rebuild the paper and the three certificate tables byte for byte, replay the finite certificates and the literature count, and build the Lean 4.35.0 sources, which check the fixed four-color table for (f) and small examples with native_decide. The release CI runs these commands. Limits: The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>statementE</code> Three is the least number of colors sufficient for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices.</li>
 <li><code>statementFOuter</code> Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every outerplanar graph without isolated vertices.</li>
 <li><code>statementFWidthTwo</code> Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every graph of treewidth at most two without isolated vertices.</li>
 <li><code>statementG</code> Three is the least number of colors sufficient for unique-maximum coloring of closed neighborhoods in every outerplanar graph, including graphs with isolated vertices.</li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Least palette sizes for neighborhood colorings: 3 colors suffice and are needed for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices; 4 for unique-maximum coloring of open neighborhoods in every outerplanar graph, and in every graph of treewidth at most two, without isolated vertices; 3 for unique-maximum coloring of closed neighborhoods in every outerplanar graph. All lower bounds are previously known; the new results are the general upper bounds for open neighborhoods (the closed-neighborhood upper bound also follows from Sedlar and Škrekovski).</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The paper does not claim Conjecture 9.1(c) or the values for planar graphs in general. Coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, not in Lean.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from README.md#Reproduce</p>
 <pre><code>python3 -B verify_manifest.py check
 work=$(mktemp -d)
@@ -148,6 +153,7 @@ cmp MANIFEST.json &quot;$work/rebuilt/MANIFEST.json&quot;
 cp -R &quot;$work/rebuilt/checks&quot; &quot;$work/lean&quot;
 (cd &quot;$work/lean&quot; &amp;&amp; LEAN_NUM_THREADS=1 lake build)</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{outerplanar-neighborhood-coloring,
   title = {{Sharp neighborhood coloring bounds for outerplanar graphs}},

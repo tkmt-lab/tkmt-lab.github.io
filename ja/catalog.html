@@ -10,35 +10,36 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/base.css">
 <style>
-  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#ffffff; --link:#1a5fb4; --code-bg:#f5f5f7; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#141414; --link:#8ab4f8; --code-bg:#1f1f1f; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.8 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  h2 { font-size:1.1rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.55rem; margin:0 0 6px; }
+  h2 { font-size:1.1rem; margin:36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
   p, li { color:var(--fg); }
-  .muted { color:var(--muted); }
-  a { color:var(--link); }
   ul, ol { padding-left:1.2rem; }
-  table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
-  td:first-child { white-space:nowrap; padding-right:12px; }
-  code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
-  pre { background:var(--code-bg); border-radius:6px; padding:10px 12px; font-size:.85rem; line-height:1.5; }
-
-  table { table-layout:fixed; }
-  td, code { overflow-wrap:anywhere; word-break:normal; }
-  td:first-child { white-space:normal; width:32%; }
-  pre { max-width:100%; box-sizing:border-box; overflow-x:auto; white-space:pre; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; table-layout:fixed; }
+  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; overflow-wrap:anywhere; word-break:normal; }
+  td:first-child { white-space:normal; width:32%; padding-right:12px; }
+  code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
+  pre { max-width:100%; background:var(--code-bg); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow-x:auto; white-space:pre; font-size:.85rem; line-height:1.5; }
   pre code { overflow-wrap:normal; }
 </style>
 </head>
 <body>
 <main>
-  <p class="muted"><a href="./">tkmt-lab</a> · <a href="../catalog.html">English</a> · 日本語</p>
+  <header class="site-header">
+    <a class="site-brand" href="./"><img src="../assets/favicon.svg" width="28" height="28" alt=""><span>tkmt-lab</span></a>
+    <nav class="site-nav" aria-label="共通案内">
+      <a href="research.html">研究</a>
+      <a href="essays/">エッセイ</a>
+      <a href="verification.html">検証</a>
+      <a href="catalog.html" aria-current="page">目録</a>
+      <a href="about.html">進め方と感謝</a>
+    </nav>
+    <span class="site-lang" aria-label="言語"><a href="../catalog.html" lang="en">English</a> · <span class="current-lang">日本語</span></span>
+  </header>
   <h1>成果の目録</h1>
-  <p>ここでは成果と記録された確認方法を紹介します。公開した一式は人間の専門家による査読を受けておらず、目録への掲載が新しさを確定するものではありません。</p>
+  <p>ここでは成果と記録された確認方法を紹介します。公開している成果物一式は人間の専門家による査読を受けておらず、目録への掲載が学術的な新規性を確定するものではありません。</p>
   <p class="muted">研究室が公開したすべての成果を、機械で読める一つのファイルに</p>
 
   <p><a href="../catalog.json"><code>/catalog.json</code></a> は、tkmt-lab が公開したすべての研究と、その中のすべての主張の一覧です。主張ごとに、どんな種類の証拠があるか、Lean の主張文と証明がどこにあるか、どうすれば確かめ直せるか、何を主張していないかを書いています。主な読み手は、成果を見つけ、読み、確かめようとする AI エージェントです。人が読んでも使えます。</p>

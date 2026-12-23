@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/cylinder-star-edge-coloring/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/cylinder-star-edge-coloring/">English</a></span></nav>
 <p><a href="../../../ja/research.html#cylinder-star-edge-coloring">← 研究</a></p>
 <article>
 <h1>円筒格子の 6 色スター辺彩色が成り立つ周の長さの最適な下限</h1>
@@ -95,14 +107,13 @@
     <div class="links"><a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24754288">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24754287">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/commit/b5c6346979619d07a3a73637e9fd432067f669aa"><code>b5c634697961</code></a>) · 公開日 2026-12-03 · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/blob/b5c6346979619d07a3a73637e9fd432067f669aa/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/cylinder-star-edge-coloring/tree/b5c6346979619d07a3a73637e9fd432067f669aa/packet/reviews">検証記録</a></div>
     <p class="note">周の長さ 19 で自由端の円筒に 6 色の彩色がなくなる最小の高さ（17 以上 163 以下にあります）、ほかの周の長さでのすべての高さにわたるトーラスの分類、予想 3 は主張しません。先取権、人による査読も対象外です。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>A star edge-colouring is a proper edge-colouring in which every simple four-edge path and every four-cycle uses at least three colours. The paper shows that six colours suffice for every cylindrical grid C_m □ P_n with circumference at least 20 and height at least 3, and that 20 is the least circumference threshold in Conjecture 1 of Holub, Lužar, Mihaliková, Mockovčiaková and Soták for each fixed height threshold of at least three. Documented checks: Independent checks confirmed the height-12 seeds and progressions, and two blind reports by different methods, a five-row window enumeration and a vertex-star enumeration, confirmed the circumference-19 obstruction. The fourteen packet commands match every file against the manifest, regenerate the tables and the byte-identical PDF, replay the colourings and the CNF/LRAT certificates with two checkers, rebuild the width-19 band libraries, and match the nine Lean source modules to a recorded Lean 4.35.0 kernel build of upper_ge20 whose axioms are propext, Classical.choice and Quot.sound. The release CI runs these commands; it does not recompile the Lean sources. Limits: The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>torus-twelve</code> For every m ≥ 20, χ′st(C_m □ C_12) = 6. Conjecture 2 admits K=20 and a common existential height 12.</li>
 <li><code>cylinder-upper</code> For all m ≥ 20 and n ≥ 3, χ′st(C_m □ P_n) = 6. Thus (20,3) suffices in Conjecture 1.</li>
@@ -113,21 +124,15 @@
 <li><code>nineteen-free</code> There exists an integer N₀ ≥ 3 such that for every N ≥ N₀ the free cylinder C19 □ P_N has no six-coloring and has index 7.</li>
 <li><code>optimal-threshold</code> For each fixed finite integer K₂ ≥ 3, the least nonnegative integer K₁ in Conjecture 1 is 20.</li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Star chromatic index of cylindrical grids with six colours: for every m&gt;=20 the torus C_m x C_12 and every cylinder C_m x P_n (n&gt;=3) have index 6, so (20,3) suffices in Conjecture 1 and K=20 with common height 12 in Conjecture 2; index 6 for every height n&gt;=3 at circumferences 13, 17, 23, 31 and 35; at circumference 11 the index is 6 for heights 3-8 and 7 from height 9; at circumference 19 the cylinder has index 6 for heights 3 through 16, every torus C_19 x C_n (n&gt;=3) has index 7, and the free cylinder C_19 x P_N has index 7 for all large N; for each fixed finite K_2&gt;=3 the least K_1 in Conjecture 1 is 20.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The paper does not claim the first impossible free height at circumference 19 (it lies between 17 and 163 inclusive), all-height torus classifications at other circumferences, or Conjecture 3.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>packet</code> · shell <code>bash</code> · from README.md#Reproduce</p>
 <pre><code>set -eu
 python3 -B verify_manifest.py
@@ -144,6 +149,7 @@ python3 -B stars/replay.py
 python3 -B formal/verify_receipt.py
 python3 -B verify_manifest.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{cylinder-star-edge-coloring,
   title = {{The sharp circumference threshold for six-colour star edge-colourings of cylindrical grids}},

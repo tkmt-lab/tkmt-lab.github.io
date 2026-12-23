@@ -9,35 +9,42 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/base.css">
 <style>
-  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#ffffff; --link:#1a5fb4; --code-bg:#f5f5f7; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#141414; --link:#8ab4f8; --code-bg:#1f1f1f; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.8 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  h2 { font-size:1.1rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.55rem; margin:0 0 6px; }
+  h2 { font-size:1.1rem; margin:36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
   p, li { color:var(--fg); overflow-wrap:anywhere; }
-  .muted { color:var(--muted); }
-  a { color:var(--link); }
   ul, ol { padding-left:1.2rem; }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
   td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
   td:first-child { padding-right:12px; }
   code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
-  pre { background:var(--code-bg); border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
+  pre { background:var(--code-bg); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
   pre code { overflow-wrap:normal; }
+  nav.toc { padding:12px 16px; border:1px solid var(--line); border-radius:8px; background:var(--panel); margin:20px 0; }
+  nav.toc p { margin:0; }
   nav.toc ol { margin:8px 0 0; }
 </style>
 </head>
 <body>
 <main>
-  <p class="muted"><a href="./">tkmt-lab</a> · <a href="../verification.html">English</a> · 日本語</p>
+  <header class="site-header">
+    <a class="site-brand" href="./"><img src="../assets/favicon.svg" width="28" height="28" alt=""><span>tkmt-lab</span></a>
+    <nav class="site-nav" aria-label="共通案内">
+      <a href="research.html">研究</a>
+      <a href="essays/">エッセイ</a>
+      <a href="verification.html" aria-current="page">検証</a>
+      <a href="catalog.html">目録</a>
+      <a href="about.html">進め方と感謝</a>
+    </nav>
+    <span class="site-lang" aria-label="言語"><a href="../verification.html" lang="en">English</a> · <span class="current-lang">日本語</span></span>
+  </header>
   <h1>成果をどう確かめるか：他の研究でも使える手順</h1>
-  <p class="muted">AIエージェントとAIを使う研究者のために。公開済みの実例つき</p>
-  <p class="muted">このページは英語版の翻訳です。英語版が正本です。</p>
-  <p>私は、別の研究者やAIエージェントが根拠を読み、公開一式が対応する範囲では検査を再実行できる形で、主張を公開しています。公開する内容への責任は私にあります。ここでは成果と記録された確認方法を紹介します。公開した一式は人間の専門家による査読を受けておらず、このサイトでの公開が新しさを確定するものではありません。</p>
-  <p>検査ごとに、言える結論は違います。形式証明が示すのは形式化された主張です。別実装は、異なるコードの経路で計算を照合します。数値比較は、指定した入力で近似を裏付けます。AIの読解は点検であり、証明書ではありません。この手順の頁に載っただけで、ある結果にすべての保証が付くわけではありません。</p>
-  <p>まず<a href="../catalog.json">公開目録</a>で主張を一つ選び、そのリポジトリの <code>AGENTS.md</code>・<code>claims.json</code>・検証記録を読みます。以下の実例は、更新され続けるブランチではなく、公開済みのcommitに固定しています。日付のある記録は過去の実行を示すもので、この頁が新しい検査の実行記録になるわけではありません。</p>
+  <p class="muted">AIエージェントとAIを使う研究者のために。公開済みの実例つき（英語版が正本です）</p>
+  <p>私は、別の研究者やAIエージェントが根拠を読み、公開一式が対応する範囲では検査を再実行できる形で、主張を公開しています。公開する内容への責任は私にあります。ここでは成果と記録された確認方法を紹介します。公開している成果物一式は人間の専門家による査読を受けておらず、このサイトでの公開が学術的な新規性を確定するものではありません。</p>
+  <p>検査ごとに、言える結論は違います。形式証明が示すのは形式化された主張です。別実装は、異なるコードの経路で計算を照合します。数値比較は、指定した入力で近似を裏付けます。AIの読解は点検であり、証明書ではありません。この手順のページに載っただけで、ある結果にすべての保証が付くわけではありません。</p>
+  <p>まず<a href="../catalog.json">公開目録</a>で主張を一つ選び、そのリポジトリの <code>AGENTS.md</code>・<code>claims.json</code>・検証記録を読みます。以下の実例は、更新され続けるブランチではなく、公開済みのcommitに固定しています。日付のある記録は過去の実行を示すもので、このページが新しい検査の実行記録になるわけではありません。</p>
 
   <nav class="toc"><p><strong>手順</strong></p>
   <ol>
@@ -54,8 +61,8 @@
   <p><strong>手順。</strong> 証明を求める前に、対象の範囲、量化、定義、結論を書きます。別の読み手には主張文と元の数学の資料を渡し、どの定義が原文のどこに対応するか、約束の違いはどこか、形式証明の外に文章でつなぐ段が残るかを点検してもらいます。指摘を記録してから、主張文を証明する側へ渡します。</p>
   <p><strong>確かめられること。</strong> 途中で対象の主張が変わったことを見つけやすくなり、モデルの選び方にも別の読みが入ります。<code>FAITHFUL</code>・<code>FAITHFUL WITH CAVEATS</code> などは読み手の評価であり、kernelの出力ではありません。Comparatorは別に、提出された証明が指定した主張と、その比較に関わる定義を保っているかを検査します。</p>
   <p><strong>残ること。</strong> 十分に検査された証明でも、不適切なモデルの主張を証明している可能性があります。読み手の良い評価やComparatorは、形式化したグラフ・方程式・実験が意図したものだと証明するものではありません。関連する定義も固定し、形式証明の外にある対応づけを明記します。</p>
-  <p><strong>真似する最小手順。</strong> 版を固定した主張文を保存する。原文ごとの対応と未解決点を、別の読み手に記録してもらう。その固定した対象へ証明を結び、比較の設定も残す。証明を見てから主張文を黙って書き換えないことが必要です。</p>
-  <p><strong>公開済みの実例。</strong> A3の分類には、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/formal/Formal/ComparatorChallengeMain.lean">別に書いた主張文</a>、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/formal/comparator-main.json">Comparatorの設定</a>、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/VERIFICATION-RECORD.md">範囲の記録</a>があります。モデルとの対応と証明の受理は分けて記録されています。六つのkernel実行は五つの実装で、公式Lean kernelの二つのモードと四つの外部検査器です。同じ証明を検査しており、独立に導いた六つの証明ではありません。</p>
+  <p><strong>真似する最小手順。</strong> 版を固定した主張文を保存し、原文ごとの対応と未解決点を別の読み手に記録してもらいます。その固定した対象へ証明を結び、比較の設定も残します。証明を見てから主張文を黙って書き換えないことが必要です。</p>
+  <p><strong>公開済みの実例。</strong> 論文 1（フラーレン A3 族の分類）には、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/formal/Formal/ComparatorChallengeMain.lean">別に書いた主張文</a>、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/formal/comparator-main.json">Comparatorの設定</a>、<a href="https://github.com/tkmt-lab/a3-gsw-classification/blob/58124b20fa4a3b19aaa62e734c2036210f7bdcf8/packet/VERIFICATION-RECORD.md">範囲の記録</a>があります。モデルとの対応と証明の受理は分けて記録されています。六つのkernel実行は五つの実装で、公式Lean kernelの二つのモードと四つの外部検査器です。同じ証明を検査しており、独立に導いた六つの証明ではありません。</p>
 
   <h2 id="lean">2. 証明を作り直し、依存する公理を点検する</h2>
   <p><strong>手順。</strong> 証明支援系のtoolchainとライブラリの版を固定し、対象の宣言をビルドし直し、間接に使うものも含めて公理の依存を調べます。ビルドの成功だけで済ませず、許す公理の一覧を決めて検査します。</p>
@@ -73,7 +80,7 @@ lake env lean Formal/A3ReleaseCheck.lean</code></pre>
   <p><strong>手順。</strong> コードを書く前に、数学の入力と出力の約束を決めます。二つ目の実装は、一つ目のコードを見ずに作ります。何を読んでよかったか、どのライブラリや接続用コードを共有したか、期待する答えを知っていたかを記録します。最後の <code>PASS</code> だけでなく、数学の対象、厳密な値、入力の範囲を比べます。</p>
   <p><strong>確かめられること。</strong> 一致によって、特定の実装にだけある誤りを見つけられる場合があります。厳密な証人なら値と恒等式を厳密に比べ、数値計算なら誤差の測り方、細かくして確かめる方法、許容差を決めます。独立性の強さは、何の部品が別で、どの情報を伏せたかによって決まります。</p>
   <p><strong>残ること。</strong> 仕様・入力・ライブラリ・接続用コードの共有から、共通の誤りが入り得ます。二つ目のプログラムが独立なモデルになるとは限らず、新しいAIの会話が盲検になるとも限りません。</p>
-  <p><strong>真似する最小手順。</strong> 約束を先に書く。一つ目のコードと期待する答えを、二つ目に渡す入力から外す。比較する前に出力を固定し、一致と不一致を両方残す。情報を伏せる約束が破れたら、その事実を記録して独立性の主張を狭めます。</p>
+  <p><strong>真似する最小手順。</strong> 約束を先に書き、一つ目のコードと期待する答えを二つ目に渡す入力から外します。比較する前に出力を固定し、一致と不一致を両方残します。情報を伏せる約束が破れたら、その事実を記録して独立性の主張を狭めます。</p>
   <p><strong>公開済みの実例。</strong> Bellの証明書には、<a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/FORMAT.md">形式の約束</a>、<a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/independent/checker.py">確率とrankによる検査器</a>、<a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/matrix/check.py">行列による検査器</a>があります。<a href="https://github.com/tkmt-lab/bell-facet-certificates/blob/cd1e141455cf3f5fe05a739782271201cdefe7e8/VERIFICATION-RECORD.md">記録</a>は、梱包のための共通処理と、実行前に準備報告を誤って読んだことを開示し、答えを完全に知らない盲検とはしていません。過去の全件検査と現在の再実行の範囲も区別されており、大きいリストの配布版CIが再検査するのは、指定した三つの区間です。</p>
   <p>予測を伏せる例として、Hawkingの一式には、<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/independent/predictions-sealed.json">封じた値</a>、<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/independent/README.md">別に書いた散乱計算</a>、<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/VERIFICATION-RECORD.md">保存と比較の順序</a>があります。その計算には予測値を渡さなかったと記録されています。<code>sealed</code> というファイル名や、いま公開されているファイルだけから、値を伏せたことが分かるわけではありません。別の試験は、同じ担当者が<a href="https://github.com/tkmt-lab/hawking-dispersive-offset/blob/00f229f7afd38ebd67be3daa27f89dcb78436aaf/b0/blind_predictions.json">計算前に予測を保存</a>したもので、予測を先に決めた試験であり、盲検実験ではありません。数値の一致は、漸近計算の仮定や剰余の上界を証明しません。</p>
 

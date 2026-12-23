@@ -39,22 +39,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/exception-networks-stability-certificates/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -71,7 +83,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/exception-networks-stability-certificates/">English</a></span></nav>
 <p><a href="../../../ja/research.html#exception-networks-stability-certificates">← 研究</a></p>
 <article>
 <h1>例外の2反応網の安定性の証明書</h1>
@@ -114,38 +126,32 @@
 <dl class="evidence">
 <dt>証拠の種類</dt><dd><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></dd>
 </dl>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>This package supplies data and tools for steady-state and stability calculations on the two exceptional networks in Tang–Zhang Example 4. Documented checks: Two prose derivations; two implementations of fixed root-isolation and stability certificate checks. The separate testing was not blind. Limits: The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied. Details: Data and tools for steady-state and stability calculations on the two Tang–Zhang Example 4 networks. Three fixed rational rate vectors have nine certified positive equilibria, three exponentially stable in total. Two written derivations give the all-positive-rate bounds; two implementations recompute the fixed certificates. The two-network certificates are not a general-purpose solver; the separate testing was not blind.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>positive-bound</code> For each of the two networks and every strictly positive rate vector, there are at most three distinct positive equilibria. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
 <li><code>three-implies-one</code> For each network, if there are three distinct positive equilibria, all three are nondegenerate and exactly one is exponentially stable. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
 <li><code>stable-bound</code> For each network and every strictly positive rate vector, at most one positive equilibrium is exponentially stable, including when other positive equilibria are degenerate. <span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">prose-proof</span></li>
 <li><code>fixed-certificates</code> Each of the three fixed rational samples has three nondegenerate positive equilibria and one exponentially stable positive equilibrium. Every archived rational interval and Hurwitz sign is recomputed and compared. <span class="ev" title="evidence kind">finite-computation</span></li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Tang–Zhang Example 4の例外二網について、全6速度定数が正の質量作用系の正平衡点の上限と指数安定性の二つの文章の導出、および固定した有理速度3組・正平衡点9点の根分離区間とRouth–Hurwitz符号を再計算するデータと検査器。</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The result concerns the two fixed networks and the specified rate cases and bounds. It does not provide a general-purpose solver, global dynamics, boundary or nonlinear degenerate stability, or a structural theorem for all 375 networks. A general classification, elimination method, stability principle, re-audit of the 375/373 classification, dissipativity and biological realizability are outside this two-network result. Three positive equilibria are not asserted for every strictly positive rate vector. Cycles and all attracting sets are not bounded by these equilibrium certificates. Cited-author endorsement is not implied.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
 <pre><code>python3 -B verify.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{exception-networks-stability-certificates,
   title = {{Stability certificates for two exceptional reaction networks}},

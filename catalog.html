@@ -11,33 +11,34 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#ffffff; --link:#1a5fb4; --code-bg:#f5f5f7; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#141414; --link:#8ab4f8; --code-bg:#1f1f1f; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  h2 { font-size:1.1rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.55rem; margin:0 0 6px; }
+  h2 { font-size:1.1rem; margin:36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
   p, li { color:var(--fg); }
-  .muted { color:var(--muted); }
-  a { color:var(--link); }
   ul, ol { padding-left:1.2rem; }
-  table { border-collapse:collapse; width:100%; font-size:.95rem; }
-  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
-  td:first-child { white-space:nowrap; padding-right:12px; }
-  code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
-  pre { background:var(--code-bg); border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
-
-  table { table-layout:fixed; }
-  td, code { overflow-wrap:anywhere; word-break:normal; }
-  td:first-child { white-space:normal; width:32%; }
-  pre { max-width:100%; box-sizing:border-box; overflow-x:auto; white-space:pre; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; table-layout:fixed; }
+  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; overflow-wrap:anywhere; word-break:normal; }
+  td:first-child { white-space:normal; width:32%; padding-right:12px; }
+  code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
+  pre { max-width:100%; background:var(--code-bg); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow-x:auto; white-space:pre; font-size:.85rem; line-height:1.5; }
   pre code { overflow-wrap:normal; }
 </style>
 </head>
 <body>
 <main>
-  <p class="muted"><a href="./">tkmt-lab</a> · English · <a href="ja/catalog.html">日本語</a></p>
+  <header class="site-header">
+    <a class="site-brand" href="./"><img src="assets/favicon.svg" width="28" height="28" alt=""><span>tkmt-lab</span></a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="research.html">Research</a>
+      <a href="essays/">Essays</a>
+      <a href="verification.html">Verification</a>
+      <a href="catalog.html" aria-current="page">Catalog</a>
+      <a href="about.html">About</a>
+    </nav>
+    <span class="site-lang" aria-label="Language"><span class="current-lang">English</span> · <a href="ja/catalog.html" lang="ja">日本語</a></span>
+  </header>
   <h1>Catalog of results</h1>
   <p>This catalog records results and documented checks. These packages have not undergone human peer review; inclusion in the catalog does not establish novelty.</p>
   <p class="muted">One machine-readable file for every published result of the lab</p>

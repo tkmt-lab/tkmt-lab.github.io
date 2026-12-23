@@ -1,0 +1,163 @@
+/* Unified design tokens, typography, and masthead for tkmt-lab.github.io */
+:root {
+  --bg: #fbfcfc;
+  --fg: #202a32;
+  --muted: #53636e;
+  --line: #d9e0e4;
+  --link: #165f86;
+  --code-bg: #f1f5f7;
+  --panel: #ffffff;
+  --fig-yes: #278c80;
+  --fig-no: #c76843;
+  --fig-np: #b9c3c8;
+  --badge-yes-fg: #1b655c;
+  --badge-no-fg: #9a4526;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141c23;
+    --fg: #e1e8ed;
+    --muted: #a2b2bf;
+    --line: #34434e;
+    --link: #8bc8e7;
+    --code-bg: #1b262f;
+    --panel: #19232c;
+    --fig-yes: #55baaa;
+    --fig-no: #ed9873;
+    --fig-np: #71818c;
+    --badge-yes-fg: #7ad0c2;
+    --badge-no-fg: #f4b193;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root:lang(ja) body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0;
+  word-break: auto-phrase;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Unified single-row masthead */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 1rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: -.01em;
+}
+
+.site-brand:hover {
+  color: var(--link);
+}
+
+.site-brand img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  border-radius: 5px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.site-lang a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.site-lang a:hover {
+  text-decoration: underline;
+}
+
+.site-lang .current-lang {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    gap: 10px 12px;
+  }
+  .site-nav {
+    width: 100%;
+    order: 3;
+    gap: 6px 12px;
+    padding-top: 2px;
+  }
+}

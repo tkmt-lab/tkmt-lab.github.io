@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/elastic-buchdahl-ball-certificates/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/elastic-buchdahl-ball-certificates/">English</a></span></nav>
 <p><a href="../../../ja/research.html#elastic-buchdahl-ball-certificates">← 研究</a></p>
 <article>
 <h1>Buchdahl の圧縮度の限界を超える相対論的な弾性球の区間証明書</h1>
@@ -92,7 +104,7 @@
 <dl class="work-summary">
       <div><dt>問い</dt><dd>一つの弾性球がコンパクトネス 8/9 を超えることを、全域で認証できるか。</dd></div>
       <div><dt>分かったこと</dt><dd>材料と中心値を一つに固定し、全域の区間認証から 0.91089951 &lt; 2M/R &lt; 0.91180552 を示した。</dd></div>
-      <div><dt>証拠</dt><dd>465 管と 1592 管の二つの区間証明書を、共通の整数区間エンジンで再生。</dd></div>
+      <div><dt>証拠</dt><dd>465 本と 1,592 本の区間チューブ（tube）からなる二つの証明書を、共通の整数区間エンジンで再実行して検証。</dd></div>
     </dl>
     <p class="plain">一つの異方的な弾性球について、正則な中心から最初の有限な表面までを認証し、表面のコンパクトネスが 8/9 を超えることを示しました。指定した Alho–Natário–Pani–Raposo の材料と中心値 δc = 8 で、球の全域にわたり圧力は非負、優勢エネルギー条件が成り立ち、主方向に沿う五つの波動モードの速度の二乗は [0,1] に入ります。証明書は、この固定した例の全域を確かめるために使えます。この族で数値的に 8/9 を超えることは、元の著者らがすでに示しています。</p>
     <figure><svg viewBox="0 0 440 234" role="img" aria-label="固定した弾性球の表面コンパクトネスは0.91089951と0.91180552の間にあり、8/9を超える。" style="width:100%;max-width:440px;height:auto;display:block">
@@ -116,44 +128,38 @@
 <line x1="327.430" x2="327.430" y1="114" y2="132" stroke="var(--fig-yes)" stroke-width="2"/>
 <text x="337.000" y="102.000" fill="var(--fg)" font-size="14" text-anchor="middle">認証区間</text>
 <text x="220.000" y="214.000" fill="var(--muted)" font-size="13" text-anchor="middle">表面コンパクトネス 2M/R（無次元）</text>
-</svg><figcaption>公開した証明書Bの表面コンパクトネスの区間を外向きに丸めた境界で示しており、この一つの異方的な弾性材料・中心値の例は完全流体とは仮定が異なります。</figcaption></figure>
+</svg><figcaption>公開した証明書 B から得た表面コンパクトネスの認証区間（外向き丸め）。一つの異方的な弾性材料と中心値を固定した例であり、Buchdahl の完全流体とは仮定が異なります。</figcaption></figure>
     <div class="links"><a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/9fc9731a504e0b476ec112528fa2fd51cf870abf/paper.pdf">論文（PDF、英語）</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.24083491">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.24083490">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/commit/9fc9731a504e0b476ec112528fa2fd51cf870abf">9fc9731a504e</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/blob/9fc9731a504e0b476ec112528fa2fd51cf870abf/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/elastic-buchdahl-ball-certificates/actions">検査</a> · 2026-11-09</div>
     <p class="note">基準剪断係数は μ = −60 です。対象は一つの構成則と中心値で、物質としての妥当性、任意方向の因果性、動的安定性は扱いません。この異方的な模型は、Buchdahl の完全流体の仮定とは異なります。証明は文章の補題と整数区間の検査により、Lean ファイルは主張文の型検査だけです。</p>
     <p class="note">Alho、Natário、Pani、Raposo による材料、数値例、弾性の枠組みを土台にしており、これらの仕事に感謝します。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>For one fixed material and central value δc = 8, interval certificates establish a regular finite elastic ball with 0.91089951 &lt; 2M/R &lt; 0.91180552, above 8/9; physical material viability and stability are outside the claim. Documented checks: Two interval certificates, with 465 and 1592 tubes, replayed through a shared integer interval engine. Limits: The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement. Details: Paper 14. One anisotropic elastic ball is certified from its regular center to its first finite surface, with surface compactness above 8/9. For the specified Alho–Natário–Pani–Raposo material and central value δc = 8, both pressures are nonnegative, the dominant energy condition holds, and all five principal-direction squared wave speeds lie in [0,1] throughout the ball. The certificates can be used to check this fixed example globally; the numerical exceedance in this family was already established by the original authors.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>existence</code> Regular finite static spherical ball with first transverse zero of radial pressure</li>
 <li><code>continuous-conditions</code> Nonnegative pressures, full DEC, five principal squared speeds in [0,1] on the entire ball</li>
 <li><code>surface-bounds</code></li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>For one Alho–Natário–Pani–Raposo material and central value δc=8, interval certificates establish a regular finite static ball with nonnegative pressures, the dominant energy condition and five principal-direction squared wave speeds in [0,1].
 Its surface compactness satisfies **0.91089951 &lt; 2M/R &lt; 0.91180552**, exceeding 8/9.
 The certificates give a global rigorous check of one anisotropic elastic example in a family whose numerical exceedance was established by those authors; Buchdahl&#x27;s perfect-fluid assumptions differ from this model.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md</p>
 <pre><code>python3 -I -B verify.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{elastic-buchdahl-ball-certificates,
   title = {{An interval certificate for a relativistic elastic ball beyond the Buchdahl compactness value}},

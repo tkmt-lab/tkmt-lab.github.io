@@ -44,22 +44,34 @@
  "url": "https://tkmt-lab.github.io/ja/works/alcubierre-tidal-energy-asymptotics/"
 }
 </script>
+<link rel="stylesheet" href="../../../assets/base.css">
 <style>
-  :root{--fg:#202a32;--muted:#5b6770;--link:#165f86;--line:#d9e0e4;--bg:#fff}
-  @media(prefers-color-scheme:dark){:root{--fg:#e1e8ed;--muted:#a3b0b9;--link:#8bc8e7;--line:#34434e;--bg:#12181c}}
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:24px 16px}
-  a{color:var(--link)}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
   .muted{color:var(--muted)}
-  pre{max-width:100%;box-sizing:border-box;overflow-x:auto;white-space:pre;border:1px solid var(--line);padding:10px}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
   li{margin:6px 0;overflow-wrap:anywhere}
   dt{font-weight:600}
   .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 </style>
 <style>
-  :root{--fig-yes:#2a9d8f;--fig-no:#e76f51;--fig-np:#d9d9d9}
-  @media(prefers-color-scheme:dark){:root{--fig-yes:#3fb8a9;--fig-no:#f08a6c;--fig-np:#727272}}
-  .card{margin:20px 0;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
   .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
   .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
@@ -76,7 +88,7 @@
 </style>
 </head>
 <body><main>
-<nav class="common-nav" aria-label="共通案内"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></nav>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/alcubierre-tidal-energy-asymptotics/">English</a></span></nav>
 <p><a href="../../../ja/research.html#alcubierre-tidal-energy-asymptotics">← 研究</a></p>
 <article>
 <h1>有限の壁を持つ Alcubierre 型の形状：Eulerian 観測者の潮汐制約の下でのエネルギーの一次補正</h1>
@@ -252,35 +264,29 @@
     <p class="note">対象は決めた計量・球対称の形状・Eulerian 観測者と、リーマン曲率全体の電気的部分です。ほかの観測者や曲率成分、ADM 質量、一般のシフト、物質としての実現は扱いません。有理区間の表は有限の例を支え、一様な定理は解析的な証明によります。保存した Lean L1 のファイルは、弱い主張文の型検査であり、この定理の形式的な証明ではありません。</p>
     <p class="note">Alcubierre の計量、Lobo と Visser の Eulerian エネルギーの体積積分、Bobrick と Martire の球対称の形状変分の研究を土台にしています。こうした模型と解析に感謝します。文献と、発散のないシフトを持つ模型との違いは論文に記しています。</p>
 </div>
-<h2>目録の記載</h2>
-<p class="muted">以下は目録（catalog.json）の記載で、英語のままです。</p>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
 <h2>要約</h2>
-<div lang="en">
 <p>This work determines the first correction to the infimum of the energy index for a fixed finite-wall Alcubierre model under an Eulerian tidal bound. Documented checks: Analytic lower and upper bounds, 18 exact rational enclosures, saved symbolic and separate quadrature checks, and a separate derivation from the stated claim. The retained Lean L1 file only type-checks a weaker statement with existential error constants; it is not a formal proof of the theorem. Limits: The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result. Details: Paper 13. The bound is ||E/v^2|| &lt;= eta at every radius and angle. With J = integral_1^R r^2 f′(r)^2 dr, eta[J_R*(eta)-R/(R-1)] tends uniformly to 1/[3R(R-1)^3] for R in [3/2,3]. At v=1/10 the Eulerian slice energy is -J/1200. The finite-wall width stays in [1/2,2]; this is not a thin-wall limit. The lower and constructed upper bounds have scaled errors O(eta^-1/2) and O(eta^-1); no optimizer existence is assumed. Finite calculations support the formulas and examples, while the uniform result rests on the analytic proof.</p>
-</div>
 <h2>主張</h2>
-<div lang="en">
 <ul>
 <li><code>primary_claim</code> Theorem 1: uniform first-order coefficient of the constrained radial energy infimum <span class="muted">[not claimed: finite-eta optimizer existence or uniqueness; optimal remainder rate; other observers; bounds on all curvature components; matter realizability; quantum inequalities; stability; energy-condition satisfaction; global novelty priority; identifying the Eulerian slice-energy integral with ADM mass; the same energy bound for nonmonotone or nonradial profiles, multicomponent shifts, or general divergence-free shifts]</span></li>
 </ul>
-</div>
 <h2>範囲</h2>
-<div lang="en">
 <ul>
 <li>Fixed finite radial wall in the specified Alcubierre metric, monotone C² radial profiles matched at both boundaries, one Eulerian observer&#x27;s electric tidal norm: the first correction coefficient is 1/[3R(R-1)^3] uniformly for R in [3/2,3], with explicit bounds and error orders.</li>
 </ul>
-</div>
 <h2>主張しないこと</h2>
-<div lang="en">
 <ul>
 <li>The result concerns the specified radial profiles, metric, observer and electric Riemann norm. It does not establish a finite-eta optimizer, an optimal remainder rate, bounds for other observers or curvature components, or the same energy bound for general shifts. The slice integral is not ADM mass, and matter realizability, energy conditions, quantum inequalities and stability are outside the result.</li>
 </ul>
-</div>
 <h2>検証</h2>
-<div lang="en">
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the finite checks</p>
 <pre><code>python3 -B check_all.py</code></pre>
 </div>
+</details>
 <h2>引用</h2>
 <pre><code>@misc{alcubierre-tidal-energy-asymptotics,
   title = {{Sharp first-order energy correction under an Eulerian tidal bound for finite-wall Alcubierre profiles}},

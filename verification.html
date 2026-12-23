@@ -10,32 +10,40 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-  :root { --fg:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --bg:#ffffff; --link:#1a5fb4; --code-bg:#f5f5f7; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#141414; --link:#8ab4f8; --code-bg:#1f1f1f; } }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { font-size:1.6rem; margin:0 0 4px; }
-  h2 { font-size:1.1rem; margin:40px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.55rem; margin:0 0 6px; }
+  h2 { font-size:1.1rem; margin:36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
   p, li { color:var(--fg); overflow-wrap:anywhere; }
-  .muted { color:var(--muted); }
-  a { color:var(--link); }
   ul, ol { padding-left:1.2rem; }
   table { border-collapse:collapse; width:100%; font-size:.95rem; }
   td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:top; }
   td:first-child { padding-right:12px; }
   code { font:.9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap:anywhere; }
-  pre { background:var(--code-bg); border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
+  pre { background:var(--code-bg); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
   pre code { overflow-wrap:normal; }
+  nav.toc { padding:12px 16px; border:1px solid var(--line); border-radius:8px; background:var(--panel); margin:20px 0; }
+  nav.toc p { margin:0; }
   nav.toc ol { margin:8px 0 0; }
 </style>
 </head>
 <body>
 <main>
-  <p class="muted"><a href="./">tkmt-lab</a> · English · <a href="ja/verification.html">日本語</a></p>
+  <header class="site-header">
+    <a class="site-brand" href="./"><img src="assets/favicon.svg" width="28" height="28" alt=""><span>tkmt-lab</span></a>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a href="research.html">Research</a>
+      <a href="essays/">Essays</a>
+      <a href="verification.html" aria-current="page">Verification</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="about.html">About</a>
+    </nav>
+    <span class="site-lang" aria-label="Language"><span class="current-lang">English</span> · <a href="ja/verification.html" lang="ja">日本語</a></span>
+  </header>
   <h1>How the work is checked: a reusable procedure</h1>
   <p class="muted">For AI agents and AI-assisted researchers, with published examples</p>
-  <p>I release claims with evidence that another researcher or AI agent can inspect and, where the package supports it, replay. I remain responsible for what I release. I publish results with documented checks. These packages have not undergone human peer review; publication here does not establish novelty.</p>
+  <p>Each claim is released with documented checks and evidence that another researcher or AI agent can inspect and, where supported, replay. I remain responsible for every package published here. These packages have not undergone human peer review; publication here does not establish novelty.</p>
   <p>These are different checks with different conclusions. A formal proof establishes a formal statement. A second implementation tests a computation through another code path. A numerical comparison supports an approximation on stated inputs. An AI reading is a review, not a proof certificate. No result receives all these guarantees merely by appearing in this guide.</p>
   <p>Start with the <a href="catalog.json">public catalog</a>, choose one claim, and read its repository's <code>AGENTS.md</code>, <code>claims.json</code> and verification record. The examples below point to fixed published commits, rather than an unspecified current branch. Their dated records describe prior runs; this guide is not a new execution of those checks.</p>
 
