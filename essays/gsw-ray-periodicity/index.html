@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expand a carbon cage in fixed steps, and straight paths eventually repeat</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #2a9d8f;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/gsw-ray-periodicity/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/gsw-ray-periodicity/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/gsw-ray-periodicity/">
+  <meta name="description" content="In fullerene families glued from flat lattice polygons, generalized Stone-Wales path existence along any integer linear sequence eventually repeats periodically across all 11 Graver families.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Expand a carbon cage in fixed steps, and straight paths eventually repeat">
+  <meta property="og:description" content="In fullerene families glued from flat lattice polygons, generalized Stone-Wales path existence along any integer linear sequence eventually repeats periodically across all 11 Graver families.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/gsw-ray-periodicity/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/gsw-ray-periodicity/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-23">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/gsw-ray-periodicity/" hreflang="ja">日本語</a></nav>
+<main>
+<article>
+<h1>Expand a carbon cage in fixed steps, and straight paths eventually repeat</h1>
+<figure class="fig"><svg role="img" aria-label="Path presence and absence along four linear parameter sequences. After early exceptions, each sequence settles into a fixed period." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="44" y="44" font-family="Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#1f2933">Expand in fixed steps, and path presence eventually repeats</text>
+<text x="44" y="70" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">Four concrete sequences from the paper, one cell per cage (path vs. no path)</text>
+<rect x="44" y="83" width="13" height="13" rx="2.5" fill="#2a9d8f"/>
+<text x="63" y="94" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">Path (periodic tail)</text>
+<rect x="219" y="83" width="13" height="13" rx="2.5" fill="#d96b43"/>
+<text x="238" y="94" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">Path (early isolated hit before period)</text>
+<rect x="514" y="83" width="13" height="13" rx="2.5" fill="#e2e8f0"/>
+<text x="533" y="94" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">No path</text>
+<text x="44" y="140" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">1. K3(5, s) (s = 2 to 41)</text>
+<text x="249" y="140" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#2a9d8f" font-weight="700">Repeats every 5 steps from the start (period 5)</text>
+<rect x="44.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="51.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">2</text>
+<rect x="61.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="79.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="96.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="114.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="132.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="139.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">7</text>
+<rect x="149.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="167.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="184.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="202.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="220.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="227.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">12</text>
+<rect x="237.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="255.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="272.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="290.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="308.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="315.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">17</text>
+<rect x="325.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="343.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="360.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="378.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="396.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="403.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">22</text>
+<rect x="413.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="431.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="448.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="466.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="484.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="491.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">27</text>
+<rect x="501.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="519.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="536.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="554.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="572.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="579.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">32</text>
+<rect x="589.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="607.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="624.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="642.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="660.0" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="667.5" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">37</text>
+<rect x="677.6" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="695.2" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="712.8" y="152" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="730.4" y="152" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<text x="737.9" y="189" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">41</text>
+<path d="M 44.0 149 L 44.0 145 L 129.4 145 L 129.4 149" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<path d="M 132.0 149 L 132.0 145 L 217.4 145 L 217.4 149" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<path d="M 220.0 149 L 220.0 145 L 305.4 145 L 305.4 149" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<text x="756.0" y="167" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">s →</text>
+<text x="44" y="236" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">2. D12(5, s) (s = 1 to 40)</text>
+<text x="259" y="236" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#d96b43" font-weight="700">One exception at s = 2, then period 5 from s = 3 onward</text>
+<rect x="44.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<text x="51.5" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">1</text>
+<rect x="61.6" y="248" width="15" height="22" rx="3" fill="#d96b43"/>
+<text x="69.1" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">2</text>
+<rect x="79.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="86.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">3</text>
+<rect x="96.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="114.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="132.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="149.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="167.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="174.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">8</text>
+<rect x="184.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="202.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="220.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="237.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="255.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="262.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">13</text>
+<rect x="272.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="290.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="308.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="325.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="343.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="350.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">18</text>
+<rect x="360.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="378.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="396.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="413.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="431.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="438.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">23</text>
+<rect x="448.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="466.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="484.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="501.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="519.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="526.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">28</text>
+<rect x="536.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="554.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="572.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="589.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="607.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="614.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">33</text>
+<rect x="624.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="642.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="660.0" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="677.6" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<rect x="695.2" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="702.7" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">38</text>
+<rect x="712.8" y="248" width="15" height="22" rx="3" fill="#2a9d8f"/>
+<rect x="730.4" y="248" width="15" height="22" rx="3" fill="#e2e8f0"/>
+<text x="737.9" y="285" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">40</text>
+<line x1="77.9" y1="242" x2="77.9" y2="274" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="3,2"/>
+<path d="M 79.2 245 L 79.2 241 L 164.6 241 L 164.6 245" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<path d="M 167.2 245 L 167.2 241 L 252.6 241 L 252.6 245" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<path d="M 255.2 245 L 255.2 241 L 340.6 241 L 340.6 245" fill="none" stroke="#2a9d8f" stroke-width="1.3" opacity="0.75"/>
+<text x="756.0" y="263" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">s →</text>
+<text x="44" y="340" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">3. K3(43+2t, 170+5t) (t = 0 to 49)</text>
+<text x="324" y="340" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#d96b43" font-weight="700">Hits only at t = 40, 42; no path from t = 43 onward (period 1)</text>
+<rect x="44.0" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="51.2" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">0</text>
+<rect x="60.7" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="77.4" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="94.1" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="110.8" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="127.5" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="144.2" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="160.9" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="177.6" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="194.3" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="211.0" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="218.2" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">10</text>
+<rect x="227.7" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="244.4" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="261.1" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="277.8" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="294.5" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="311.2" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="327.9" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="344.6" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="361.3" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="378.0" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="385.2" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">20</text>
+<rect x="394.7" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="411.4" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="428.1" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="444.8" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="461.5" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="478.2" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="494.9" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="511.6" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="528.3" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="545.0" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="552.2" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">30</text>
+<rect x="561.7" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="578.4" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="595.1" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="611.8" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="628.5" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="645.2" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="661.9" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="678.6" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="695.3" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="712.0" y="352" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="719.2" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">40</text>
+<rect x="728.7" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="745.4" y="352" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="752.6" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">42</text>
+<rect x="762.1" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="778.8" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="795.5" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="812.2" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="828.9" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="845.6" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="862.3" y="352" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="869.5" y="389" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">49</text>
+<line x1="761.0" y1="346" x2="761.0" y2="378" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="885.0" y="367" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">t →</text>
+<text x="44" y="440" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">4. E10(200+5t, 17+2t, 23+t) (t = 0 to 49)</text>
+<text x="369" y="440" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#d96b43" font-weight="700">Hits only at t = 3, 10, 17, 34; no path from t = 35 onward (period 1)</text>
+<rect x="44.0" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="51.2" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">0</text>
+<rect x="60.7" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="77.4" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="94.1" y="452" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="101.3" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">3</text>
+<rect x="110.8" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="127.5" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="144.2" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="160.9" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="177.6" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="194.3" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="211.0" y="452" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="218.2" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">10</text>
+<rect x="227.7" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="244.4" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="261.1" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="277.8" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="294.5" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="311.2" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="327.9" y="452" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="335.1" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">17</text>
+<rect x="344.6" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="361.3" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="378.0" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="394.7" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="411.4" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="428.1" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="444.8" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="461.5" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="468.8" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">25</text>
+<rect x="478.2" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="494.9" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="511.6" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="528.3" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="545.0" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="561.7" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="578.4" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="595.1" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="611.8" y="452" width="14.5" height="22" rx="2.5" fill="#d96b43"/>
+<text x="619.0" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#d96b43" text-anchor="middle">34</text>
+<rect x="628.5" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="645.2" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="661.9" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="678.6" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="695.3" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="712.0" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="719.2" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">40</text>
+<rect x="728.7" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="745.4" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="762.1" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="778.8" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="795.5" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="812.2" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="828.9" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="845.6" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<rect x="862.3" y="452" width="14.5" height="22" rx="2.5" fill="#e2e8f0"/>
+<text x="869.5" y="489" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="400" fill="#5b6770" text-anchor="middle">49</text>
+<line x1="627.4" y1="446" x2="627.4" y2="478" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="3,2"/>
+<text x="885.0" y="467" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">t →</text>
+<text x="44" y="534" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Dashed lines mark where periodicity starts. Source: tkmt-lab/gsw-ray-periodicity (article v6.3, Sections 6, 7, and 12).</text>
+</svg><figcaption>Path presence and absence along four linear parameter sequences. After early exceptions, each sequence settles into a fixed period.</figcaption></figure>
+<p>Carbon molecules shaped like soccer balls are called fullerenes. Their surface consists solely of pentagons and hexagons. No matter how large the cage grows, it always has exactly 12 pentagons, and only the hexagons increase in number.</p>
+<p>Rearranging bonds on this cage through a generalized Stone-Wales operation requires a special path on the surface. Starting from one pentagon, it steps into an adjacent hexagon and then travels straight in a zigzag from face to face, reaching another pentagon on an even step without visiting any face twice.</p>
+<p>Many such cages can be built by gluing together a finite number of flat polygonal pieces cut along the lines of a triangular lattice. Keeping the number of pieces and the gluing rules fixed while lengthening the edges in constant steps produces an infinite sequence of cages. As the cage grows, a path can cross the seams between pieces any number of times. Does the pattern of which cages have a path and which do not eventually become regular?</p>
+<p>A paper from tkmt-lab gives a general answer to this question. In carbon cages expanded from flat pieces in fixed steps, the presence or absence of a straight path linking two pentagons eventually repeats periodically.</p>
+<h2>Who asked the question</h2>
+<p>Artur Bille, Victor Buchstaber, and Evgeny Spodarev showed that infinitely many fullerenes admit no generalized Stone-Wales operation and posed the open problem of identifying all such fullerenes. In their paper released in 2024 and published in 2025, they stated this problem alongside a precise definition of the straight path.</p>
+<p>Earlier, J. E. Graver organized highly symmetric fullerenes by gluing flat pieces in his 2005 catalogue. Work on fullerene connectivity by Klavdija Kutnar and Dragan Marušič also established that once a step direction is chosen on a fullerene surface, the next face is uniquely determined, so the path never branches.</p>
+<p>In its first paper, tkmt-lab showed that for the twisted family built from the dodecahedron (A3), the existence of a path depends only on a two-stage remainder test. Graver&#x27;s catalogue, however, contains many families of different shapes. Because lengthening the edges can make a path cross the seams between pieces arbitrarily many times, it remained unclear whether one could predict uniformly across families if a path would collide with its own trail far away.</p>
+<h2>The answer: every linear sequence settles into a fixed period</h2>
+<p>The second paper from tkmt-lab proves a general theorem (Theorem 1a) covering sequences of cages built from flat pieces. In any valid fullerene family formed by gluing finitely many convex polygonal pieces whose edges follow the 6 directions of the triangular lattice, expanding the piece vertices and gluing positions in fixed integer steps guarantees that, beyond some point, the presence or absence of a straight path repeats with a fixed period.</p>
+<figure class="fig"><svg role="img" aria-label="Left: a D12 cage built by gluing two flat hexagons, with a straight path crossing the seam. Right: comparison of linear sequences across the D12 parameter plane." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+<rect width="960" height="480" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#1f2933">Flat piece edges grow in fixed steps while the path keeps crossing seams</text>
+<text x="40" y="67" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">Left: D12 pieces (two hexagons along 6 lattice directions)   Right: contrasting linear rays in the D12(r, s) plane</text>
+<line x1="470" y1="88" x2="470" y2="444" stroke="#d8e0e8" stroke-width="1"/>
+<text x="40" y="106" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">Glued flat pieces (D12 family)</text>
+<polygon points="152.0,290.0 224.0,290.0 260.0,227.6 224.0,165.3 152.0,165.3 116.0,227.6" fill="#f7f9fb" stroke="#1f2933" stroke-width="2"/>
+<line x1="116.0" y1="227.6" x2="134.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="116.0" y1="227.6" x2="125.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="125.0" y1="212.1" x2="143.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="125.0" y1="212.1" x2="134.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="196.5" x2="152.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="196.5" x2="143.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="180.9" x2="161.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="180.9" x2="152.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="165.3" x2="170.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="125.0" y1="243.2" x2="143.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="125.0" y1="243.2" x2="134.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="125.0" y1="243.2" x2="116.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="227.6" x2="152.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="227.6" x2="143.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="227.6" x2="125.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="212.1" x2="161.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="212.1" x2="152.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="212.1" x2="134.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="196.5" x2="170.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="196.5" x2="161.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="196.5" x2="143.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="180.9" x2="179.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="180.9" x2="170.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="180.9" x2="152.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="165.3" x2="188.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="258.8" x2="152.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="258.8" x2="143.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="134.0" y1="258.8" x2="125.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="243.2" x2="161.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="243.2" x2="152.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="243.2" x2="134.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="227.6" x2="170.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="227.6" x2="161.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="227.6" x2="143.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="212.1" x2="179.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="212.1" x2="170.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="212.1" x2="152.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="196.5" x2="188.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="196.5" x2="179.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="196.5" x2="161.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="180.9" x2="197.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="180.9" x2="188.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="180.9" x2="170.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="165.3" x2="206.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="274.4" x2="161.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="274.4" x2="152.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="143.0" y1="274.4" x2="134.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="258.8" x2="170.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="258.8" x2="161.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="258.8" x2="143.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="243.2" x2="179.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="243.2" x2="170.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="243.2" x2="152.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="227.6" x2="188.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="227.6" x2="179.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="227.6" x2="161.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="212.1" x2="197.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="212.1" x2="188.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="212.1" x2="170.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="196.5" x2="206.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="196.5" x2="197.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="196.5" x2="179.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="180.9" x2="215.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="180.9" x2="206.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="180.9" x2="188.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="165.3" x2="224.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="290.0" x2="170.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="290.0" x2="161.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="152.0" y1="290.0" x2="143.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="274.4" x2="179.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="274.4" x2="170.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="161.0" y1="274.4" x2="152.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="258.8" x2="188.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="258.8" x2="179.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="258.8" x2="161.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="243.2" x2="197.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="243.2" x2="188.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="243.2" x2="170.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="227.6" x2="206.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="227.6" x2="197.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="227.6" x2="179.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="212.1" x2="215.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="212.1" x2="206.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="212.1" x2="188.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="196.5" x2="224.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="196.5" x2="215.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="196.5" x2="197.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="180.9" x2="233.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="180.9" x2="224.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="180.9" x2="206.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="290.0" x2="188.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="290.0" x2="179.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="170.0" y1="290.0" x2="161.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="274.4" x2="197.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="274.4" x2="188.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="179.0" y1="274.4" x2="170.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="258.8" x2="206.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="258.8" x2="197.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="258.8" x2="179.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="243.2" x2="215.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="243.2" x2="206.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="243.2" x2="188.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="227.6" x2="224.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="227.6" x2="215.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="227.6" x2="197.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="212.1" x2="233.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="212.1" x2="224.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="212.1" x2="206.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="196.5" x2="242.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="196.5" x2="233.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="196.5" x2="215.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="180.9" x2="224.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="290.0" x2="206.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="290.0" x2="197.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="188.0" y1="290.0" x2="179.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="274.4" x2="215.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="274.4" x2="206.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="197.0" y1="274.4" x2="188.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="258.8" x2="224.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="258.8" x2="215.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="258.8" x2="197.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="243.2" x2="233.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="243.2" x2="224.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="243.2" x2="206.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="227.6" x2="242.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="227.6" x2="233.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="227.6" x2="215.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="212.1" x2="251.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="212.1" x2="242.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="212.1" x2="224.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="196.5" x2="233.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="290.0" x2="224.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="290.0" x2="215.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="206.0" y1="290.0" x2="197.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="274.4" x2="233.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="274.4" x2="224.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="215.0" y1="274.4" x2="206.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="258.8" x2="242.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="258.8" x2="233.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="258.8" x2="215.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="243.2" x2="251.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="243.2" x2="242.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="243.2" x2="224.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="227.6" x2="260.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="227.6" x2="251.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="227.6" x2="233.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="251.0" y1="212.1" x2="242.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="290.0" x2="233.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="224.0" y1="290.0" x2="215.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="274.4" x2="242.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="233.0" y1="274.4" x2="224.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="258.8" x2="251.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="242.0" y1="258.8" x2="233.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="251.0" y1="243.2" x2="260.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="251.0" y1="243.2" x2="242.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="260.0" y1="227.6" x2="251.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<polygon points="143.0,243.2 161.0,243.2 152.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="161.0,243.2 170.0,227.6 152.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="161.0,243.2 179.0,243.2 170.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="179.0,243.2 188.0,227.6 170.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="179.0,243.2 197.0,243.2 188.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="197.0,243.2 206.0,227.6 188.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="197.0,243.2 215.0,243.2 206.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="215.0,243.2 224.0,227.6 206.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="344.0,290.0 416.0,290.0 452.0,227.6 416.0,165.3 344.0,165.3 308.0,227.6" fill="#f7f9fb" stroke="#1f2933" stroke-width="2"/>
+<line x1="308.0" y1="227.6" x2="326.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="308.0" y1="227.6" x2="317.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="317.0" y1="212.1" x2="335.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="317.0" y1="212.1" x2="326.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="196.5" x2="344.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="196.5" x2="335.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="180.9" x2="353.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="180.9" x2="344.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="165.3" x2="362.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="317.0" y1="243.2" x2="335.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="317.0" y1="243.2" x2="326.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="317.0" y1="243.2" x2="308.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="227.6" x2="344.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="227.6" x2="335.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="227.6" x2="317.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="212.1" x2="353.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="212.1" x2="344.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="212.1" x2="326.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="196.5" x2="362.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="196.5" x2="353.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="196.5" x2="335.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="180.9" x2="371.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="180.9" x2="362.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="180.9" x2="344.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="165.3" x2="380.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="258.8" x2="344.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="258.8" x2="335.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="326.0" y1="258.8" x2="317.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="243.2" x2="353.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="243.2" x2="344.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="243.2" x2="326.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="227.6" x2="362.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="227.6" x2="353.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="227.6" x2="335.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="212.1" x2="371.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="212.1" x2="362.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="212.1" x2="344.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="196.5" x2="380.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="196.5" x2="371.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="196.5" x2="353.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="180.9" x2="389.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="180.9" x2="380.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="180.9" x2="362.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="165.3" x2="398.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="274.4" x2="353.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="274.4" x2="344.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="335.0" y1="274.4" x2="326.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="258.8" x2="362.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="258.8" x2="353.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="258.8" x2="335.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="243.2" x2="371.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="243.2" x2="362.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="243.2" x2="344.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="227.6" x2="380.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="227.6" x2="371.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="227.6" x2="353.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="212.1" x2="389.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="212.1" x2="380.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="212.1" x2="362.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="196.5" x2="398.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="196.5" x2="389.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="196.5" x2="371.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="180.9" x2="407.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="180.9" x2="398.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="180.9" x2="380.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="165.3" x2="416.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="290.0" x2="362.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="290.0" x2="353.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="344.0" y1="290.0" x2="335.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="274.4" x2="371.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="274.4" x2="362.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="353.0" y1="274.4" x2="344.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="258.8" x2="380.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="258.8" x2="371.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="258.8" x2="353.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="243.2" x2="389.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="243.2" x2="380.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="243.2" x2="362.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="227.6" x2="398.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="227.6" x2="389.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="227.6" x2="371.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="212.1" x2="407.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="212.1" x2="398.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="212.1" x2="380.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="196.5" x2="416.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="196.5" x2="407.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="196.5" x2="389.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="180.9" x2="425.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="180.9" x2="416.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="180.9" x2="398.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="290.0" x2="380.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="290.0" x2="371.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="362.0" y1="290.0" x2="353.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="274.4" x2="389.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="274.4" x2="380.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="371.0" y1="274.4" x2="362.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="258.8" x2="398.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="258.8" x2="389.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="258.8" x2="371.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="243.2" x2="407.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="243.2" x2="398.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="243.2" x2="380.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="227.6" x2="416.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="227.6" x2="407.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="227.6" x2="389.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="212.1" x2="425.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="212.1" x2="416.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="212.1" x2="398.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="196.5" x2="434.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="196.5" x2="425.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="196.5" x2="407.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="180.9" x2="416.0" y2="165.3" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="290.0" x2="398.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="290.0" x2="389.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="380.0" y1="290.0" x2="371.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="274.4" x2="407.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="274.4" x2="398.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="389.0" y1="274.4" x2="380.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="258.8" x2="416.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="258.8" x2="407.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="258.8" x2="389.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="243.2" x2="425.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="243.2" x2="416.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="243.2" x2="398.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="227.6" x2="434.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="227.6" x2="425.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="227.6" x2="407.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="212.1" x2="443.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="212.1" x2="434.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="212.1" x2="416.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="196.5" x2="425.0" y2="180.9" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="290.0" x2="416.0" y2="290.0" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="290.0" x2="407.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="398.0" y1="290.0" x2="389.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="274.4" x2="425.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="274.4" x2="416.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="407.0" y1="274.4" x2="398.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="258.8" x2="434.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="258.8" x2="425.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="258.8" x2="407.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="243.2" x2="443.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="243.2" x2="434.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="243.2" x2="416.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="227.6" x2="452.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="227.6" x2="443.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="227.6" x2="425.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="443.0" y1="212.1" x2="434.0" y2="196.5" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="290.0" x2="425.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="416.0" y1="290.0" x2="407.0" y2="274.4" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="274.4" x2="434.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="425.0" y1="274.4" x2="416.0" y2="258.8" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="258.8" x2="443.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="434.0" y1="258.8" x2="425.0" y2="243.2" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="443.0" y1="243.2" x2="452.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="443.0" y1="243.2" x2="434.0" y2="227.6" stroke="#cfd8e3" stroke-width="0.9"/>
+<line x1="452.0" y1="227.6" x2="443.0" y2="212.1" stroke="#cfd8e3" stroke-width="0.9"/>
+<polygon points="335.0,243.2 353.0,243.2 344.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="353.0,243.2 362.0,227.6 344.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="353.0,243.2 371.0,243.2 362.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="371.0,243.2 380.0,227.6 362.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<polygon points="371.0,243.2 389.0,243.2 380.0,227.6" fill="#2a9d8f" fill-opacity="0.32" stroke="#2a9d8f" stroke-width="1.3"/>
+<circle cx="152.0" cy="290.0" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="224.0" cy="290.0" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="260.0" cy="227.6" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="224.0" cy="165.3" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="152.0" cy="165.3" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="116.0" cy="227.6" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="344.0" cy="290.0" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="416.0" cy="290.0" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="452.0" cy="227.6" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="416.0" cy="165.3" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="344.0" cy="165.3" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="308.0" cy="227.6" r="4.2" fill="#d96b43" stroke="#ffffff" stroke-width="1.2"/>
+<path d="M 227.1 235.4 Q 279.5 193.4 331.9 235.4" fill="none" stroke="#2a9d8f" stroke-width="2.2" stroke-dasharray="4,3"/>
+<polygon points="333.9,235.4 325.9,229.4 326.9,239.4" fill="#2a9d8f"/>
+<rect x="215.5" y="181.4" width="128" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="279.5" y="195.4" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f" text-anchor="middle">Crosses glued seam</text>
+<text x="170.0" y="320" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933" text-anchor="middle">Piece 1 (hexagon)</text>
+<text x="362.0" y="320" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933" text-anchor="middle">Piece 2 (hexagon)</text>
+<circle cx="50" cy="360" r="4.5" fill="#d96b43"/>
+<text x="62" y="364" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Pentagon corners (12 total placed at vertices/marks)</text>
+<rect x="44" y="378" width="14" height="12" rx="2" fill="#2a9d8f" fill-opacity="0.35" stroke="#2a9d8f" stroke-width="1.2"/>
+<text x="64" y="388" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Straight triangle strip (cannot revisit any face)</text>
+<text x="44" y="416" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">Pieces and gluing rules stay fixed while</text>
+<text x="44" y="434" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">edge length L = r + 2s grows in constant steps.</text>
+<text x="498" y="106" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">D12(r, s) parameter plane and linear rays</text>
+<line x1="524" y1="412" x2="912.0" y2="412" stroke="#5b6770" stroke-width="1.1"/>
+<line x1="524" y1="412" x2="524" y2="137.0" stroke="#5b6770" stroke-width="1.1"/>
+<text x="916.0" y="416" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">r</text>
+<text x="522" y="131.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933" text-anchor="middle">s</text>
+<circle cx="532.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="385.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="367.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="348.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="311.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="274.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="237.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="200.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="532.0" cy="163.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="367.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="550.5" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="550.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="569.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="385.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="569.0" cy="348.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="569.0" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="274.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="569.0" cy="237.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="569.0" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="569.0" cy="163.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="367.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="587.5" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="587.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="385.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="348.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="311.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="606.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="606.0" cy="163.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="624.5" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="624.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="643.0" cy="385.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="643.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="311.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="643.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="274.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="643.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="643.0" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="643.0" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="661.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="367.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="661.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="661.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="661.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="661.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="680.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="274.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="680.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="237.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="680.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="680.0" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="698.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="367.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="698.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="256.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="698.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="698.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="698.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="717.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="348.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="717.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="237.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="717.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="200.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="717.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="717.0" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="735.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="219.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="735.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="735.5" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="735.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="754.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="348.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="754.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="200.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="754.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="754.0" cy="163.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="772.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="772.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="772.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="772.5" cy="182.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="772.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="791.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="791.0" cy="163.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="809.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="809.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="330.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="809.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="809.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="828.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="311.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="828.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="828.0" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="846.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="846.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="865.0" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="311.5" r="4.6" fill="#2a9d8f"/>
+<circle cx="865.0" cy="293.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="865.0" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="404.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="883.5" cy="385.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="367.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="348.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="330.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="311.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="293.0" r="4.6" fill="#2a9d8f"/>
+<circle cx="883.5" cy="274.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="256.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="237.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="219.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="200.5" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="182.0" r="3.2" fill="#e2e8f0"/>
+<circle cx="883.5" cy="163.5" r="3.2" fill="#e2e8f0"/>
+<text x="532.0" y="428" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">1</text>
+<text x="606.0" y="428" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">5</text>
+<text x="698.5" y="428" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">10</text>
+<text x="791.0" y="428" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">15</text>
+<text x="883.5" y="428" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">20</text>
+<text x="516" y="408.0" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="end">1</text>
+<text x="516" y="334.0" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="end">5</text>
+<text x="516" y="241.5" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="end">10</text>
+<text x="516" y="167.5" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="end">14</text>
+<line x1="606.0" y1="407" x2="606.0" y2="157.5" stroke="#3b6ea5" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="612.0" y="153.5" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#3b6ea5">r = 5 fixed (period 5)</text>
+<line x1="587.5" y1="404.0" x2="865.0" y2="311.5" stroke="#2a9d8f" stroke-width="2.4"/>
+<rect x="703.0" y="279.5" width="158" height="20" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="857.0" y="293.5" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#2a9d8f" text-anchor="end">r = 3s + 1 (always path)</text>
+<line x1="661.5" y1="385.5" x2="883.5" y2="311.5" stroke="#d96b43" stroke-width="2.4"/>
+<rect x="729.5" y="365.5" width="160" height="20" rx="4" fill="#ffffff" fill-opacity="0.95"/>
+<text x="885.5" y="379.5" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#d96b43" text-anchor="end">r = 3s + 2 (no path for s ≥ 2)</text>
+<text x="40" y="464" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Green dots: path exists; gray dots: no path. Shifting r by 1 separates an all-positive ray from an all-negative one.</text>
+</svg><figcaption>Left: a D12 cage built by gluing two flat hexagons, with a straight path crossing the seam. Right: comparison of linear sequences across the D12 parameter plane.</figcaption></figure>
+<p>Combining this theorem with family-by-family analysis confirms that for all 11 families in Graver&#x27;s catalogue (including A3 from the first paper), every linear sequence with integer steps eventually repeats periodically (Corollary 1b).</p>
+<p>The actual patterns differ sharply by family and by the choice of line. Some families have no path at all, like A1, while others such as C1, O2, and D14 have paths only along a single boundary row. Other families follow remainder rules. In K3(r, s) with r and s at least 2, a path exists precisely when dividing s by r leaves a remainder of 1 or r − 1. Fixing r = 5 and increasing s by 1 at a time produces the same pattern every 5 steps. In D12(r, s), where a complete condition was also found, fixing r = 5 yields one isolated exception at s = 2 before settling into a period of 5 from s = 3 onward.</p>
+<p>Along a diagonal line where two parameters grow together, the divisor itself grows, so some sequences have only finitely many hits before settling into period 1 (no path ever again). On K3(43 + 2t, 170 + 5t), a path exists only at t = 40 and t = 42, and never from t = 43 onward. Conversely, in D12, two parallel lines whose starting values differ by 1 behave oppositely: D12(124 + 3t, 41 + t) has a path for every t, while D12(125 + 3t, 41 + t) has none for any t.</p>
+<figure class="fig"><svg role="img" aria-label="Summary of all 11 families in Graver catalogue, showing the path condition and the scope of Lean 4 formal proofs for each." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="40" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21.5" font-weight="700" fill="#1f2933">Linear periodicity holds across all 11 families in Graver's catalogue</text>
+<text x="40" y="67" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" fill="#5b6770">Path behavior across the 11 families of Corollary 1b and the scope of Lean 4 formalization</text>
+<rect x="40" y="82" width="186" height="22" rx="11" fill="#2a9d8f"/>
+<text x="133.0" y="97" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct (6 families)</text>
+<rect x="240" y="82" width="180" height="22" rx="11" fill="#3b6ea5"/>
+<text x="330.0" y="97" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 paper 1 (1 family)</text>
+<rect x="434" y="82" width="196" height="22" rx="11" fill="#e2e8f0"/>
+<text x="532.0" y="97" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933" text-anchor="middle">Thm 1a / prose (4 families)</text>
+<text x="40" y="128" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">No paths, or paths only on a boundary row (5 families)</text>
+<rect x="40" y="138" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">A1</text>
+<text x="92" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">Never has a path</text>
+<rect x="366" y="145" width="98" height="20" rx="10" fill="#e2e8f0"/>
+<text x="415.0" y="159" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">Prose / arith.</text>
+<rect x="488" y="138" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="500" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">A2</text>
+<text x="540" y="160" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">Only smallest C₆₀ (p = 1) has a path</text>
+<rect x="814" y="145" width="98" height="20" rx="10" fill="#e2e8f0"/>
+<text x="863.0" y="159" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">Prose / arith.</text>
+<rect x="40" y="180" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">C1</text>
+<text x="92" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">Path iff b = 1</text>
+<rect x="366" y="187" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="415.0" y="201" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<rect x="488" y="180" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="500" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">O2</text>
+<text x="540" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">No path for t, d ≥ 2 (boundary only)</text>
+<rect x="814" y="187" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="863.0" y="201" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<rect x="40" y="222" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="244" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">D14</text>
+<text x="92" y="244" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">No path for r, s ≥ 2 (boundary only)</text>
+<rect x="366" y="229" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="415.0" y="243" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<text x="40" y="286" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">Periodic via remainder or linear conditions (4 families)</text>
+<rect x="40" y="296" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="318" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">K3</text>
+<text x="92" y="318" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">s ≡ ±1 (mod r) for r, s ≥ 2</text>
+<rect x="366" y="303" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="415.0" y="317" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<rect x="488" y="296" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="500" y="318" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">D12</text>
+<text x="540" y="318" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">r | (s ± 1) or |r − 3s| = 1</text>
+<rect x="814" y="303" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="863.0" y="317" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<rect x="40" y="338" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="360" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">E10</text>
+<text x="92" y="360" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">6 remainder rules for r ≥ 2 (r = 1 periodic)</text>
+<rect x="366" y="345" width="98" height="20" rx="10" fill="#2a9d8f"/>
+<text x="415.0" y="359" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 direct</text>
+<rect x="488" y="338" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="500" y="360" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">B2</text>
+<text x="540" y="360" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">p = 1 or |p − r| = 1</text>
+<rect x="814" y="345" width="98" height="20" rx="10" fill="#e2e8f0"/>
+<text x="863.0" y="359" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">Prose / arith.</text>
+<text x="40" y="402" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">Periodicity from convex decomposition or Paper 1 (2 families)</text>
+<rect x="40" y="412" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="52" y="434" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">D1</text>
+<text x="92" y="434" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">Decomposed into 8 convex pieces -&gt; Thm 1a</text>
+<rect x="366" y="419" width="98" height="20" rx="10" fill="#e2e8f0"/>
+<text x="415.0" y="433" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#1f2933" text-anchor="middle">Thm 1a / prose</text>
+<rect x="488" y="412" width="432" height="34" rx="6" fill="#f7f9fb" stroke="#d8e0e8" stroke-width="1"/>
+<text x="500" y="434" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">A3</text>
+<text x="540" y="434" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">Two-stage remainder rule (Paper 1)</text>
+<rect x="814" y="419" width="98" height="20" rx="10" fill="#3b6ea5"/>
+<text x="863.0" y="433" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Lean 4 paper 1</text>
+<text x="40" y="502" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Note: The formal version of Theorem 1a is also proved in Lean 4 (geometric bridge in prose). Source: tkmt-lab/gsw-ray-periodicity (v1.10.1).</text>
+</svg><figcaption>Summary of all 11 families in Graver&#x27;s catalogue, showing the path condition and the scope of Lean 4 formal proofs for each.</figcaption></figure>
+<p>The formal version of the general theorem, the linear-sequence periodicity for 6 families (K3, C1, O2, D12, D14, and E10), complete conditions for K3, C1, and D12, the negative region of O2, and the r ≥ 2 condition for E10 are formally proved in the Lean 4 proof assistant and verified across 6 independent checking kernels.</p>
+<h2>What this establishes, and what remains open</h2>
+<p>This work establishes that in any fullerene family with a fixed number of pieces and fixed gluing rules, no matter how many seams a path crosses, the presence or absence of a path along a linear sequence cannot oscillate irregularly forever. For K3, C1, D12, and E10 with r ≥ 2, the answer can be decided by division alone without constructing the cage.</p>
+<p>Several limits remain. The general theorem guarantees only that a starting threshold and a period exist; it does not provide an automatic procedure to compute them. Its hypotheses also require the piece edges to follow the 6 directions of the triangular lattice and the parameters to stay positive without degenerating the pieces. Extending the result to families with oblique edges (such as C2, K4, and O1) remains a draft proof with 4 open obligations.</p>
+<p>The formalization also has uneven coverage. Linear sequences in 6 families were proved directly in Lean 4, whereas in the general theorem the bridge from the geometric piece decomposition to the formal hypotheses remains a prose lemma. For E10 at r = 1, periodicity along lines is formally proved, yet a complete decision formula remains open, and the condition for B2 rests on prose and computer-assisted arguments. The study covers only the literal mathematical path of Definition 1(a) in Bille, Buchstaber, and Spodarev (which allows passing through intermediate pentagons), and does not address chemical energy barriers or operations involving heptagons. The work has not undergone human peer review, and checking whether the same general theorem already appears in the logic or combinatorics literature remains open.</p>
+<p>Even so, for carbon cages expanded from flat pieces in fixed steps, the presence or absence of a straight path linking two pentagons is now established to repeat periodically after some point.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<p>This essay is based on the public paper and verification package released by tkmt-lab (packet v1.10.1, article v6.3, released 2026-11-09) together with the cited prior literature. The classification of the 11 families in the text and figures, the four concrete ray examples (K3(43+2t, 170+5t) positive only at t = 40, 42 with t₀ = 43; E10(200+5t, 17+2t, 23+t) positive only at t = 3, 10, 17, 34 with t₀ = 35; D12(124+3t, 41+t) positive for all t; D12(125+3t, 41+t) negative for all t), the closed condition for D12 (s − 1 or s + 1 divisible by r, or |r − 3s| = 1), and the 6 remainder conditions for E10 with r ≥ 2 were verified directly from Sections 5–7 and Section 12 of the public paper. For E10 at r = 1, a finite search over 84 cages with at most N ≤ 740 atoms found paths in 83 cases, leaving E10(9, 1, 4) = C₇₄₀ as the only negative example reported. The paper also notes examples such as D12(3, 3t+4), where the number of piece crossings along a path grows without bound as 2(t+1).</p>
+<p>In the proof of the general theorem (Theorem 1a), piece crossings and vertex collisions are translated into a single fixed formula of monadic second-order logic (MSO), and eventual periodicity follows from the equivalence between MSO and finite automata due to J. R. Büchi, C. C. Elgot, and B. A. Trakhtenbrot. The formal version of the general theorem, the linear-sequence periodicity on quotient graphs for K3, C1, O2, D12, D14, and E10, and the closed conditions listed above are proved in Lean 4 using only standard axioms and checked against independently written statements with Comparator across 6 kernels (CI checks the axioms of 27 entry-point declarations; claims.json records 36 declarations in total). However, the bridge from the geometric hypotheses of Theorem 1a to the formal premises is a prose lemma in the paper, and the convex decomposition of D1 (8 pieces) as well as the conditions for A1, A2, and B2 rely on prose or computer-assisted proofs (the verification files for B2 are not bundled in this package).</p>
+<p>This paper and its proofs have not undergone peer review by human experts. Exploration, proof drafting, independent verification, formalization, and writing were carried out under the author&#x27;s direction using a team of AI systems (OpenAI Codex and Anthropic Claude Code).</p>
+<h4>Sources</h4>
+<ul>
+<li>Tatsuhiko Takimoto, <em>Eventual periodicity of linear generalized Stone–Wales paths in affine fullerene families with convex lattice-face decompositions</em>, Version 6.3 / Verification packet v1.10.1 (2026-11-09). Version DOI: <code>10.5281/zenodo.24083204</code> (Concept DOI: <code>10.5281/zenodo.23491204</code>), repository: <code>https://github.com/tkmt-lab/gsw-ray-periodicity</code> (text, figures, and data under CC BY 4.0; code and Lean sources under Apache-2.0).</li>
+<li>Tatsuhiko Takimoto, <em>A two-stage classification of linear generalized Stone–Wales paths in Goldberg–Coxeter images of the dodecahedron</em>, Version 9.0 / Verification packet v1.1.0 (2026-10-21). Version DOI: <code>10.5281/zenodo.23515012</code> (Concept DOI: <code>10.5281/zenodo.23491202</code>), repository: <code>https://github.com/tkmt-lab/a3-gsw-classification</code>.</li>
+<li>Artur Bille, Victor Buchstaber, and Evgeny Spodarev, <em>Some Open Mathematical Problems on Fullerenes</em>, arXiv:2410.19322 (2024); <em>Journal of Chemical Information and Modeling</em> (2025), DOI: <code>10.1021/acs.jcim.4c01997</code>.</li>
+<li>J. E. Graver, <em>Catalog of All Fullerenes with Ten or More Symmetries</em>, DIMACS Series in Discrete Mathematics and Theoretical Computer Science, Vol. 69 (2005), pp. 167–188.</li>
+<li>Klavdija Kutnar and Dragan Marušič, <em>On Cyclic Edge-Connectivity of Fullerenes</em>, arXiv:math/0702511 (2007).</li>
+</ul>
+</section>
+</article>
+</main>
+</body>
+</html>

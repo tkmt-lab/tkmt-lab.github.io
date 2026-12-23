@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>炭素のかごを一定の歩幅で広げると、まっすぐな道の有無はやがて繰り返す</title>
+<link>https://tkmt-lab.github.io/ja/essays/gsw-ray-periodicity/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/gsw-ray-periodicity/</guid>
+<description>三角格子6方向の凸多角形部品から組まれるフラーレンの家族で、一定の整数歩幅で伸ばす直線列に沿った一般化ストーン・ウェールズ経路の有無は、やがて決まった周期で繰り返す。Graverカタログ11族すべてで確かめ、6族をLean 4で直接証明した。</description>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>ねじれた炭素のかごに道が通るかは、割り算の余りだけで決まる</title>
 <link>https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/a3-gsw-classification/</guid>

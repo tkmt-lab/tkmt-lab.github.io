@@ -8,6 +8,13 @@
 <language>en</language>
 <atom:link href="https://tkmt-lab.github.io/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Expand a carbon cage in fixed steps, and straight paths eventually repeat</title>
+<link>https://tkmt-lab.github.io/essays/gsw-ray-periodicity/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/essays/gsw-ray-periodicity/</guid>
+<description>In fullerene families glued from flat lattice polygons, generalized Stone-Wales path existence along any integer linear sequence eventually repeats periodically across all 11 Graver families.</description>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Whether a twisted carbon cage has a straight path depends only on remainders</title>
 <link>https://tkmt-lab.github.io/essays/a3-gsw-classification/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/essays/a3-gsw-classification/</guid>
