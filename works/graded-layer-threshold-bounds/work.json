@@ -1,0 +1,131 @@
+{
+  "id": "tkmt-lab/graded-layer-threshold-bounds",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec",
+    "matches_release": true
+  },
+  "title": "A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+  "title_tex": "A uniform error bound for the quadratic approximation\\\\\nto a static threshold in nondecreasing layers",
+  "paper_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "For every fixed nondecreasing profile in [-1,4] and every real 0<w<=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 <= R <= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 <= H-atan(2) <= (5/2) Var(T) w^2 exactly when w < (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32<R<0. Documented checks: Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. Limits: The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification. Details: Run python3 -B check_packet.py in tkmt-lab/graded-layer-threshold-bounds at v1.0.0 (commit a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec). Version DOI 10.5281/zenodo.25547638, concept DOI 10.5281/zenodo.25547637, released 2026-12-23.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-12-23",
+    "commit": "a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec",
+    "github_release": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.25547638",
+    "concept_doi": "10.5281/zenodo.25547637",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds",
+  "paper_pdf": {
+    "path": "paper.pdf",
+    "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/graded-layer-threshold-bounds/v1.0.0/paper.pdf"
+  },
+  "paper_source": {
+    "path": "paper.tex",
+    "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/graded-layer-threshold-bounds/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "For every fixed nondecreasing profile in [-1,4] and every real 0<w<=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 <= R <= 4 w^3/27.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_packet.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -OB check_packet.py\npython3 -B replay/check.py\npython3 -B replay/check_table.py\npython3 -B replay/verify.py --attack\npython3 -B replay/verify.py --emit\npython3 -B replay/check.py --emit-tex\nsha256sum -c MANIFEST.sha256",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "build=$(mktemp -d)\ncp paper.tex \"$build/\"\n(cd \"$build\" && pdflatex -halt-on-error paper.tex && pdflatex -halt-on-error paper.tex && pdflatex -halt-on-error paper.tex)",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/graded-layer-threshold-bounds#family",
+      "local_id": "family",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/graded-layer-threshold-bounds#phase",
+      "local_id": "phase",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/graded-layer-threshold-bounds#sign",
+      "local_id": "sign",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/graded-layer-threshold-bounds#cubic",
+      "local_id": "cubic",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/graded-layer-threshold-bounds#formal",
+      "local_id": "formal",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    }
+  ]
+}

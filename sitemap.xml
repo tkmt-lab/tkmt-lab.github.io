@@ -9,7 +9,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/catalog.html</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/essays/</loc>
@@ -61,7 +61,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/catalog.html</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/essays/</loc>
@@ -107,7 +107,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/research.html</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/verification.html</loc>
@@ -282,7 +282,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/research.html</loc>
-<lastmod>2026-12-22</lastmod>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/verification.html</loc>
@@ -358,6 +358,10 @@
 <url>
 <loc>https://tkmt-lab.github.io/works/fixed-bit-dp-noise-tables/</loc>
 <lastmod>2026-11-19</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/works/graded-layer-threshold-bounds/</loc>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/works/gsw-ray-periodicity/</loc>

@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-22T00:00:00Z</updated>
+<updated>2026-12-23T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers</title>
+<id>https://tkmt-lab.github.io/works/graded-layer-threshold-bounds/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/graded-layer-threshold-bounds/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25547638"/>
+<published>2026-12-23T00:00:00Z</published>
+<updated>2026-12-23T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>For every fixed nondecreasing profile in [-1,4] and every real 0&lt;w&lt;=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 &lt;= R &lt;= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 &lt;= H-atan(2) &lt;= (5/2) Var(T) w^2 exactly when w &lt; (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32&lt;R&lt;0. Documented checks: Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. Limits: The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification. Details: Run python3 -B check_packet.py in tkmt-lab/graded-layer-threshold-bounds at v1.0.0 (commit a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec). Version DOI 10.5281/zenodo.25547638, concept DOI 10.5281/zenodo.25547637, released 2026-12-23.</summary>
+</entry>
 <entry>
 <title>SciPy convolve1d regression data and replay tools for boundaries, origins and near-symmetric kernels</title>
 <id>https://tkmt-lab.github.io/works/scipy-convolve1d-boundaries-origins/</id>
