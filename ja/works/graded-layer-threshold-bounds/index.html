@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非減少の層をもつ静的しきい値の二次近似に対する一様な誤差評価 — tkmt-lab</title>
+<meta name="description" content="For every fixed nondecreasing profile in [-1,4] and every real 0&lt;w&lt;=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 &lt;= R &lt;= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 &lt;= H-atan(2) &lt;= (5/2) Var(T) w^2 exactly when w &lt; (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32&lt;R&lt;0. Documented checks: Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. Limits: The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification. Details: Run python3 -B check_packet.py in tkmt-lab/graded-layer-threshold-bounds at v1.0.0 (commit a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec). Version DOI 10.5281/zenodo.25547638, concept DOI 10.5281/zenodo.25547637, released 2026-12-23.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/graded-layer-threshold-bounds/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/graded-layer-threshold-bounds/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/graded-layer-threshold-bounds/">
+<link rel="alternate" type="application/json" href="../../../works/graded-layer-threshold-bounds/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "For every fixed nondecreasing profile in [-1,4] and every real 0\u003cw\u003c=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 \u003c= R \u003c= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 \u003c= H-atan(2) \u003c= (5/2) Var(T) w^2 exactly when w \u003c (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32\u003cR\u003c0. Documented checks: Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. Limits: The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification. Details: Run python3 -B check_packet.py in tkmt-lab/graded-layer-threshold-bounds at v1.0.0 (commit a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec). Version DOI 10.5281/zenodo.25547638, concept DOI 10.5281/zenodo.25547637, released 2026-12-23.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-23",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/graded-layer-threshold-bounds/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25547638"
+ },
+ "inLanguage": "ja",
+ "name": "A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25547638",
+  "https://github.com/tkmt-lab/graded-layer-threshold-bounds"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/graded-layer-threshold-bounds/"
+}
+</script>
+<link rel="stylesheet" href="../../../assets/base.css">
+<style>
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
+  .muted{color:var(--muted)}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+</style>
+<style>
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/graded-layer-threshold-bounds/">English</a></span></nav>
+<p><a href="../../../ja/research.html#graded-layer-threshold-bounds">← 研究</a></p>
+<article>
+<h1>非減少の層をもつ静的しきい値の二次近似に対する一様な誤差評価</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-12-23</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25547638">10.5281/zenodo.25547638</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds">https://github.com/tkmt-lab/graded-layer-threshold-bounds</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/graded-layer-threshold-bounds/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>鏡映対称な一次元の問題で、中心部では係数が −1、外側では 4 で、そのあいだを係数が減らない厚さ w の層でつなぎます。偶で節のない最初の静的モードは、面積が等しくなる階段の位置まで測った半幅 H で現れます。薄い層の二次補正は、H をどれだけ正確に予測するでしょうか。</dd></div>
+      <div><dt>分かったこと</dt><dd>[−1,4] に値をとる固定した非減少の係数の形すべてと、すべての実数 0 &lt; w ≤ 1/2 について、H = atan 2 + 2 Var(T) w<sup>2</sup> + R、−40w<sup>3</sup>/81 ≤ R ≤ 4w<sup>3</sup>/27 が成り立ちます。T は、係数 q から定まる分布関数 (q+1)/5 をもつ変数です。この評価は、w &lt; (27/8) Var(T) のとき、ちょうどそのときに、初等的な区間 0 ≤ H − atan 2 ≤ (5/2) Var(T) w<sup>2</sup> の両端をともに狭めます。ある対称な三次の形では、二次の係数が 1/10 で、−w<sup>3</sup>/32 &lt; R &lt; 0 です。誤差の符号はどちらにもなりえます。</dd></div>
+      <div><dt>確かめ方</dt><dd>族に対する評価は、位相の比較による解析的な証明です。これとは別に、30 の有限の場合で数値を再計算して確かめますが、定理の証明にはなりません。三次の場合の評価は、四つの閉区間で有理数の区間計算により確かめます。2026-12-22 に Lean 4.35.0 で、三次の場合の代数と条件つきの幅の評価についての 7 宣言が型検査を通りました。各宣言が使う公理は <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code> だけです。族の定理と三次の剰余の評価は形式化していません。</dd></div>
+    </dl>
+    <p class="plain">層は連続でも、とびがあってもかまいません。二次の補正そのものは、位相の原点をそろえ、中心の対称性と外側の減衰を課すと、既知の散乱の公式から得られます。論文では <a href="https://arxiv.org/pdf/cond-mat/0205087v1">Bagrets・Kravtsov・Ustinov</a>、<a href="https://arxiv.org/pdf/2105.07895v1">Loran・Mostafazadeh</a>、<a href="https://doi.org/10.4236/apm.2021.114018">Wünsche</a> の式と照らし合わせています。三次の形の局所展開には、<a href="https://doi.org/10.1364/JOSAA.4.002092">Lekner・Dorf</a> の行列を変換して使っています。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25547638">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25547637">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/commit/a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec"><code>a5d5c003610d</code></a>) · 公開日 2026-12-23 · <a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/graded-layer-threshold-bounds/blob/a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec/VERIFICATION-RECORD.md">検証記録</a></div>
+    <p class="note">二次の補正と三次の補間には先行例があります。定数の最適性、優先権、一般の減衰比、単調でない層、より大きい幅、動力学、滑らかな試行例への当てはめ、全体の形式検証は主張しません。</p>
+</div>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
+<h2>要約</h2>
+<p>For every fixed nondecreasing profile in [-1,4] and every real 0&lt;w&lt;=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 &lt;= R &lt;= 4 w^3/27. The uniform bounds tighten both ends of the elementary interval 0 &lt;= H-atan(2) &lt;= (5/2) Var(T) w^2 exactly when w &lt; (27/8) Var(T). The quadratic correction can be recovered from known scattering formulas by fixing the phase origin and imposing centre symmetry and exterior decay. The symmetric cubic has coefficient 1/10 and -w^3/32&lt;R&lt;0. Documented checks: Analytic phase comparison for the family, rational replay of 30 rows and four closed intervals for the cubic. On 2026-12-22, Lean 4.35.0 type-checked seven declarations on cubic algebra and conditional width bounds. Each depends only on propext, Classical.choice and Quot.sound. Neither the family theorem nor the cubic remainder bound is formalized. Limits: The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification. Details: Run python3 -B check_packet.py in tkmt-lab/graded-layer-threshold-bounds at v1.0.0 (commit a5d5c003610d72b5733f6ec5eb1a3df6aaa1eeec). Version DOI 10.5281/zenodo.25547638, concept DOI 10.5281/zenodo.25547637, released 2026-12-23.</p>
+<h2>主張</h2>
+<ul>
+<li><code>family</code></li>
+<li><code>phase</code></li>
+<li><code>sign</code></li>
+<li><code>cubic</code></li>
+<li><code>formal</code></li>
+</ul>
+<h2>範囲</h2>
+<ul>
+<li>For every fixed nondecreasing profile in [-1,4] and every real 0&lt;w&lt;=1/2, the first even, nodeless static branch of the mirrored problem (core -1, exterior 4) has equal-area half-width H=atan(2)+2 Var(T) w^2+R with -40 w^3/81 &lt;= R &lt;= 4 w^3/27.</li>
+</ul>
+<h2>主張しないこと</h2>
+<ul>
+<li>The quadratic correction and cubic interpolation have precedents. No claim of optimality, general decay ratios, nonmonotone layers, larger widths, dynamics, a fit to smooth trials or full formal verification.</li>
+</ul>
+<h2>検証</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers</p>
+<pre><code>python3 -B check_packet.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers</p>
+<pre><code>python3 -OB check_packet.py
+python3 -B replay/check.py
+python3 -B replay/check_table.py
+python3 -B replay/verify.py --attack
+python3 -B replay/verify.py --emit
+python3 -B replay/check.py --emit-tex
+sha256sum -c MANIFEST.sha256</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers</p>
+<pre><code>build=$(mktemp -d)
+cp paper.tex &quot;$build/&quot;
+(cd &quot;$build&quot; &amp;&amp; pdflatex -halt-on-error paper.tex &amp;&amp; pdflatex -halt-on-error paper.tex &amp;&amp; pdflatex -halt-on-error paper.tex)</code></pre>
+</div>
+</details>
+<h2>引用</h2>
+<pre><code>@misc{graded-layer-threshold-bounds,
+  title = {{A uniform error bound for the quadratic approximation to a static threshold in nondecreasing layers}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25547638},
+  url = {https://doi.org/10.5281/zenodo.25547638}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

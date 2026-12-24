@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>頂点ごとに次数を制限した幅1格子台形のフリップ成分と指定順 — tkmt-lab</title>
+<meta name="description" content="Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n &gt;= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n &gt;= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B &lt; T. Appendix G is a corollary within one class. The sources reviewed through 22 December 2026 yielded no earlier Q or R under the same model and quantifiers. Gopalan et al. give the 2-CNF distance formula. Q uses both the cycle obstruction and the source flip in their proof of Lemma 4.9 and locates the chains from the degree bounds. Pitman (2011, Lemma 8 and Corollary 9) and Scharpfenecker (2017, proof of Theorem 43) give the general reachability test. Pitman assumes binary clauses on distinct variables. Here the path preserves the endpoint units because only differing variables change. Counting shuffles then gives the bound. R realizes every shuffle on one board for each pair of mark counts. The second OpenAlex page of citations to Gopalan et al. and ECCC TR15-101 and TR16-024 remain unread. Documented checks: The replay regenerates seven tables and runs queries for five more against a fixed coordinate catalog. It checks both printed tables and six denominators. P covers 7,489 assignments, 666,660 ordered pairs including self-pairs and 635,386 reachable pairs. The prescribed-order checks cover 576 assignments, 992 orders including empty classes, 2,656 member inputs and equally many valid ranks. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. Limits: The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/width-one-flip-components at v1.0.0, commit dafaa58e793404a95d9281591966dcacaa993046. No extension to zero capacities or wider strips, guaranteed attainment at fixed positions, distance across components, or general rank-predicate algorithm. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Version DOI 10.5281/zenodo.25584758, concept DOI 10.5281/zenodo.25584757, released 2026-12-24.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/ja/works/width-one-flip-components/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/width-one-flip-components/">
+<link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/works/width-one-flip-components/">
+<link rel="alternate" type="application/json" href="../../../works/width-one-flip-components/work.json">
+<link rel="alternate" type="application/json" href="../../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../../feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n \u003e= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n \u003e= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B \u003c T. Appendix G is a corollary within one class. The sources reviewed through 22 December 2026 yielded no earlier Q or R under the same model and quantifiers. Gopalan et al. give the 2-CNF distance formula. Q uses both the cycle obstruction and the source flip in their proof of Lemma 4.9 and locates the chains from the degree bounds. Pitman (2011, Lemma 8 and Corollary 9) and Scharpfenecker (2017, proof of Theorem 43) give the general reachability test. Pitman assumes binary clauses on distinct variables. Here the path preserves the endpoint units because only differing variables change. Counting shuffles then gives the bound. R realizes every shuffle on one board for each pair of mark counts. The second OpenAlex page of citations to Gopalan et al. and ECCC TR15-101 and TR16-024 remain unread. Documented checks: The replay regenerates seven tables and runs queries for five more against a fixed coordinate catalog. It checks both printed tables and six denominators. P covers 7,489 assignments, 666,660 ordered pairs including self-pairs and 635,386 reachable pairs. The prescribed-order checks cover 576 assignments, 992 orders including empty classes, 2,656 member inputs and equally many valid ranks. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. Limits: The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/width-one-flip-components at v1.0.0, commit dafaa58e793404a95d9281591966dcacaa993046. No extension to zero capacities or wider strips, guaranteed attainment at fixed positions, distance across components, or general rank-predicate algorithm. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Version DOI 10.5281/zenodo.25584758, concept DOI 10.5281/zenodo.25584757, released 2026-12-24.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-24",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/width-one-flip-components/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25584758"
+ },
+ "inLanguage": "ja",
+ "name": "Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25584758",
+  "https://github.com/tkmt-lab/width-one-flip-components"
+ ],
+ "url": "https://tkmt-lab.github.io/ja/works/width-one-flip-components/"
+}
+</script>
+<link rel="stylesheet" href="../../../assets/base.css">
+<style>
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
+  .muted{color:var(--muted)}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+</style>
+<style>
+  .card{margin:20px 0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .card .t{font-size:1.15rem;line-height:1.4;margin:0 0 8px}
+  .card .work-summary{margin:14px 0 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .card .work-summary>div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:12px;margin:6px 0;min-width:0}
+  .card .work-summary dt{font-size:.84rem;color:var(--muted);line-height:1.9}
+  .card .work-summary dd{margin:0;min-width:0}
+  .card .plain{margin:6px 0 10px}
+  .card figure{margin:12px 0 8px;max-width:100%}
+  .card figcaption{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card svg{max-width:100%;height:auto}
+  .card .links{font-size:.95rem;margin:10px 0 4px}
+  .card .note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+  .card .table-scroll{max-width:100%;overflow-x:auto}
+  @media(max-width:480px){.card .work-summary>div{display:block;margin:10px 0}.card .work-summary dt,.card .work-summary dd{display:inline}.card .work-summary dt{margin-right:8px}}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="共通案内"><a class="nav-brand" href="../../../ja/">tkmt-lab</a><span class="nav-links"><a href="../../../ja/research.html">研究</a> <a href="../../../ja/essays/">エッセイ</a> <a href="../../../ja/verification.html">検証</a> <a href="../../../ja/catalog.html">目録</a> <a href="../../../ja/about.html">進め方と感謝</a></span><span class="nav-lang"><a href="../../../works/width-one-flip-components/">English</a></span></nav>
+<p><a href="../../../ja/research.html#width-one-flip-components">← 研究</a></p>
+<article>
+<h1>頂点ごとに次数を制限した幅1格子台形のフリップ成分と指定順</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>日付</dt><dd>2026-12-24</dd>
+<dt>版のDOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25584758">10.5281/zenodo.25584758</a></dd>
+<dt>リリース</dt><dd><a href="https://github.com/tkmt-lab/width-one-flip-components/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>リポジトリ</dt><dd><a href="https://github.com/tkmt-lab/width-one-flip-components">https://github.com/tkmt-lab/width-one-flip-components</a></dd>
+<dt>PDF</dt><dd><a href="../../../works/width-one-flip-components/paper.pdf">paper.pdf</a></dd>
+</dl>
+<div class="work card">
+<dl class="work-summary">
+      <div><dt>問い</dt><dd>幅1の格子台形で、座標のラベルを固定し、すべての格子点を使います。各頂点に正の整数の容量を与え、境界の辺も数えた次数は、列の内点では容量に3、端点では2を足した値までとします。この上限を破らずに、フリップ（辺の交換）で移り合えるのはどの三角形分割どうしでしょうか。</dd></div>
+      <div><dt>分かったこと</dt><dd>上下の列がそれぞれ m, n ≥ 2 区間で、条件を満たす分割が少なくとも一つあるとき、二つの分割が合法なフリップで移り合えるのは、元の容量が1の内点に着く順が一致するときで、そのときに限ります。同じ成分の中の距離は、上下の全 mn 区間対のうち順が異なる対の数です。上下の列の印（元の容量が1の内点）が a 個と b 個のとき、列の長さと容量の置き方を動かした成分数の最大は binom(a+b, a) で、(a, b) の各組について、一つの盤がそのすべてを実現します。ab = 0 の空でない盤は1成分で、空の盤は0成分です。m, n ≥ 1 で順を一つ指定した場合には、可否の判定、座標の復元、個数、直前と直後、順位づけも示します。</dd></div>
+      <div><dt>確かめ方</dt><dd>証明は論文に書いています。2026-12-22 に公式の Lean 4.35.0 で 8 本のモジュールがすべて型検査を通りました。主な 4 宣言がそれぞれ使う公理は <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code> だけです。Lean の対象は、有界な高さ列と比較表、表の上での到達判定、成分数の上界とその達成です。座標との対応、次数、フリップ、最短距離、指定順の手続きは紙上で証明しています。同梱の検査で有限の表を確かめられます。</dd></div>
+    </dl>
+    <p class="plain">たとえば両方の列の容量を (2, 1, 2) とし、進んだ列を B か T と書くと、BBTT と BTBT はどちらも残る順が BT で、合法なフリップ一回で移り合います。TBTB は残る順が TB で、もう一方の成分に入ります。この論文は、こうした分割を語の並べ合わせで表す <a href="https://arxiv.org/abs/math/0211268v2">Kaibel・Ziegler</a> の記述と、論理式の解の空間の研究を踏まえています。距離の公式は <a href="https://arxiv.org/abs/cs/0609072v2">Gopalan・Kolaitis・Maneva・Papadimitriou</a>、一般の到達判定は <a href="https://dmtcs.episciences.org/articles/534/download">Pitman</a> と <a href="https://d-nb.info/1135665176/34">Scharpfenecker</a> にあります。</p>
+    <div class="links"><a href="https://github.com/tkmt-lab/width-one-flip-components/blob/dafaa58e793404a95d9281591966dcacaa993046/paper.pdf">論文（PDF）</a> · <a href="https://github.com/tkmt-lab/width-one-flip-components">リポジトリ</a> · <a href="https://doi.org/10.5281/zenodo.25584758">この版のDOI</a> · <a href="https://doi.org/10.5281/zenodo.25584757">全版の概念DOI</a> · <a href="https://github.com/tkmt-lab/width-one-flip-components/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/width-one-flip-components/commit/dafaa58e793404a95d9281591966dcacaa993046"><code>dafaa58e7934</code></a>) · 公開日 2026-12-24 · <a href="https://github.com/tkmt-lab/width-one-flip-components/blob/dafaa58e793404a95d9281591966dcacaa993046/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/width-one-flip-components/blob/dafaa58e793404a95d9281591966dcacaa993046/VERIFICATION-RECORD.md">検証記録</a></div>
+    <p class="note">容量0、より広い帯、任意に固定した位置での達成、異なる成分のあいだの距離、任意の順位の条件に対する一般の算法は対象外です。2026年12月22日までに調べた範囲では、同じ模型・量化で二つの成分の結果を述べた先行研究は見つかりませんでした。引用文献の一部は未読で、優先権は未確定です。</p>
+</div>
+<details class="catalog-details">
+<summary>目録の詳細（catalog.json・英語原文：要約・主張・範囲・検証コマンド）</summary>
+<p class="muted">以下は機械可読目録（catalog.json）の記載で、原文（英語）のまま収録しています。</p>
+<div lang="en">
+<h2>要約</h2>
+<p>Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n &gt;= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n &gt;= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B &lt; T. Appendix G is a corollary within one class. The sources reviewed through 22 December 2026 yielded no earlier Q or R under the same model and quantifiers. Gopalan et al. give the 2-CNF distance formula. Q uses both the cycle obstruction and the source flip in their proof of Lemma 4.9 and locates the chains from the degree bounds. Pitman (2011, Lemma 8 and Corollary 9) and Scharpfenecker (2017, proof of Theorem 43) give the general reachability test. Pitman assumes binary clauses on distinct variables. Here the path preserves the endpoint units because only differing variables change. Counting shuffles then gives the bound. R realizes every shuffle on one board for each pair of mark counts. The second OpenAlex page of citations to Gopalan et al. and ECCC TR15-101 and TR16-024 remain unread. Documented checks: The replay regenerates seven tables and runs queries for five more against a fixed coordinate catalog. It checks both printed tables and six denominators. P covers 7,489 assignments, 666,660 ordered pairs including self-pairs and 635,386 reachable pairs. The prescribed-order checks cover 576 assignments, 992 orders including empty classes, 2,656 member inputs and equally many valid ranks. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. Limits: The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/width-one-flip-components at v1.0.0, commit dafaa58e793404a95d9281591966dcacaa993046. No extension to zero capacities or wider strips, guaranteed attainment at fixed positions, distance across components, or general rank-predicate algorithm. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Version DOI 10.5281/zenodo.25584758, concept DOI 10.5281/zenodo.25584757, released 2026-12-24.</p>
+<h2>主張</h2>
+<ul>
+<li><code>M</code></li>
+<li><code>P</code></li>
+<li><code>Q</code></li>
+<li><code>R</code></li>
+<li><code>S</code></li>
+<li><code>L</code></li>
+<li><code>D</code></li>
+<li><code>C</code></li>
+<li><code>H</code></li>
+<li><code>K</code></li>
+<li><code>G</code></li>
+</ul>
+<h2>範囲</h2>
+<ul>
+<li>Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n &gt;= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n &gt;= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B &lt; T. Appendix G is a corollary within one class.</li>
+</ul>
+<h2>主張しないこと</h2>
+<ul>
+<li>The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K.</li>
+</ul>
+<h2>検証</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids</p>
+<pre><code>python3 -B check_packet.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>bash</code> · from README.md#Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids</p>
+<pre><code>set -e
+work=$(mktemp -d)
+cp paper.tex &quot;$work/&quot;
+(
+  cd &quot;$work&quot;
+  mkdir build
+  export SOURCE_DATE_EPOCH=1797840000 FORCE_SOURCE_DATE=1 TZ=UTC
+  for run in 1 2; do
+    pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build paper.tex
+  done
+)
+cmp paper.pdf &quot;$work/build/paper.pdf&quot;</code></pre>
+</div>
+</details>
+<h2>引用</h2>
+<pre><code>@misc{width-one-flip-components,
+  title = {{Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25584758},
+  url = {https://doi.org/10.5281/zenodo.25584758}
+}
+</code></pre>
+</article>
+</main></body>
+</html>

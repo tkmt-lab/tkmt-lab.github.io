@@ -9,7 +9,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/catalog.html</loc>
-<lastmod>2026-12-23</lastmod>
+<lastmod>2026-12-24</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/essays/</loc>
@@ -65,7 +65,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/catalog.html</loc>
-<lastmod>2026-12-23</lastmod>
+<lastmod>2026-12-24</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/essays/</loc>
@@ -115,7 +115,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/research.html</loc>
-<lastmod>2026-12-23</lastmod>
+<lastmod>2026-12-24</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/verification.html</loc>
@@ -191,6 +191,10 @@
 <url>
 <loc>https://tkmt-lab.github.io/ja/works/fixed-bit-dp-noise-tables/</loc>
 <lastmod>2026-11-19</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/ja/works/graded-layer-threshold-bounds/</loc>
+<lastmod>2026-12-23</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/works/gsw-ray-periodicity/</loc>
@@ -289,8 +293,12 @@
 <lastmod>2026-11-27</lastmod>
 </url>
 <url>
+<loc>https://tkmt-lab.github.io/ja/works/width-one-flip-components/</loc>
+<lastmod>2026-12-24</lastmod>
+</url>
+<url>
 <loc>https://tkmt-lab.github.io/research.html</loc>
-<lastmod>2026-12-23</lastmod>
+<lastmod>2026-12-24</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/verification.html</loc>
@@ -466,5 +474,9 @@
 <url>
 <loc>https://tkmt-lab.github.io/works/weighted-quantile-audit/</loc>
 <lastmod>2026-11-27</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/works/width-one-flip-components/</loc>
+<lastmod>2026-12-24</lastmod>
 </url>
 </urlset>

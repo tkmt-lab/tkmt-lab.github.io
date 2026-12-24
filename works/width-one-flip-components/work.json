@@ -1,0 +1,166 @@
+{
+  "id": "tkmt-lab/width-one-flip-components",
+  "source_revision": {
+    "ref": "origin/main",
+    "commit": "dafaa58e793404a95d9281591966dcacaa993046",
+    "matches_release": true
+  },
+  "title": "Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids",
+  "title_tex": "\\Large\\bfseries Flip components and prescribed orders for degree-bounded\\\\ triangulations of width-one lattice trapezoids",
+  "packet_version": "1.0.0",
+  "authors": [
+    {
+      "name": "Tatsuhiko Takimoto"
+    }
+  ],
+  "summary": "Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n >= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n >= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B < T. Appendix G is a corollary within one class. The sources reviewed through 22 December 2026 yielded no earlier Q or R under the same model and quantifiers. Gopalan et al. give the 2-CNF distance formula. Q uses both the cycle obstruction and the source flip in their proof of Lemma 4.9 and locates the chains from the degree bounds. Pitman (2011, Lemma 8 and Corollary 9) and Scharpfenecker (2017, proof of Theorem 43) give the general reachability test. Pitman assumes binary clauses on distinct variables. Here the path preserves the endpoint units because only differing variables change. Counting shuffles then gives the bound. R realizes every shuffle on one board for each pair of mark counts. The second OpenAlex page of citations to Gopalan et al. and ECCC TR15-101 and TR16-024 remain unread. Documented checks: The replay regenerates seven tables and runs queries for five more against a fixed coordinate catalog. It checks both printed tables and six denominators. P covers 7,489 assignments, 666,660 ordered pairs including self-pairs and 635,386 reachable pairs. The prescribed-order checks cover 576 assignments, 992 orders including empty classes, 2,656 member inputs and equally many valid ranks. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. Limits: The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/width-one-flip-components at v1.0.0, commit dafaa58e793404a95d9281591966dcacaa993046. No extension to zero capacities or wider strips, guaranteed attainment at fixed positions, distance across components, or general rank-predicate algorithm. On 2026-12-22 all eight modules passed type checking with the official release of Lean 4.35.0. For each of the four main declarations Lean reported only propext, Classical.choice and Quot.sound. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K. Version DOI 10.5281/zenodo.25584758, concept DOI 10.5281/zenodo.25584757, released 2026-12-24.",
+  "release": {
+    "tag": "v1.0.0",
+    "date": "2026-12-24",
+    "commit": "dafaa58e793404a95d9281591966dcacaa993046",
+    "github_release": "https://github.com/tkmt-lab/width-one-flip-components/releases/tag/v1.0.0",
+    "version_doi": "10.5281/zenodo.25584758",
+    "concept_doi": "10.5281/zenodo.25584757",
+    "doi_status": "minted"
+  },
+  "repo_url": "https://github.com/tkmt-lab/width-one-flip-components",
+  "paper_pdf": {
+    "path": "paper.pdf",
+    "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/paper.pdf",
+    "raw_url": "https://raw.githubusercontent.com/tkmt-lab/width-one-flip-components/v1.0.0/paper.pdf"
+  },
+  "paper_source": {
+    "path": "paper.tex",
+    "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/paper.tex"
+  },
+  "entry_points": {
+    "agents_md": [
+      {
+        "path": "AGENTS.md",
+        "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/AGENTS.md"
+      }
+    ],
+    "claims_json": {
+      "path": "claims.json",
+      "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/claims.json",
+      "raw_url": "https://raw.githubusercontent.com/tkmt-lab/width-one-flip-components/v1.0.0/claims.json"
+    },
+    "readme": {
+      "path": "README.md",
+      "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/README.md"
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "url": "https://github.com/tkmt-lab/width-one-flip-components/blob/v1.0.0/CITATION.cff"
+    }
+  },
+  "scope": [
+    {
+      "text": "Width one, fixed labels, every lattice point, positive integer capacities including all four endpoints. Degrees include boundary edges and are bounded by capacity plus 3 in row interiors or plus 2 at endpoints. With m,n >= 2 intervals and at least one admissible triangulation, legal flip reachability is equivalent to the same arrival order at interior vertices of original capacity one. Distance within a component counts disagreements on all mn interval pairs. Fixing the two mark counts a,b and varying lengths and capacity placements gives maximum binom(a+b,a), with one board per pair realizing all merges. A nonempty instance with ab=0 is connected. An empty board has zero components. With m,n >= 1 and one prescribed merge, the paper gives feasibility, coordinate recovery and counting including empty classes, immediate neighbors with missing sides, and zero-based rank and inverse for B < T. Appendix G is a corollary within one class.",
+      "lang": "en",
+      "source": "docs/releases.json"
+    }
+  ],
+  "not_claimed": [
+    {
+      "text": "The results exclude zero capacities, wider strips, guaranteed attainment at fixed positions, distance across components and a general algorithm for arbitrary rank predicates. The formal proofs cover bounded heights and comparison tables, reachability on tables, the component bound and its attainment. The paper proves the coordinate correspondence, degrees, flips, shortest distances and D, C, H and K.",
+      "lang": "en",
+      "source": "llms.txt"
+    }
+  ],
+  "verification": [
+    {
+      "source": "README.md#Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids",
+      "working_directory": ".",
+      "shell": "sh",
+      "script": "python3 -B check_packet.py",
+      "expected_output_status": "not-documented-in-extracted-section"
+    },
+    {
+      "source": "README.md#Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids",
+      "working_directory": ".",
+      "shell": "bash",
+      "script": "set -e\nwork=$(mktemp -d)\ncp paper.tex \"$work/\"\n(\n  cd \"$work\"\n  mkdir build\n  export SOURCE_DATE_EPOCH=1797840000 FORCE_SOURCE_DATE=1 TZ=UTC\n  for run in 1 2; do\n    pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build paper.tex\n  done\n)\ncmp paper.pdf \"$work/build/paper.pdf\"",
+      "expected_output_status": "not-documented-in-extracted-section"
+    }
+  ],
+  "claims": [
+    {
+      "id": "tkmt-lab/width-one-flip-components#M",
+      "local_id": "M",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Peel from the left leg and invert by horizontal slices. Count the cross edges at arrival and during each run. Inspect the two faces across each internal edge."
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#P",
+      "local_id": "P",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Compare coordinate BFS with the comparisons in Q, using the two distinct denominators in Table 1. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#Q",
+      "local_id": "Q",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Derive the arrows and four endpoint units. Use i−j to locate all nonsingleton chains. Delete sources down to the intersection of true sets from each side. Each differing bit changes once."
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#R",
+      "local_id": "R",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Count merges via Q. Use lengths 2 max(1,a) and 2 max(1,b) and odd marks. Double each letter when ab>0. Otherwise take all B then all T. Compare the fixed 3 by 4 counterexample."
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#S",
+      "local_id": "S",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Check Q's one-bit correspondence. Compare Lemma 4.3 of Gopalan et al. with Schwerdtfeger's identification condition. Trace both the cycle obstruction and the source flip in the proof of Lemma 4.9. Compare Pitman (2011), Lemma 8 and Corollary 9, with Scharpfenecker (2017), proof of Theorem 43. Pitman assumes binary clauses on distinct variables. Here only differing variables change, so all four endpoint units are preserved. Distinguish the bound by complementary pairs in Pitman's Theorem 10 from the count by marks in R. Check the restriction to the difference in Q, then count shuffles and follow R for simultaneous attainment."
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#L",
+      "local_id": "L",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Read height_encoding_iff, connected_iff_marked, board_component_bound and sharp_for_all in declaration order. With Lean 4.35.0 on PATH, run bash formal/verify.sh and inspect the four axiom lists."
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#D",
+      "local_id": "D",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Saturate at max(2, opposite length). Retain a shortest run per last direction and position. Trace parents and check faces against the original request. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#C",
+      "local_id": "C",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Sum histories separately by direction and run length. Induct on the last step and compare positivity with D. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#H",
+      "local_id": "H",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Compute shortest initial runs backwards, test the join, pivot as far right as possible and take an extreme completion. Check singleton and empty classes. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#K",
+      "local_id": "K",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Partition by next letter, sum over initial run stops and follow child intervals. Check the independent coordinate order in both directions. For the finite check run python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "tkmt-lab/width-one-flip-components#G",
+      "local_id": "G",
+      "evidence": [],
+      "evidence_kinds": [],
+      "reproduce": "Take the product of K and restrict it to the predicate. Compare the two different classes on the all-one 2 by 3 board."
+    }
+  ]
+}
