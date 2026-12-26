@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An acoustic black hole&#x27;s temperature offset can be expressed from the horizon shape alone</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #52606d;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #c84b31;
+    --link: #165f86;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 2px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/hawking-dispersive-offset/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/hawking-dispersive-offset/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/">
+  <meta name="description" content="In a dispersive acoustic black hole model, the low-frequency temperature offset collapses to a formula from the horizon shape alone and matches numerical wave calculations.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="An acoustic black hole&#x27;s temperature offset can be expressed from the horizon shape alone">
+  <meta property="og:description" content="In a dispersive acoustic black hole model, the low-frequency temperature offset collapses to a formula from the horizon shape alone and matches numerical wave calculations.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/hawking-dispersive-offset/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/hawking-dispersive-offset/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-26">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/hawking-dispersive-offset/" hreflang="ja">日本語</a></nav>
+<main>
+<h1>An acoustic black hole&#x27;s temperature offset can be expressed from the horizon shape alone</h1>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Velocity profiles of three flows with the same slope at the sonic horizon">
+<rect width="800" height="460" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="700" fill="#1f2933">Same slope at the horizon, different curvature, different offset</text>
+<text x="28" y="58" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#52606d">Three flows with identical slope at the sonic horizon x = 0 (standard T0.5 and new flows B3, B4)</text>
+<rect x="104" y="84" width="329.0" height="314" fill="#eef2f6"/>
+<rect x="433.0" y="84" width="329.0" height="314" fill="#fafcfd"/>
+<text x="116" y="106" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#52606d">Supersonic (waves cannot travel upstream)</text>
+<text x="750" y="386" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#52606d">Subsonic (waves can escape)</text>
+<line x1="104" y1="390.5" x2="762" y2="390.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="394.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-2.0</text>
+<line x1="104" y1="315.8" x2="762" y2="315.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="319.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.5</text>
+<line x1="104" y1="241.0" x2="762" y2="241.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="94" y="245.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.0 (sound)</text>
+<line x1="104" y1="166.2" x2="762" y2="166.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="170.2" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-0.5</text>
+<line x1="104" y1="91.5" x2="762" y2="91.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="95.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0.0</text>
+<line x1="433.0" y1="84" x2="433.0" y2="398" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+<line x1="124.6" y1="398" x2="124.6" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="124.6" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.5</text>
+<line x1="227.4" y1="398" x2="227.4" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="227.4" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.0</text>
+<line x1="330.2" y1="398" x2="330.2" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="330.2" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-0.5</text>
+<line x1="433.0" y1="398" x2="433.0" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="433.0" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0 (horizon)</text>
+<line x1="535.8" y1="398" x2="535.8" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="535.8" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+0.5</text>
+<line x1="638.6" y1="398" x2="638.6" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="638.6" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1.0</text>
+<line x1="741.4" y1="398" x2="741.4" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="741.4" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1.5</text>
+<rect x="104" y="84" width="658" height="314" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="433.0" y="446" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Position along flow x</text>
+<text x="20" y="241.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933" transform="rotate(-90 20 241.0)">Flow velocity v(x) (sound speed = 1)</text>
+<path d="M 319.9,323.2 L 546.1,158.8" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,3"/>
+<path d="M 104.0,315.5 L 106.2,315.5 L 108.4,315.5 L 110.6,315.5 L 112.8,315.5 L 115.0,315.5 L 117.2,315.4 L 119.4,315.4 L 121.6,315.4 L 123.8,315.4 L 126.0,315.4 L 128.2,315.4 L 130.4,315.3 L 132.6,315.3 L 134.8,315.3 L 137.0,315.3 L 139.2,315.3 L 141.4,315.2 L 143.6,315.2 L 145.8,315.2 L 148.0,315.2 L 150.2,315.2 L 152.4,315.1 L 154.6,315.1 L 156.8,315.1 L 159.0,315.0 L 161.2,315.0 L 163.4,315.0 L 165.6,314.9 L 167.8,314.9 L 170.0,314.9 L 172.2,314.8 L 174.4,314.8 L 176.6,314.7 L 178.8,314.7 L 181.0,314.7 L 183.2,314.6 L 185.4,314.6 L 187.6,314.5 L 189.8,314.5 L 192.0,314.4 L 194.2,314.3 L 196.4,314.3 L 198.6,314.2 L 200.8,314.1 L 203.0,314.1 L 205.2,314.0 L 207.4,313.9 L 209.6,313.8 L 211.8,313.8 L 214.0,313.7 L 216.2,313.6 L 218.4,313.5 L 220.6,313.4 L 222.8,313.3 L 225.0,313.2 L 227.2,313.1 L 229.4,313.0 L 231.6,312.8 L 233.8,312.7 L 236.0,312.6 L 238.2,312.5 L 240.4,312.3 L 242.6,312.2 L 244.8,312.0 L 247.0,311.9 L 249.2,311.7 L 251.4,311.5 L 253.6,311.3 L 255.8,311.1 L 258.0,310.9 L 260.2,310.7 L 262.4,310.5 L 264.6,310.3 L 266.8,310.1 L 269.1,309.8 L 271.3,309.6 L 273.5,309.3 L 275.7,309.1 L 277.9,308.8 L 280.1,308.5 L 282.3,308.2 L 284.5,307.9 L 286.7,307.6 L 288.9,307.2 L 291.1,306.9 L 293.3,306.5 L 295.5,306.1 L 297.7,305.7 L 299.9,305.3 L 302.1,304.9 L 304.3,304.5 L 306.5,304.0 L 308.7,303.5 L 310.9,303.0 L 313.1,302.5 L 315.3,302.0 L 317.5,301.5 L 319.7,300.9 L 321.9,300.3 L 324.1,299.7 L 326.3,299.1 L 328.5,298.5 L 330.7,297.8 L 332.9,297.1 L 335.1,296.4 L 337.3,295.7 L 339.5,294.9 L 341.7,294.1 L 343.9,293.3 L 346.1,292.5 L 348.3,291.6 L 350.5,290.8 L 352.7,289.9 L 354.9,288.9 L 357.1,288.0 L 359.3,287.0 L 361.5,286.0 L 363.7,284.9 L 365.9,283.9 L 368.1,282.8 L 370.3,281.7 L 372.5,280.5 L 374.7,279.4 L 376.9,278.2 L 379.1,277.0 L 381.3,275.7 L 383.5,274.5 L 385.7,273.2 L 387.9,271.9 L 390.1,270.5 L 392.3,269.1 L 394.5,267.8 L 396.7,266.4 L 398.9,264.9 L 401.1,263.5 L 403.3,262.0 L 405.5,260.5 L 407.7,259.0 L 409.9,257.5 L 412.1,256.0 L 414.3,254.5 L 416.5,252.9 L 418.7,251.3 L 420.9,249.8 L 423.1,248.2 L 425.3,246.6 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.4 L 442.9,233.8 L 445.1,232.2 L 447.3,230.7 L 449.5,229.1 L 451.7,227.5 L 453.9,226.0 L 456.1,224.5 L 458.3,223.0 L 460.5,221.5 L 462.7,220.0 L 464.9,218.5 L 467.1,217.1 L 469.3,215.6 L 471.5,214.2 L 473.7,212.9 L 475.9,211.5 L 478.1,210.1 L 480.3,208.8 L 482.5,207.5 L 484.7,206.3 L 486.9,205.0 L 489.1,203.8 L 491.3,202.6 L 493.5,201.5 L 495.7,200.3 L 497.9,199.2 L 500.1,198.1 L 502.3,197.1 L 504.5,196.0 L 506.7,195.0 L 508.9,194.0 L 511.1,193.1 L 513.3,192.1 L 515.5,191.2 L 517.7,190.4 L 519.9,189.5 L 522.1,188.7 L 524.3,187.9 L 526.5,187.1 L 528.7,186.3 L 530.9,185.6 L 533.1,184.9 L 535.3,184.2 L 537.5,183.5 L 539.7,182.9 L 541.9,182.3 L 544.1,181.7 L 546.3,181.1 L 548.5,180.5 L 550.7,180.0 L 552.9,179.5 L 555.1,179.0 L 557.3,178.5 L 559.5,178.0 L 561.7,177.5 L 563.9,177.1 L 566.1,176.7 L 568.3,176.3 L 570.5,175.9 L 572.7,175.5 L 574.9,175.1 L 577.1,174.8 L 579.3,174.4 L 581.5,174.1 L 583.7,173.8 L 585.9,173.5 L 588.1,173.2 L 590.3,172.9 L 592.5,172.7 L 594.7,172.4 L 596.9,172.2 L 599.2,171.9 L 601.4,171.7 L 603.6,171.5 L 605.8,171.3 L 608.0,171.1 L 610.2,170.9 L 612.4,170.7 L 614.6,170.5 L 616.8,170.3 L 619.0,170.1 L 621.2,170.0 L 623.4,169.8 L 625.6,169.7 L 627.8,169.5 L 630.0,169.4 L 632.2,169.3 L 634.4,169.2 L 636.6,169.0 L 638.8,168.9 L 641.0,168.8 L 643.2,168.7 L 645.4,168.6 L 647.6,168.5 L 649.8,168.4 L 652.0,168.3 L 654.2,168.2 L 656.4,168.2 L 658.6,168.1 L 660.8,168.0 L 663.0,167.9 L 665.2,167.9 L 667.4,167.8 L 669.6,167.7 L 671.8,167.7 L 674.0,167.6 L 676.2,167.5 L 678.4,167.5 L 680.6,167.4 L 682.8,167.4 L 685.0,167.3 L 687.2,167.3 L 689.4,167.3 L 691.6,167.2 L 693.8,167.2 L 696.0,167.1 L 698.2,167.1 L 700.4,167.1 L 702.6,167.0 L 704.8,167.0 L 707.0,167.0 L 709.2,166.9 L 711.4,166.9 L 713.6,166.9 L 715.8,166.8 L 718.0,166.8 L 720.2,166.8 L 722.4,166.8 L 724.6,166.8 L 726.8,166.7 L 729.0,166.7 L 731.2,166.7 L 733.4,166.7 L 735.6,166.7 L 737.8,166.6 L 740.0,166.6 L 742.2,166.6 L 744.4,166.6 L 746.6,166.6 L 748.8,166.6 L 751.0,166.5 L 753.2,166.5 L 755.4,166.5 L 757.6,166.5 L 759.8,166.5 L 762.0,166.5" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="7,4"/>
+<path d="M 104.0,373.4 L 106.2,373.1 L 108.4,372.8 L 110.6,372.5 L 112.8,372.3 L 115.0,371.9 L 117.2,371.6 L 119.4,371.3 L 121.6,371.0 L 123.8,370.7 L 126.0,370.3 L 128.2,370.0 L 130.4,369.6 L 132.6,369.2 L 134.8,368.9 L 137.0,368.5 L 139.2,368.1 L 141.4,367.7 L 143.6,367.3 L 145.8,366.9 L 148.0,366.5 L 150.2,366.1 L 152.4,365.6 L 154.6,365.2 L 156.8,364.7 L 159.0,364.3 L 161.2,363.8 L 163.4,363.3 L 165.6,362.8 L 167.8,362.3 L 170.0,361.8 L 172.2,361.3 L 174.4,360.8 L 176.6,360.3 L 178.8,359.8 L 181.0,359.2 L 183.2,358.7 L 185.4,358.1 L 187.6,357.5 L 189.8,357.0 L 192.0,356.4 L 194.2,355.8 L 196.4,355.2 L 198.6,354.6 L 200.8,353.9 L 203.0,353.3 L 205.2,352.7 L 207.4,352.0 L 209.6,351.4 L 211.8,350.7 L 214.0,350.0 L 216.2,349.4 L 218.4,348.7 L 220.6,348.0 L 222.8,347.3 L 225.0,346.5 L 227.2,345.8 L 229.4,345.1 L 231.6,344.3 L 233.8,343.6 L 236.0,342.8 L 238.2,342.1 L 240.4,341.3 L 242.6,340.5 L 244.8,339.7 L 247.0,338.9 L 249.2,338.1 L 251.4,337.3 L 253.6,336.5 L 255.8,335.7 L 258.0,334.8 L 260.2,334.0 L 262.4,333.1 L 264.6,332.3 L 266.8,331.4 L 269.1,330.5 L 271.3,329.7 L 273.5,328.8 L 275.7,327.9 L 277.9,327.0 L 280.1,326.1 L 282.3,325.1 L 284.5,324.2 L 286.7,323.3 L 288.9,322.3 L 291.1,321.4 L 293.3,320.4 L 295.5,319.5 L 297.7,318.5 L 299.9,317.5 L 302.1,316.5 L 304.3,315.5 L 306.5,314.5 L 308.7,313.5 L 310.9,312.5 L 313.1,311.5 L 315.3,310.4 L 317.5,309.4 L 319.7,308.4 L 321.9,307.3 L 324.1,306.2 L 326.3,305.2 L 328.5,304.1 L 330.7,303.0 L 332.9,301.9 L 335.1,300.8 L 337.3,299.7 L 339.5,298.6 L 341.7,297.4 L 343.9,296.3 L 346.1,295.1 L 348.3,294.0 L 350.5,292.8 L 352.7,291.6 L 354.9,290.4 L 357.1,289.2 L 359.3,288.0 L 361.5,286.8 L 363.7,285.6 L 365.9,284.4 L 368.1,283.1 L 370.3,281.8 L 372.5,280.6 L 374.7,279.3 L 376.9,278.0 L 379.1,276.7 L 381.3,275.4 L 383.5,274.0 L 385.7,272.7 L 387.9,271.4 L 390.1,270.0 L 392.3,268.6 L 394.5,267.2 L 396.7,265.8 L 398.9,264.4 L 401.1,263.0 L 403.3,261.6 L 405.5,260.1 L 407.7,258.7 L 409.9,257.2 L 412.1,255.7 L 414.3,254.2 L 416.5,252.7 L 418.7,251.2 L 420.9,249.6 L 423.1,248.1 L 425.3,246.5 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.3 L 442.9,233.7 L 445.1,232.0 L 447.3,230.4 L 449.5,228.7 L 451.7,227.0 L 453.9,225.4 L 456.1,223.7 L 458.3,222.0 L 460.5,220.3 L 462.7,218.6 L 464.9,216.9 L 467.1,215.1 L 469.3,213.4 L 471.5,211.7 L 473.7,210.0 L 475.9,208.2 L 478.1,206.5 L 480.3,204.8 L 482.5,203.0 L 484.7,201.3 L 486.9,199.6 L 489.1,197.9 L 491.3,196.1 L 493.5,194.4 L 495.7,192.7 L 497.9,191.0 L 500.1,189.3 L 502.3,187.6 L 504.5,185.9 L 506.7,184.2 L 508.9,182.5 L 511.1,180.9 L 513.3,179.2 L 515.5,177.6 L 517.7,175.9 L 519.9,174.3 L 522.1,172.7 L 524.3,171.1 L 526.5,169.5 L 528.7,168.0 L 530.9,166.4 L 533.1,164.9 L 535.3,163.4 L 537.5,161.9 L 539.7,160.4 L 541.9,158.9 L 544.1,157.5 L 546.3,156.1 L 548.5,154.7 L 550.7,153.3 L 552.9,151.9 L 555.1,150.6 L 557.3,149.3 L 559.5,148.0 L 561.7,146.7 L 563.9,145.5 L 566.1,144.2 L 568.3,143.0 L 570.5,141.9 L 572.7,140.7 L 574.9,139.6 L 577.1,138.5 L 579.3,137.4 L 581.5,136.3 L 583.7,135.3 L 585.9,134.3 L 588.1,133.3 L 590.3,132.3 L 592.5,131.4 L 594.7,130.5 L 596.9,129.6 L 599.2,128.7 L 601.4,127.8 L 603.6,127.0 L 605.8,126.2 L 608.0,125.4 L 610.2,124.7 L 612.4,124.0 L 614.6,123.3 L 616.8,122.6 L 619.0,121.9 L 621.2,121.3 L 623.4,120.6 L 625.6,120.0 L 627.8,119.4 L 630.0,118.9 L 632.2,118.3 L 634.4,117.8 L 636.6,117.3 L 638.8,116.8 L 641.0,116.3 L 643.2,115.9 L 645.4,115.5 L 647.6,115.0 L 649.8,114.6 L 652.0,114.2 L 654.2,113.9 L 656.4,113.5 L 658.6,113.2 L 660.8,112.9 L 663.0,112.5 L 665.2,112.2 L 667.4,111.9 L 669.6,111.7 L 671.8,111.4 L 674.0,111.2 L 676.2,110.9 L 678.4,110.7 L 680.6,110.5 L 682.8,110.3 L 685.0,110.1 L 687.2,109.9 L 689.4,109.7 L 691.6,109.5 L 693.8,109.4 L 696.0,109.2 L 698.2,109.1 L 700.4,108.9 L 702.6,108.8 L 704.8,108.7 L 707.0,108.5 L 709.2,108.4 L 711.4,108.3 L 713.6,108.2 L 715.8,108.1 L 718.0,108.0 L 720.2,107.9 L 722.4,107.9 L 724.6,107.8 L 726.8,107.7 L 729.0,107.6 L 731.2,107.6 L 733.4,107.5 L 735.6,107.4 L 737.8,107.4 L 740.0,107.3 L 742.2,107.3 L 744.4,107.2 L 746.6,107.2 L 748.8,107.2 L 751.0,107.1 L 753.2,107.1 L 755.4,107.1 L 757.6,107.0 L 759.8,107.0 L 762.0,107.0" fill="none" stroke="#1d7874" stroke-width="2.8"/>
+<path d="M 104.0,330.7 L 106.2,330.7 L 108.4,330.7 L 110.6,330.7 L 112.8,330.7 L 115.0,330.7 L 117.2,330.7 L 119.4,330.7 L 121.6,330.7 L 123.8,330.7 L 126.0,330.7 L 128.2,330.7 L 130.4,330.7 L 132.6,330.7 L 134.8,330.7 L 137.0,330.7 L 139.2,330.7 L 141.4,330.7 L 143.6,330.7 L 145.8,330.7 L 148.0,330.7 L 150.2,330.7 L 152.4,330.7 L 154.6,330.7 L 156.8,330.7 L 159.0,330.7 L 161.2,330.7 L 163.4,330.7 L 165.6,330.7 L 167.8,330.7 L 170.0,330.7 L 172.2,330.7 L 174.4,330.7 L 176.6,330.7 L 178.8,330.7 L 181.0,330.7 L 183.2,330.6 L 185.4,330.6 L 187.6,330.6 L 189.8,330.6 L 192.0,330.6 L 194.2,330.6 L 196.4,330.6 L 198.6,330.6 L 200.8,330.5 L 203.0,330.5 L 205.2,330.5 L 207.4,330.5 L 209.6,330.5 L 211.8,330.4 L 214.0,330.4 L 216.2,330.4 L 218.4,330.3 L 220.6,330.3 L 222.8,330.2 L 225.0,330.2 L 227.2,330.1 L 229.4,330.1 L 231.6,330.0 L 233.8,329.9 L 236.0,329.9 L 238.2,329.8 L 240.4,329.7 L 242.6,329.6 L 244.8,329.5 L 247.0,329.4 L 249.2,329.3 L 251.4,329.1 L 253.6,329.0 L 255.8,328.8 L 258.0,328.7 L 260.2,328.5 L 262.4,328.3 L 264.6,328.1 L 266.8,327.9 L 269.1,327.7 L 271.3,327.4 L 273.5,327.1 L 275.7,326.9 L 277.9,326.6 L 280.1,326.2 L 282.3,325.9 L 284.5,325.5 L 286.7,325.2 L 288.9,324.7 L 291.1,324.3 L 293.3,323.9 L 295.5,323.4 L 297.7,322.9 L 299.9,322.3 L 302.1,321.8 L 304.3,321.2 L 306.5,320.6 L 308.7,319.9 L 310.9,319.2 L 313.1,318.5 L 315.3,317.8 L 317.5,317.0 L 319.7,316.2 L 321.9,315.4 L 324.1,314.5 L 326.3,313.6 L 328.5,312.6 L 330.7,311.6 L 332.9,310.6 L 335.1,309.6 L 337.3,308.5 L 339.5,307.4 L 341.7,306.2 L 343.9,305.0 L 346.1,303.8 L 348.3,302.6 L 350.5,301.3 L 352.7,300.0 L 354.9,298.6 L 357.1,297.2 L 359.3,295.8 L 361.5,294.4 L 363.7,292.9 L 365.9,291.4 L 368.1,289.9 L 370.3,288.4 L 372.5,286.8 L 374.7,285.3 L 376.9,283.7 L 379.1,282.0 L 381.3,280.4 L 383.5,278.8 L 385.7,277.1 L 387.9,275.4 L 390.1,273.8 L 392.3,272.1 L 394.5,270.4 L 396.7,268.7 L 398.9,267.0 L 401.1,265.3 L 403.3,263.6 L 405.5,261.8 L 407.7,260.1 L 409.9,258.4 L 412.1,256.7 L 414.3,255.0 L 416.5,253.4 L 418.7,251.7 L 420.9,250.0 L 423.1,248.3 L 425.3,246.7 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.5 L 442.9,234.0 L 445.1,232.4 L 447.3,230.9 L 449.5,229.4 L 451.7,228.0 L 453.9,226.5 L 456.1,225.1 L 458.3,223.7 L 460.5,222.3 L 462.7,220.9 L 464.9,219.6 L 467.1,218.2 L 469.3,216.9 L 471.5,215.6 L 473.7,214.3 L 475.9,213.1 L 478.1,211.8 L 480.3,210.6 L 482.5,209.4 L 484.7,208.2 L 486.9,207.1 L 489.1,205.9 L 491.3,204.8 L 493.5,203.7 L 495.7,202.6 L 497.9,201.5 L 500.1,200.5 L 502.3,199.4 L 504.5,198.4 L 506.7,197.4 L 508.9,196.4 L 511.1,195.5 L 513.3,194.5 L 515.5,193.6 L 517.7,192.6 L 519.9,191.7 L 522.1,190.8 L 524.3,190.0 L 526.5,189.1 L 528.7,188.2 L 530.9,187.4 L 533.1,186.6 L 535.3,185.8 L 537.5,185.0 L 539.7,184.2 L 541.9,183.4 L 544.1,182.7 L 546.3,181.9 L 548.5,181.2 L 550.7,180.5 L 552.9,179.8 L 555.1,179.1 L 557.3,178.4 L 559.5,177.8 L 561.7,177.1 L 563.9,176.5 L 566.1,175.8 L 568.3,175.2 L 570.5,174.6 L 572.7,174.0 L 574.9,173.4 L 577.1,172.8 L 579.3,172.2 L 581.5,171.7 L 583.7,171.1 L 585.9,170.6 L 588.1,170.0 L 590.3,169.5 L 592.5,169.0 L 594.7,168.5 L 596.9,168.0 L 599.2,167.5 L 601.4,167.1 L 603.6,166.6 L 605.8,166.1 L 608.0,165.7 L 610.2,165.3 L 612.4,164.8 L 614.6,164.4 L 616.8,164.0 L 619.0,163.6 L 621.2,163.2 L 623.4,162.8 L 625.6,162.4 L 627.8,162.1 L 630.0,161.7 L 632.2,161.3 L 634.4,161.0 L 636.6,160.7 L 638.8,160.3 L 641.0,160.0 L 643.2,159.7 L 645.4,159.4 L 647.6,159.1 L 649.8,158.8 L 652.0,158.5 L 654.2,158.2 L 656.4,158.0 L 658.6,157.7 L 660.8,157.5 L 663.0,157.2 L 665.2,157.0 L 667.4,156.7 L 669.6,156.5 L 671.8,156.3 L 674.0,156.1 L 676.2,155.9 L 678.4,155.7 L 680.6,155.5 L 682.8,155.3 L 685.0,155.1 L 687.2,155.0 L 689.4,154.8 L 691.6,154.6 L 693.8,154.5 L 696.0,154.3 L 698.2,154.2 L 700.4,154.0 L 702.6,153.9 L 704.8,153.8 L 707.0,153.6 L 709.2,153.5 L 711.4,153.4 L 713.6,153.3 L 715.8,153.2 L 718.0,153.1 L 720.2,153.0 L 722.4,152.9 L 724.6,152.8 L 726.8,152.7 L 729.0,152.6 L 731.2,152.6 L 733.4,152.5 L 735.6,152.4 L 737.8,152.3 L 740.0,152.3 L 742.2,152.2 L 744.4,152.2 L 746.6,152.1 L 748.8,152.1 L 751.0,152.0 L 753.2,152.0 L 755.4,151.9 L 757.6,151.9 L 759.8,151.8 L 762.0,151.8" fill="none" stroke="#c84b31" stroke-width="3.0"/>
+<circle cx="433.0" cy="241.0" r="5.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="440.0" y1="246.0" x2="471.0" y2="283.0" stroke="#1f2933" stroke-width="1"/>
+<rect x="469.0" y="275.0" width="240" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="478.0" y="292.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933">Same horizon slope for all three</text>
+<text x="478.0" y="308.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">→ Same ideal Hawking temperature</text>
+<text x="749.7" y="97.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1d7874">Flow B3 (-0.61: slightly cooler)</text>
+<text x="749.7" y="143.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">B4 (+1.13: slightly warmer)</text>
+<text x="749.7" y="186.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="600" fill="#475569">Standard T0.5 (0.00: no offset)</text>
+</svg>
+<figcaption>Even with the same slope at the horizon, the curvature on either side changes the temperature offset</figcaption>
+</figure>
+<p>Suppose a river speeds up along its course and crosses the speed of sound at a single line. Ripples generated downstream are swept back by the current no matter how fast they try to travel upstream, so they cannot escape. A laboratory analog built in flowing water or an ultracold gas, using the same trapping mechanism as a black hole horizon from which not even light escapes, is called an acoustic black hole.</p>
+<p>In an ideal fluid, this horizon emits faint thermal waves whose temperature depends solely on the slope of the flow at the horizon, meaning how steeply the fluid accelerates there. Because this matches Stephen Hawking&#x27;s prediction that black holes emit heat, that theoretical value is called the Hawking temperature. In real fluids, however, very short waves travel faster than long ones, a property known as dispersion. When short waves can push upstream and escape the sonic horizon, does the temperature still follow Hawking&#x27;s formula?</p>
+<p>It was already known that if the speedup of short waves is weak, the temperature stays close to the Hawking value. What remained open was the exact form of the small offset that appears next. A paper published by tkmt-lab derives a single formula for the part of this offset that survives at the lowest frequencies, showing that it depends only on the shape of the flow near the horizon, and confirms that it agrees with numerical wave calculations.</p>
+<h2>Who posed the question, and why it remained open</h2>
+<p>Temperature shifts in flows where short waves move faster have been studied since the 1990s. In 2000, Yoshiaki Himemoto and Takahiro Tanaka showed that higher derivatives describing how the flow curves can enter the offset. In 2009, Jean Macher and Renaud Parentani set up a framework for solving the wave scattering problem and split the temperature shift into two parts: a constant offset as the frequency approaches zero, and a curvature term as the frequency rises.</p>
+<p>In 2012, Ulf Leonhardt and Scott Robertson derived an expression for the temperature using an integral traced backward along the flow. In 2018, Antonin Coutant and Silke Weinfurtner developed a procedure that reads off the low-frequency behavior by matching waves across the horizon. From 2024 to 2026, Francesco Del Porro, Stefano Liberati, and Marc Schneider defined an effective horizon from a tunneling picture and gave a different formula for how the temperature bends with frequency.</p>
+<p>Even so, in the basic quartic model where shorter waves move faster, the exact formula for the constant low-frequency offset in full wave scattering remained unclear. Part of the reason it stayed hidden is that in commonly used symmetric flows, this offset happens to be exactly zero.</p>
+<h2>An offset set solely by how the flow curves at the horizon</h2>
+<p>For smooth one-dimensional flows with a single sonic horizon, tkmt-lab applied the Coutant and Weinfurtner procedure to this quartic model. Working under three assumptions, the calculation collapses the low-frequency temperature offset into one formula that uses only how the flow curves right at the horizon, instead of the global profile of the flow.</p>
+<p>This formula also explains why standard profiles hid the offset. The three flows shown in the cover figure share the same slope at the horizon, so they share the same ideal Hawking temperature. For the symmetric standard profile (T0.5) and the shifted standard profile (S2,1/4), the formula evaluates to zero and the leading offset vanishes. In flows whose curvature is asymmetric across the horizon, the value swings either positive or negative. Some profiles run slightly warmer than the ideal value, like B4, while others run slightly cooler, like B3.</p>
+<p>Because the formula rests on assumptions, it must be checked numerically against actual wave behavior. The lab first compared the zero-frequency limit against full wave scattering across 7 flow profiles and 4 dispersion strengths, 28 cases in all. Across all 28 cases, the difference stayed below 1.3×10⁻¹⁰.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Comparison of horizon-shape formula predictions and numerical wave calculations across 9 flow profiles">
+<rect width="800" height="560" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#1f2933">Formula predictions from the horizon shape match wave numerics</text>
+<text x="28" y="57" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#52606d">Low-frequency temperature offset b0 (unit slope κ = 1). ○ Formula prediction / ● Numerical scattering</text>
+<text x="631" y="100" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Pred. b0</text>
+<text x="720" y="100" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Discrepancy</text>
+<rect x="200" y="106" width="415" height="372" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="206.9" y1="106" x2="206.9" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="206.9" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-2</text>
+<line x1="276.1" y1="106" x2="276.1" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="276.1" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1</text>
+<line x1="345.2" y1="106" x2="345.2" y2="478" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="345.2" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0 (none)</text>
+<line x1="414.4" y1="106" x2="414.4" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="414.4" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1</text>
+<line x1="483.6" y1="106" x2="483.6" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="483.6" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+2</text>
+<line x1="552.8" y1="106" x2="552.8" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552.8" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+3</text>
+<text x="407.5" y="520" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Temperature offset coefficient b0 (negative: cooler / positive: warmer)</text>
+<text x="24" y="122" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Standard flows (offset 0)</text>
+<line x1="24" y1="127" x2="776" y2="127" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="158" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">T0.5 (symmetric)</text>
+<line x1="345.2" y1="154" x2="345.3" y2="154" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+<circle cx="345.3" cy="154" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<circle cx="345.2" cy="154" r="3.4" fill="#64748b"/>
+<text x="691" y="158" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+0.0000</text>
+<text x="720" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#64748b" font-weight="600">6.8×10⁻⁸</text>
+<text x="188" y="184" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">S2,1/4 (shifted)</text>
+<line x1="345.2" y1="180" x2="345.3" y2="180" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+<circle cx="345.3" cy="180" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<circle cx="345.2" cy="180" r="3.4" fill="#64748b"/>
+<text x="691" y="184" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+0.0000</text>
+<text x="720" y="184" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#64748b" font-weight="600">1.1×10⁻⁶</text>
+<text x="24" y="206" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Known asymmetric flows</text>
+<line x1="24" y1="211" x2="776" y2="211" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="242" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">A+</text>
+<line x1="345.2" y1="238" x2="276.1" y2="238" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="276.1" cy="238" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="276.1" cy="238" r="3.4" fill="#2b5b84"/>
+<text x="691" y="242" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-1.0000</text>
+<text x="720" y="242" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">1.6×10⁻⁷</text>
+<text x="188" y="268" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">M4</text>
+<line x1="345.2" y1="264" x2="233.2" y2="264" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="233.2" cy="264" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="233.2" cy="264" r="3.4" fill="#2b5b84"/>
+<text x="691" y="268" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-1.6200</text>
+<text x="720" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">9.0×10⁻⁵</text>
+<text x="188" y="294" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B2</text>
+<line x1="345.2" y1="290" x2="581.6" y2="290" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="581.6" cy="290" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="581.6" cy="290" r="3.4" fill="#2b5b84"/>
+<text x="691" y="294" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+3.4169</text>
+<text x="720" y="294" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">9.3×10⁻⁴</text>
+<text x="24" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Prediction-first new flows</text>
+<line x1="24" y1="321" x2="776" y2="321" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="352" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B3 (new)</text>
+<line x1="345.2" y1="348" x2="303.3" y2="348" stroke="#c84b31" stroke-width="2" opacity="0.45"/>
+<circle cx="303.3" cy="348" r="6.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<circle cx="303.3" cy="348" r="3.4" fill="#c84b31"/>
+<text x="691" y="352" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.6070</text>
+<text x="720" y="352" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#c84b31" font-weight="600">1.0×10⁻⁷</text>
+<text x="188" y="378" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B4 (new)</text>
+<line x1="345.2" y1="374" x2="423.7" y2="374" stroke="#c84b31" stroke-width="2" opacity="0.45"/>
+<circle cx="423.7" cy="374" r="6.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<circle cx="423.7" cy="374" r="3.4" fill="#c84b31"/>
+<text x="691" y="378" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+1.1336</text>
+<text x="720" y="378" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#c84b31" font-weight="600">1.4×10⁻⁸</text>
+<text x="24" y="400" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">Independent code verification</text>
+<line x1="24" y1="405" x2="776" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="436" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">N1 (independent)</text>
+<line x1="345.2" y1="432" x2="301.2" y2="432" stroke="#1d7874" stroke-width="2" opacity="0.45"/>
+<circle cx="301.2" cy="432" r="6.5" fill="#ffffff" stroke="#1d7874" stroke-width="2"/>
+<circle cx="301.2" cy="432" r="3.4" fill="#1d7874"/>
+<text x="691" y="436" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.6373</text>
+<text x="720" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1d7874" font-weight="600">3.1×10⁻⁸</text>
+<text x="188" y="462" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">N2 (independent)</text>
+<line x1="345.2" y1="458" x2="316.4" y2="458" stroke="#1d7874" stroke-width="2" opacity="0.45"/>
+<circle cx="316.4" cy="458" r="6.5" fill="#ffffff" stroke="#1d7874" stroke-width="2"/>
+<circle cx="316.4" cy="458" r="3.4" fill="#1d7874"/>
+<text x="691" y="462" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.4165</text>
+<text x="720" y="462" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1d7874" font-weight="600">1.1×10⁻⁷</text>
+<text x="28" y="548" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#52606d">Source: tkmt-lab/hawking-dispersive-offset (b0/b0_summary.json, independent/analysis.json)</text>
+</svg>
+<figcaption>Formula predictions from the horizon shape match numerical wave calculations almost exactly</figcaption>
+</figure>
+<p>The lab also ran a prediction-first check by recording the formula values before solving new flows. For two newly constructed profiles, B3 and B4, the offset coefficient was calculated from the formula before any wave computation was run, then compared with the scattering result afterward. The discrepancy was 1.0×10⁻⁷ for B3 and 1.4×10⁻⁸ for B4. A separate implementation written from scratch without seeing the original code or predictions was tested on 4 profiles, including two more new flows (N1 and N2), and the largest discrepancy was 1.1×10⁻⁷.</p>
+<p>Within the same framework, the lab compared how the temperature curves with rising frequency across 19 smooth profiles. The curvature coefficient measured from wave scattering matched the value derived from the Leonhardt and Robertson formula on all 19 profiles, with a maximum difference below 0.0013. By contrast, directly applying the effective-horizon formula of Del Porro and colleagues gave values far from the scattering results.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" aria-label="Comparison of temperature curvature coefficients across 19 smooth flow profiles">
+<rect width="800" height="470" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#1f2933">Frequency curvature also matches the existing formula on all 19 flows</text>
+<text x="28" y="57" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#52606d">Temperature curvature coefficient across 19 smooth flows (κ = 1). Points on the diagonal match exactly</text>
+<rect x="78" y="82" width="682" height="320" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="134.8" y1="82" x2="134.8" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="375.3" x2="760" y2="375.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="134.8" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-15</text>
+<text x="68" y="379.3" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-15</text>
+<line x1="229.6" y1="82" x2="229.6" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="330.9" x2="760" y2="330.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="229.6" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-10</text>
+<text x="68" y="334.9" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-10</text>
+<line x1="324.3" y1="82" x2="324.3" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="286.4" x2="760" y2="286.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="324.3" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-5</text>
+<text x="68" y="290.4" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-5</text>
+<line x1="419.0" y1="82" x2="419.0" y2="402" stroke="#94a3b8" stroke-width="1"/>
+<line x1="78" y1="242.0" x2="760" y2="242.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="419.0" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0</text>
+<text x="68" y="246.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0</text>
+<line x1="513.7" y1="82" x2="513.7" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="197.6" x2="760" y2="197.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="513.7" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+5</text>
+<text x="68" y="201.6" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+5</text>
+<line x1="608.4" y1="82" x2="608.4" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="153.1" x2="760" y2="153.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="608.4" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+10</text>
+<text x="68" y="157.1" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+10</text>
+<line x1="703.2" y1="82" x2="703.2" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="108.7" x2="760" y2="108.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="703.2" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+15</text>
+<text x="68" y="112.7" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+15</text>
+<line x1="78.0" y1="402.0" x2="760.0" y2="82.0" stroke="#1d7874" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="496.3" y="233.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="454.3" y="234.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="377.3" y="238.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="335.3" y="239.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="723.6" y="233.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="108.0" y="239.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="434.7" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="396.9" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="431.1" y="237.3" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="472.4" y="235.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="373.2" y="239.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="363.2" y="238.4" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="336.2" y="237.1" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="499.5" cy="204.2" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="457.5" cy="223.9" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="380.5" cy="260.1" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="338.5" cy="279.8" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="726.8" cy="97.6" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="111.2" cy="386.5" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="437.9" cy="233.1" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="400.1" cy="250.9" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="434.3" cy="234.8" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="475.6" cy="215.4" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="376.4" cy="262.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="366.4" cy="266.7" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="339.4" cy="279.4" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="96" y="98" width="322" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="112" cy="116" r="4.6" fill="#c84b31"/>
+<text x="124" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">Wave scattering (all 19 on diagonal)</text>
+<text x="124" y="138" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">Max difference from existing formula &lt; 0.0013</text>
+<line x1="599.0" y1="238.4" x2="599.0" y2="295.3" stroke="#64748b" stroke-width="1"/>
+<rect x="411.4" y="295.3" width="330" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="423.4" y="308.3" width="7" height="7" fill="#94a3b8"/>
+<text x="437.4" y="316.3" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Direct effective-horizon formula</text>
+<text x="437.4" y="333.3" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">All 19 fall in a flat band (−0.13 to +0.63)</text>
+<text x="419.0" y="444" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Value from existing formula (Leonhardt &amp; Robertson 2012)</text>
+<text x="20" y="242.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933" transform="rotate(-90 20 242.0)">Curvature measured from wave scattering</text>
+<text x="28" y="462" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#52606d">Source: tkmt-lab/hawking-dispersive-offset (exhibits/figure-data-curvature.json)</text>
+</svg>
+<figcaption>Temperature curvature with frequency also follows the existing formula across all 19 profiles</figcaption>
+</figure>
+<h2>What this establishes, and what remains open</h2>
+<p>For smooth flows with a single sonic horizon in this model, the work provides an explicit formula expressing the low-frequency temperature offset from the local horizon shape alone, backed by close numerical agreement. It also accounts for why the leading offset disappears in standard symmetric flows.</p>
+<p>Several limitations remain. First, the formula is not a mathematical proof. Three assumptions, covering smooth behavior at low frequency, the treatment of rapidly oscillating waves far from the horizon, and replacing the full problem by a local expansion near the horizon, remain unproven, and no upper bound has been established on the dropped remainder terms. Numerical agreement is strong evidence, yet it cannot guarantee the formula for every flow.</p>
+<p>Second, the scope is restricted to stationary one-dimensional flows with a single horizon and a quartic dispersion relation. The result does not automatically carry over to experimental fluctuations, three-dimensional flows, or fluids with different dispersion relations. Likewise, the difference from the effective-horizon formula requires comparing the regimes where each approximation applies, and does not claim an error in prior work.</p>
+<p>In an acoustic black hole where shorter waves travel faster, the small offset from the ideal Hawking temperature collapses into a formula determined by the flow shape near the horizon and agrees with independent numerical wave calculations. Proving the three assumptions mathematically and finding the exact range where the formula holds remain open tasks.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<p>The paper covered here is Tatsuhiko Takimoto, <em>Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering</em>, Version 1.2 (2026-10-22) (release v1.0.0, DOI: <a href="https://doi.org/10.5281/zenodo.23553203"><code>10.5281/zenodo.23553203</code></a>, all-versions DOI: <a href="https://doi.org/10.5281/zenodo.23553202"><code>10.5281/zenodo.23553202</code></a>, public repository <a href="https://github.com/tkmt-lab/hawking-dispersive-offset"><code>https://github.com/tkmt-lab/hawking-dispersive-offset</code></a>). This paper has not undergone human expert peer review and was produced with the involvement of a team of AI agents, including assistance with calculations, analysis, independent code implementation, and drafting (responsibility for the text and scope rests with the author).</p>
+<p>With the speed of sound set to 1, flow velocity <i>v</i>(0) = −1 at the horizon <i>x</i> = 0, slope <i>κ</i> = <i>v</i>′(0) &gt; 0, and wave dispersion relation (<i>ω</i> − <i>vk</i>)<sup>2</sup> = <i>k</i><sup>2</sup> + <i>k</i><sup>4</sup>/<i>Λ</i><sup>2</sup>, the low-frequency temperature offset derived in the paper is <i>T</i>(0)/<i>T</i><sub>H</sub> − 1 = <i>κg</i>‴(0)/(12<i>Λ</i><sup>2</sup>) + <i>O</i>(<i>Λ</i><sup>−4</sup>), where <i>g</i>(<i>u</i>) = <i>v</i>′(<i>x</i>(<i>u</i>)) (<i>u</i> = 1 + <i>v</i>) and the dimensionless coefficient is <i>b</i><sub>0</sub> = <i>g</i>‴(0)/(12<i>κ</i>) = [<i>v</i>⁗/<i>κ</i><sup>4</sup> − 4<i>v</i>″<i>v</i>‴/<i>κ</i><sup>5</sup> + 3(<i>v</i>″)<sup>3</sup>/<i>κ</i><sup>6</sup>]/12. The numerical discrepancies in Figure 1 are taken from <code>b0/b0_summary.json</code> (7 profiles, comparing the formula against values extrapolated from <i>Λ</i> = 20, 40, 80) and <code>independent/analysis.json</code> and <code>independent/predictions-sealed.json</code> (independent code results for N1 and N2). The 19-profile comparison in Figure 2 is from <code>exhibits/figure-data-curvature.json</code> (maximum difference 0.001268).</p>
+<h4>Sources</h4>
+<ul>
+<li>Y. Himemoto and T. Tanaka, <em>Phys. Rev. D</em> 61, 064004 (2000), <a href="https://arxiv.org/abs/gr-qc/9904076v3">arXiv:gr-qc/9904076v3</a>.</li>
+<li>J. Macher and R. Parentani, <em>Phys. Rev. D</em> 79, 124008 (2009), <a href="https://arxiv.org/abs/0903.2224v3">arXiv:0903.2224v3</a>.</li>
+<li>U. Leonhardt and S. Robertson, <em>New J. Phys.</em> 14, 053003 (2012), <a href="https://doi.org/10.1088/1367-2630/14/5/053003.">doi:10.1088/1367-2630/14/5/053003.</a></li>
+<li>A. Coutant and S. Weinfurtner, <em>Phys. Rev. D</em> 97, 025005 &amp; 025006 (2018), <a href="https://arxiv.org/abs/1707.09651v2">arXiv:1707.09651v2</a>, <a href="https://arxiv.org/abs/1707.09664v2">arXiv:1707.09664v2</a>.</li>
+<li>F. Del Porro, S. Liberati and M. Schneider, <em>C. R. Phys.</em> 25, S2, 1–27 (2024; online 2025), <a href="https://doi.org/10.5802/crphys.239">doi:10.5802/crphys.239</a>; and <a href="https://arxiv.org/abs/2604.24861v1">arXiv:2604.24861v1</a> (2026).</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

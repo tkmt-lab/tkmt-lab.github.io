@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音のブラックホールの温度のずれは、境目の形だけで表せる</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #52606d;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #c84b31;
+    --link: #165f86;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.4;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 2px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/hawking-dispersive-offset/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/">
+  <meta name="description" content="短い波ほど速く進む音のブラックホールの模型で、低振動数の温度のずれが境目付近の流れの形だけで決まる式にまとまり、予言先出し検証や独立コードを含む波の数値計算と一致した。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="音のブラックホールの温度のずれは、境目の形だけで表せる">
+  <meta property="og:description" content="短い波ほど速く進む音のブラックホールの模型で、低振動数の温度のずれが境目付近の流れの形だけで決まる式にまとまり、予言先出し検証や独立コードを含む波の数値計算と一致した。">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-26">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/hawking-dispersive-offset/" hreflang="en">English</a></nav>
+<main>
+<h1>音のブラックホールの温度のずれは、境目の形だけで表せる</h1>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="境目の傾きが同じ3つの流れの速度曲線">
+<rect width="800" height="460" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="19" font-weight="700" fill="#1f2933">境目の傾きが同じでも、前後の曲がり方で温度のずれが変わる</text>
+<text x="28" y="58" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#52606d">音速を超える境目（x = 0）で同じ傾きを持つ3つの流れ（論文の標準流 T0.5 と新流 B3・B4）</text>
+<rect x="104" y="84" width="329.0" height="314" fill="#eef2f6"/>
+<rect x="433.0" y="84" width="329.0" height="314" fill="#fafcfd"/>
+<text x="116" y="106" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#52606d">音より速い流れ（波が上流へ戻れない）</text>
+<text x="750" y="386" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#52606d">音より遅い流れ（波が外へ逃げられる）</text>
+<line x1="104" y1="390.5" x2="762" y2="390.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="394.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-2.0</text>
+<line x1="104" y1="315.8" x2="762" y2="315.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="319.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.5</text>
+<line x1="104" y1="241.0" x2="762" y2="241.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="94" y="245.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.0（音速）</text>
+<line x1="104" y1="166.2" x2="762" y2="166.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="170.2" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-0.5</text>
+<line x1="104" y1="91.5" x2="762" y2="91.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="95.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0.0</text>
+<line x1="433.0" y1="84" x2="433.0" y2="398" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+<line x1="124.6" y1="398" x2="124.6" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="124.6" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.5</text>
+<line x1="227.4" y1="398" x2="227.4" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="227.4" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1.0</text>
+<line x1="330.2" y1="398" x2="330.2" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="330.2" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-0.5</text>
+<line x1="433.0" y1="398" x2="433.0" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="433.0" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0（境目）</text>
+<line x1="535.8" y1="398" x2="535.8" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="535.8" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+0.5</text>
+<line x1="638.6" y1="398" x2="638.6" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="638.6" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1.0</text>
+<line x1="741.4" y1="398" x2="741.4" y2="403" stroke="#52606d" stroke-width="1"/>
+<text x="741.4" y="419" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1.5</text>
+<rect x="104" y="84" width="658" height="314" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<text x="433.0" y="446" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">流れに沿った位置 x</text>
+<text x="20" y="241.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933" transform="rotate(-90 20 241.0)">流れの速度 v(x)（音速 = 1）</text>
+<path d="M 319.9,323.2 L 546.1,158.8" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,3"/>
+<path d="M 104.0,315.5 L 106.2,315.5 L 108.4,315.5 L 110.6,315.5 L 112.8,315.5 L 115.0,315.5 L 117.2,315.4 L 119.4,315.4 L 121.6,315.4 L 123.8,315.4 L 126.0,315.4 L 128.2,315.4 L 130.4,315.3 L 132.6,315.3 L 134.8,315.3 L 137.0,315.3 L 139.2,315.3 L 141.4,315.2 L 143.6,315.2 L 145.8,315.2 L 148.0,315.2 L 150.2,315.2 L 152.4,315.1 L 154.6,315.1 L 156.8,315.1 L 159.0,315.0 L 161.2,315.0 L 163.4,315.0 L 165.6,314.9 L 167.8,314.9 L 170.0,314.9 L 172.2,314.8 L 174.4,314.8 L 176.6,314.7 L 178.8,314.7 L 181.0,314.7 L 183.2,314.6 L 185.4,314.6 L 187.6,314.5 L 189.8,314.5 L 192.0,314.4 L 194.2,314.3 L 196.4,314.3 L 198.6,314.2 L 200.8,314.1 L 203.0,314.1 L 205.2,314.0 L 207.4,313.9 L 209.6,313.8 L 211.8,313.8 L 214.0,313.7 L 216.2,313.6 L 218.4,313.5 L 220.6,313.4 L 222.8,313.3 L 225.0,313.2 L 227.2,313.1 L 229.4,313.0 L 231.6,312.8 L 233.8,312.7 L 236.0,312.6 L 238.2,312.5 L 240.4,312.3 L 242.6,312.2 L 244.8,312.0 L 247.0,311.9 L 249.2,311.7 L 251.4,311.5 L 253.6,311.3 L 255.8,311.1 L 258.0,310.9 L 260.2,310.7 L 262.4,310.5 L 264.6,310.3 L 266.8,310.1 L 269.1,309.8 L 271.3,309.6 L 273.5,309.3 L 275.7,309.1 L 277.9,308.8 L 280.1,308.5 L 282.3,308.2 L 284.5,307.9 L 286.7,307.6 L 288.9,307.2 L 291.1,306.9 L 293.3,306.5 L 295.5,306.1 L 297.7,305.7 L 299.9,305.3 L 302.1,304.9 L 304.3,304.5 L 306.5,304.0 L 308.7,303.5 L 310.9,303.0 L 313.1,302.5 L 315.3,302.0 L 317.5,301.5 L 319.7,300.9 L 321.9,300.3 L 324.1,299.7 L 326.3,299.1 L 328.5,298.5 L 330.7,297.8 L 332.9,297.1 L 335.1,296.4 L 337.3,295.7 L 339.5,294.9 L 341.7,294.1 L 343.9,293.3 L 346.1,292.5 L 348.3,291.6 L 350.5,290.8 L 352.7,289.9 L 354.9,288.9 L 357.1,288.0 L 359.3,287.0 L 361.5,286.0 L 363.7,284.9 L 365.9,283.9 L 368.1,282.8 L 370.3,281.7 L 372.5,280.5 L 374.7,279.4 L 376.9,278.2 L 379.1,277.0 L 381.3,275.7 L 383.5,274.5 L 385.7,273.2 L 387.9,271.9 L 390.1,270.5 L 392.3,269.1 L 394.5,267.8 L 396.7,266.4 L 398.9,264.9 L 401.1,263.5 L 403.3,262.0 L 405.5,260.5 L 407.7,259.0 L 409.9,257.5 L 412.1,256.0 L 414.3,254.5 L 416.5,252.9 L 418.7,251.3 L 420.9,249.8 L 423.1,248.2 L 425.3,246.6 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.4 L 442.9,233.8 L 445.1,232.2 L 447.3,230.7 L 449.5,229.1 L 451.7,227.5 L 453.9,226.0 L 456.1,224.5 L 458.3,223.0 L 460.5,221.5 L 462.7,220.0 L 464.9,218.5 L 467.1,217.1 L 469.3,215.6 L 471.5,214.2 L 473.7,212.9 L 475.9,211.5 L 478.1,210.1 L 480.3,208.8 L 482.5,207.5 L 484.7,206.3 L 486.9,205.0 L 489.1,203.8 L 491.3,202.6 L 493.5,201.5 L 495.7,200.3 L 497.9,199.2 L 500.1,198.1 L 502.3,197.1 L 504.5,196.0 L 506.7,195.0 L 508.9,194.0 L 511.1,193.1 L 513.3,192.1 L 515.5,191.2 L 517.7,190.4 L 519.9,189.5 L 522.1,188.7 L 524.3,187.9 L 526.5,187.1 L 528.7,186.3 L 530.9,185.6 L 533.1,184.9 L 535.3,184.2 L 537.5,183.5 L 539.7,182.9 L 541.9,182.3 L 544.1,181.7 L 546.3,181.1 L 548.5,180.5 L 550.7,180.0 L 552.9,179.5 L 555.1,179.0 L 557.3,178.5 L 559.5,178.0 L 561.7,177.5 L 563.9,177.1 L 566.1,176.7 L 568.3,176.3 L 570.5,175.9 L 572.7,175.5 L 574.9,175.1 L 577.1,174.8 L 579.3,174.4 L 581.5,174.1 L 583.7,173.8 L 585.9,173.5 L 588.1,173.2 L 590.3,172.9 L 592.5,172.7 L 594.7,172.4 L 596.9,172.2 L 599.2,171.9 L 601.4,171.7 L 603.6,171.5 L 605.8,171.3 L 608.0,171.1 L 610.2,170.9 L 612.4,170.7 L 614.6,170.5 L 616.8,170.3 L 619.0,170.1 L 621.2,170.0 L 623.4,169.8 L 625.6,169.7 L 627.8,169.5 L 630.0,169.4 L 632.2,169.3 L 634.4,169.2 L 636.6,169.0 L 638.8,168.9 L 641.0,168.8 L 643.2,168.7 L 645.4,168.6 L 647.6,168.5 L 649.8,168.4 L 652.0,168.3 L 654.2,168.2 L 656.4,168.2 L 658.6,168.1 L 660.8,168.0 L 663.0,167.9 L 665.2,167.9 L 667.4,167.8 L 669.6,167.7 L 671.8,167.7 L 674.0,167.6 L 676.2,167.5 L 678.4,167.5 L 680.6,167.4 L 682.8,167.4 L 685.0,167.3 L 687.2,167.3 L 689.4,167.3 L 691.6,167.2 L 693.8,167.2 L 696.0,167.1 L 698.2,167.1 L 700.4,167.1 L 702.6,167.0 L 704.8,167.0 L 707.0,167.0 L 709.2,166.9 L 711.4,166.9 L 713.6,166.9 L 715.8,166.8 L 718.0,166.8 L 720.2,166.8 L 722.4,166.8 L 724.6,166.8 L 726.8,166.7 L 729.0,166.7 L 731.2,166.7 L 733.4,166.7 L 735.6,166.7 L 737.8,166.6 L 740.0,166.6 L 742.2,166.6 L 744.4,166.6 L 746.6,166.6 L 748.8,166.6 L 751.0,166.5 L 753.2,166.5 L 755.4,166.5 L 757.6,166.5 L 759.8,166.5 L 762.0,166.5" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="7,4"/>
+<path d="M 104.0,373.4 L 106.2,373.1 L 108.4,372.8 L 110.6,372.5 L 112.8,372.3 L 115.0,371.9 L 117.2,371.6 L 119.4,371.3 L 121.6,371.0 L 123.8,370.7 L 126.0,370.3 L 128.2,370.0 L 130.4,369.6 L 132.6,369.2 L 134.8,368.9 L 137.0,368.5 L 139.2,368.1 L 141.4,367.7 L 143.6,367.3 L 145.8,366.9 L 148.0,366.5 L 150.2,366.1 L 152.4,365.6 L 154.6,365.2 L 156.8,364.7 L 159.0,364.3 L 161.2,363.8 L 163.4,363.3 L 165.6,362.8 L 167.8,362.3 L 170.0,361.8 L 172.2,361.3 L 174.4,360.8 L 176.6,360.3 L 178.8,359.8 L 181.0,359.2 L 183.2,358.7 L 185.4,358.1 L 187.6,357.5 L 189.8,357.0 L 192.0,356.4 L 194.2,355.8 L 196.4,355.2 L 198.6,354.6 L 200.8,353.9 L 203.0,353.3 L 205.2,352.7 L 207.4,352.0 L 209.6,351.4 L 211.8,350.7 L 214.0,350.0 L 216.2,349.4 L 218.4,348.7 L 220.6,348.0 L 222.8,347.3 L 225.0,346.5 L 227.2,345.8 L 229.4,345.1 L 231.6,344.3 L 233.8,343.6 L 236.0,342.8 L 238.2,342.1 L 240.4,341.3 L 242.6,340.5 L 244.8,339.7 L 247.0,338.9 L 249.2,338.1 L 251.4,337.3 L 253.6,336.5 L 255.8,335.7 L 258.0,334.8 L 260.2,334.0 L 262.4,333.1 L 264.6,332.3 L 266.8,331.4 L 269.1,330.5 L 271.3,329.7 L 273.5,328.8 L 275.7,327.9 L 277.9,327.0 L 280.1,326.1 L 282.3,325.1 L 284.5,324.2 L 286.7,323.3 L 288.9,322.3 L 291.1,321.4 L 293.3,320.4 L 295.5,319.5 L 297.7,318.5 L 299.9,317.5 L 302.1,316.5 L 304.3,315.5 L 306.5,314.5 L 308.7,313.5 L 310.9,312.5 L 313.1,311.5 L 315.3,310.4 L 317.5,309.4 L 319.7,308.4 L 321.9,307.3 L 324.1,306.2 L 326.3,305.2 L 328.5,304.1 L 330.7,303.0 L 332.9,301.9 L 335.1,300.8 L 337.3,299.7 L 339.5,298.6 L 341.7,297.4 L 343.9,296.3 L 346.1,295.1 L 348.3,294.0 L 350.5,292.8 L 352.7,291.6 L 354.9,290.4 L 357.1,289.2 L 359.3,288.0 L 361.5,286.8 L 363.7,285.6 L 365.9,284.4 L 368.1,283.1 L 370.3,281.8 L 372.5,280.6 L 374.7,279.3 L 376.9,278.0 L 379.1,276.7 L 381.3,275.4 L 383.5,274.0 L 385.7,272.7 L 387.9,271.4 L 390.1,270.0 L 392.3,268.6 L 394.5,267.2 L 396.7,265.8 L 398.9,264.4 L 401.1,263.0 L 403.3,261.6 L 405.5,260.1 L 407.7,258.7 L 409.9,257.2 L 412.1,255.7 L 414.3,254.2 L 416.5,252.7 L 418.7,251.2 L 420.9,249.6 L 423.1,248.1 L 425.3,246.5 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.3 L 442.9,233.7 L 445.1,232.0 L 447.3,230.4 L 449.5,228.7 L 451.7,227.0 L 453.9,225.4 L 456.1,223.7 L 458.3,222.0 L 460.5,220.3 L 462.7,218.6 L 464.9,216.9 L 467.1,215.1 L 469.3,213.4 L 471.5,211.7 L 473.7,210.0 L 475.9,208.2 L 478.1,206.5 L 480.3,204.8 L 482.5,203.0 L 484.7,201.3 L 486.9,199.6 L 489.1,197.9 L 491.3,196.1 L 493.5,194.4 L 495.7,192.7 L 497.9,191.0 L 500.1,189.3 L 502.3,187.6 L 504.5,185.9 L 506.7,184.2 L 508.9,182.5 L 511.1,180.9 L 513.3,179.2 L 515.5,177.6 L 517.7,175.9 L 519.9,174.3 L 522.1,172.7 L 524.3,171.1 L 526.5,169.5 L 528.7,168.0 L 530.9,166.4 L 533.1,164.9 L 535.3,163.4 L 537.5,161.9 L 539.7,160.4 L 541.9,158.9 L 544.1,157.5 L 546.3,156.1 L 548.5,154.7 L 550.7,153.3 L 552.9,151.9 L 555.1,150.6 L 557.3,149.3 L 559.5,148.0 L 561.7,146.7 L 563.9,145.5 L 566.1,144.2 L 568.3,143.0 L 570.5,141.9 L 572.7,140.7 L 574.9,139.6 L 577.1,138.5 L 579.3,137.4 L 581.5,136.3 L 583.7,135.3 L 585.9,134.3 L 588.1,133.3 L 590.3,132.3 L 592.5,131.4 L 594.7,130.5 L 596.9,129.6 L 599.2,128.7 L 601.4,127.8 L 603.6,127.0 L 605.8,126.2 L 608.0,125.4 L 610.2,124.7 L 612.4,124.0 L 614.6,123.3 L 616.8,122.6 L 619.0,121.9 L 621.2,121.3 L 623.4,120.6 L 625.6,120.0 L 627.8,119.4 L 630.0,118.9 L 632.2,118.3 L 634.4,117.8 L 636.6,117.3 L 638.8,116.8 L 641.0,116.3 L 643.2,115.9 L 645.4,115.5 L 647.6,115.0 L 649.8,114.6 L 652.0,114.2 L 654.2,113.9 L 656.4,113.5 L 658.6,113.2 L 660.8,112.9 L 663.0,112.5 L 665.2,112.2 L 667.4,111.9 L 669.6,111.7 L 671.8,111.4 L 674.0,111.2 L 676.2,110.9 L 678.4,110.7 L 680.6,110.5 L 682.8,110.3 L 685.0,110.1 L 687.2,109.9 L 689.4,109.7 L 691.6,109.5 L 693.8,109.4 L 696.0,109.2 L 698.2,109.1 L 700.4,108.9 L 702.6,108.8 L 704.8,108.7 L 707.0,108.5 L 709.2,108.4 L 711.4,108.3 L 713.6,108.2 L 715.8,108.1 L 718.0,108.0 L 720.2,107.9 L 722.4,107.9 L 724.6,107.8 L 726.8,107.7 L 729.0,107.6 L 731.2,107.6 L 733.4,107.5 L 735.6,107.4 L 737.8,107.4 L 740.0,107.3 L 742.2,107.3 L 744.4,107.2 L 746.6,107.2 L 748.8,107.2 L 751.0,107.1 L 753.2,107.1 L 755.4,107.1 L 757.6,107.0 L 759.8,107.0 L 762.0,107.0" fill="none" stroke="#1d7874" stroke-width="2.8"/>
+<path d="M 104.0,330.7 L 106.2,330.7 L 108.4,330.7 L 110.6,330.7 L 112.8,330.7 L 115.0,330.7 L 117.2,330.7 L 119.4,330.7 L 121.6,330.7 L 123.8,330.7 L 126.0,330.7 L 128.2,330.7 L 130.4,330.7 L 132.6,330.7 L 134.8,330.7 L 137.0,330.7 L 139.2,330.7 L 141.4,330.7 L 143.6,330.7 L 145.8,330.7 L 148.0,330.7 L 150.2,330.7 L 152.4,330.7 L 154.6,330.7 L 156.8,330.7 L 159.0,330.7 L 161.2,330.7 L 163.4,330.7 L 165.6,330.7 L 167.8,330.7 L 170.0,330.7 L 172.2,330.7 L 174.4,330.7 L 176.6,330.7 L 178.8,330.7 L 181.0,330.7 L 183.2,330.6 L 185.4,330.6 L 187.6,330.6 L 189.8,330.6 L 192.0,330.6 L 194.2,330.6 L 196.4,330.6 L 198.6,330.6 L 200.8,330.5 L 203.0,330.5 L 205.2,330.5 L 207.4,330.5 L 209.6,330.5 L 211.8,330.4 L 214.0,330.4 L 216.2,330.4 L 218.4,330.3 L 220.6,330.3 L 222.8,330.2 L 225.0,330.2 L 227.2,330.1 L 229.4,330.1 L 231.6,330.0 L 233.8,329.9 L 236.0,329.9 L 238.2,329.8 L 240.4,329.7 L 242.6,329.6 L 244.8,329.5 L 247.0,329.4 L 249.2,329.3 L 251.4,329.1 L 253.6,329.0 L 255.8,328.8 L 258.0,328.7 L 260.2,328.5 L 262.4,328.3 L 264.6,328.1 L 266.8,327.9 L 269.1,327.7 L 271.3,327.4 L 273.5,327.1 L 275.7,326.9 L 277.9,326.6 L 280.1,326.2 L 282.3,325.9 L 284.5,325.5 L 286.7,325.2 L 288.9,324.7 L 291.1,324.3 L 293.3,323.9 L 295.5,323.4 L 297.7,322.9 L 299.9,322.3 L 302.1,321.8 L 304.3,321.2 L 306.5,320.6 L 308.7,319.9 L 310.9,319.2 L 313.1,318.5 L 315.3,317.8 L 317.5,317.0 L 319.7,316.2 L 321.9,315.4 L 324.1,314.5 L 326.3,313.6 L 328.5,312.6 L 330.7,311.6 L 332.9,310.6 L 335.1,309.6 L 337.3,308.5 L 339.5,307.4 L 341.7,306.2 L 343.9,305.0 L 346.1,303.8 L 348.3,302.6 L 350.5,301.3 L 352.7,300.0 L 354.9,298.6 L 357.1,297.2 L 359.3,295.8 L 361.5,294.4 L 363.7,292.9 L 365.9,291.4 L 368.1,289.9 L 370.3,288.4 L 372.5,286.8 L 374.7,285.3 L 376.9,283.7 L 379.1,282.0 L 381.3,280.4 L 383.5,278.8 L 385.7,277.1 L 387.9,275.4 L 390.1,273.8 L 392.3,272.1 L 394.5,270.4 L 396.7,268.7 L 398.9,267.0 L 401.1,265.3 L 403.3,263.6 L 405.5,261.8 L 407.7,260.1 L 409.9,258.4 L 412.1,256.7 L 414.3,255.0 L 416.5,253.4 L 418.7,251.7 L 420.9,250.0 L 423.1,248.3 L 425.3,246.7 L 427.5,245.0 L 429.7,243.4 L 431.9,241.8 L 434.1,240.2 L 436.3,238.6 L 438.5,237.0 L 440.7,235.5 L 442.9,234.0 L 445.1,232.4 L 447.3,230.9 L 449.5,229.4 L 451.7,228.0 L 453.9,226.5 L 456.1,225.1 L 458.3,223.7 L 460.5,222.3 L 462.7,220.9 L 464.9,219.6 L 467.1,218.2 L 469.3,216.9 L 471.5,215.6 L 473.7,214.3 L 475.9,213.1 L 478.1,211.8 L 480.3,210.6 L 482.5,209.4 L 484.7,208.2 L 486.9,207.1 L 489.1,205.9 L 491.3,204.8 L 493.5,203.7 L 495.7,202.6 L 497.9,201.5 L 500.1,200.5 L 502.3,199.4 L 504.5,198.4 L 506.7,197.4 L 508.9,196.4 L 511.1,195.5 L 513.3,194.5 L 515.5,193.6 L 517.7,192.6 L 519.9,191.7 L 522.1,190.8 L 524.3,190.0 L 526.5,189.1 L 528.7,188.2 L 530.9,187.4 L 533.1,186.6 L 535.3,185.8 L 537.5,185.0 L 539.7,184.2 L 541.9,183.4 L 544.1,182.7 L 546.3,181.9 L 548.5,181.2 L 550.7,180.5 L 552.9,179.8 L 555.1,179.1 L 557.3,178.4 L 559.5,177.8 L 561.7,177.1 L 563.9,176.5 L 566.1,175.8 L 568.3,175.2 L 570.5,174.6 L 572.7,174.0 L 574.9,173.4 L 577.1,172.8 L 579.3,172.2 L 581.5,171.7 L 583.7,171.1 L 585.9,170.6 L 588.1,170.0 L 590.3,169.5 L 592.5,169.0 L 594.7,168.5 L 596.9,168.0 L 599.2,167.5 L 601.4,167.1 L 603.6,166.6 L 605.8,166.1 L 608.0,165.7 L 610.2,165.3 L 612.4,164.8 L 614.6,164.4 L 616.8,164.0 L 619.0,163.6 L 621.2,163.2 L 623.4,162.8 L 625.6,162.4 L 627.8,162.1 L 630.0,161.7 L 632.2,161.3 L 634.4,161.0 L 636.6,160.7 L 638.8,160.3 L 641.0,160.0 L 643.2,159.7 L 645.4,159.4 L 647.6,159.1 L 649.8,158.8 L 652.0,158.5 L 654.2,158.2 L 656.4,158.0 L 658.6,157.7 L 660.8,157.5 L 663.0,157.2 L 665.2,157.0 L 667.4,156.7 L 669.6,156.5 L 671.8,156.3 L 674.0,156.1 L 676.2,155.9 L 678.4,155.7 L 680.6,155.5 L 682.8,155.3 L 685.0,155.1 L 687.2,155.0 L 689.4,154.8 L 691.6,154.6 L 693.8,154.5 L 696.0,154.3 L 698.2,154.2 L 700.4,154.0 L 702.6,153.9 L 704.8,153.8 L 707.0,153.6 L 709.2,153.5 L 711.4,153.4 L 713.6,153.3 L 715.8,153.2 L 718.0,153.1 L 720.2,153.0 L 722.4,152.9 L 724.6,152.8 L 726.8,152.7 L 729.0,152.6 L 731.2,152.6 L 733.4,152.5 L 735.6,152.4 L 737.8,152.3 L 740.0,152.3 L 742.2,152.2 L 744.4,152.2 L 746.6,152.1 L 748.8,152.1 L 751.0,152.0 L 753.2,152.0 L 755.4,151.9 L 757.6,151.9 L 759.8,151.8 L 762.0,151.8" fill="none" stroke="#c84b31" stroke-width="3.0"/>
+<circle cx="433.0" cy="241.0" r="5.5" fill="#ffffff" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="440.0" y1="246.0" x2="471.0" y2="283.0" stroke="#1f2933" stroke-width="1"/>
+<rect x="469.0" y="275.0" width="228" height="40" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="478.0" y="292.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933">3つの流れとも境目の傾きは同じ</text>
+<text x="478.0" y="308.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">→ 理想のホーキング温度は同じ</text>
+<text x="749.7" y="97.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1d7874">流れ B3（-0.61：やや低い）</text>
+<text x="749.7" y="141.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">流れ B4（+1.13：やや高い）</text>
+<text x="749.7" y="186.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="600" fill="#475569">標準流 T0.5（0.00：ずれなし）</text>
+</svg>
+<figcaption>境目の傾きが同じでも、前後の曲がり方で温度のずれが変わる</figcaption>
+</figure>
+<p>川の流れが途中で急になり、ある線を境に水の速さが音速を超えたとする。下流で起きた波紋はいくら上流へ進んでも流れに押し戻され、外へ出られない。光さえ逃げられないブラックホールの境目と同じ仕組みを、流れる水や極低温の気体の中で作った模型は「音のブラックホール」と呼ばれる。</p>
+<p>理想的な流体では、この境目からわずかな熱の波が生まれ、その温度は境目での流れの傾き（加速の急さ）だけで決まる。ブラックホールが熱を放つというホーキングの予言と同じ形なので、この理論値はホーキング温度と呼ばれる。ところが現実の流体では、ごく短い波ほど長い波より速く進む性質（分散）が現れる。短い波なら音速の境目を逆らって抜け出せるのに、温度は本当にホーキングの式のままなのだろうか。</p>
+<p>短い波が速くなる効果が弱ければ、温度はほぼホーキング温度に保たれるとすでに分かっていた。残っていたのは、その次に来るわずかなずれの正体である。tkmt-lab が公開した論文は、このずれのうち最も低い振動数で残る分が、境目付近の流れの形だけで決まる一つの式にまとまることを計算で導き、波の数値計算とも一致することを確かめた。</p>
+<h2>誰が問いを出し、なぜ残っていたか</h2>
+<p>短い波が速く進む流れでの温度変化は、1990年代から調べられてきた。2000年に姫本宣朗と田中貴浩は、流れの曲がり方に関わる高階の傾きがずれに入りうることを示した。2009年にはジャン・マシェールとルノー・パランタニが波の散乱を解く枠組みを整え、温度のずれを二つに分けた。振動数がゼロに近づくときの一定のずれと、振動数が上がるにつれて温度が曲がる分である。</p>
+<p>2012年にウルフ・レオンハルトとスコット・ロバートソンは、流れを逆向きにたどる積分を使って温度を表す式を導いた。2018年にはアントナン・クータンとジルケ・ワインフルトナーが、低い振動数の振る舞いを境目の前後のつなぎ合わせから読み取る手順を作った。さらに2024年から2026年にかけて、フランチェスコ・デル・ポロ、ステファノ・リベラーティ、マルク・シュナイダーは、波が壁をすり抜ける見方から有効な境目を定義し、振動数による温度の曲がりを別の式で表した。</p>
+<p>ただ、基本的な「短い波ほど速くなる4次の模型」で波の散乱を正面から解いたとき、低い振動数の一定のずれがどんな式になるかははっきりしていなかった。よく使われる対称な流れではこのずれがちょうどゼロになって隠れてしまうことも、正体が見えにくい理由だった。</p>
+<h2>境目の曲がり方だけで決まるずれ</h2>
+<p>tkmt-lab の研究室は、音速を超える境目が一つだけの滑らかな1次元の流れを対象に、クータンとワインフルトナーの手順をこの模型へ当てはめた。三つの仮定のもとで計算を進めると、低い振動数での温度のずれは、流れ全体の形ではなく、境目そのものにおける流れの曲がり方だけを使った一つの式にまとまった。</p>
+<p>この式から、標準的な流れでずれが見えなかった理由も分かる。表紙の図に並べた三つの流れは境目での傾きが同じなので、理想的なホーキング温度も同じになる。そのうち対称な標準流（T0.5）や、形をずらした標準流（S2,1/4）では式の値がちょうどゼロになり、先頭のずれが消える。一方、境目の前後で曲がり方が非対称な流れでは値が正にも負にも振れる。流れ B4 のように理論値より少し高くなる場合もあれば、流れ B3 のように少し低くなる場合もある。</p>
+<p>式が仮定に頼っている以上、実際の波の振る舞いと合うかを数値で確かめる必要がある。研究室はまず7種類の流れと4通りの短波の強さ、計28の条件で、低い振動数の極限と波の散乱計算を比べた。両者の差は最大でも1.3×10⁻¹⁰未満だった。</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="9種の流れにおける温度のずれ係数b0の式の予言と数値計算の比較">
+<rect width="800" height="560" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="700" fill="#1f2933">境目の形から出した予言は、波の数値計算とほぼ完全に一致した</text>
+<text x="28" y="57" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#52606d">低振動数の温度のずれ係数 b0（単位の傾き κ = 1）。○ 式の予言 ／ ● 波の数値計算（重なるほど一致）</text>
+<text x="631" y="100" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">予言値 b0</text>
+<text x="720" y="100" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">計算との差</text>
+<rect x="200" y="106" width="415" height="372" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="206.9" y1="106" x2="206.9" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="206.9" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-2</text>
+<line x1="276.1" y1="106" x2="276.1" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="276.1" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-1</text>
+<line x1="345.2" y1="106" x2="345.2" y2="478" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,4"/>
+<text x="345.2" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0（ずれなし）</text>
+<line x1="414.4" y1="106" x2="414.4" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="414.4" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+1</text>
+<line x1="483.6" y1="106" x2="483.6" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="483.6" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+2</text>
+<line x1="552.8" y1="106" x2="552.8" y2="478" stroke="#e2e8f0" stroke-width="1"/>
+<text x="552.8" y="496" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+3</text>
+<text x="407.5" y="520" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">温度のずれ係数 b0（負：理論値より低い ／ 正：理論値より高い）</text>
+<text x="24" y="122" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">標準的な流れ（ずれ係数 0）</text>
+<line x1="24" y1="127" x2="776" y2="127" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="158" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">T0.5（対称）</text>
+<line x1="345.2" y1="154" x2="345.3" y2="154" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+<circle cx="345.3" cy="154" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<circle cx="345.2" cy="154" r="3.4" fill="#64748b"/>
+<text x="691" y="158" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+0.0000</text>
+<text x="720" y="158" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#64748b" font-weight="600">6.8×10⁻⁸</text>
+<text x="188" y="184" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">S2,1/4（ずらし）</text>
+<line x1="345.2" y1="180" x2="345.3" y2="180" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+<circle cx="345.3" cy="180" r="6.5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<circle cx="345.2" cy="180" r="3.4" fill="#64748b"/>
+<text x="691" y="184" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+0.0000</text>
+<text x="720" y="184" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#64748b" font-weight="600">1.1×10⁻⁶</text>
+<text x="24" y="206" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">既知の非対称な流れ</text>
+<line x1="24" y1="211" x2="776" y2="211" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="242" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">A+</text>
+<line x1="345.2" y1="238" x2="276.1" y2="238" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="276.1" cy="238" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="276.1" cy="238" r="3.4" fill="#2b5b84"/>
+<text x="691" y="242" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-1.0000</text>
+<text x="720" y="242" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">1.6×10⁻⁷</text>
+<text x="188" y="268" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">M4</text>
+<line x1="345.2" y1="264" x2="233.2" y2="264" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="233.2" cy="264" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="233.2" cy="264" r="3.4" fill="#2b5b84"/>
+<text x="691" y="268" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-1.6200</text>
+<text x="720" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">9.0×10⁻⁵</text>
+<text x="188" y="294" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B2</text>
+<line x1="345.2" y1="290" x2="581.6" y2="290" stroke="#2b5b84" stroke-width="2" opacity="0.45"/>
+<circle cx="581.6" cy="290" r="6.5" fill="#ffffff" stroke="#2b5b84" stroke-width="2"/>
+<circle cx="581.6" cy="290" r="3.4" fill="#2b5b84"/>
+<text x="691" y="294" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+3.4169</text>
+<text x="720" y="294" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#2b5b84" font-weight="600">9.3×10⁻⁴</text>
+<text x="24" y="316" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">計算前に予言した新流</text>
+<line x1="24" y1="321" x2="776" y2="321" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="352" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B3（新流）</text>
+<line x1="345.2" y1="348" x2="303.3" y2="348" stroke="#c84b31" stroke-width="2" opacity="0.45"/>
+<circle cx="303.3" cy="348" r="6.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<circle cx="303.3" cy="348" r="3.4" fill="#c84b31"/>
+<text x="691" y="352" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.6070</text>
+<text x="720" y="352" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#c84b31" font-weight="600">1.0×10⁻⁷</text>
+<text x="188" y="378" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">B4（新流）</text>
+<line x1="345.2" y1="374" x2="423.7" y2="374" stroke="#c84b31" stroke-width="2" opacity="0.45"/>
+<circle cx="423.7" cy="374" r="6.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<circle cx="423.7" cy="374" r="3.4" fill="#c84b31"/>
+<text x="691" y="378" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">+1.1336</text>
+<text x="720" y="378" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#c84b31" font-weight="600">1.4×10⁻⁸</text>
+<text x="24" y="400" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#52606d">独立プログラムで検証</text>
+<line x1="24" y1="405" x2="776" y2="405" stroke="#e2e8f0" stroke-width="1"/>
+<text x="188" y="436" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">N1（独立検証）</text>
+<line x1="345.2" y1="432" x2="301.2" y2="432" stroke="#1d7874" stroke-width="2" opacity="0.45"/>
+<circle cx="301.2" cy="432" r="6.5" fill="#ffffff" stroke="#1d7874" stroke-width="2"/>
+<circle cx="301.2" cy="432" r="3.4" fill="#1d7874"/>
+<text x="691" y="436" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.6373</text>
+<text x="720" y="436" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1d7874" font-weight="600">3.1×10⁻⁸</text>
+<text x="188" y="462" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="600" fill="#1f2933">N2（独立検証）</text>
+<line x1="345.2" y1="458" x2="316.4" y2="458" stroke="#1d7874" stroke-width="2" opacity="0.45"/>
+<circle cx="316.4" cy="458" r="6.5" fill="#ffffff" stroke="#1d7874" stroke-width="2"/>
+<circle cx="316.4" cy="458" r="3.4" fill="#1d7874"/>
+<text x="691" y="462" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">-0.4165</text>
+<text x="720" y="462" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1d7874" font-weight="600">1.1×10⁻⁷</text>
+<text x="28" y="548" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#52606d">出典：tkmt-lab/hawking-dispersive-offset（b0/b0_summary.json、independent/analysis.json）</text>
+</svg>
+<figcaption>境目の形から出した予言は、波の数値計算とほぼ完全に一致した</figcaption>
+</figure>
+<p>さらに、式の値を先に記録してから新しい流れを解く検証も行った。新しく作った流れ B3 と B4 について、波の計算を走らせる前にずれの係数を式から出し、あとで散乱計算と突き合わせた。予言と計算の差は B3 で1.0×10⁻⁷、B4 で1.4×10⁻⁸にとどまった。元のプログラムや予言を見ずに別のコードを一から書き、さらに新しい流れ（N1 と N2）を含む4種類で確かめた結果も、差は最大1.1×10⁻⁷だった。</p>
+<p>同じ枠組みで、振動数が上がるときの温度の曲がり方も19種類の滑らかな流れで比べた。波の散乱計算から求めた曲がり係数は、レオンハルトとロバートソンの式から導かれる値と19種類すべてでよく合い、差は最大0.0013未満だった。一方、デル・ポロらの有効地平線の式をそのまま当てた値とは大きく離れた。</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" role="img" aria-label="19種の滑らかな流れでの温度の曲がり係数の比較">
+<rect width="800" height="470" fill="#ffffff"/>
+<text x="28" y="34" font-family="Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="700" fill="#1f2933">振動数による温度の曲がりも、19種の流れすべてで既存の式に沿った</text>
+<text x="28" y="57" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#52606d">滑らかな19種の流れでの温度の曲がり係数（単位の傾き κ = 1）。縦軸と横軸が一致するほど対角線上に並ぶ</text>
+<rect x="78" y="82" width="682" height="320" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="134.8" y1="82" x2="134.8" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="375.3" x2="760" y2="375.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="134.8" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-15</text>
+<text x="68" y="379.3" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-15</text>
+<line x1="229.6" y1="82" x2="229.6" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="330.9" x2="760" y2="330.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="229.6" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-10</text>
+<text x="68" y="334.9" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-10</text>
+<line x1="324.3" y1="82" x2="324.3" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="286.4" x2="760" y2="286.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="324.3" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-5</text>
+<text x="68" y="290.4" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">-5</text>
+<line x1="419.0" y1="82" x2="419.0" y2="402" stroke="#94a3b8" stroke-width="1"/>
+<line x1="78" y1="242.0" x2="760" y2="242.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="419.0" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0</text>
+<text x="68" y="246.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">0</text>
+<line x1="513.7" y1="82" x2="513.7" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="197.6" x2="760" y2="197.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="513.7" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+5</text>
+<text x="68" y="201.6" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+5</text>
+<line x1="608.4" y1="82" x2="608.4" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="153.1" x2="760" y2="153.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="608.4" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+10</text>
+<text x="68" y="157.1" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+10</text>
+<line x1="703.2" y1="82" x2="703.2" y2="402" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="78" y1="108.7" x2="760" y2="108.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="703.2" y="421" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+15</text>
+<text x="68" y="112.7" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#52606d">+15</text>
+<line x1="78.0" y1="402.0" x2="760.0" y2="82.0" stroke="#1d7874" stroke-width="1.8" stroke-dasharray="6,4"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="415.8" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="496.3" y="233.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="454.3" y="234.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="377.3" y="238.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="335.3" y="239.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="723.6" y="233.2" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="108.0" y="239.9" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="434.7" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="396.9" y="236.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="431.1" y="237.3" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="472.4" y="235.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="373.2" y="239.6" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="363.2" y="238.4" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="336.2" y="237.1" width="6.4" height="6.4" fill="#94a3b8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="419.0" cy="242.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="499.5" cy="204.2" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="457.5" cy="223.9" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="380.5" cy="260.1" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="338.5" cy="279.8" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="726.8" cy="97.6" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="111.2" cy="386.5" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="437.9" cy="233.1" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="400.1" cy="250.9" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="434.3" cy="234.8" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="475.6" cy="215.4" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="376.4" cy="262.0" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="366.4" cy="266.7" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="339.4" cy="279.4" r="4.6" fill="#c84b31" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="96" y="98" width="310" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="112" cy="116" r="4.6" fill="#c84b31"/>
+<text x="124" y="120" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">波の散乱計算（19種すべて対角線上）</text>
+<text x="124" y="138" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">既存の理論式との差は最大 0.0013 未満</text>
+<line x1="599.0" y1="238.4" x2="599.0" y2="295.3" stroke="#64748b" stroke-width="1"/>
+<rect x="422.8" y="295.3" width="318" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="434.8" y="308.3" width="7" height="7" fill="#94a3b8"/>
+<text x="448.8" y="316.3" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#475569">有効地平線の式をそのまま当てた値</text>
+<text x="448.8" y="333.3" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#52606d">19種すべて −0.13〜+0.63 付近に横並び</text>
+<text x="419.0" y="444" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">既存の理論式（レオンハルト＝ロバートソン 2012）から導いた値</text>
+<text x="20" y="242.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933" transform="rotate(-90 20 242.0)">波の散乱計算で測った曲がり係数</text>
+<text x="28" y="462" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#52606d">出典：tkmt-lab/hawking-dispersive-offset（exhibits/figure-data-curvature.json）</text>
+</svg>
+<figcaption>振動数による温度の曲がりも、19種の流れすべてで既存の式に沿った</figcaption>
+</figure>
+<h2>言えるようになったこと、まだ言えないこと</h2>
+<p>今回の仕事で、単一の境目を持つ滑らかな流れの模型では、低い振動数の温度のずれが境目付近の形だけで表せるという具体的な式と、それを支える数値の一致が得られた。標準的な対称流で先頭のずれがゼロになることもはっきりした。</p>
+<p>一方で、まだ言えないことも残っている。第一に、今回の式は数学的な証明ではない。低い振動数での滑らかなつながり方、遠くで激しく揺れる波の扱い、境目付近の計算で全体を置き換えてよいことという三つの仮定は証明されておらず、切り捨てた項の上限も求まっていない。数値の一致は強い裏付けだが、あらゆる流れでの保証にはならない。</p>
+<p>第二に、対象は1次元で時間変化しない流れに限り、境目も一つだけ、短い波の速まり方も4次の模型に限る。実験装置での揺らぎや3次元の広がり、別の分散を持つ流体にそのまま当てはまるとは言えない。また、有効地平線の式との違いも、近似が成り立つ範囲をそろえて比べる必要があり、先行研究の誤りを主張するものではない。</p>
+<p>短い波が速く進む音のブラックホールで、温度が理論値からわずかにずれる量は、境目付近の流れの形だけで決まる式にまとまり、独立した波の数値計算とも一致した。三つの仮定を数学的に証明し、この式がどこまで厳密に成り立つかを確かめることが残る。</p>
+<section class="notes">
+<h3>注（データ・方法・留意点）</h3>
+<p>対象とした論文は Tatsuhiko Takimoto, <em>Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering</em>, Version 1.2 (2026-10-22)（リリース v1.0.0、DOI: <a href="https://doi.org/10.5281/zenodo.23553203"><code>10.5281/zenodo.23553203</code></a>、全版 DOI: <a href="https://doi.org/10.5281/zenodo.23553202"><code>10.5281/zenodo.23553202</code></a>、公開リポジトリ <a href="https://github.com/tkmt-lab/hawking-dispersive-offset"><code>https://github.com/tkmt-lab/hawking-dispersive-offset</code></a>）である。この論文は人の専門家による査読を受けておらず、計算・解析・独立コードの実装・執筆の補助を含め、AI のチームが関与して作成された（文責と範囲の確定は著者）。</p>
+<p>音速を1、境目 <i>x</i> = 0 での流速を <i>v</i>(0) = −1、傾きを <i>κ</i> = <i>v</i>′(0) &gt; 0 とし、波の分散関係を (<i>ω</i> − <i>vk</i>)<sup>2</sup> = <i>k</i><sup>2</sup> + <i>k</i><sup>4</sup>/<i>Λ</i><sup>2</sup> とする。論文が導いた低振動数極限の温度のずれは <i>T</i>(0)/<i>T</i><sub>H</sub> − 1 = <i>κg</i>‴(0)/(12<i>Λ</i><sup>2</sup>) + <i>O</i>(<i>Λ</i><sup>−4</sup>) であり、<i>g</i>(<i>u</i>) = <i>v</i>′(<i>x</i>(<i>u</i>))（<i>u</i> = 1 + <i>v</i>）、無次元係数 <i>b</i><sub>0</sub> = <i>g</i>‴(0)/(12<i>κ</i>) = [<i>v</i>⁗/<i>κ</i><sup>4</sup> − 4<i>v</i>″<i>v</i>‴/<i>κ</i><sup>5</sup> + 3(<i>v</i>″)<sup>3</sup>/<i>κ</i><sup>6</sup>]/12 である。図1の「計算との差」は <code>b0/b0_summary.json</code>（7種、<i>Λ</i> = 20, 40, 80 の外挿値と式の値の差）および <code>independent/analysis.json</code>・<code>independent/predictions-sealed.json</code>（独立コードによる N1・N2 の結果）から取得した。図2の19種の比較データは <code>exhibits/figure-data-curvature.json</code>（最大差 0.001268）による。</p>
+<h4>出典と主な先行研究</h4>
+<ul>
+<li>Y. Himemoto and T. Tanaka, <em>Phys. Rev. D</em> 61, 064004 (2000), <a href="https://arxiv.org/abs/gr-qc/9904076v3">arXiv:gr-qc/9904076v3</a>.</li>
+<li>J. Macher and R. Parentani, <em>Phys. Rev. D</em> 79, 124008 (2009), <a href="https://arxiv.org/abs/0903.2224v3">arXiv:0903.2224v3</a>.</li>
+<li>U. Leonhardt and S. Robertson, <em>New J. Phys.</em> 14, 053003 (2012), <a href="https://doi.org/10.1088/1367-2630/14/5/053003.">doi:10.1088/1367-2630/14/5/053003.</a></li>
+<li>A. Coutant and S. Weinfurtner, <em>Phys. Rev. D</em> 97, 025005 &amp; 025006 (2018), <a href="https://arxiv.org/abs/1707.09651v2">arXiv:1707.09651v2</a>, <a href="https://arxiv.org/abs/1707.09664v2">arXiv:1707.09664v2</a>.</li>
+<li>F. Del Porro, S. Liberati and M. Schneider, <em>C. R. Phys.</em> 25, S2, 1–27 (2024; online 2025), <a href="https://doi.org/10.5802/crphys.239;">doi:10.5802/crphys.239;</a> および <a href="https://arxiv.org/abs/2604.24861v1">arXiv:2604.24861v1</a> (2026).</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
