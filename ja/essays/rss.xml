@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>すでに形の違う結晶の網目を、隣づての見比べは見逃す</title>
+<link>https://tkmt-lab.github.io/ja/essays/periodic-net-wl-tests/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/periodic-net-wl-tests/</guid>
+<description>RCSRの結晶の網目99組で形が食い違う最小距離と1-WLが見分ける距離を比べ、97組で見逃し（最大4歩遅れ）が起きることを検証付きデータで示した。</description>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>音のブラックホールの温度のずれは、境目の形だけで表せる</title>
 <link>https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/hawking-dispersive-offset/</guid>

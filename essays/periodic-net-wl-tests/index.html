@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbor-by-neighbor comparison misses crystal nets that already differ in shape</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #c84b31;
+    --link: #1f5f8b;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 2px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/periodic-net-wl-tests/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/periodic-net-wl-tests/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/periodic-net-wl-tests/">
+  <meta name="description" content="Across 99 crystal-net pairs from RCSR, 1-WL color refinement misses shape differences in 97 pairs, lagging by up to 4 steps, with verifiable certificates.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Neighbor-by-neighbor comparison misses crystal nets that already differ in shape">
+  <meta property="og:description" content="Across 99 crystal-net pairs from RCSR, 1-WL color refinement misses shape differences in 97 pairs, lagging by up to 4 steps, with verifiable certificates.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/periodic-net-wl-tests/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/periodic-net-wl-tests/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-27">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/periodic-net-wl-tests/" hreflang="ja">日本語</a></nav>
+<main>
+<h1>Neighbor-by-neighbor comparison misses crystal nets that already differ in shape</h1>
+<p>A crystal is a structure in which atoms or groups of molecules link in a regular pattern extending through three-dimensional space. Setting aside details such as element types and bond lengths and keeping only which points connect to which by lines leaves a periodically repeating &quot;net.&quot;</p>
+<p>When comparing two nets to see whether they have the same shape, it is not possible to inspect the infinite whole at once. Instead, one picks a starting point and extracts only the points and lines within a given number of steps along the links. Expanding the step count one shell at a time eventually reaches the first distance at which the two shapes diverge.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 445" width="800" height="445">
+<rect width="800" height="445" fill="#ffffff"/>
+<text x="36" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#1f2933">Shapes diverge at 4 steps, yet 1-WL waits until 8</text>
+<text x="36" y="68" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#5b6770">Crystal nets tsa V1 and tsg V3: expanding steps from the root and the 1-WL blind zone</text>
+<line x1="36" y1="84" x2="764" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+<circle cx="195" cy="236" r="134.4" fill="#fdebe6" stroke="none"/>
+<circle cx="195" cy="236" r="67.2" fill="#f8fafc" stroke="none"/>
+<line x1="195" y1="236" x2="197.5" y2="219.4" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="195" y1="236" x2="210.6" y2="229.9" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="195" y1="236" x2="208.1" y2="246.5" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="195" y1="236" x2="192.5" y2="252.6" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="195" y1="236" x2="179.4" y2="242.1" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="195" y1="236" x2="181.9" y2="225.5" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="197.5" y1="219.4" x2="195.0" y2="202.4" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="210.6" y1="229.9" x2="224.1" y2="219.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="208.1" y1="246.5" x2="224.1" y2="252.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="192.5" y1="252.6" x2="195.0" y2="269.6" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="179.4" y1="242.1" x2="165.9" y2="252.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="181.9" y1="225.5" x2="165.9" y2="219.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="195.0" y1="202.4" x2="202.5" y2="186.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="224.1" y1="219.2" x2="241.9" y2="217.6" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="224.1" y1="252.8" x2="234.4" y2="267.4" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="195.0" y1="269.6" x2="187.5" y2="285.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="165.9" y1="252.8" x2="148.1" y2="254.4" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="165.9" y1="219.2" x2="155.6" y2="204.6" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="202.5" y1="186.2" x2="195.0" y2="168.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="226.4" y1="196.6" x2="228.6" y2="177.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="241.9" y1="217.6" x2="253.2" y2="202.4" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="244.8" y1="243.5" x2="262.2" y2="236.0" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="234.4" y1="267.4" x2="253.2" y2="269.6" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="213.4" y1="282.9" x2="228.6" y2="294.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="187.5" y1="285.8" x2="195.0" y2="303.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="163.6" y1="275.4" x2="161.4" y2="294.2" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="148.1" y1="254.4" x2="136.8" y2="269.6" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="145.2" y1="228.5" x2="127.8" y2="236.0" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="155.6" y1="204.6" x2="136.8" y2="202.4" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="176.6" y1="189.1" x2="161.4" y2="177.8" stroke="#cbd5e1" stroke-width="0.9"/>
+<line x1="195.0" y1="168.8" x2="207.6" y2="152.9" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="228.6" y1="177.8" x2="247.4" y2="170.3" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="253.2" y1="202.4" x2="273.2" y2="205.3" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="262.2" y1="236.0" x2="278.1" y2="248.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="253.2" y1="269.6" x2="260.7" y2="288.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="228.6" y1="294.2" x2="225.7" y2="314.2" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="195.0" y1="303.2" x2="182.4" y2="319.1" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="161.4" y1="294.2" x2="142.6" y2="301.7" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="136.8" y1="269.6" x2="116.8" y2="266.7" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="127.8" y1="236.0" x2="111.9" y2="223.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="136.8" y1="202.4" x2="129.3" y2="183.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="161.4" y1="177.8" x2="164.3" y2="157.8" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="207.6" y1="152.9" x2="195.0" y2="135.2" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="247.4" y1="170.3" x2="245.4" y2="148.7" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="273.2" y1="205.3" x2="282.3" y2="185.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="278.1" y1="248.6" x2="295.8" y2="236.0" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="260.7" y1="288.4" x2="282.3" y2="286.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="225.7" y1="314.2" x2="245.4" y2="323.3" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="182.4" y1="319.1" x2="195.0" y2="336.8" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="142.6" y1="301.7" x2="144.6" y2="323.3" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="116.8" y1="266.7" x2="107.7" y2="286.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="111.9" y1="223.4" x2="94.2" y2="236.0" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="129.3" y1="183.6" x2="107.7" y2="185.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="164.3" y1="157.8" x2="144.6" y2="148.7" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="195.0" y1="135.2" x2="212.6" y2="119.7" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="245.4" y1="148.7" x2="268.4" y2="144.1" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="282.3" y1="185.6" x2="304.5" y2="193.1" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="295.8" y1="236.0" x2="311.3" y2="253.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="282.3" y1="286.4" x2="286.9" y2="309.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="245.4" y1="323.3" x2="237.9" y2="345.5" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="195.0" y1="336.8" x2="177.4" y2="352.3" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="144.6" y1="323.3" x2="121.6" y2="327.9" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="107.7" y1="286.4" x2="85.5" y2="278.9" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="94.2" y1="236.0" x2="78.7" y2="218.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="107.7" y1="185.6" x2="103.1" y2="162.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="144.6" y1="148.7" x2="152.1" y2="126.5" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="212.6" y1="119.7" x2="195.0" y2="101.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="268.4" y1="144.1" x2="262.2" y2="119.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="304.5" y1="193.1" x2="311.4" y2="168.8" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="311.3" y1="253.6" x2="329.4" y2="236.0" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="286.9" y1="309.4" x2="311.4" y2="303.2" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="237.9" y1="345.5" x2="262.2" y2="352.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="177.4" y1="352.3" x2="195.0" y2="370.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="121.6" y1="327.9" x2="127.8" y2="352.4" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="85.5" y1="278.9" x2="78.6" y2="303.2" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="78.7" y1="218.4" x2="60.6" y2="236.0" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="103.1" y1="162.6" x2="78.6" y2="168.8" stroke="#e5b8ad" stroke-width="0.9"/>
+<line x1="152.1" y1="126.5" x2="127.8" y2="119.6" stroke="#e5b8ad" stroke-width="0.9"/>
+<circle cx="195" cy="236" r="16.8" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="33.6" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="50.4" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="67.2" fill="none" stroke="#c84b31" stroke-width="2.2"/>
+<circle cx="195" cy="236" r="84.0" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="100.8" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="117.6" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3 3"/>
+<circle cx="195" cy="236" r="134.4" fill="none" stroke="#1f5f8b" stroke-width="2.2"/>
+<circle cx="195" cy="236" r="5.5" fill="#1f2933"/>
+<text x="195" y="255" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933">Root</text>
+<text x="243.4" y="186.3" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#c84b31">r = 4</text>
+<text x="286.4" y="133.9" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f5f8b">r = 8</text>
+<text x="195" y="392.4" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Distance from root (1 to 8 steps)</text>
+<rect x="371.0" y="173" width="132.3" height="64" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="527.4" y="173" width="184.4" height="64" rx="6" fill="#fdebe6" stroke="#c84b31" stroke-width="1.5"/>
+<rect x="732.0" y="173" width="36" height="64" rx="6" fill="#dbeaf4" stroke="#1f5f8b" stroke-width="1.5"/>
+<line x1="385" y1="205" x2="750.0" y2="205" stroke="#5b6770" stroke-width="1.5"/>
+<circle cx="385.0" cy="205" r="9.5" fill="#ffffff" stroke="#5b6770" stroke-width="2"/>
+<text x="385.0" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#5b6770">1</text>
+<circle cx="437.1" cy="205" r="9.5" fill="#ffffff" stroke="#5b6770" stroke-width="2"/>
+<text x="437.1" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#5b6770">2</text>
+<circle cx="489.3" cy="205" r="9.5" fill="#ffffff" stroke="#5b6770" stroke-width="2"/>
+<text x="489.3" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#5b6770">3</text>
+<circle cx="541.4" cy="205" r="11.5" fill="#c84b31" stroke="#c84b31" stroke-width="2"/>
+<text x="541.4" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+<circle cx="593.6" cy="205" r="9.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<text x="593.6" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#c84b31">5</text>
+<circle cx="645.7" cy="205" r="9.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<text x="645.7" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#c84b31">6</text>
+<circle cx="697.9" cy="205" r="9.5" fill="#ffffff" stroke="#c84b31" stroke-width="2"/>
+<text x="697.9" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#c84b31">7</text>
+<circle cx="750.0" cy="205" r="11.5" fill="#1f5f8b" stroke="#1f5f8b" stroke-width="2"/>
+<text x="750.0" y="209" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">8</text>
+<text x="437.1" y="159" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#5b6770">1-3 steps</text>
+<text x="437.1" y="259" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">Same shape</text>
+<text x="619.6" y="159" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#c84b31">4-7 steps: blind zone</text>
+<text x="619.6" y="259" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#c84b31">Shapes already differ,</text>
+<text x="619.6" y="276" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#c84b31">yet 1-WL sees same</text>
+<text x="750.0" y="159" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f5f8b">8 steps</text>
+<text x="740.0" y="259" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f5f8b">First</text>
+<text x="740.0" y="276" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f5f8b">separated</text>
+<rect x="371" y="312" width="393" height="66" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="387" y="338" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">Blind zone occurs in 97 of 99 pairs</text>
+<text x="387" y="362" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Max gap: 4 steps (tsa V1 / tsg V3). 92 pairs lag by 1-2 steps.</text>
+<text x="36" y="431" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/periodic-net-wl-tests (v1.0.0), expected.json</text>
+</svg>
+<figcaption>Schematic of expanding steps from a starting point and the range where 1-WL misses shape differences</figcaption>
+</figure>
+<p>Checking whether two extracted nets match exactly becomes heavier as the number of points grows. In computing, a standard procedure assigns an initial color to each point, then replaces each color based on its own color and the list of colors of its immediate neighbors, repeating until the color partition stops changing. In graph theory this is called 1-WL (one-dimensional Weisfeiler-Leman) color refinement, a benchmark for the limits of methods that pass information from neighbor to neighbor. When comparing nets from a crystal-net database, how far apart are the smallest distance where the shapes actually diverge and the distance where this coloring procedure first detects a difference?</p>
+<h2>Who set up the question</h2>
+<p>This question sits at the intersection of three earlier studies.</p>
+<p>First, in a 2008 paper, M. O&#x27;Keeffe, M. A. Peskov, S. J. Ramsden, and O. M. Yaghi published RCSR, a database that organizes crystal nets by three-letter symbols. It is widely used as a reference for classifying crystals such as metal-organic frameworks by their underlying nets.</p>
+<p>Next, in a 2009 paper, V. A. Blatov and D. M. Proserpio introduced the idea of expanding shells one step at a time from a starting point to measure how far two extracted nets keep the same shape. The &quot;first distance where shapes diverge&quot; measured here belongs to this line of work.</p>
+<p>Then, in 2022, S. N. Pozdnyakov and M. Ceriotti showed that for sets of points in three-dimensional space, including periodic crystals, there exist pairs that neighbor-aggregating methods and coloring procedures cannot tell apart even when inter-point distances are used.</p>
+<p>What had not been assembled was a test suite with verifiable evidence comparing the smallest distance where shapes diverge against the smallest distance where 1-WL separates them, using only connectivity from RCSR crystal nets without atom types or distances.</p>
+<h2>In 97 of 99 pairs, coloring missed the difference</h2>
+<p>tkmt-lab measured both distances for 99 pairs of crystal nets (spanning 97 distinct nets) drawn from a pinned snapshot of the RCSR database, and released the data together with a verification suite that anyone can check locally.</p>
+<p>With the standard neighbor-by-neighbor procedure for comparing crystal nets, many pairs already differ in shape yet go unnoticed until the neighborhood is expanded further out. In 97 of the 99 selected pairs, the distance at which the coloring procedure separates the two nets is larger than the distance at which their shapes actually diverge. Only 2 pairs were separated at the same distance.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<rect width="800" height="500" fill="#ffffff"/>
+<text x="36" y="40" font-family="Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700" fill="#1f2933">In 97 of 99 pairs, 1-WL missed the distance where shapes diverge</text>
+<text x="36" y="65" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">Circle size and label show pair counts. Every pair above the dashed line is missed (r_WL &gt; r_min).</text>
+<line x1="36" y1="80" x2="764" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="95.0" y1="105" x2="95.0" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95.0" y="439" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">1</text>
+<line x1="200.0" y1="105" x2="200.0" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+<text x="200.0" y="439" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">2</text>
+<line x1="305.0" y1="105" x2="305.0" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+<text x="305.0" y="439" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">3</text>
+<line x1="410.0" y1="105" x2="410.0" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+<text x="410.0" y="439" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">4</text>
+<line x1="515.0" y1="105" x2="515.0" y2="415" stroke="#e2e8f0" stroke-width="1"/>
+<text x="515.0" y="439" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">5</text>
+<line x1="95" y1="415.0" x2="515" y2="415.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="419.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">2</text>
+<line x1="95" y1="363.3" x2="515" y2="363.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="367.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">3</text>
+<line x1="95" y1="311.7" x2="515" y2="311.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="316.2" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">4</text>
+<line x1="95" y1="260.0" x2="515" y2="260.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="264.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">5</text>
+<line x1="95" y1="208.3" x2="515" y2="208.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="212.8" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">6</text>
+<line x1="95" y1="156.7" x2="515" y2="156.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="161.2" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">7</text>
+<line x1="95" y1="105.0" x2="515" y2="105.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="79" y="109.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#1f2933">8</text>
+<line x1="182.0" y1="424.0" x2="527.0" y2="254.0" stroke="#8a99a8" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="509.8" y="368.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Same distance (gap 0)</text>
+<line x1="446.7" y1="355.6" x2="467.8" y2="285.8" stroke="#8a99a8" stroke-width="1.1"/>
+<text x="305.0" y="467" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">First shape-divergence distance r_min (steps)</text>
+<text x="32" y="260.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933" transform="rotate(-90 32 260.0)">First 1-WL separation distance r_WL (steps)</text>
+<circle cx="95.0" cy="415.0" r="11.9" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="95.0" y="419.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+<circle cx="200.0" cy="415.0" r="10.3" fill="#8a99a8" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="200.0" y="419.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<circle cx="200.0" cy="363.3" r="18.5" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="200.0" y="367.3" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#ffffff">10</text>
+<circle cx="200.0" cy="311.7" r="17.2" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="200.0" y="315.7" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">8</text>
+<circle cx="200.0" cy="260.0" r="11.9" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="200.0" y="264.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+<circle cx="305.0" cy="311.7" r="17.9" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="305.0" y="315.7" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">9</text>
+<circle cx="305.0" cy="260.0" r="15.8" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="305.0" y="264.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">6</text>
+<circle cx="305.0" cy="208.3" r="10.3" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="305.0" y="212.3" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<circle cx="410.0" cy="311.7" r="10.3" fill="#8a99a8" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="315.7" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<circle cx="410.0" cy="260.0" r="19.1" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="264.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#ffffff">11</text>
+<circle cx="410.0" cy="208.3" r="29.6" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="212.3" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#ffffff">37</text>
+<circle cx="410.0" cy="156.7" r="10.3" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="160.7" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<circle cx="410.0" cy="105.0" r="10.3" fill="#c84b31" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="410.0" y="109.0" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<circle cx="515.0" cy="208.3" r="17.2" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="515.0" y="212.3" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">8</text>
+<circle cx="515.0" cy="156.7" r="10.3" fill="#1f5f8b" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5"/>
+<text x="515.0" y="160.7" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+<line x1="398.0" y1="105.0" x2="370.0" y2="105.0" stroke="#c84b31" stroke-width="1.4"/>
+<text x="364.0" y="109.0" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">tsa V1 / tsg V3 (gap 4, max)</text>
+<line x1="293.0" y1="202.3" x2="269.0" y2="188.3" stroke="#1f5f8b" stroke-width="1.2"/>
+<text x="265.0" y="190.3" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">ben V2 / cat V2 (gap 3)</text>
+<line x1="95.0" y1="401.0" x2="95.0" y2="343.7" stroke="#1f5f8b" stroke-width="1.2"/>
+<text x="101.0" y="329.2" text-anchor="start" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#1f2933">acl V1 / nih V1</text>
+<text x="101.0" y="343.2" text-anchor="start" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">&amp; 1 other</text>
+<text x="562" y="112" font-family="Noto Sans CJK JP, sans-serif" font-size="13.5" font-weight="700" fill="#1f2933">Gap breakdown</text>
+<text x="562" y="142" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">Gap 0</text>
+<rect x="562" y="150" width="6.0" height="20" rx="3" fill="#8a99a8" fill-opacity="0.88"/>
+<text x="576.0" y="164.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">2 pairs</text>
+<text x="562" y="196" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">Gap 1</text>
+<rect x="562" y="204" width="106.2" height="20" rx="3" fill="#1f5f8b" fill-opacity="0.88"/>
+<text x="676.2" y="218.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">40 pairs</text>
+<text x="562" y="250" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">Gap 2</text>
+<rect x="562" y="258" width="138.0" height="20" rx="3" fill="#1f5f8b" fill-opacity="0.88"/>
+<text x="708.0" y="272.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">52 pairs</text>
+<text x="562" y="304" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">Gap 3</text>
+<rect x="562" y="312" width="10.6" height="20" rx="3" fill="#1f5f8b" fill-opacity="0.88"/>
+<text x="580.6" y="326.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f2933">4 pairs</text>
+<text x="562" y="358" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">Gap 4</text>
+<rect x="562" y="366" width="6.0" height="20" rx="3" fill="#c84b31" fill-opacity="0.88"/>
+<text x="576.0" y="380.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">1 pair</text>
+<text x="36" y="486" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/periodic-net-wl-tests (v1.0.0), expected.json (all 99 pairs)</text>
+</svg>
+<figcaption>Distribution of the shape-divergence distance and 1-WL separation distance across all 99 pairs</figcaption>
+</figure>
+<p>Most pairs lagged by 1 or 2 steps: 40 pairs had a gap of 1 step, and 52 pairs had a gap of 2 steps. 4 pairs had a gap of 3 steps, and the largest gap was 4 steps.</p>
+<p>The largest gap occurs in the pair comparing vertex V1 of tsa with vertex V3 of tsg. Within 4 steps of the starting point the two nets already have different shapes, yet the coloring procedure treats them as identical from 4 steps through 7 steps and detects the difference only at 8 steps. At the opposite end, the pair acl V1 and nih V1 already differs within 1 step, yet the coloring procedure misses that first step and separates them only at 2 steps.</p>
+<p>Even for the same pair of crystals, the result depends on the starting point. In the pair fly and ylf, starting at vertex V2 gives shape divergence at 4 steps and 1-WL separation at the same 4 steps. Starting at vertex V1, however, still gives shape divergence at 4 steps while coloring cannot tell them apart until 5 steps. The pair ben V2 and cat V2 also shows a 3-step lag, diverging at 3 steps and separating at 6 steps.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452">
+<rect width="800" height="452" fill="#ffffff"/>
+<text x="36" y="40" font-family="Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700" fill="#1f2933">Even for the same crystal pair, the starting vertex changes the gap</text>
+<text x="36" y="65" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#5b6770">r_min and r_WL across the 6 independently verified core pairs</text>
+<line x1="36" y1="80" x2="764" y2="80" stroke="#e2e8f0" stroke-width="1"/>
+<circle cx="190" cy="104" r="5.5" fill="#ffffff" stroke="#1f5f8b" stroke-width="2.2"/>
+<text x="202" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">Shape diverges (r_min)</text>
+<circle cx="385" cy="104" r="5.5" fill="#1f5f8b"/>
+<text x="397" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#1f2933">1-WL separates (r_WL)</text>
+<line x1="575" y1="104" x2="601" y2="104" stroke="#c84b31" stroke-width="4" stroke-linecap="round"/>
+<text x="609" y="108" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#c84b31">Blind zone (max)</text>
+<line x1="227.5" y1="122" x2="227.5" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="227.5" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">1</text>
+<line x1="275.0" y1="122" x2="275.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="275.0" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">2</text>
+<line x1="322.5" y1="122" x2="322.5" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322.5" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">3</text>
+<line x1="370.0" y1="122" x2="370.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="370.0" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">4</text>
+<line x1="417.5" y1="122" x2="417.5" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="417.5" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">5</text>
+<line x1="465.0" y1="122" x2="465.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="465.0" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">6</text>
+<line x1="512.5" y1="122" x2="512.5" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="512.5" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">7</text>
+<line x1="560.0" y1="122" x2="560.0" y2="375" stroke="#e2e8f0" stroke-width="1"/>
+<text x="560.0" y="393" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12" fill="#5b6770">8</text>
+<text x="393.8" y="415" text-anchor="middle" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">Distance from starting point (steps)</text>
+<rect x="34" y="248" width="732" height="77" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="168" y="140.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#c84b31">tsa V1 / tsg V3</text>
+<line x1="180" y1="136" x2="560" y2="136" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="370.0" y1="136" x2="560.0" y2="136" stroke="#c84b31" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="370.0" cy="136" r="6.5" fill="#ffffff" stroke="#c84b31" stroke-width="2.4"/>
+<circle cx="560.0" cy="136" r="6.5" fill="#c84b31"/>
+<text x="576" y="140.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">4 → 8 (gap 4, max)</text>
+<text x="168" y="183.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">ben V2 / cat V2</text>
+<line x1="180" y1="179" x2="560" y2="179" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="322.5" y1="179" x2="465.0" y2="179" stroke="#1f5f8b" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="322.5" cy="179" r="6.5" fill="#ffffff" stroke="#1f5f8b" stroke-width="2.4"/>
+<circle cx="465.0" cy="179" r="6.5" fill="#1f5f8b"/>
+<text x="576" y="183.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770">3 → 6 (gap 3)</text>
+<text x="168" y="226.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">acl V1 / nih V1</text>
+<line x1="180" y1="222" x2="560" y2="222" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="227.5" y1="222" x2="275.0" y2="222" stroke="#1f5f8b" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="227.5" cy="222" r="6.5" fill="#ffffff" stroke="#1f5f8b" stroke-width="2.4"/>
+<circle cx="275.0" cy="222" r="6.5" fill="#1f5f8b"/>
+<text x="576" y="226.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770">1 → 2 (gap 1, 1-step diff)</text>
+<text x="168" y="269.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">fly V1 / ylf V1</text>
+<line x1="180" y1="265" x2="560" y2="265" stroke="#f1f5f9" stroke-width="1"/>
+<line x1="370.0" y1="265" x2="417.5" y2="265" stroke="#1f5f8b" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="370.0" cy="265" r="6.5" fill="#ffffff" stroke="#1f5f8b" stroke-width="2.4"/>
+<circle cx="417.5" cy="265" r="6.5" fill="#1f5f8b"/>
+<text x="576" y="269.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770">4 → 5 (gap 1)</text>
+<text x="168" y="312.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">fly V2 / ylf V2</text>
+<line x1="180" y1="308" x2="560" y2="308" stroke="#f1f5f9" stroke-width="1"/>
+<circle cx="370.0" cy="308" r="7.5" fill="#ffffff" stroke="#8a99a8" stroke-width="2.2"/>
+<circle cx="370.0" cy="308" r="3.8" fill="#8a99a8"/>
+<text x="576" y="312.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770">4 → 4 (gap 0, same)</text>
+<text x="168" y="355.5" text-anchor="end" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">sxb V1 / sxc V1</text>
+<line x1="180" y1="351" x2="560" y2="351" stroke="#f1f5f9" stroke-width="1"/>
+<circle cx="275.0" cy="351" r="7.5" fill="#ffffff" stroke="#8a99a8" stroke-width="2.2"/>
+<circle cx="275.0" cy="351" r="3.8" fill="#8a99a8"/>
+<text x="576" y="355.5" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="400" fill="#5b6770">2 → 2 (gap 0, same)</text>
+<text x="206.1" y="283.5" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f5f8b">Same crystal pair,</text>
+<text x="206.1" y="300.5" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f5f8b">different root</text>
+<line x1="334.4" y1="286.5" x2="356.7" y2="286.5" stroke="#1f5f8b" stroke-width="1.2"/>
+<text x="36" y="440" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/periodic-net-wl-tests (v1.0.0), expected.json &amp; VERIFICATION-RECORD.md</text>
+</svg>
+<figcaption>Shape-divergence distance and 1-WL separation distance for the 6 independently verified core pairs</figcaption>
+</figure>
+<p>All 99 pairs come with a vertex correspondence table at the last matching distance and a certificate of non-isomorphism at the diverging distance, both checkable by a verifier separate from the generator. For the 6 core pairs, an independent program written from scratch by a separate team reproduced the same values.</p>
+<h2>What can be said now, and what cannot</h2>
+<p>With this release, researchers studying graph isomorphism or the expressive power of neighbor-passing methods can test their own methods against the same 99 crystal-database cases. The raw RCSR data are not redistributed; instead, users fetch the pinned upstream files and run the checks locally.</p>
+<p>What these results do not show is equally clear. The tests use bare nets consisting only of points, lines, and a starting point, so they say nothing about methods that use atom types, coordinates, distances, angles, or periodic edge labels. They do not evaluate graph neural networks in general, and no model training or experiments were run. The extraction radius is not the same as the number of layers in a neural network, and the gap between the two distances cannot be read as a count of missing layers.</p>
+<p>The 99 pairs were also chosen from pairs that share the same vertex counts at every distance up to 10 steps from the starting point, so this is not a search for the maximum gap across all of RCSR. 4 pairs where coloring separation exceeds 8 steps and other unresolved pairs are excluded, and agreement up to a finite radius does not imply that two infinite nets are the same. The rules for building nets from coordinates follow an explicit documented procedure and do not guarantee the exact structure intended by the RCSR authors. Independent re-implementation covers only the 6 core pairs; the remaining 93 pairs are checked only by the verifier included in the same package, and the work has neither human peer review nor formal proof.</p>
+<p>Even so, the crystal-net database yields this many pairs where the standard neighbor-by-neighbor comparison misses shapes that have already diverged and requires expanding further out to separate them. What connectivity alone can see and what it misses can now be checked against a concrete benchmark of 99 pairs.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<p>This essay is based on the data and tool package <em>Rooted periodic-net identification tests (RCSR, 1-WL)</em> released by tkmt-lab (v1.0.0, released 2026-10-23). The package has not undergone human peer review; an AI team handled code implementation, computation, independent re-implementation checks, and drafting, while the author on the public record (Tatsuhiko Takimoto) takes responsibility for the claims and scope.</p>
+<p>The test suite is organized into three scopes: <code>core</code> (6 pairs whose values were also confirmed by an independent implementation using Gemmi 0.7.5, NetworkX 3.7, and the Python standard library), <code>main</code> (76 pairs built from coordinates, 74 of which have a positive gap), and <code>all</code> (all 99 pairs, adding the auxiliary file <code>RCSRnets.arc</code>; 97 distinct nets in total, 84 from coordinates and 13 from ARC, with 10 pairs using ARC). For pairs using ARC, the first candidate vertex whose coordination sequence up to shell 10 is unique within the record is selected, so alignment with the original orbit label remains an assumption. Initial 1-WL colors are pairs of <code>(distance from the starting point, degree within the extracted ball)</code>, refined jointly across both nets until the partition stabilizes. The independent implementation starts by coloring only the starting point, which yields the same final color partition. Certificates of non-isomorphism at the diverging distance consist of 1-WL separation (2 pairs), differences in the total count of closed walks of length 10, <code>trace(A^10)</code> (18 pairs, for example 2,816,008 versus 2,816,168 at radius 4 for <code>fly V1 / ylf V1</code>), and exhaustive branching refutation trees (79 pairs). The verifier itself is checked by 15 self-tests, including 12 rejection tests such as tamper detection. A survey of earlier tables such as the supplementary material of Blatov and Proserpio (2009) and the ToposPro TTD collection was not exhaustive.</p>
+<p>Because no license notice was found for the upstream RCSR files (<code>RCSR-content</code> commit <code>580316c9352b747f5c309a93acd21a3a2b4034a3</code>, <code>3dall.txt</code> and <code>RCSRnets.arc</code>), they are not bundled in the repository; users fetch them and verify the pinned hashes. The space-group table uses Olaf Delgado-Friedrichs&#x27;s <code>sgtable.data</code> from Gavrog (Apache-2.0).</p>
+<h4>Sources</h4>
+<ul>
+<li>Tatsuhiko Takimoto (2026), <em>Rooted periodic-net identification tests (RCSR, 1-WL)</em>, v1.0.0. Version DOI: <code>10.5281/zenodo.23587478</code> (concept DOI: <code>10.5281/zenodo.23587477</code>), GitHub: <a href="https://github.com/tkmt-lab/periodic-net-wl-tests" rel="noopener noreferrer">https://github.com/tkmt-lab/periodic-net-wl-tests</a> (code: Apache-2.0; expected values, records, and prose: CC BY 4.0; does not apply to upstream RCSR data)</li>
+<li>M. O&#x27;Keeffe, M. A. Peskov, S. J. Ramsden, O. M. Yaghi (2008), &quot;The Reticular Chemistry Structure Resource (RCSR) Database of, and Symbols for, Crystal Nets&quot;, <em>Accounts of Chemical Research</em> 41, 1782-1789. DOI: <code>10.1021/ar800124u</code></li>
+<li>V. A. Blatov, D. M. Proserpio (2009), &quot;Topological relations between three-periodic nets. II. Binodal nets&quot;, <em>Acta Crystallographica Section A</em> 65, 202-212. DOI: <code>10.1107/S0108767309006096</code></li>
+<li>S. N. Pozdnyakov, M. Ceriotti (2022), &quot;Incompleteness of graph neural networks for points clouds in three dimensions&quot;, <em>Machine Learning: Science and Technology</em> 3, 045020. <code>arXiv:2201.07136</code></li>
+<li>Olaf Delgado-Friedrichs, Gavrog space-group table (<code>sgtable.data</code>, Apache-2.0)</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
