@@ -9,7 +9,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/catalog.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-28</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/essays/</loc>
@@ -81,7 +81,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/catalog.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-28</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/essays/</loc>
@@ -147,7 +147,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/research.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-28</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/ja/verification.html</loc>
@@ -330,7 +330,7 @@
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/research.html</loc>
-<lastmod>2026-12-24</lastmod>
+<lastmod>2026-12-28</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/verification.html</loc>
@@ -502,6 +502,10 @@
 <url>
 <loc>https://tkmt-lab.github.io/works/torus-star-edge-coloring/</loc>
 <lastmod>2026-12-07</lastmod>
+</url>
+<url>
+<loc>https://tkmt-lab.github.io/works/weight-four-nonoverlapping-codes/</loc>
+<lastmod>2026-12-28</lastmod>
 </url>
 <url>
 <loc>https://tkmt-lab.github.io/works/weighted-quantile-audit/</loc>

@@ -5,8 +5,18 @@
 <id>https://tkmt-lab.github.io/feed.xml</id>
 <link rel="self" type="application/atom+xml" href="https://tkmt-lab.github.io/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/research.html"/>
-<updated>2026-12-24T00:00:00Z</updated>
+<updated>2026-12-28T00:00:00Z</updated>
 <author><name>Tatsuhiko Takimoto</name></author>
+<entry>
+<title>The maximum size of binary non-overlapping codes of even length and weight four</title>
+<id>https://tkmt-lab.github.io/works/weight-four-nonoverlapping-codes/</id>
+<link rel="alternate" type="text/html" href="https://tkmt-lab.github.io/works/weight-four-nonoverlapping-codes/"/>
+<link rel="related" href="https://doi.org/10.5281/zenodo.25703465"/>
+<published>2026-12-28T00:00:00Z</published>
+<updated>2026-12-28T00:00:00Z</updated>
+<author><name>Tatsuhiko Takimoto</name></author>
+<summary>For every even n &gt;= 6, the maximum number of words in a binary non-overlapping code of length n and weight 4 is M = P - binom(k,2) + floor(k^2/4), where k = floor(n/4) and P = (binom(n,4) - binom(n/2,2))/n. The bound holds for every such code, including the empty one, and at each length n some code attains it. The Lean proofs cover lengths n = 4k+2 with k &gt;= 1 only. On 22 December 2026 the official Lean 4.19.0 distribution type-checked all 57 sources. For lengths n = 4k with k &gt;= 2 the evidence is the written proof, with finite upper bounds at lengths 8 and 12. The maximum of 8 at length 8 was already known. In the sources consulted through 22 December 2026, we found no theorem giving the maximum for binary non-overlapping codes of weight 4 for all even lengths n &gt;= 6. The full texts of Wang, Fang and Feng, of Qin and Luo, and of Qin, Luo and Chen were not read. No priority is claimed. Documented checks: An enumeration of primitive orbits and a comparison of every ordered pair at every proper length confirm attainment at the nine even lengths from 6 to 22. All 32,768 subsets are examined at length 6. Finite upper bounds of 8 and 39 are recomputed at lengths 8 and 12. The 57 Lean files are compared with the digests kept from earlier Lean 4.19.0 builds. On 22 December 2026 the 4k+2 sources passed type checking with official Lean 4.19.0. Limits: The Lean proofs cover lengths 4k+2 only. The maximum for lengths 4k has a written proof and finite upper bounds at lengths 8 and 12. On 22 December 2026 the 4k+2 sources passed type checking with official Lean 4.19.0. Odd lengths, other weights and a classification of all maximum codes are not treated. Three related works remain unread. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/weight-four-nonoverlapping-codes at v1.0.0, commit c8d0dbbd9f03dca871eb496edd58275a1092126d. Version DOI 10.5281/zenodo.25703465, concept DOI 10.5281/zenodo.25703464, released 2026-12-28. The Lean proofs cover lengths 4k+2 only. The maximum for lengths 4k has a written proof and finite upper bounds at lengths 8 and 12. On 22 December 2026 the 4k+2 sources passed type checking with official Lean 4.19.0. Odd lengths, other weights and a classification of all maximum codes are not treated. Three related works remain unread.</summary>
+</entry>
 <entry>
 <title>Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids</title>
 <id>https://tkmt-lab.github.io/works/width-one-flip-components/</id>
