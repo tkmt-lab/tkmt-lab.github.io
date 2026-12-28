@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>証明をあえて省き、定理の主張だけを共通の形にそろえた</title>
+<link>https://tkmt-lab.github.io/ja/essays/lean-statements/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/lean-statements/</guid>
+<description>公開済みの3リポジトリから9ファイル・18本のLean定理の主張だけをFormal Conjectures形式へ抜き出し、原本復元と型一致を計算機で確かめた目録（v1.0.2）。</description>
+<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>すでに形の違う結晶の網目を、隣づての見比べは見逃す</title>
 <link>https://tkmt-lab.github.io/ja/essays/periodic-net-wl-tests/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/periodic-net-wl-tests/</guid>

@@ -8,6 +8,13 @@
 <language>en</language>
 <atom:link href="https://tkmt-lab.github.io/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Leaving out the proofs to align theorem statements in one format</title>
+<link>https://tkmt-lab.github.io/essays/lean-statements/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/essays/lean-statements/</guid>
+<description>A catalog (v1.0.2) extracting 9 files and 18 Lean theorem statements from 3 published repositories into Formal Conjectures format, with machine-checked source and type matches.</description>
+<pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Neighbor-by-neighbor comparison misses crystal nets that already differ in shape</title>
 <link>https://tkmt-lab.github.io/essays/periodic-net-wl-tests/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/essays/periodic-net-wl-tests/</guid>

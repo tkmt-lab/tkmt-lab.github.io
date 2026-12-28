@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaving out the proofs to align theorem statements in one format</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --accent: #1f5f8b;
+    --link: #1f5f8b;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.28rem;
+    line-height: 1.4;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.68;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes h4 {
+    font-size: 0.9rem;
+    color: var(--fg);
+    margin: 18px 0 8px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f6f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/lean-statements/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/lean-statements/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/lean-statements/">
+  <meta name="description" content="A catalog (v1.0.2) extracting 9 files and 18 Lean theorem statements from 3 published repositories into Formal Conjectures format, with machine-checked source and type matches.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Leaving out the proofs to align theorem statements in one format">
+  <meta property="og:description" content="A catalog (v1.0.2) extracting 9 files and 18 Lean theorem statements from 3 published repositories into Formal Conjectures format, with machine-checked source and type matches.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/lean-statements/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/lean-statements/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2026-12-28">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/lean-statements/" hreflang="ja">日本語</a></nav>
+<main>
+<h1>Leaving out the proofs to align theorem statements in one format</h1>
+<p>A public dataset of mathematical theorems contains not a single proof.</p>
+<p>More papers are now written in Lean, a mathematical language in which a computer checks every step of a proof. Open one of those public repositories, however, and the theorems themselves are often buried behind long proofs and helper definitions, arranged differently from one paper to the next. Copying them into a separate table by hand risks dropping an assumption or changing a definition.</p>
+<p><em>Lean statements from published papers</em> (<code>lean-statements</code>, version 1.0.2), a data and tooling package released by tkmt-lab, pulls only the theorem statements out of 3 published repositories into a shared format and checks by machine that their assumptions and conclusions match the original papers. The proofs are deliberately left out, replaced with pinned links to the published proofs.</p>
+<figure class="fig" role="group" aria-label="Workflow extracting theorem statements from source proof files into a shared format and verifying correspondence by machine">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 445" width="800" height="445">
+<rect width="800" height="445" fill="#ffffff"/>
+<text x="32" y="42" font-family="Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#1f2933">Proofs omitted; theorem statements aligned and matched</text>
+<text x="32" y="67" font-family="Noto Sans CJK JP, sans-serif" font-size="13" fill="#5b6770">9 files and 18 theorems extracted from 3 repositories, checked against originals for exact type match</text>
+<line x1="32" y1="84" x2="768" y2="84" stroke="#d8e1e8" stroke-width="1"/>
+<rect x="32" y="108" width="284" height="276" rx="8" fill="#f8fafc" stroke="#d8e1e8" stroke-width="1.5"/>
+<text x="48" y="136" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f2933">Source repositories (3)</text>
+<text x="48" y="155" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Different layouts across papers</text>
+<rect x="48" y="172" width="252" height="52" rx="6" fill="#eaf3f8" stroke="#1f5f8b" stroke-width="1.2"/>
+<text x="58" y="195" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f5f8b">Definitions &amp; hypotheses</text>
+<text x="58" y="213" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Namespaces and assumptions kept verbatim</text>
+<rect x="48" y="234" width="252" height="52" rx="6" fill="#e8f5f2" stroke="#2a7b6f" stroke-width="1.2"/>
+<text x="58" y="257" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#2a7b6f">Theorem statements (types)</text>
+<text x="58" y="275" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Exact hypotheses and conclusions</text>
+<rect x="48" y="296" width="252" height="72" rx="6" fill="#eef2f6" stroke="#9fb3c8" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="58" y="322" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f2933">Proof bodies (pinned commit)</text>
+<text x="58" y="342" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Not copied into the catalog;</text>
+<text x="58" y="357" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">referenced by pinned source links</text>
+<rect x="484" y="108" width="284" height="276" rx="8" fill="#f8fafc" stroke="#1f5f8b" stroke-width="1.6"/>
+<text x="500" y="136" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#1f5f8b">lean-statements (9 files)</text>
+<text x="500" y="155" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Unified Formal Conjectures layout</text>
+<rect x="500" y="170" width="252" height="38" rx="6" fill="#ffffff" stroke="#d8e1e8" stroke-width="1.2"/>
+<text x="510" y="194" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" font-weight="700" fill="#1f2933">Tags: solved status + pinned proof link</text>
+<rect x="500" y="218" width="252" height="46" rx="6" fill="#eaf3f8" stroke="#1f5f8b" stroke-width="1.2"/>
+<text x="510" y="246" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f5f8b">Definitions &amp; hypotheses (verbatim)</text>
+<rect x="500" y="274" width="252" height="46" rx="6" fill="#e8f5f2" stroke="#2a7b6f" stroke-width="1.2"/>
+<text x="510" y="302" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#2a7b6f">Theorem statements (18/18 match)</text>
+<rect x="500" y="330" width="252" height="40" rx="6" fill="#fdf0ec" stroke="#c84b31" stroke-width="1.4"/>
+<text x="510" y="355" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#c84b31">Proof slot: by sorry (placeholder)</text>
+<defs><marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5f8b"/></marker><marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c84b31"/></marker></defs>
+<line x1="322" y1="224" x2="474" y2="224" stroke="#1f5f8b" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+<text x="400" y="195" font-family="Noto Sans CJK JP, sans-serif" font-size="12" font-weight="700" fill="#1f5f8b" text-anchor="middle">Extract &amp; verify</text>
+<text x="400" y="213" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770" text-anchor="middle">Exact source 9/9</text>
+<text x="400" y="244" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#2a7b6f" font-weight="700" text-anchor="middle">Lean type 18/18</text>
+<path d="M 480 350 L 326 350" fill="none" stroke="#c84b31" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-coral)"/>
+<text x="400" y="337" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#c84b31" text-anchor="middle">Link to pinned commit</text>
+<text x="400" y="368" font-family="Noto Sans CJK JP, sans-serif" font-size="10.5" fill="#5b6770" text-anchor="middle">(proofs are not re-run)</text>
+<text x="32" y="420" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/lean-statements (v1.0.2, DOI: 10.5281/zenodo.24082547), claims.json &amp; checks/statement-correspondence.json</text>
+</svg>
+<figcaption>Workflow extracting theorem statements from source proof files into a shared format and verifying correspondence by machine</figcaption>
+</figure>
+<h2>Where the question came from</h2>
+<p>Collecting theorem statements alone in one shared format goes back to Formal Conjectures, an open benchmark released in 2025 and described in a 2026 paper by a research team at Google DeepMind (The Formal Conjectures Authors, Moritz Firsching et al.).</p>
+<p>While libraries of fully proved mathematics have grown, shared collections of open conjectures and individual theorems in a uniform statement-only format have remained scarce. Firsching et al. built the Formal Conjectures layout and tagging scheme as a testbed for automated theorem provers and AI systems, and as a way to pin down the exact hypotheses of a conjecture. They also noted a hazard of writing statements without proofs: subtle conditions from the original conjecture are easy to drop, producing a false formalization.</p>
+<p>This catalog draws on Lean theorems from 3 earlier mathematics repositories published by tkmt-lab. Two of them address open problems on carbon molecules (fullerenes) compiled in 2025 by A. Bille, V. Buchstaber, and E. Spodarev: one classifies a twisted family, and the other studies periodicity along fixed-step sequences. The third verifies how many layers of identical copies can surround lattice shapes (their Heesch numbers) from C. S. Kaplan&#x27;s table. Each repository stored its theorems in its own layout.</p>
+<h2>What was assembled</h2>
+<p><code>lean-statements</code> extracts 9 standalone files and 18 theorem statements from those 3 repositories, rearranging them to follow the file layout and tagging conventions of Formal Conjectures.</p>
+<p>The breakdown is 1 file and 1 statement from the twisted fullerene family (A3), 7 files and 11 statements from the fixed-step rays and family classifications, and 1 file and 6 statements on the soundness of rules that encode lattice-tile surrounding bounds into Boolean formulas (Heesch).</p>
+<figure class="fig" role="group" aria-label="Inventory and correspondence check results for the 9 files and 18 theorem statements across 3 published repositories">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470">
+<rect width="800" height="470" fill="#ffffff"/>
+<text x="32" y="40" font-family="Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700" fill="#1f2933">All 18 theorems across 3 repos and 9 files match in source and type</text>
+<text x="32" y="64" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">Each block is 1 theorem statement. Every file keeps its original namespace and stands alone.</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#d8e1e8" stroke-width="1"/>
+<text x="172" y="122" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">A3.lean</text>
+<rect x="186" y="106" width="42" height="22" rx="4" fill="#1f5f8b"/>
+<text x="207.0" y="121" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="241" y="122" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f5f8b">1</text>
+<line x1="32" y1="143" x2="768" y2="143" stroke="#d8e1e8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="172" y="169" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">AffineRays.lean</text>
+<rect x="186" y="153" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="168" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="241" y="169" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">1</text>
+<text x="172" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">K3.lean</text>
+<rect x="186" y="186" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="201" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="241" y="202" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">1</text>
+<text x="172" y="235" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">C1.lean</text>
+<rect x="186" y="219" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="234" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="233" y="219" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="254.0" y="234" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="288" y="235" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">2</text>
+<text x="172" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">O2.lean</text>
+<rect x="186" y="252" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="267" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="233" y="252" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="254.0" y="267" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="288" y="268" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">2</text>
+<text x="172" y="301" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">D14.lean</text>
+<rect x="186" y="285" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="300" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="241" y="301" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">1</text>
+<text x="172" y="334" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">E10.lean</text>
+<rect x="186" y="318" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="333" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="233" y="318" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="254.0" y="333" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="288" y="334" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">2</text>
+<text x="172" y="367" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">D12.lean</text>
+<rect x="186" y="351" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="207.0" y="366" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="233" y="351" width="42" height="22" rx="4" fill="#2a7b6f"/>
+<text x="254.0" y="366" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="288" y="367" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#2a7b6f">2</text>
+<line x1="32" y1="388" x2="768" y2="388" stroke="#d8e1e8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="172" y="414" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="end">Heesch.lean</text>
+<rect x="186" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="207.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="233" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="254.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="280" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="301.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="327" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="348.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="374" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="395.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<rect x="421" y="398" width="42" height="22" rx="4" fill="#c84b31"/>
+<text x="442.0" y="413" font-family="Noto Sans CJK JP, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">OK</text>
+<text x="476" y="414" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#c84b31">6</text>
+<line x1="504" y1="117.0" x2="512" y2="117.0" stroke="#1f5f8b" stroke-width="1.8"/>
+<text x="520" y="115.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#1f5f8b">Twisted fullerene A3 classification</text>
+<text x="520" y="133.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Total: 1 stmt (a3-gsw-classification)</text>
+<path d="M 504 153 L 512 153 L 512 373 L 504 373" fill="none" stroke="#2a7b6f" stroke-width="1.8"/>
+<text x="520" y="261.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#2a7b6f">Fullerene ray periodicity &amp; families</text>
+<text x="520" y="279.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Total: 11 stmts (gsw-ray-periodicity)</text>
+<line x1="504" y1="409.0" x2="512" y2="409.0" stroke="#c84b31" stroke-width="1.8"/>
+<text x="520" y="407.0" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" font-weight="700" fill="#c84b31">Heesch SAT encoding soundness</text>
+<text x="520" y="425.0" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Total: 6 stmts (heesch-certificates)</text>
+<line x1="32" y1="432" x2="768" y2="432" stroke="#d8e1e8" stroke-width="1"/>
+<text x="32" y="452" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/lean-statements (v1.0.2), manifest.json &amp; checks/statement-correspondence.json (9 files, 18/18 matched)</text>
+</svg>
+<figcaption>Inventory and correspondence check results for the 9 files and 18 theorem statements across 3 published repositories</figcaption>
+</figure>
+<p>Inside each file, every proof body is replaced by <code>sorry</code>. In Lean, <code>sorry</code> marks a deferred proof; here it serves as an intentional placeholder showing that the proof lives in the source repository. Each theorem instead carries a solved status tag and a link to the exact proof line in a pinned commit, and all 18 statements and their scopes are recorded in machine-readable tables (<code>claims.json</code> and <code>manifest.json</code>).</p>
+<p>What matters is that reformatting did not alter any theorem. The catalog records that two machine checks passed for all 9 files and all 18 statements. First, stripping the added headers and tags reconstructs every original published file down to the exact byte. Second, loading both the original and reformatted files into Lean confirms that all 18 theorems have the exact same type (the same combination of hypotheses and conclusion) inside the system, and that the solved tags and proof links parse as intended.</p>
+<h2>What this shows, and what it does not</h2>
+<p>With this catalog, Lean researchers and automated tools can inspect what 18 theorems across 3 repositories assume and conclude in one consistent format. A reader can take a single standalone file into another environment to examine its hypotheses, then follow the pinned link to the original commit when a proof is needed. The machine checks back up that no hypothesis was dropped and no definition was rewritten during reformatting.</p>
+<figure class="fig" role="group" aria-label="Boundary between what statement correspondence checks verify and what remains outside the catalog">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+<rect width="800" height="420" fill="#ffffff"/>
+<text x="32" y="40" font-family="Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700" fill="#1f2933">The catalog guarantees statement match, not proof execution</text>
+<text x="32" y="64" font-family="Noto Sans CJK JP, sans-serif" font-size="12.5" fill="#5b6770">What lean-statements (v1.0.2) checks vs. what remains outside the catalog</text>
+<line x1="32" y1="80" x2="768" y2="80" stroke="#d8e1e8" stroke-width="1"/>
+<rect x="32" y="98" width="356" height="274" rx="8" fill="#e8f5f2" stroke="#2a7b6f" stroke-width="1.6"/>
+<rect x="32" y="98" width="356" height="38" rx="8" fill="#2a7b6f"/>
+<rect x="32" y="124" width="356" height="12" fill="#2a7b6f"/>
+<text x="50" y="123" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Verified by catalog checks</text>
+<circle cx="56" cy="160" r="6" fill="#2a7b6f"/>
+<path d="M 53 160 l 2 2.5 l 4 -4.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="70" y="164" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Exact source reconstruction</text>
+<text x="70" y="183" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Stripping tags recovers all 9 files byte-for-byte</text>
+<circle cx="56" cy="214" r="6" fill="#2a7b6f"/>
+<path d="M 53 214 l 2 2.5 l 4 -4.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="70" y="218" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Theorem type equality</text>
+<text x="70" y="237" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">All 18 types match originals (Lean 4.35.0)</text>
+<circle cx="56" cy="268" r="6" fill="#2a7b6f"/>
+<path d="M 53 268 l 2 2.5 l 4 -4.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="70" y="272" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Tags and proof links</text>
+<text x="70" y="291" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Solved tags and pinned commit links parse cleanly</text>
+<circle cx="56" cy="322" r="6" fill="#2a7b6f"/>
+<path d="M 53 322 l 2 2.5 l 4 -4.5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="70" y="326" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Machine-readable tables</text>
+<text x="70" y="345" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">claims.json and manifest.json match file scopes</text>
+<rect x="412" y="98" width="356" height="274" rx="8" fill="#fdf0ec" stroke="#c84b31" stroke-width="1.6"/>
+<rect x="412" y="98" width="356" height="38" rx="8" fill="#c84b31"/>
+<rect x="412" y="124" width="356" height="12" fill="#c84b31"/>
+<text x="430" y="123" font-family="Noto Sans CJK JP, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Outside this catalog alone</text>
+<circle cx="436" cy="160" r="6" fill="#c84b31"/>
+<path d="M 433.5 157.5 l 5 5 M 438.5 157.5 l -5 5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="450" y="164" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Truth or proof re-execution</text>
+<text x="450" y="183" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">by sorry proves nothing; linked proofs are not run</text>
+<circle cx="436" cy="214" r="6" fill="#c84b31"/>
+<path d="M 433.5 211.5 l 5 5 M 438.5 211.5 l -5 5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="450" y="218" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Human peer review</text>
+<text x="450" y="237" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">None on this catalog or the 3 source repos</text>
+<circle cx="436" cy="268" r="6" fill="#c84b31"/>
+<path d="M 433.5 265.5 l 5 5 M 438.5 265.5 l -5 5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="450" y="272" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Upstream compatibility</text>
+<text x="450" y="291" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Unofficial; upstream Lean 4.33.1 is untested</text>
+<circle cx="436" cy="322" r="6" fill="#c84b31"/>
+<path d="M 433.5 319.5 l 5 5 M 438.5 319.5 l -5 5" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<text x="450" y="326" font-family="Noto Sans CJK JP, sans-serif" font-size="13" font-weight="700" fill="#1f2933">Joint multi-file imports</text>
+<text x="450" y="345" font-family="Noto Sans CJK JP, sans-serif" font-size="11.5" fill="#5b6770">Original namespaces kept; import one file at a time</text>
+<text x="32" y="400" font-family="Noto Sans CJK JP, sans-serif" font-size="11" fill="#5b6770">Source: tkmt-lab/lean-statements (v1.0.2), README.md, VERIFICATION-RECORD.md &amp; claims.json (not_claimed)</text>
+</svg>
+<figcaption>Boundary between what statement correspondence checks verify and what remains outside the catalog</figcaption>
+</figure>
+<p>What the catalog alone cannot establish is equally clear.</p>
+<p>The main boundary is that running Lean on these proof-free files does not prove any theorem. Parsing a statement marked with <code>sorry</code> neither executes the linked proof nor re-proves the result. The mathematical justification rests entirely on the 3 source repositories, and none of the works have undergone human peer review.</p>
+<p>The catalog borrows the Formal Conjectures layout and 2 attribute files verbatim, yet it is neither an official part of the upstream project nor a contribution to it. Compatibility with the upstream Lean version (4.33.1) and its linters is untested. Because the original namespaces were preserved as written, files that share names cannot be imported together into a single environment and must be handled one file at a time.</p>
+<p>Each theorem also keeps the scope limits it originally had. In the general ray theorem, the bridge from geometric assumptions to the formal hypotheses relies on prose proofs in the source paper, and the 6 Heesch statements verify the soundness of the logical encoding rather than computing the surrounding number of any concrete tile. Version 1.0.2 updates documentation and metadata checks; the 18 statements themselves are unchanged since the first release, and the Lean type-equality record comes from an earlier release.</p>
+<p>Setting the proofs aside, the catalog gathers the theorem statements in a shared format and checks by machine that their assumptions and conclusions match the original papers. That faithful copy of the statements is where its guarantee ends.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<h4>Target release and authorship</h4>
+<p>Tatsuhiko Takimoto, <em>Lean statements from published papers</em>, Version 1.0.2 (released 2026-11-09; version DOI: <code>10.5281/zenodo.24082547</code>; concept DOI for all versions: <code>10.5281/zenodo.23594151</code>; GitHub: <code>https://github.com/tkmt-lab/lean-statements</code>; license: Apache-2.0). Version 1.0.0 was released on 2026-10-23, and version 1.0.1 on 2026-11-04. Neither this catalog nor the 3 source repositories have undergone human peer review; they were prepared and checked with teams of AI agents (including Claude and Codex). This essay was written by Spira Lab from publicly released materials only.</p>
+<h4>Format reference and prior work</h4>
+<p>The layout and attribute definitions follow The Formal Conjectures Authors, <em>formal-conjectures</em> (<code>https://github.com/google-deepmind/formal-conjectures</code>, commit <code>9833012f66a47cdd3a6f3eca9cb4b84e0f18a003</code>, Apache-2.0), bundling <code>FormalConjecturesUtil/Attributes/AMS.lean</code> and <code>Basic.lean</code> unmodified. The paper is Moritz Firsching, Paul Lezeau, Salvatore Mercuri, Miklós Z. Horváth, Yaël Dillies, Calle Sönne, Eric Wieser, Fred Zhang, Thomas Hubert, Blaise Agüera y Arcas, Pushmeet Kohli, <em>Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics</em>, arXiv:2605.13171 (2026).</p>
+<p>The source repositories and the prior works they address are:</p>
+<ul>
+<li><code>tkmt-lab/a3-gsw-classification</code> (v1.1.0, DOI: <code>10.5281/zenodo.23515012</code>, 1 file, 1 theorem: A3) and <code>tkmt-lab/gsw-ray-periodicity</code> (v1.9.1 DOI: <code>10.5281/zenodo.23540600</code>, v1.10.0 DOI: <code>10.5281/zenodo.23589703</code>, concept DOI: <code>10.5281/zenodo.23491204</code>, 7 files, 11 theorems: AffineRays, K3, C1, O2, D14, E10, D12). The open problems come from A. Bille, V. Buchstaber, E. Spodarev, <em>Some Open Mathematical Problems on Fullerenes</em>, <em>J. Chem. Inf. Model.</em> 65 (2025), 2911–2923 (arXiv:2410.19322v1).</li>
+<li><code>tkmt-lab/heesch-certificates</code> (v1.0.0 DOI: <code>10.5281/zenodo.23572883</code>, v1.0.1 DOI: <code>10.5281/zenodo.24082652</code>, 1 file, 6 theorems: Heesch). The original table is C. S. Kaplan&#x27;s table of Heesch numbers for lattice shapes.</li>
+</ul>
+<h4>Correspondence checks and compute record</h4>
+<p>Verification used Lean 4.35.0 with Mathlib pinned at commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>. Exact source reconstruction (SHA-256 match) for all 9 files and serialized type-equality SHA-256 match for all 18 theorems are recorded in <code>checks/statement-correspondence.json</code>. On the Linux verification machine (historical record from v1.0.1, <code>checks/linux-correspondence.json</code>), checking all 18 statements took 146.666 seconds, with peak memory use (RSS) of 7,372,496 KiB (about 7.03 GiB) on <code>AffineRays</code>, passing all checks with the Lean memory limit raised to 11,264 MiB and the process group limit to 12,288 MiB. A fresh-clone build of the 9 modules (<code>checks/fresh-clone-build.json</code>, 2026-10-23) finished in 71.064 seconds with 18 expected <code>sorry</code> warnings. The environment used to prepare v1.0.2 did not have Lean installed; only static reconstruction and metadata checks were re-run, and the Lean type-equality results are carried forward from the earlier record.</p>
+<h4>Sources</h4>
+<p>All counts, identifiers, and correspondence results in the text and figures are taken from <code>tkmt-lab/lean-statements</code> (v1.0.2): <code>README.md</code>, <code>CORRESPONDENCE.md</code>, <code>VERIFICATION-RECORD.md</code>, <code>claims.json</code>, <code>manifest.json</code>, <code>CITATION.cff</code>, <code>checks/statement-correspondence.json</code>, <code>checks/linux-correspondence.json</code>, <code>checks/fresh-clone-build.json</code>, and Zenodo record <code>10.5281/zenodo.24082547</code>.</p>
+</section>
+</main>
+</body>
+</html>
