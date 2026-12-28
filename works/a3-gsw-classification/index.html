@@ -566,8 +566,13 @@
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">lean-proof</span><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">comparator</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
 <dt>Claim status</dt><dd><span class="ev" title="status">lean-proved</span><span class="ev" title="status">prose-reviewed-by-ai</span><span class="ev" title="status">open</span><span class="ev" title="status">computationally-verified</span></dd>
 </dl>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>This work classifies when a literal linear generalized Stone–Wales path exists in Goldberg–Coxeter images of the dodecahedron. Documented checks: Lean 4 proof with standard axioms; Comparator comparison with an independently written statement. Limits: The classification concerns literal linear paths in the stated graph model. A certified algorithm for ray thresholds and periods and a proof of the density statement are not supplied. The density-one statement remains a prose draft outside the formal proof and without a complete separate check. Details: GC(k,l)[C20] has a literal linear generalized Stone-Wales path iff an explicit two-stage residue criterion holds. Proved in Lean 4 (standard axioms only), checked with Comparator against an independent statement.</p>
+<p>This work classifies when a literal linear generalized Stone–Wales path exists in Goldberg–Coxeter images of the dodecahedron.</p>
+<p><strong>Documented checks:</strong> Lean 4 proof with standard axioms; Comparator comparison with an independently written statement.</p>
+<p><strong>Limits:</strong> The classification concerns literal linear paths in the stated graph model. A certified algorithm for ray thresholds and periods and a proof of the density statement are not supplied. The density-one statement remains a prose draft outside the formal proof and without a complete separate check.</p>
+<p><strong>Details:</strong> GC(k,l)[C20] has a literal linear generalized Stone-Wales path iff an explicit two-stage residue criterion holds. Proved in Lean 4 (standard axioms only), checked with Comparator against an independent statement.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>lean:unit_endpoint</code> <span class="muted">(lean:unit_endpoint)</span> For every input satisfying the binders below, the exact Lean declaration states: theorem unit_endpoint (q l eps : ℤ) :
@@ -696,6 +701,7 @@ lake env lean Formal/A3ReleaseCheck.lean   # print axioms; fails on any non-stan
 python3 -B check_claims.py
 python3 -B check_paper.py
 python3 -B check_certificates.py</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{a3-gsw-classification,
   title = {{A two-stage classification of linear generalized Stone-Wales paths in Goldberg-Coxeter images of the dodecahedron}},

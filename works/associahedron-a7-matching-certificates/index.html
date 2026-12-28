@@ -533,8 +533,13 @@
 <circle cx="20" cy="240" r="4" fill="var(--fig-np)"/><text x="31" y="245" fill="var(--fg)" font-size="13">143 unmatched vertices</text>
 </svg><figcaption>The published 143-edge witness: each dot is a vertex, ordered by vertex ID rather than graph position.</figcaption></figure><p class="note">The LRAT checker verifies the CNF; its correspondence to the graph is a separate mathematical argument. Independent external review has not been claimed.</p><div class="links"><a href="https://github.com/tkmt-lab/associahedron-a7-matching-certificates">Repository</a> · <a href="https://github.com/tkmt-lab/associahedron-a7-matching-certificates/releases/tag/v1.0.0">v1.0.0</a> · 2026-11-01 · <a href="https://doi.org/10.5281/zenodo.23858801">Version DOI</a></div>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>The A7 graph and maximal-matching witnesses and certificates record 134 ≤ M(A7) ≤ 143; 144 is the minimum under all nine rotations. Documented checks: The lower bound 134 is an LRAT certificate (CaDiCaL, cake_lpr) for the supplied CNF; Argon (Gemini) produced the 143-edge construction, checked by the laboratory; the C9 result uses a finite integer certificate with an ordinary Python checker. Limits: The exact unrestricted value of M(A7) remains open; the graph-to-CNF correspondence is a written argument, not formalized; no claim of best prior bounds in the literature. Details: This is a data-and-tools package.</p>
+<p>The A7 graph and maximal-matching witnesses and certificates record 134 ≤ M(A7) ≤ 143; 144 is the minimum under all nine rotations.</p>
+<p><strong>Documented checks:</strong> The lower bound 134 is an LRAT certificate (CaDiCaL, cake_lpr) for the supplied CNF; Argon (Gemini) produced the 143-edge construction, checked by the laboratory; the C9 result uses a finite integer certificate with an ordinary Python checker.</p>
+<p><strong>Limits:</strong> The exact unrestricted value of M(A7) remains open; the graph-to-CNF correspondence is a written argument, not formalized; no claim of best prior bounds in the literature.</p>
+<p><strong>Details:</strong> This is a data-and-tools package.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>U143</code> A7 has a maximal matching with 143 edges. <span class="muted">[not claimed: 143 is the unrestricted minimum]</span></li>
@@ -559,6 +564,7 @@
   --lrat /path/to/A7-k133-vertex.lrat.gz \
   --checker /path/to/cake_lpr \
   --output verification/my-full-check.json</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{associahedron-a7-matching-certificates,
   title = {{Maximal matchings in the associahedron A7: witnesses and certificates}},

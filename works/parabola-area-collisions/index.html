@@ -110,8 +110,13 @@
     <div class="links"><a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25217009">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25217008">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/parabola-area-collisions/commit/21cd812afb135188e5ba6418615040b0c7121fed"><code>21cd812afb13</code></a>) · Released 2026-12-15 · <a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/parabola-area-collisions/blob/21cd812afb135188e5ba6418615040b0c7121fed/VERIFICATION-RECORD.md">Verification record</a></div>
     <p class="note">The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection.</p>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations. Documented checks: An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices. Limits: The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection. Details: Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.</p>
+<p>A triangle with horizontal gaps 1 and 5 has the same area as one with gaps 2 and 3. Can a whole triangulation hide such a change? On consecutive integer points of the parabola, the first ambiguity occurs at 22 vertices. Exactly 50 area multisets admit two gap profiles each, giving 49,120,542,720 pairs of triangulations.</p>
+<p><strong>Documented checks:</strong> An integer balance argument rules out smaller polygons. Counting interval forests gives the multiplicity of each profile. A separate computation visits every ordered split through width 21, recovering 418,994 gap profiles and 418,944 area multisets at 22 vertices.</p>
+<p><strong>Limits:</strong> The result concerns recovery of gap counts. It gives no reconstruction of the diagonal set and makes no claim about other point sets, interior vertices or counts up to reflection.</p>
+<p><strong>Details:</strong> Read paper.pdf for the proofs and claims.json for the scope of the checks. Run python3 -B check_packet.py in the root of tkmt-lab/parabola-area-collisions at v1.0.0, commit 21cd812afb135188e5ba6418615040b0c7121fed. Version DOI 10.5281/zenodo.25217009, concept DOI 10.5281/zenodo.25217008 (all versions), released 2026-12-15.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>threshold</code> The smallest n admitting a collision is 22.</li>
@@ -133,6 +138,7 @@ python3 -B -m unittest -q</code></pre>
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the results</p>
 <pre><code>python3 -B reproduce.py --output build/witnesses
 python3 -B replay.py build/witnesses</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{parabola-area-collisions,
   title = {{When triangle areas determine gap pairs on a parabola}},

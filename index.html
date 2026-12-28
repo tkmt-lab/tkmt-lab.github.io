@@ -48,6 +48,15 @@
   .summary { font-size: .93rem; margin: 0 0 16px; line-height: 1.68; }
   .disclosure { font-size: .79rem; line-height: 1.55; color: var(--muted); margin: auto 0 10px; padding-top: 10px; border-top: 1px solid var(--line); }
   .paper { font-size: .9rem; font-weight: 550; margin: 0; }
+  .latest-section { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .latest-card { min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .latest-card .field { margin: 0 0 6px; }
+  .latest-card h3 { font-size: 1.02rem; line-height: 1.4; margin: 0 0 8px; }
+  .latest-card h3 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .latest-card h3 a:hover, .latest-card h3 a:focus-visible { color: var(--link); text-decoration-color: var(--link); }
+  .latest-card .summary { font-size: .88rem; line-height: 1.62; margin: 0 0 10px; color: var(--muted); }
+  .latest-card .paper { margin-top: auto; font-size: .86rem; }
   .entry { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
   .entry h2 { font-size: .95rem; margin: 0 0 12px; }
   .entry ul { display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; padding: 0; margin: 0; font-size: .88rem; }
@@ -62,6 +71,7 @@
     main { max-width: 680px; padding: 20px 18px 36px; }
     .intro { font-size: 1.12rem; }
     .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .latest-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .result h3, .result figcaption { min-height: 0; }
     .drawing { height: 240px; }
     .drawing svg { max-height: 218px; }
@@ -224,6 +234,33 @@
       </article>
     </div>
   </section>
+
+  <!-- latest-releases:begin -->
+  <section class="latest-section" aria-labelledby="latest-title">
+    <h2 class="section-label" id="latest-title">Latest releases</h2>
+    <p class="section-link">Most recent papers — <a href="research.html">browse all 45 works →</a> · <a href="essays/">plain-language essays →</a></p>
+    <div class="latest-grid">
+      <article class="latest-card">
+        <p class="field">CODING THEORY · 2026-12-28 · PAPER 32</p>
+        <h3><a href="works/weight-four-nonoverlapping-codes/">The maximum size of binary non-overlapping codes of even length and weight four</a></h3>
+        <p class="summary">Non-overlapping codes serve as synchronization markers in data streams. We prove the exact maximum for binary weight-4 words at every even length n ≥ 6 (e.g., 69 of 1,001 at length 14; Lean 4 checked for 4k+2).</p>
+        <p class="paper"><a href="works/weight-four-nonoverlapping-codes/">Details &amp; checks →</a></p>
+      </article>
+      <article class="latest-card">
+        <p class="field">DISCRETE GEOMETRY · 2026-12-24 · PAPER 31</p>
+        <h3><a href="works/width-one-flip-components/">Flip components and prescribed orders for degree-bounded triangulations of width-one lattice trapezoids</a></h3>
+        <p class="summary">With a capacity bound at every lattice point of a width-one trapezoid, we determine exactly which triangulations can reach each other by legal edge flips and the sharp maximum number of components.</p>
+        <p class="paper"><a href="works/width-one-flip-components/">Details &amp; checks →</a></p>
+      </article>
+      <article class="latest-card">
+        <p class="field">WAVE PHYSICS · 2026-12-23 · PAPER 30</p>
+        <h3><a href="works/graded-layer-threshold-bounds/">Uniform error bounds for the quadratic thin-layer correction to a static threshold</a></h3>
+        <p class="summary">Across graded interfaces such as analogue acoustic-horizon models, we prove uniform cubic remainder bounds for the quadratic thin-layer correction to the static threshold half-width.</p>
+        <p class="paper"><a href="works/graded-layer-threshold-bounds/">Details &amp; checks →</a></p>
+      </article>
+    </div>
+  </section>
+  <!-- latest-releases:end -->
 
   <nav class="entry" aria-labelledby="entry-title">
     <h2 id="entry-title">Read more</h2>

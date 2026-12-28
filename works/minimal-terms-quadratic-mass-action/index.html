@@ -181,8 +181,13 @@
 <dl class="evidence">
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
 </dl>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems. Documented checks: Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation. Limits: Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials. Details: Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.</p>
+<p>This work determines the minimum numbers of nonzero component terms for nine specified line-type configurations of quadratic two-species mass-action systems.</p>
+<p><strong>Documented checks:</strong> Exact examples, lower-bound certificates and checkers; a separate recomputation agrees. The separate verification shared the specification and mathematical preparation.</p>
+<p><strong>Limits:</strong> Terms, not reactions, are minimized in the stated coordinates and domain. Full equivalence to the historical domains, zero-resultant or boundary cases and arbitrary topological classifications are outside the result. Zero components are excluded. The nine line-type multisets are not nine arbitrary topological-equivalence classes, and the result is not a general classifier for arbitrary cubic slope polynomials.</p>
+<p><strong>Details:</strong> Paper 7. For nine invariant-line-type multisets in two-species quadratic mass-action systems, the minimum nonzero component-term counts are 8,8,8,8,8,8,8,6,6. Exact examples attain the bounds and a proof over real nonnegative parameters excludes fewer terms. Five counts improve on the best examples in the source paper; four prior attained bounds are proved optimal in this domain. Reactant molecularity at most two, unrestricted products, a positive equilibrium with zero Jacobian, and nonzero homogeneous resultant; terms are counted in concentration coordinates, separately in each component. A separate verification agrees but shared the specification and mathematical preparation. Minimum reaction count and historical-domain equivalence are outside the result.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>nine-minima</code> The nine listed minima hold over all admissible real nonnegative parameters in the stated domain. <span class="ev" title="evidence kind">prose-proof</span></li>
@@ -203,6 +208,7 @@
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Run the checks</p>
 <pre><code>python3 -B checkers/verify.py --output work/verification.json
 python3 -B tools/regenerate.py --check</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{minimal-terms-quadratic-mass-action,
   title = {{Term-minimal realizations of nine line-type configurations in quadratic mass-action systems}},

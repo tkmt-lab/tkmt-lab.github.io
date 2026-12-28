@@ -147,8 +147,13 @@
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
 <dt>Evidence types</dt><dd><span class="ev" title="evidence type">ai-review</span><span class="ev" title="evidence type">formal-consequence-of-known-phase-integral</span><span class="ev" title="evidence type">formal-derivation-under-assumptions-A1-A3</span><span class="ev" title="evidence type">independent-numerical</span><span class="ev" title="evidence type">numerical</span></dd>
 </dl>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model. Documented checks: Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code. Limits: Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles. Details: for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.</p>
+<p>This work derives a conditional low-frequency dispersive temperature correction for a stationary one-dimensional analogue Hawking model.</p>
+<p><strong>Documented checks:</strong> Formal asymptotic derivation; recorded-before-calculation predictions; full scattering numerics and a separately written scattering code.</p>
+<p><strong>Limits:</strong> Assumptions A1–A3 and a bound on the asymptotic remainder remain unproved. The calculation uses the stated quartic model and single-horizon setting. The numerical checks support the conditional calculation on the recorded profiles.</p>
+<p><strong>Details:</strong> for a one-dimensional flow with quartic superluminal dispersion ω² = k² + k⁴/Λ² and a single horizon, the zero-frequency temperature satisfies T(0)/T_H − 1 = κ g‴(0)/(12Λ²) + O(Λ⁻⁴), with the local coefficient b0 = g‴(0)/(12κ) in derivatives of the flow at the horizon. Formal asymptotic calculation under three stated assumptions (not proved, no remainder bound), supported by full scattering numerics, predictions recorded before calculation, and a separately written scattering code (agreement within about 1e-7). `python3 -B reproduce.py` re-runs everything.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>zero-frequency-reduction</code> <span class="muted">(eq:T0)</span> Under the hypotheses of Sec. 7.1 and A1, A2, T(0) = |W_c|/(2 Lambda^2 N M) for all Lambda. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">formal-derivation</span><span class="ev" title="evidence kind">numerical-evidence</span></li>
@@ -182,6 +187,7 @@ for L in (20.0, 40.0, 80.0):
     z = zero_mode(cs.PROFILES[&#x27;blind_tcub&#x27;](), L)
     print(f\&quot;{L:4.0f}  {L**2*(z[&#x27;T0_over_TH&#x27;]-1):.7f}  {p[&#x27;b0&#x27;] + p[&#x27;b1&#x27;]/L**2:.7f}\&quot;)
 &quot;</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{hawking-dispersive-offset,
   title = {{Finite-dispersion temperature corrections in stationary quartic-superluminal Hawking scattering}},

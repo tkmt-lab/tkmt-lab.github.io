@@ -48,6 +48,15 @@
   .summary { font-size: .93rem; margin: 0 0 16px; line-height: 1.75; }
   .disclosure { font-size: .79rem; line-height: 1.6; color: var(--muted); margin: auto 0 10px; padding-top: 10px; border-top: 1px solid var(--line); }
   .paper { font-size: .9rem; font-weight: 550; margin: 0; }
+  .latest-section { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .latest-card { min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .latest-card .field { margin: 0 0 6px; }
+  .latest-card h3 { font-size: 1.02rem; line-height: 1.45; margin: 0 0 8px; }
+  .latest-card h3 a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .latest-card h3 a:hover, .latest-card h3 a:focus-visible { color: var(--link); text-decoration-color: var(--link); }
+  .latest-card .summary { font-size: .88rem; line-height: 1.68; margin: 0 0 10px; color: var(--muted); }
+  .latest-card .paper { margin-top: auto; font-size: .86rem; }
   .entry { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
   .entry h2 { font-size: .95rem; margin: 0 0 12px; }
   .entry ul { display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; padding: 0; margin: 0; font-size: .88rem; }
@@ -62,6 +71,7 @@
     main { max-width: 680px; padding: 20px 18px 36px; }
     .intro { font-size: 1.08rem; }
     .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .latest-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .result h3, .result figcaption { min-height: 0; }
     .drawing { height: 240px; }
     .drawing svg { max-height: 218px; }
@@ -224,6 +234,33 @@
       </article>
     </div>
   </section>
+
+  <!-- latest-releases:begin -->
+  <section class="latest-section" aria-labelledby="latest-title">
+    <h2 class="section-label" id="latest-title">最新の公開成果</h2>
+    <p class="section-link">直近の公開論文 3 本 — <a href="research.html">すべての研究（45 件）を見る →</a> · <a href="essays/">やさしい解説エッセイ →</a></p>
+    <div class="latest-grid">
+      <article class="latest-card">
+        <p class="field">符号理論 · 2026-12-28 · 論文 32</p>
+        <h3><a href="works/weight-four-nonoverlapping-codes/">偶数長・重み4の二進非重複符号の最大語数</a></h3>
+        <p class="summary">通信の区切り目印などに使われる情報数学（符号理論）の研究。0と1をどうずらして重ねても誤読されない符号の最大個数を全偶数桁で証明しました（14桁・1が4個で最大69種）。</p>
+        <p class="paper"><a href="works/weight-four-nonoverlapping-codes/">詳細・確かめ方へ →</a></p>
+      </article>
+      <article class="latest-card">
+        <p class="field">離散幾何 · 2026-12-24 · 論文 31</p>
+        <h3><a href="works/width-one-flip-components/">頂点ごとに次数を制限した幅1格子台形のフリップ成分と指定順</a></h3>
+        <p class="summary">格子台形の各頂点に辺の本数の上限を設けたとき、辺の交換（フリップ）で移り合える三角形分割の完全な条件と、最大成分数を決定しました。</p>
+        <p class="paper"><a href="works/width-one-flip-components/">詳細・確かめ方へ →</a></p>
+      </article>
+      <article class="latest-card">
+        <p class="field">波動の物理 · 2026-12-23 · 論文 30</p>
+        <h3><a href="works/graded-layer-threshold-bounds/">非減少の層をもつ静的しきい値の二次近似に対する一様な誤差評価</a></h3>
+        <p class="summary">音響ブラックホール模型など性質が徐々に変わる境目の層について、波が静止する最小幅の二次近似が真の値からどれだけずれうるかを厳密に評価しました。</p>
+        <p class="paper"><a href="works/graded-layer-threshold-bounds/">詳細・確かめ方へ →</a></p>
+      </article>
+    </div>
+  </section>
+  <!-- latest-releases:end -->
 
   <nav class="entry" aria-labelledby="entry-title">
     <h2 id="entry-title">詳しく読む</h2>

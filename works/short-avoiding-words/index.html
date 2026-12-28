@@ -115,8 +115,13 @@
 <dt>Evidence kinds</dt><dd><span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="evidence kind">finite-computation</span><span class="ev" title="evidence kind">independent-implementation</span></dd>
 <dt>Claim status</dt><dd><span class="ev" title="status">prose-reviewed-by-ai</span><span class="ev" title="status">prose-proof-received</span><span class="ev" title="status">ai-reviewed-prose-argument</span><span class="ev" title="status">two-implementation-exact-finite-check</span><span class="ev" title="status">REPRODUCIBLE_FINITE_CHECKS</span><span class="ev" title="status">candidate</span></dd>
 </dl>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization. Documented checks: Checks that did not read the research code reviewed the manuscript through version 1.1. The packet verifier replays all 24,600 small maps with m = 6, 7, 8 and the saved larger records, and two integer checkers accept the certificates for 5,040 orders and 80,643 roots. Limits: The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof. Details: Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
+<p>Take a binary automaton with n = m+1 states in which letter b fixes one distinguished state and cycles the others, and letter a has rank n−2 with exactly three preimages of that state. The paper shows that when the main cycle has length two, at least two states lie on additional cycles and the longer incoming chain has length at least two, a word of length at most 2n−2 avoids the distinguished state, without assuming synchronization.</p>
+<p><strong>Documented checks:</strong> Checks that did not read the research code reviewed the manuscript through version 1.1. The packet verifier replays all 24,600 small maps with m = 6, 7, 8 and the saved larger records, and two integer checkers accept the certificates for 5,040 orders and 80,643 roots.</p>
+<p><strong>Limits:</strong> The paper does not settle the general case or the residual family R_new, does not prove the general avoiding-word conjecture, gives no fixed-type SMT results and no certificate for arbitrary size, and its Lean statement contains no proof.</p>
+<p><strong>Details:</strong> Start with README.md, then packet/claims.json and packet/VERIFY.md.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>MAIN-TWO-CYCLE</code> For every m and every automaton in the stated structural class with r=1, e&gt;=2, L&gt;=2, there is a word of length &lt;=2m avoiding *. Every cyclic placement and every permutation on E is allowed; synchronization is not assumed. <span class="ev" title="evidence kind">ai-review</span><span class="ev" title="evidence kind">prose-proof</span><span class="ev" title="status">prose-reviewed-by-ai</span></li>
@@ -139,6 +144,7 @@
 <h2>Verification</h2>
 <p class="muted">working directory <code>packet</code> · shell <code>sh</code> · from packet/VERIFY.md</p>
 <pre><code>python3 -B verify.py</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{short-avoiding-words,
   title = {{Short avoiding words for binary automata with a fixed state and a cyclic complement}},

@@ -122,8 +122,13 @@
     <p class="note">Exit code 2 alone does not separate byte-different files from disjoint or identical ones; the <code>files.status</code> field in the JSON does. The release does not claim a new algorithm, how common overlaps are in other lockfiles, how applications behave at run time, or which upstream project is at fault. Raw source lockfiles and install logs for the 10 fixed locks are not included, so those rows cannot be reproduced from the release alone.</p>
     <div class="links"><a href="https://github.com/tkmt-lab/conda-pip-overlap">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25005125">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25005124">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/releases/tag/v0.1.0">v0.1.0</a> · 2026-12-09 · <a href="https://github.com/tkmt-lab/conda-pip-overlap/commit/62e74881dba203b19befdf1a1748f6f1a5f6c011"><code>62e74881dba2</code></a> · <a href="https://github.com/tkmt-lab/conda-pip-overlap/blob/62e74881dba203b19befdf1a1748f6f1a5f6c011/claims.json">Claims and evidence</a></div>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing. Documented checks: Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts. Limits: Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release. Details: Data &amp; tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.</p>
+<p>A pre-install CLI and fixed-lock observation dataset for conda-lock unified v1 lockfiles where conda and pip select the same package name in one prefix. Reads a lockfile offline to report overlapping pairs and with --verify-files compares regular-file bytes at shared installation paths without installing.</p>
+<p><strong>Documented checks:</strong> Unit tests cover synthetic different, identical, disjoint, cross-platform and cross-prefix controls; MANIFEST SHA-256 checksums and CI verify the packaged files; verify_originals.py replays the three public issue examples (#540 onnx and torch, #813 requests); blind reinstall checks verified the reported linux-64 pair counts.</p>
+<p><strong>Limits:</strong> Exit code 2 alone does not separate byte-different files from disjoint or identical ones (check files.status); prevalence across arbitrary production lockfiles, runtime application behavior, upstream defect attribution, and raw source lockfiles or install logs for the 10 fixed locks are outside the release.</p>
+<p><strong>Details:</strong> Data &amp; tools. Start with README.md, claims.json and VERIFY. Run `sha256sum -c MANIFEST` and `python3 -B -m unittest -v test_conda_pip_overlap`.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>names-1</code> 初回 — README.md#主張</li>
@@ -144,6 +149,7 @@
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#自分のロックを読む</p>
 <pre><code>python3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64
 python3 -B conda_pip_overlap.py conda-lock.yml --platform linux-64 --verify-files</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{conda-pip-overlap,
   title = {{conda-pip-overlap: conda and pip file comparison for unified locks}},

@@ -137,8 +137,13 @@
     <p class="note">The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement.</p>
     <p class="note">Alho, Natário, Pani and Raposo supplied the material, numerical examples and elasticity framework; I am grateful for the work on which this certificate builds.</p>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>For one fixed material and central value δc = 8, interval certificates establish a regular finite elastic ball with 0.91089951 &lt; 2M/R &lt; 0.91180552, above 8/9; physical material viability and stability are outside the claim. Documented checks: Two interval certificates, with 465 and 1592 tubes, replayed through a shared integer interval engine. Limits: The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement. Details: Paper 14. One anisotropic elastic ball is certified from its regular center to its first finite surface, with surface compactness above 8/9. For the specified Alho–Natário–Pani–Raposo material and central value δc = 8, both pressures are nonnegative, the dominant energy condition holds, and all five principal-direction squared wave speeds lie in [0,1] throughout the ball. The certificates can be used to check this fixed example globally; the numerical exceedance in this family was already established by the original authors.</p>
+<p>For one fixed material and central value δc = 8, interval certificates establish a regular finite elastic ball with 0.91089951 &lt; 2M/R &lt; 0.91180552, above 8/9; physical material viability and stability are outside the claim.</p>
+<p><strong>Documented checks:</strong> Two interval certificates, with 465 and 1592 tubes, replayed through a shared integer interval engine.</p>
+<p><strong>Limits:</strong> The reference shear modulus is μ = −60. The result concerns one mathematical constitutive law and central value; physical material viability, arbitrary-direction causality and dynamical stability are outside the claim. Buchdahl’s perfect-fluid assumptions differ from this anisotropic model. The argument uses prose lemmas and integer interval checks; the Lean file only type-checks a statement.</p>
+<p><strong>Details:</strong> Paper 14. One anisotropic elastic ball is certified from its regular center to its first finite surface, with surface compactness above 8/9. For the specified Alho–Natário–Pani–Raposo material and central value δc = 8, both pressures are nonnegative, the dominant energy condition holds, and all five principal-direction squared wave speeds lie in [0,1] throughout the ball. The certificates can be used to check this fixed example globally; the numerical exceedance in this family was already established by the original authors.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>existence</code> Regular finite static spherical ball with first transverse zero of radial pressure</li>
@@ -158,6 +163,7 @@ The certificates give a global rigorous check of one anisotropic elastic example
 <h2>Verification</h2>
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md</p>
 <pre><code>python3 -I -B verify.py</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{elastic-buchdahl-ball-certificates,
   title = {{An interval certificate for a relativistic elastic ball beyond the Buchdahl compactness value}},

@@ -144,8 +144,13 @@
     <div class="links"><a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints">Repository</a> · <a href="https://doi.org/10.5281/zenodo.25074896">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.25074895">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/releases/tag/v1.0.0">v1.0.0</a> (<a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/commit/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc"><code>730c25b0b45b</code></a>) · Released 2026-12-11 · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/claims.json">claims.json</a> · <a href="https://github.com/tkmt-lab/ternary-abelian-square-endpoints/blob/730c25b0b45b629c84c2fc9a9d9b2a39075d5dbc/packet/VERIFY.md">Verification commands</a></div>
     <p class="note">The paper does not claim numerical densities above cap 7 or without a cap, or minimality of the cap-7 tail onset (48) or period (9). The seven numerical instances and the sharp additive constant have no Lean proof terms; the Lean files give only conditional statement definitions. No single independent verification covers every numerical row in both directions. Bibliographic priority and human peer review are also outside the claims.</p>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23. Documented checks: Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output. Limits: Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release. Details: Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.</p>
+<p>Determines the minimum asymptotic density and exact finite-length minimum M_h(n) of distinct positions in a ternary word where an abelian square of half-length at most h ends, for every cap 1 &lt;= h &lt;= 7: 0 for h &lt;= 3, 2/13 for h = 4, 5, 6 (identical sequences), and 2/9 for h = 7 with sharp uniform bound 9 M_7(n) &gt;= 2n - 23.</p>
+<p><strong>Documented checks:</strong> Independent second-stage verification confirmed the cap-7 finite boundary inequality, an independent reader review graded the proof CORRECT and paper MINOR on the frozen packet, and Debian 13 CI replays packet/VERIFY.md under python3 -B and -OB to check MANIFEST.json, all six tables, and byte-identical PDF output.</p>
+<p><strong>Limits:</strong> Numerical densities above cap 7 or without a half-length cap, minimality of the cap-7 tail onset (48) or period (9), and executable proofs of the seven numerical instances or sharp additive constants inside Lean are outside this release.</p>
+<p><strong>Details:</strong> Start with README.md, then packet/paper.pdf, packet/claims.json and packet/VERIFY.md.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>model</code> Ternary finite linear words, including the empty word. Mark i exactly once if at least one abelian square ends at i wholly inside the word, with half-length 1 through h and equal counts of each letter in its two halves.</li>
@@ -192,6 +197,7 @@ cp paper.tex &quot;$work/&quot;
 (cd &quot;$work&quot; &amp;&amp; pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex &gt; typeset.log)
 cmp paper.pdf &quot;$work/paper.pdf&quot;
 python3 -B verify_manifest.py</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{ternary-abelian-square-endpoints,
   title = {{How often must a short abelian square end in a ternary word?}},

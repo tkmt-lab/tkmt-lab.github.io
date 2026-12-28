@@ -129,8 +129,13 @@
     <p class="note">This audit covers one function in statsmodels 0.15.0. The examples do not measure the frequency of the effect in practice or extend the observation to other definitions, libraries or versions.</p>
     <div class="links"><a href="https://github.com/tkmt-lab/weighted-quantile-audit">Repository</a> · <a href="https://doi.org/10.5281/zenodo.24564487">Version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24564486">Concept DOI (all versions)</a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/releases/tag/v0.1.0">v0.1.0</a> · 2026-11-27 · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/commit/c6ff6677f3171fab7aa66d862946b29f082ec123"><code>c6ff6677f317</code></a> · <a href="https://github.com/tkmt-lab/weighted-quantile-audit/blob/c6ff6677f3171fab7aa66d862946b29f082ec123/claims.json">Claims and evidence</a></div>
 </div>
+<details class="catalog-details">
+<summary>Catalog details (catalog.json: summary, claims, scope, verification commands)</summary>
 <h2>Summary</h2>
-<p>Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input. Documented checks: A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates. Limits: The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix. Details: For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.</p>
+<p>Analysts using DescrStatsW.quantile in statsmodels 0.15.0 can check a small weighted sample against the function’s documented boundary-average rule. The command-line tool saves the exact calculation alongside the library’s return value so another reader can check the same input.</p>
+<p><strong>Documented checks:</strong> A standalone Python checker recomputes the cumulative weights and exact answers from the supplied rational values and from their binary64 conversions. A separate replay runs the pinned library and compares its returns with 102 saved observations containing 408 certificates.</p>
+<p><strong>Limits:</strong> The scale effect is documented for this function and version. The examples do not establish how other quantile definitions, libraries or versions behave, or how often the effect occurs in practice. The release proposes no upstream fix.</p>
+<p><strong>Details:</strong> For values 0 and 2 at probability ¼, the exact quantile is 0. With equal weights of 2⁻³⁵, the gap to the first cumulative weight is 2⁻³⁶, inside the fixed absolute tolerance of 1e-10, and the function returns the mean, 1. With weights of ½ each it returns 0. Start with README.md. Run `python3 -B checker.py evidence/two_point_tiny.json` to check the bundled witness using the standard library.</p>
 <h2>Claims</h2>
 <ul>
 <li><code>two-point-scale</code> For values 0 and 2 at p = 1/4, statsmodels 0.15.0 returns 1 with equal weights 2^-35 and 0 after normalization. The exact boundary-average answer is 0 at both scales.</li>
@@ -155,6 +160,7 @@ python3 -B checker.py witness.json
 <pre><code>python3 -B checker.py evidence/two_point_tiny.json</code></pre>
 <p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Reproduce the fixed observations</p>
 <pre><code>bash reproduce.sh --install</code></pre>
+</details>
 <h2>Cite</h2>
 <pre><code>@misc{weighted-quantile-audit,
   title = {{Weighted quantile audit}},
