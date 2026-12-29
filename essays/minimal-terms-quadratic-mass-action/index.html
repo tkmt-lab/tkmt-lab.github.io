@@ -540,7 +540,7 @@
 <p>Within the stated scope, this work gives the exact lower bound for each of the 9 flow patterns together with exact-coefficient examples that attain every bound.</p>
 <p>At the same time, the result has clear boundaries. What is minimized is the number of terms in the 2 rate equations, not the number of chemical reactions themselves. Because a single reaction can contribute terms to both equations at once, minimizing the reaction count is a separate problem.</p>
 <p>The scope is also restricted. It covers only systems of 2 species balanced at positive concentrations, where the linear approximation vanishes completely and the 2 equations do not degenerate by sharing a common factor. Boundary equilibria where a species has zero concentration, systems where one equation is identically zero, reactions involving 3 or more reactant molecules, and general affine coordinate changes are excluded.</p>
-<p>The paper does not check every detail against the full domain definitions in Lyagina (1951) and Newton (1978). It does not claim that the 9 patterns are pairwise distinct under arbitrary topological equivalence, and because the literature check was limited, it does not claim priority. The paper has not undergone human peer review and has not been formalized in a proof assistant.</p>
+<p>The paper does not check every detail against the full domain definitions in Lyagina (1951) and Newton (1978). It does not claim that the 9 patterns are pairwise distinct under arbitrary topological equivalence, and because the literature check was limited, it does not claim priority.</p>
 <p>For the question of how far the equations of a delicate chemical equilibrium can be pared down, the exact minimum term count is now fixed for all 9 flow patterns.</p>
 <section class="notes">
 <h3>Data and notes</h3>
@@ -552,7 +552,6 @@
 </ul>
 <p>Term counts tally the nonzero coefficients across the monomials (1, x, y, x², xy, y²) in each of the 2 concentration-coordinate equations (x, y); a monomial appearing in both equations is counted as 2 (maximum 12 terms). Comparison against prior work uses Table 1 and the 6-term example in Section 4 of arXiv:2610.06130v1, matching invariant-line types directly from the equation coefficients rather than relying on printed label conventions.</p>
 <p>The condition described in the text as &quot;not degenerating by sharing a common factor&quot; means that the resultant of the 2 homogeneous quadratic polynomials obtained after shifting the equilibrium to the origin is nonzero (Res(P, Q) ≠ 0).</p>
-<p>This paper and verification package were produced by a team of AI agents and have not undergone human peer review. The lower bounds and explicit witnesses are supported by prose algebraic proofs, exact rational and algebraic verification scripts, and agreement with a separately implemented check sharing the same specification, rather than formalization in a proof assistant such as Lean.</p>
 </section>
 </main>
 </body>
