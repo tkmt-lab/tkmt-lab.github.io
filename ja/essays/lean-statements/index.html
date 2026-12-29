@@ -296,14 +296,14 @@
 <figcaption>主張の照合が保証する範囲と、目録の外に残る検証の境界</figcaption>
 </figure>
 <p>一方で、この目録だけでは言えないこともはっきりしている。</p>
-<p>最も重要な境界は、証明を省いたファイルを Lean に通しても定理の正しさは証明されない点だ。<code>sorry</code> を置いた主張を解釈できても、リンク先の証明を実行したり、新しく証明し直したりはしていない。数学的な正しさの根拠はあくまで元の 3 つのリポジトリにあり、いずれの成果も人による査読は受けていない。</p>
+<p>最も重要な境界は、証明を省いたファイルを Lean に通しても定理の正しさは証明されない点だ。<code>sorry</code> を置いた主張を解釈できても、リンク先の証明を実行したり、新しく証明し直したりはしていない。数学的な正しさの根拠はあくまで元の 3 つのリポジトリにある。</p>
 <p>また、Formal Conjectures の書式と 2 つの属性ファイルを無改変で借りているが、本家プロジェクトの一部でも寄贈物でもない。本家の Lean バージョン（4.33.1）や検査道具との互換性は未確認である。さらに、元の名前空間を書き換えなかったため、同じ名前を共有する複数ファイルを一つの環境へ同時には読み込めず、1 ファイルずつ独立に扱う必要がある。</p>
 <p>個々の定理がもともと持つ範囲の限界もそのまま残る。一般的な直線列の定理では幾何の仮定から形式的な前提へつなぐ部分が元論文の散文の証明に委ねられており、ヘーシュ数の 6 本は論理式への変換規則の正しさを述べるだけで、具体的な図形の囲み数を計算するものではない。最新のバージョン 1.0.2 は文書と付随データの点検を改訂したリリースであり、18 本の主張そのものは初版から変わっておらず、Lean による型照合の記録は先のリリースで取得された履歴にもとづく。</p>
 <p>証明を別にして定理の主張だけを共通の書式にまとめ、元の論文と条件も結論も一致することを計算機で確かめた。この目録が保証するのは、その「主張の忠実な写し」までである。</p>
 <section class="notes">
 <h3>注（データ・方法・留意点）</h3>
 <h4>対象とした公開物と作成体制</h4>
-<p>Tatsuhiko Takimoto, <em>Lean statements from published papers</em>, Version 1.0.2（2026-11-09 公開、このリリースの DOI：<code>10.5281/zenodo.24082547</code>、全リリース共通 DOI：<code>10.5281/zenodo.23594151</code>、GitHub：<code>https://github.com/tkmt-lab/lean-statements</code>、ライセンス：Apache-2.0）。初版 v1.0.0 は 2026-10-23、v1.0.1 は 2026-11-04 に公開された。本目録および元となった 3 つのリポジトリはいずれも人の査読を受けておらず、AI のチーム（Claude・Codex など）を用いて作成・点検された。本エッセイは Spira Lab が公開資料のみをもとに執筆した。</p>
+<p>Tatsuhiko Takimoto, <em>Lean statements from published papers</em>, Version 1.0.2（2026-11-09 公開、このリリースの DOI：<code>10.5281/zenodo.24082547</code>、全リリース共通 DOI：<code>10.5281/zenodo.23594151</code>、GitHub：<code>https://github.com/tkmt-lab/lean-statements</code>、ライセンス：Apache-2.0）。初版 v1.0.0 は 2026-10-23、v1.0.1 は 2026-11-04 に公開された。本エッセイは Spira Lab が公開資料のみをもとに執筆した。</p>
 <h4>書式と先行研究の参照元</h4>
 <p>書式と属性定義は The Formal Conjectures Authors, <em>formal-conjectures</em>（<code>https://github.com/google-deepmind/formal-conjectures</code>、コミット <code>9833012f66a47cdd3a6f3eca9cb4b84e0f18a003</code>、Apache-2.0）を参照し、同リポジトリの <code>FormalConjecturesUtil/Attributes/AMS.lean</code> と <code>Basic.lean</code> の 2 ファイルを無改変で同梱している。論文は Moritz Firsching, Paul Lezeau, Salvatore Mercuri, Miklós Z. Horváth, Yaël Dillies, Calle Sönne, Eric Wieser, Fred Zhang, Thomas Hubert, Blaise Agüera y Arcas, Pushmeet Kohli, <em>Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics</em>, arXiv:2605.13171（2026）。</p>
 <p>元となった公開リポジトリと、それぞれが取り組んだ先行研究は次のとおり。</p>
