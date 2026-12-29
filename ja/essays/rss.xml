@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>化学反応の繊細な釣り合い、式を削れる限界がすべて決まった</title>
+<link>https://tkmt-lab.github.io/ja/essays/minimal-terms-quadratic-mass-action/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/minimal-terms-quadratic-mass-action/</guid>
+<description>2種類の物質が正の濃度で釣り合い一次の傾きが消える二次の化学反応系で、9通りの流れの型すべての最小項数を確定。7型が8項、2型が6項に分かれた。</description>
+<pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>証明をあえて省き、定理の主張だけを共通の形にそろえた</title>
 <link>https://tkmt-lab.github.io/ja/essays/lean-statements/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/lean-statements/</guid>

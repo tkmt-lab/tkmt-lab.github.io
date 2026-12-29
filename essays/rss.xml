@@ -8,6 +8,13 @@
 <language>en</language>
 <atom:link href="https://tkmt-lab.github.io/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Exact minimum term counts for delicate chemical equilibria</title>
+<link>https://tkmt-lab.github.io/essays/minimal-terms-quadratic-mass-action/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/essays/minimal-terms-quadratic-mass-action/</guid>
+<description>For planar quadratic mass-action systems with a strongly non-hyperbolic positive equilibrium, 7 of the 9 flow patterns need at least 8 terms and 2 need 6.</description>
+<pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Leaving out the proofs to align theorem statements in one format</title>
 <link>https://tkmt-lab.github.io/essays/lean-statements/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/essays/lean-statements/</guid>
