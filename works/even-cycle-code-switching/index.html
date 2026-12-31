@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spare sensors for switching between the two minimum identifying codes of an even cycle — tkmt-lab</title>
+<meta name="description" content="Even cycles C_2m with m &gt;= 3 and radius one. A route goes from the placement on all even labels to the placement on all odd labels, adds or removes one sensor per move, and consists of identifying codes at every time. Labels may be used again. The least number of spare sensors over m, taken over routes of every finite length, is 2 for m = 3, 3 for 4 &lt;= m &lt;= 8 and 4 for m &gt;= 9. At that number the shortest route has 2m moves. In the indexes and versions consulted on 3, 4, 14 and 22 December 2026, no earlier result giving both values for all m &gt;= 3 was found. Honkala, Hudry and Lobstein already state that one spare sensor is not enough on C_6. Documented checks: Lean 4.35.0 proves the main theorem for all m &gt;= 3, and all 31 files were type checked again for this edition on 22 December 2026 UTC. A Python replay from the definition of signatures covers the six printed routes with 72 placements and the general route for 9 &lt;= m &lt;= 32 with 1,008 placements. Limits: Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/even-cycle-code-switching at v1.0.0, commit ccd5941fe42682d5c6fc197f92253b608069b2cc. Version DOI 10.5281/zenodo.25817185, concept DOI 10.5281/zenodo.25817184, released 2026-12-31. Not claimed: Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified.">
+<meta name="generator" content="tools/publish/site_discovery.py">
+<link rel="canonical" href="https://tkmt-lab.github.io/works/even-cycle-code-switching/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/works/even-cycle-code-switching/">
+<link rel="alternate" type="application/json" href="work.json">
+<link rel="alternate" type="application/json" href="../../catalog.json">
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml">
+<meta name="citation_title" content="Spare sensors for switching between the two minimum identifying codes of an even cycle">
+<meta name="citation_author" content="Tatsuhiko Takimoto">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_doi" content="10.5281/zenodo.25817185">
+<meta name="citation_pdf_url" content="https://tkmt-lab.github.io/works/even-cycle-code-switching/paper.pdf">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "abstract": "Even cycles C_2m with m \u003e= 3 and radius one. A route goes from the placement on all even labels to the placement on all odd labels, adds or removes one sensor per move, and consists of identifying codes at every time. Labels may be used again. The least number of spare sensors over m, taken over routes of every finite length, is 2 for m = 3, 3 for 4 \u003c= m \u003c= 8 and 4 for m \u003e= 9. At that number the shortest route has 2m moves. In the indexes and versions consulted on 3, 4, 14 and 22 December 2026, no earlier result giving both values for all m \u003e= 3 was found. Honkala, Hudry and Lobstein already state that one spare sensor is not enough on C_6. Documented checks: Lean 4.35.0 proves the main theorem for all m \u003e= 3, and all 31 files were type checked again for this edition on 22 December 2026 UTC. A Python replay from the definition of signatures covers the six printed routes with 72 placements and the general route for 9 \u003c= m \u003c= 32 with 1,008 placements. Limits: Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified. Details: Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/even-cycle-code-switching at v1.0.0, commit ccd5941fe42682d5c6fc197f92253b608069b2cc. Version DOI 10.5281/zenodo.25817185, concept DOI 10.5281/zenodo.25817184, released 2026-12-31. Not claimed: Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified.",
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Tatsuhiko Takimoto"
+  }
+ ],
+ "datePublished": "2026-12-31",
+ "encoding": {
+  "@type": "MediaObject",
+  "contentUrl": "https://tkmt-lab.github.io/works/even-cycle-code-switching/paper.pdf",
+  "encodingFormat": "application/pdf"
+ },
+ "identifier": {
+  "@type": "PropertyValue",
+  "propertyID": "DOI",
+  "value": "10.5281/zenodo.25817185"
+ },
+ "name": "Spare sensors for switching between the two minimum identifying codes of an even cycle",
+ "sameAs": [
+  "https://doi.org/10.5281/zenodo.25817185",
+  "https://github.com/tkmt-lab/even-cycle-code-switching"
+ ],
+ "url": "https://tkmt-lab.github.io/works/even-cycle-code-switching/"
+}
+</script>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root{--bg:#fbfcfc;--fg:#202a32;--muted:#53636e;--link:#165f86;--line:#d9e0e4;--code-bg:#f1f5f7;--panel:#fff;--fig-yes:#278c80;--fig-no:#c76843;--fig-np:#b9c3c8}
+  @media(prefers-color-scheme:dark){:root{--bg:#141c23;--fg:#e1e8ed;--muted:#a2b2bf;--link:#8bc8e7;--line:#34434e;--code-bg:#1b262f;--panel:#19232c;--fig-yes:#55baaa;--fig-no:#ed9873;--fig-np:#71818c}}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  :root:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75;word-break:auto-phrase}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+  a{color:var(--link);text-underline-offset:2px}
+  .muted{color:var(--muted)}
+  .common-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line);font-size:.92rem}
+  .common-nav .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .common-nav .nav-brand{font-weight:650;color:var(--fg);text-decoration:none}
+  .common-nav .nav-links a{color:var(--muted);text-decoration:none}
+  .common-nav .nav-links a:hover{color:var(--link);text-decoration:underline}
+  .common-nav .nav-lang{font-size:.86rem}
+  .common-nav .nav-lang a{text-decoration:none}
+  .common-nav .nav-lang a:hover{text-decoration:underline}
+  pre{max-width:100%;overflow-x:auto;white-space:pre;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  dt{font-weight:600}
+  .ev{display:inline-block;font-size:12px;line-height:1.5;padding:0 6px;margin:0 4px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+  .catalog-details{margin:24px 0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+  .catalog-details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  .catalog-details[open] summary{margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body><main>
+<nav class="common-nav" aria-label="Site navigation"><a class="nav-brand" href="../../">tkmt-lab</a><span class="nav-links"><a href="../../research.html">Research</a> <a href="../../essays/">Essays</a> <a href="../../verification.html">Verification</a> <a href="../../catalog.html">Catalog</a> <a href="../../about.html">About</a></span></nav>
+<p><a href="../../research.html#even-cycle-code-switching">← Research</a></p>
+<article>
+<h1>Spare sensors for switching between the two minimum identifying codes of an even cycle</h1>
+<p class="muted">Tatsuhiko Takimoto</p>
+<dl>
+<dt>Date</dt><dd>2026-12-31</dd>
+<dt>Version DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25817185">10.5281/zenodo.25817185</a></dd>
+<dt>Release</dt><dd><a href="https://github.com/tkmt-lab/even-cycle-code-switching/releases/tag/v1.0.0">v1.0.0</a></dd>
+<dt>Repository</dt><dd><a href="https://github.com/tkmt-lab/even-cycle-code-switching">https://github.com/tkmt-lab/even-cycle-code-switching</a></dd>
+<dt>PDF</dt><dd><a href="paper.pdf">paper.pdf</a></dd>
+</dl>
+<h2>Summary</h2>
+<p>Even cycles C_2m with m &gt;= 3 and radius one. A route goes from the placement on all even labels to the placement on all odd labels, adds or removes one sensor per move, and consists of identifying codes at every time. Labels may be used again. The least number of spare sensors over m, taken over routes of every finite length, is 2 for m = 3, 3 for 4 &lt;= m &lt;= 8 and 4 for m &gt;= 9. At that number the shortest route has 2m moves. In the indexes and versions consulted on 3, 4, 14 and 22 December 2026, no earlier result giving both values for all m &gt;= 3 was found. Honkala, Hudry and Lobstein already state that one spare sensor is not enough on C_6.</p>
+<p><strong>Documented checks:</strong> Lean 4.35.0 proves the main theorem for all m &gt;= 3, and all 31 files were type checked again for this edition on 22 December 2026 UTC. A Python replay from the definition of signatures covers the six printed routes with 72 placements and the general route for 9 &lt;= m &lt;= 32 with 1,008 placements.</p>
+<p><strong>Limits:</strong> Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified.</p>
+<p><strong>Details:</strong> Read paper.pdf and claims.json. Run python3 -B check_packet.py and python3 -OB check_packet.py at the root of tkmt-lab/even-cycle-code-switching at v1.0.0, commit ccd5941fe42682d5c6fc197f92253b608069b2cc. Version DOI 10.5281/zenodo.25817185, concept DOI 10.5281/zenodo.25817184, released 2026-12-31. Not claimed:</p>
+<h2>Claims</h2>
+<ul>
+<li><code>T</code></li>
+<li><code>E</code></li>
+<li><code>C</code></li>
+<li><code>F</code></li>
+<li><code>H</code></li>
+<li><code>B</code></li>
+<li><code>W</code></li>
+<li><code>U</code></li>
+<li><code>D</code></li>
+<li><code>K</code></li>
+<li><code>N</code></li>
+</ul>
+<h2>Scope</h2>
+<ul>
+<li>Even cycles C_2m with m &gt;= 3 and radius one. A route goes from the placement on all even labels to the placement on all odd labels, adds or removes one sensor per move, and consists of identifying codes at every time. Labels may be used again. The least number of spare sensors over m, taken over routes of every finite length, is 2 for m = 3, 3 for 4 &lt;= m &lt;= 8 and 4 for m &gt;= 9. At that number the shortest route has 2m moves.</li>
+</ul>
+<h2>Not claimed</h2>
+<ul>
+<li>Uniqueness of the routes, a count of shortest routes, connectivity of the graph of all identifying codes, other endpoints, odd cycles and radii above one. The local test as an equivalence, the statement that there are only two minimum codes and the comparison with earlier work are not formalized in Lean. The published text of Gravier, Moncel and Semri (2006) was not verified.</li>
+</ul>
+<h2>Verification</h2>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Spare sensors for switching between the two minimum identifying codes of an even cycle</p>
+<pre><code>python3 -B check_packet.py</code></pre>
+<p class="muted">working directory <code>.</code> · shell <code>sh</code> · from README.md#Spare sensors for switching between the two minimum identifying codes of an even cycle</p>
+<pre><code>work=$(mktemp -d) &amp;&amp; cp paper.tex &quot;$work&quot; &amp;&amp; (
+  cd &quot;$work&quot; &amp;&amp; export SOURCE_DATE_EPOCH=1797897600 FORCE_SOURCE_DATE=1 TZ=UTC || exit 1
+  for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error paper.tex || exit 1; done
+  printf &#x27;%s\n&#x27; &quot;$work/paper.pdf&quot;
+)</code></pre>
+<h2>Cite</h2>
+<pre><code>@misc{even-cycle-code-switching,
+  title = {{Spare sensors for switching between the two minimum identifying codes of an even cycle}},
+  author = {Tatsuhiko Takimoto},
+  year = {2026},
+  doi = {10.5281/zenodo.25817185},
+  url = {https://doi.org/10.5281/zenodo.25817185}
+}
+</code></pre>
+</article>
+</main></body>
+</html>
