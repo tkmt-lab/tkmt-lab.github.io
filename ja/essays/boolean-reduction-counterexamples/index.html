@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戻りの輪に無いスイッチを省くだけで、隠れた循環が生まれる</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --link: #1f5f8b;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.4;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin-bottom: 6px;
+  }
+  a {
+    color: var(--link);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/">
+  <meta name="description" content="ブールネットワークの変数消去で、輪の外の中継スイッチや仲介・単調条件を満たすスイッチを省いてもモチーフ回避アトラクタが生まれる3つの反例">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="戻りの輪に無いスイッチを省くだけで、隠れた循環が生まれる">
+  <meta property="og:description" content="ブールネットワークの変数消去で、輪の外の中継スイッチや仲介・単調条件を満たすスイッチを省いてもモチーフ回避アトラクタが生まれる3つの反例">
+  <meta property="og:url" content="https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2027-01-02">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../../essays/boolean-reduction-counterexamples/" hreflang="en">English</a></nav>
+<main>
+<h1>戻りの輪に無いスイッチを省くだけで、隠れた循環が生まれる</h1>
+<p>遺伝子どうしが互いをオンやオフに切り替え合う仕組みは、単純なスイッチの網として表せる。スイッチが増えると動きを追うのが重くなるため、途中のスイッチを 1 つ抜き、その規則を次へ直接つなぎ直す簡略化がよく使われる。</p>
+<p>輪の外にある中継スイッチを省くだけでも、元の仕組みには無かった隠れた循環が生まれることがある。tkmt-lab が公開した反例集と検証ツール『Counterexamples for Boolean-network variable elimination』（2026 年 10 月公開）は、安全に見える条件を満たすスイッチを消しても、従来の近道では見つからない循環（モチーフ回避アトラクタ）が新たに生まれる具体的な反例を 3 つ示した。</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="戻りの輪に無い中継スイッチ a を省くと、隠れた循環が 1 つ現れる">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 19px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="420" fill="#ffffff"/>
+<defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#c2410c"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#0f766e"/></marker>
+</defs>
+<text x="28" y="38" class="title">戻りの輪に無い中継スイッチ a を省くと、隠れた循環が 1 つ現れる</text>
+<text x="28" y="60" class="sub">反例 E1（4 スイッチ、8 本のつながり）の消去前と消去後</text>
+<rect x="28" y="80" width="322" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="48" y="108" class="sec">消去前（4 スイッチ）</text>
+<text x="48" y="128" class="sm">a は b を写すだけ。戻りの輪に入っていない</text>
+<rect x="52" y="150" width="114" height="156" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+<text x="109" y="168" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">互いに打ち消す輪</text>
+<path d="M 101 220 L 101 256" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 117 258 L 117 222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 131 200 L 186 200" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<text x="159" y="191" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">写す</text>
+<path d="M 232 208 L 280 229" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<path d="M 131 274 L 279 246" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 314 220 C 340 194, 344 252, 323 249" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<text x="304" y="196" text-anchor="middle" class="sm" style="fill:#0f766e;">一度 1 なら保持</text>
+<circle cx="109" cy="200" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="109" y="205" text-anchor="middle" class="node" style="fill:#1e293b;">b</text>
+<circle cx="109" cy="278" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="109" y="283" text-anchor="middle" class="node" style="fill:#1e293b;">c</text>
+<circle cx="212" cy="200" r="21" fill="#fff7ed" stroke="#c2410c" stroke-width="2.2"/>
+<text x="212" y="205" text-anchor="middle" class="node" style="fill:#c2410c;">a</text>
+<circle cx="302" cy="239" r="21" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+<text x="302" y="244" text-anchor="middle" class="node" style="fill:#0f766e;">d</text>
+<text x="212" y="170" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">消すスイッチ</text>
+<rect x="48" y="324" width="282" height="38" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="189" y="348" text-anchor="middle" class="lbl" style="fill:#0f766e;font-weight:700;">隠れた循環：0 個（すべて d = 1 の箱へ）</text>
+<path d="M 358 228 L 402 228" stroke="#1e293b" stroke-width="2.6" marker-end="url(#arr-ink)"/>
+<text x="380" y="214" text-anchor="middle" class="lbl" style="font-weight:700;">a を省く</text>
+<text x="380" y="248" text-anchor="middle" class="sm">短絡</text>
+<rect x="410" y="80" width="322" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="430" y="108" class="sec">消去後（3 スイッチ）</text>
+<text x="430" y="128" class="sm">b と c が同時に 1 にならないと d が点かない</text>
+<rect x="434" y="150" width="114" height="156" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+<text x="491" y="168" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">互いに打ち消す輪</text>
+<circle cx="592" cy="200" r="18" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="592" y="205" text-anchor="middle" class="sm" style="fill:#94a3b8;">a</text>
+<path d="M 483 220 L 483 256" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 499 258 L 499 222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 512 195 Q 596 155, 659 224" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="634" y="164" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">直結（時間差が消える）</text>
+<path d="M 513 274 L 657 246" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 692 220 C 718 194, 722 252, 701 249" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<circle cx="491" cy="200" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="491" y="205" text-anchor="middle" class="node" style="fill:#1e293b;">b</text>
+<circle cx="491" cy="278" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="491" y="283" text-anchor="middle" class="node" style="fill:#1e293b;">c</text>
+<circle cx="680" cy="239" r="21" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+<text x="680" y="244" text-anchor="middle" class="node" style="fill:#0f766e;">d</text>
+<rect x="430" y="324" width="282" height="38" rx="7" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<text x="571" y="348" text-anchor="middle" class="lbl" style="fill:#c2410c;font-weight:700;">隠れた循環：1 個（d = 0 の 3 状態に固定）</text>
+<text x="28" y="404" class="sm">出典：tkmt-lab, boolean-reduction-counterexamples v1.0.0（E1 のネットワーク構造と期待値データ）</text>
+</svg>
+<figcaption>反例E1の消去前と消去後の比較。戻りの輪に無い中継スイッチaを省いて直結すると、元の4スイッチでは0個だった隠れた循環が、3スイッチの消去後には1個現れる</figcaption>
+</figure>
+<h2>近道が取りこぼす「隠れた循環」</h2>
+<p>こうしたスイッチの網では、1 手ごとに 1 つずつ順番に切り替わっていく規則（非同期更新）がよく用いられる。動かし続けると、やがて 1 つの状態に落ち着くか、いくつかの状態を行き来する循環に入る。生物学では、この最終的な落ち着き先が細胞の性質に対応する。</p>
+<p>ただ、スイッチが増えるとすべての遷移を追うのは難しい。そこで研究現場では、一部のスイッチが 0 か 1 に固定されて二度と外へ出られない「箱」のうち、これ以上小さくできない「最小の箱」（最小トラップ空間）を探す近道が使われてきた。たいていの落ち着き先はこの最小の箱の内側に収まる。</p>
+<p>ところがごくまれに、どの最小の箱にも入らず箱の外で回り続ける循環が現れる。これが「モチーフ回避アトラクタ」と呼ばれる隠れた循環であり、最小の箱だけを見る近道では丸ごと見落とされる。</p>
+<h2>誰が問いを残したのか</h2>
+<p>この隠れた循環がなぜ実際の生物モデルではめったに見つからないのかを問いかけたのが、Samuel Pastva、Kyu Hyong Park、Ondřej Huvar、Jordan C. Rozum、Réka Albert による 2024 年 10 月の論文（arXiv:2410.03976v1）である。研究チームは公開された生物モデルに基づく 14,000 件の網と 1 億件を超えるランダムな網を調べ、生物由来の 14,000 件では隠れた循環が 0 件だったと報告した。</p>
+<p>あわせて Pastva らはスイッチを 1 つ消去すると、元は無かった隠れた循環が生まれたり逆に消えたりする落とし穴も示し、3 スイッチの例（生成する例 7 と消す例 8）を挙げた。</p>
+<p>同じ 2024 年には、Elisa Tonello と Loïc Paulevé が論文（arXiv:2406.02304v3）でスイッチ消去と制御の関係を調べ、特定の「仲介条件」を満たせば最小の箱が保たれることを証明した。</p>
+<p>Pastva らの 3 スイッチの例では、消すスイッチが影響の戻ってくる輪（有向閉路）の中に入っており、働き方も単調ではない。では、どの戻りの輪にも入っていない中継スイッチや、仲介条件と単調性を満たすスイッチだけを選んで消せば、新たな隠れた循環は防げるのだろうか。</p>
+<h2>答え：ただ写すだけのスイッチを省いても循環は生まれる</h2>
+<p>tkmt-lab のパッケージは、その見込みが成り立たないことを 3 つの反例（E1、E2、E3）で示した。これに E1 の座標変換コピーと Pastva らの例 7・例 8 を加えた計 6 ケースが収められている。</p>
+<p>最も分かりやすいのが 4 スイッチ（a、b、c、d）の反例 E1 だ。b と c は互いに打ち消し合う輪を作り、d は一度 1 になると保たれる留め金の役目を持つ。消去するスイッチ a は b の値を写して d へ渡すだけの中継役で、どの戻りの輪にも入っておらず、仲介と単調性の条件も満たす。</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-label="中継スイッチの時間差が消えると、d=0 の 3 状態が箱の外に取り残される">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 19px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="450" fill="#ffffff"/>
+<defs>
+  <marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker>
+  <marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#c2410c"/></marker>
+  <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#0f766e"/></marker>
+</defs>
+<text x="28" y="36" class="title">中継スイッチの時間差が消えると、d=0 の 3 状態が箱の外に取り残される</text>
+<text x="28" y="58" class="sub">反例 E1 の状態遷移（1 手ごとに 1 つのスイッチだけが切り替わる）</text>
+<rect x="28" y="76" width="318" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="46" y="102" class="sec">消去前：a の記憶で d = 1 へ抜けられる</text>
+<text x="46" y="121" class="sm">状態の並びは (a, b, c, d)</text>
+<rect x="48" y="133" width="64" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="80" y="152" text-anchor="middle" class="code" style="fill:#1e293b;">0000</text>
+<text x="124" y="152" class="sm" style="fill:#1e293b;">すべて 0 から開始</text>
+<line x1="80" y1="162" x2="80" y2="174" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="178" width="64" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="80" y="197" text-anchor="middle" class="code" style="fill:#1e293b;">0100</text>
+<text x="124" y="197" class="sm" style="fill:#1e293b;">b が 1 に上がる</text>
+<line x1="80" y1="207" x2="80" y2="219" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="223" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="242" text-anchor="middle" class="code" style="fill:#c2410c;">1100</text>
+<text x="124" y="242" class="sm" style="fill:#c2410c;">a が b (=1) を写す</text>
+<line x1="80" y1="252" x2="80" y2="264" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="268" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="287" text-anchor="middle" class="code" style="fill:#c2410c;">1000</text>
+<text x="124" y="287" class="sm" style="fill:#c2410c;">b が 0 へ戻る（a に 1 が残る）</text>
+<line x1="80" y1="297" x2="80" y2="309" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="313" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="332" text-anchor="middle" class="code" style="fill:#c2410c;">1010</text>
+<text x="124" y="332" class="sm" style="fill:#c2410c;">c が 1 になり a と c が同時に 1</text>
+<line x1="80" y1="342" x2="80" y2="354" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="358" width="64" height="28" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+<text x="80" y="377" text-anchor="middle" class="code" style="fill:#0f766e;">1011</text>
+<text x="124" y="377" class="sm" style="fill:#0f766e;">d が 1 になり最小の箱（***1）へ</text>
+<rect x="364" y="76" width="368" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="382" y="102" class="sec">消去後：全 8 状態の遷移（並びは b, c, d）</text>
+<text x="382" y="121" class="sm">矢印は expected.json の全 13 本をそのまま描画</text>
+<path d="M 384 166 L 452 166 L 452 268 L 544 268 L 544 338 L 384 338 Z" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="558" y="166" width="160" height="172" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="464" y="152" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">d = 0（箱の外）</text>
+<text x="638" y="152" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">d = 1（唯一の最小の箱 **1）</text>
+<line x1="423.5" y1="281.0" x2="423.5" y2="223.0" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="441.0" y1="309.5" x2="485.0" y2="309.5" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="689.5" y1="281.0" x2="689.5" y2="223.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="661.0" y1="298.5" x2="617.0" y2="298.5" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="412.5" y1="221.0" x2="412.5" y2="279.0" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="678.5" y1="221.0" x2="678.5" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="487.0" y1="298.5" x2="443.0" y2="298.5" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="615.0" y1="309.5" x2="659.0" y2="309.5" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="487.0" y1="198.0" x2="443.0" y2="198.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="510.0" y1="221.0" x2="510.0" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="533.0" y1="198.0" x2="567.0" y2="198.0" stroke="#0f766e" stroke-width="2.0" marker-end="url(#a-teal)"/>
+<line x1="615.0" y1="198.0" x2="659.0" y2="198.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="592.0" y1="221.0" x2="592.0" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<circle cx="418" cy="198" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="418" y="202.5" text-anchor="middle" class="code" style="fill:#c2410c;">010</text>
+<circle cx="510" cy="198" r="21" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="510" y="202.5" text-anchor="middle" class="code" style="fill:#475569;">110</text>
+<circle cx="418" cy="304" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="418" y="308.5" text-anchor="middle" class="code" style="fill:#c2410c;">000</text>
+<circle cx="510" cy="304" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="510" y="308.5" text-anchor="middle" class="code" style="fill:#c2410c;">100</text>
+<circle cx="592" cy="198" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="592" y="202.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">111</text>
+<circle cx="684" cy="198" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="684" y="202.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">011</text>
+<circle cx="592" cy="304" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="592" y="308.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">101</text>
+<circle cx="684" cy="304" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="684" y="308.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">001</text>
+<text x="458" y="362" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">新たに生まれた隠れた循環</text>
+<text x="458" y="380" text-anchor="middle" class="sm" style="fill:#c2410c;">000・010・100 で外へ出られない</text>
+<text x="644" y="362" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">通常の落ち着き先</text>
+<text x="644" y="380" text-anchor="middle" class="sm" style="fill:#1d4ed8;">001・011・101（箱の内側）</text>
+<text x="28" y="434" class="sm">出典：tkmt-lab, boolean-reduction-counterexamples v1.0.0（expected.json の E1 遷移データ）</text>
+</svg>
+<figcaption>反例E1の状態遷移。消去前は中継スイッチaがbの過去の値を一時的に保つためd=1の最小の箱へ抜けられるが、aを省くと時間差が消え、d=0の3状態が箱の外に取り残される</figcaption>
+</figure>
+<p>b を写すだけの a を省いても変わりそうにないが、1 つずつ切り替わる世界では、a は「1 歩前の b を覚えておく記憶」として働く。消去前は、b が 1 になって a がそれを写したあと、b が 0 に戻って c が 1 になる瞬間が訪れる。このとき a に 1 が残っているため a と c が同時に 1 になり、留め金 d を 1 へ押し上げられる。どの状態から始めても最終的には d が 1 の最小の箱へ入り、隠れた循環は 0 個になる。</p>
+<p>ところが a を省いて b と d を直結すると時間差が消える。d を 1 にするには b と c が同時に 1 である必要が生じるが、d が 0 のままでは b と c は交互に動くだけで同時に 1 になれない。その結果、3 状態（000、010、100）を行き来して d が 1 の箱へ永遠に入れない隠れた循環が 1 つ生まれる。</p>
+<p>反例 E2（4 スイッチ）は戻りの輪の上にあるものの仲介と単調性を満たすスイッチを消すと、6 状態の隠れた循環が生じる例だ。反例 E3（5 スイッチ）は E1 の留め金を 1 段先へ移し、a の送り先に自己の戻りが無い形でも同じ現象が起きることを示す。</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" width="760" height="422" role="img" aria-label="安全に見える 2 条件を満たす反例は、3 変数以下には 0 件で 4 変数から現れる">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 19px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="422" fill="#ffffff"/>
+<text x="28" y="36" class="title">安全に見える 2 条件を満たす反例は、3 変数以下には 0 件で 4 変数から現れる</text>
+<text x="28" y="58" class="sub">収録された主な 5 ケースの条件比較（E1 の座標変換版 E1-canonical は E1 と同型のため省略）</text>
+<rect x="28" y="78" width="704" height="34" rx="6" fill="#e2e8f0"/>
+<text x="42" y="100" text-anchor="start" class="sm" style="fill:#1e293b;font-weight:700;">ケース</text>
+<text x="338" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">変数</text>
+<text x="398" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">辺</text>
+<text x="482" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">条件 C1（輪の外）</text>
+<text x="600" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">条件 C2（仲介・単調）</text>
+<text x="694" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">隠れた循環</text>
+<rect x="28" y="116" width="704" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-opacity="0.7"/>
+<text x="42" y="134" class="lbl" style="font-weight:700;fill:#1e293b;">Pastva-7</text>
+<text x="42" y="149" class="sm">先行研究の例（生成）</text>
+<text x="338" y="141" text-anchor="middle" class="lbl" style="font-weight:700;">3</text>
+<text x="398" y="141" text-anchor="middle" class="lbl">5</text>
+<rect x="444" y="125" width="76" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="140" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">満たさず</text>
+<rect x="562" y="125" width="76" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="600" y="140" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">満たさず</text>
+<text x="694" y="141" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="160" width="704" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-opacity="0.7"/>
+<text x="42" y="178" class="lbl" style="font-weight:700;fill:#1e293b;">Pastva-8</text>
+<text x="42" y="193" class="sm">先行研究の例（消滅）</text>
+<text x="338" y="185" text-anchor="middle" class="lbl" style="font-weight:700;">3</text>
+<text x="398" y="185" text-anchor="middle" class="lbl">7</text>
+<rect x="444" y="169" width="76" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="184" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">満たさず</text>
+<rect x="562" y="169" width="76" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="600" y="184" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">満たさず</text>
+<text x="694" y="185" text-anchor="middle" class="lbl" style="font-weight:700;fill:#1d4ed8;">1 → 0</text>
+<rect x="28" y="204" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="222" class="lbl" style="font-weight:700;fill:#c2410c;">E1</text>
+<text x="42" y="237" class="sm">輪の外＋仲介・単調（最小）</text>
+<text x="338" y="229" text-anchor="middle" class="lbl" style="font-weight:700;">4</text>
+<text x="398" y="229" text-anchor="middle" class="lbl">8</text>
+<rect x="444" y="213" width="76" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="482" y="228" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">満たす</text>
+<rect x="562" y="213" width="76" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="228" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">満たす</text>
+<text x="694" y="229" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="248" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="266" class="lbl" style="font-weight:700;fill:#c2410c;">E2</text>
+<text x="42" y="281" class="sm">仲介・単調（輪の上、最小）</text>
+<text x="338" y="273" text-anchor="middle" class="lbl" style="font-weight:700;">4</text>
+<text x="398" y="273" text-anchor="middle" class="lbl">7</text>
+<rect x="444" y="257" width="76" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="272" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">満たさず</text>
+<rect x="562" y="257" width="76" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="272" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">満たす</text>
+<text x="694" y="273" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="292" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="310" class="lbl" style="font-weight:700;fill:#c2410c;">E3</text>
+<text x="42" y="325" class="sm">輪の外＋仲介・単調（標的に自己輪なし）</text>
+<text x="338" y="317" text-anchor="middle" class="lbl" style="font-weight:700;">5</text>
+<text x="398" y="317" text-anchor="middle" class="lbl">9</text>
+<rect x="444" y="301" width="76" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="482" y="316" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">満たす</text>
+<rect x="562" y="301" width="76" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="316" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">満たす</text>
+<text x="694" y="317" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="342" width="704" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.5"/>
+<text x="44" y="364" class="lbl" style="fill:#1d4ed8;font-weight:700;">1〜3 変数の全探索（計 3,145,858 組）：C1・C2 とも反例は 0 件 → 最小は 4 変数</text>
+<text x="44" y="383" class="sm" style="fill:#1d4ed8;">（3 変数では C1 候補 415,488 組、C2 候補 143,784 組をすべて確認）</text>
+<text x="28" y="412" class="sm">出典：tkmt-lab, boolean-reduction-counterexamples v1.0.0（claims.json, evidence/n1..n3-full.json）</text>
+</svg>
+<figcaption>収録された主な5ケースの比較と1〜3変数の全探索結果。条件C1・C2を満たす反例は3変数以下では0件で、4変数のE1・E2が最小になる</figcaption>
+</figure>
+<p>1〜3 スイッチのあらゆる消去候補（3 スイッチだけで 3,145,728 組）を調べた先行計算の記録では、輪の外の条件（C1）でも仲介と単調性の条件（C2）でも反例は 0 件だった。4 スイッチの E1・E2 と合わせ、どちらの条件でも反例が現れる最小のスイッチ数は 4 つになる。</p>
+<h2>言えるようになったことと、まだ言えないこと</h2>
+<p>この反例集により、スイッチ消去を行う解析ソフトが「輪の外だから安全」「仲介と単調性を満たすから安全」と仮定できないことが、手元で再現できるデータとしてそろった。</p>
+<p>一方で、この結果は Tonello と Paulevé の定理と矛盾しない。彼らの定理が保証するのは「最小の箱」が保たれることであり、E1・E2・E3 のいずれでも最小の箱自体は消去の前後で保たれている。保たれないのは、箱の外に新たな循環が生まれないという点だ。</p>
+<p>今回破られた 2 条件は試しに置いた候補であり、代わりの一般的な安全条件や、実際の生物モデルでの発生頻度までは示していない。最小の 4 もスイッチ数の下限であり、辺の本数の最小値や 4 スイッチ以上の全分類までは扱っていない。</p>
+<p>輪の外にある中継スイッチを省くだけでも、時間差の記憶が失われることで、元の仕組みには無かった隠れた循環が生まれることがある。</p>
+<section class="notes">
+<h3>注（出典・データ・定義の補足）</h3>
+<ul>
+<li>対象データ・検証ツール：Tatsuhiko Takimoto, <em>Counterexamples for Boolean-network variable elimination</em>, v1.0.0（2026 年 10 月 25 日公開）、<a href="https://doi.org/10.5281/zenodo.23636196" target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.23636196</a>（全版 DOI：<code>10.5281/zenodo.23636195</code>）。GitHub リポジトリ：<a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples" target="_blank" rel="noopener noreferrer">tkmt-lab/boolean-reduction-counterexamples</a>（コードは Apache-2.0、データ・記録・文章は CC BY 4.0）。</li>
+<li>元の問いを出した論文：Samuel Pastva, Kyu Hyong Park, Ondřej Huvar, Jordan C. Rozum, and Réka Albert, <em>An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?</em>（2024 年 10 月公開）、<a href="https://arxiv.org/abs/2410.03976v1" target="_blank" rel="noopener noreferrer">arXiv:2410.03976v1</a>（第 2 節・第 6.1 節、例 7・例 8）。</li>
+<li>仲介条件の元になった論文：Elisa Tonello and Loïc Paulevé, <em>Phenotype control and elimination of variables in Boolean networks</em>（2024 年 6 月公開、v3 は 8 月）、<a href="https://arxiv.org/abs/2406.02304v3" target="_blank" rel="noopener noreferrer">arXiv:2406.02304v3</a>（第 3 節、定理 3.3・補題 3.5）。</li>
+</ul>
+<p><strong>定義と条件の補足</strong>：ここで扱うブールネットワークは各変数が 0 か 1 を取る有限の系で、1 ステップにつき現在値と更新関数の値が異なる変数を 1 つだけ反転させる非同期更新に従う。消去する変数は自身の値を反転させても自身の更新値が変わらない（自己依存が無い）ことが前提で、残る変数の更新関数へ消去変数の更新関数を代入して縮約系を作る。条件 C1（ACYC）は消去変数が相互作用グラフのどの有向閉路にも含まれないこと、条件 C2 は仲介条件（MED：消去変数の入力変数が、消去変数の出力先を直接制御しない）と入出力の単調性（INMON・OUTMON）を同時に満たすことを指す。</p>
+<p><strong>収録ケースと探索の補足</strong>：パッケージには E1、E1-canonical（E1 に座標の置換と反転を施した同型コピー）、E2、E3、Pastva-7、Pastva-8 の 6 ケースと 16 項目の自己テストが収められている。4 つの反例はいずれも、消去前にモチーフ回避アトラクタが 0 個で消去後に 1 個生まれる（条件 D1・D2 をともに満たす）。1〜3 変数での最小性については自己依存の無い消去候補（1 変数 2 組、2 変数 128 組、3 変数 3,145,728 組。3 変数のうち C1 候補は 415,488 組、C2 候補は 143,784 組）を対象とした先行の全探索記録が同梱されている。</p>
+</section>
+</main>
+</body>
+</html>

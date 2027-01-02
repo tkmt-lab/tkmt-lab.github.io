@@ -8,6 +8,13 @@
 <language>ja</language>
 <atom:link href="https://tkmt-lab.github.io/ja/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>戻りの輪に無いスイッチを省くだけで、隠れた循環が生まれる</title>
+<link>https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/</guid>
+<description>ブールネットワークの変数消去で、輪の外の中継スイッチや仲介・単調条件を満たすスイッチを省いてもモチーフ回避アトラクタが生まれる3つの反例</description>
+<pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>化学反応の繊細な釣り合い、式を削れる限界がすべて決まった</title>
 <link>https://tkmt-lab.github.io/ja/essays/minimal-terms-quadratic-mass-action/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/ja/essays/minimal-terms-quadratic-mass-action/</guid>

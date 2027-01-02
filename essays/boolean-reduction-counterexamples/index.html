@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removing a switch outside every feedback loop can still create a hidden cycle</title>
+<style>
+  :root {
+    --fg: #1f2933;
+    --muted: #5b6770;
+    --bg: #ffffff;
+    --line: #e2e8f0;
+    --link: #1f5f8b;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Noto Sans CJK JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.35;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    margin: 36px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  figure.fig {
+    margin: 28px 0;
+  }
+  figure.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  section.notes {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.68;
+    color: var(--muted);
+  }
+  section.notes h3 {
+    font-size: 0.98rem;
+    color: var(--fg);
+    margin: 0 0 12px;
+  }
+  section.notes p {
+    margin: 0 0 12px;
+  }
+  section.notes ul {
+    margin: 0 0 12px;
+    padding-left: 1.3em;
+  }
+  section.notes li {
+    margin-bottom: 6px;
+  }
+  a {
+    color: var(--link);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+</style>
+  <link rel="canonical" href="https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/">
+  <link rel="alternate" hreflang="en" href="https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/">
+  <link rel="alternate" hreflang="ja" href="https://tkmt-lab.github.io/ja/essays/boolean-reduction-counterexamples/">
+  <meta name="description" content="Three counterexamples in Boolean-network variable elimination where removing a loop-free or mediating monotonic switch still creates a motif-avoidant attractor.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Removing a switch outside every feedback loop can still create a hidden cycle">
+  <meta property="og:description" content="Three counterexamples in Boolean-network variable elimination where removing a loop-free or mediating monotonic switch still creates a motif-avoidant attractor.">
+  <meta property="og:url" content="https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/">
+  <meta property="og:image" content="https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>.site-nav{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;font-size:14px}.site-nav a{color:#5c554d}</style>
+  <meta property="article:published_time" content="2027-01-02">
+</head>
+<body>
+  <nav class="site-nav" aria-label="site"><a href="../../">← tkmt-lab</a><a href="../../ja/essays/boolean-reduction-counterexamples/" hreflang="ja">日本語</a></nav>
+<main>
+<h1>Removing a switch outside every feedback loop can still create a hidden cycle</h1>
+<p>Systems in which genes switch one another on and off can be modeled as networks of simple switches. Because tracking their behavior gets harder as the number of switches grows, researchers often simplify a network by removing 1 intermediate switch and wiring its rule directly into the switches downstream.</p>
+<p>Even removing a relay switch that sits outside every feedback loop can create a hidden cycle that was not in the original system. The counterexample collection and verification package <em>Counterexamples for Boolean-network variable elimination</em>, released by tkmt-lab in October 2026, gives 3 concrete counterexamples where deleting a switch that meets seemingly safe conditions creates a new cycle missed by standard shortcuts (a motif-avoidant attractor).</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="Removing loop-free relay switch a creates 1 hidden cycle">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="420" fill="#ffffff"/>
+<defs>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#c2410c"/></marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#0f766e"/></marker>
+</defs>
+<text x="28" y="38" class="title">Removing loop-free relay switch a creates 1 hidden cycle</text>
+<text x="28" y="60" class="sub">Counterexample E1 (4 switches, 8 edges) before and after elimination</text>
+<rect x="28" y="80" width="322" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="48" y="108" class="sec">Before (4 switches)</text>
+<text x="48" y="128" class="sm">a only copies b; outside every feedback loop</text>
+<rect x="52" y="150" width="114" height="156" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+<text x="109" y="168" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">Inhibiting loop</text>
+<path d="M 101 220 L 101 256" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 117 258 L 117 222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 131 200 L 186 200" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<text x="159" y="191" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">copy</text>
+<path d="M 232 208 L 280 229" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+<path d="M 131 274 L 279 246" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 314 220 C 340 194, 344 252, 323 249" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<text x="304" y="196" text-anchor="middle" class="sm" style="fill:#0f766e;">latch at 1</text>
+<circle cx="109" cy="200" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="109" y="205" text-anchor="middle" class="node" style="fill:#1e293b;">b</text>
+<circle cx="109" cy="278" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="109" y="283" text-anchor="middle" class="node" style="fill:#1e293b;">c</text>
+<circle cx="212" cy="200" r="21" fill="#fff7ed" stroke="#c2410c" stroke-width="2.2"/>
+<text x="212" y="205" text-anchor="middle" class="node" style="fill:#c2410c;">a</text>
+<circle cx="302" cy="239" r="21" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+<text x="302" y="244" text-anchor="middle" class="node" style="fill:#0f766e;">d</text>
+<text x="212" y="170" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">removed</text>
+<rect x="48" y="324" width="282" height="38" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="189" y="348" text-anchor="middle" class="lbl" style="fill:#0f766e;font-weight:700;">Hidden cycles: 0 (all reach d = 1)</text>
+<path d="M 358 228 L 402 228" stroke="#1e293b" stroke-width="2.6" marker-end="url(#arr-ink)"/>
+<text x="380" y="214" text-anchor="middle" class="lbl" style="font-weight:700;">Drop a</text>
+<text x="380" y="248" text-anchor="middle" class="sm">bypass</text>
+<rect x="410" y="80" width="322" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="430" y="108" class="sec">After (3 switches)</text>
+<text x="430" y="128" class="sm">d turns on only if b and c are both 1</text>
+<rect x="434" y="150" width="114" height="156" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+<text x="491" y="168" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">Inhibiting loop</text>
+<circle cx="592" cy="200" r="18" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="592" y="205" text-anchor="middle" class="sm" style="fill:#94a3b8;">a</text>
+<path d="M 483 220 L 483 256" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 499 258 L 499 222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 512 195 Q 596 155, 659 224" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arr-red)"/>
+<text x="634" y="164" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">direct (no delay)</text>
+<path d="M 513 274 L 657 246" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+<path d="M 692 220 C 718 194, 722 252, 701 249" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<circle cx="491" cy="200" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="491" y="205" text-anchor="middle" class="node" style="fill:#1e293b;">b</text>
+<circle cx="491" cy="278" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+<text x="491" y="283" text-anchor="middle" class="node" style="fill:#1e293b;">c</text>
+<circle cx="680" cy="239" r="21" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+<text x="680" y="244" text-anchor="middle" class="node" style="fill:#0f766e;">d</text>
+<rect x="430" y="324" width="282" height="38" rx="7" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<text x="571" y="348" text-anchor="middle" class="lbl" style="fill:#c2410c;font-weight:700;">Hidden cycles: 1 (3 states at d = 0)</text>
+<text x="28" y="404" class="sm">Source: tkmt-lab, boolean-reduction-counterexamples v1.0.0 (E1 network structure and expected data)</text>
+</svg>
+<figcaption>Comparison of counterexample E1 before and after elimination. Removing relay switch a, which lies outside the feedback loop, and wiring b directly to d creates 1 hidden cycle in the 3-switch reduced network where the original 4-switch network had 0.</figcaption>
+</figure>
+<h2>Hidden cycles missed by shortcuts</h2>
+<p>These switch networks are often run under a rule where only 1 switch flips at a time (asynchronous updating). Over time, the network either settles into 1 steady state or enters a cycle among several states. In biology, these long-term destinations correspond to cell types or states.</p>
+<p>As the number of switches grows, tracing every state transition becomes difficult. Researchers therefore use a shortcut: they look for &quot;boxes&quot; in which some switches stay fixed at 0 or 1 and the network can never leave, focusing on the smallest boxes that cannot be shrunk further (minimal trap spaces). Most long-term destinations sit inside these minimal boxes.</p>
+<p>On rare occasions, however, a cycle keeps looping outside every minimal box without ever entering one. This hidden cycle is called a motif-avoidant attractor, and any shortcut that checks only minimal boxes misses it completely.</p>
+<h2>Who left the question open</h2>
+<p>Why these hidden cycles are so rare in real biological models was asked in an October 2024 paper (arXiv:2410.03976v1) by Samuel Pastva, Kyu Hyong Park, Ondřej Huvar, Jordan C. Rozum, and Réka Albert. The team examined 14,000 networks derived from published biological models along with more than 100 million random networks, and reported 0 hidden cycles across the 14,000 biological networks.</p>
+<p>Pastva and colleagues also showed a pitfall of variable elimination: removing 1 switch can create a hidden cycle that was not there before, or destroy one that was. They gave two 3-switch examples (Example 7 creates one; Example 8 removes one).</p>
+<p>Earlier in 2024, Elisa Tonello and Loïc Paulevé studied the relationship between variable elimination and network control (arXiv:2406.02304v3), proving that minimal boxes are preserved when the eliminated switch satisfies a specific &quot;mediation condition.&quot;</p>
+<p>In the 3-switch examples of Pastva and colleagues, the removed switch sits inside a feedback loop (a directed cycle) and its behavior is non-monotonic. That left open whether restricting elimination to a relay switch outside every feedback loop, or to a switch satisfying both the mediation condition and monotonicity, prevents new hidden cycles.</p>
+<h2>The answer: even removing a copy-only switch creates a cycle</h2>
+<p>The tkmt-lab package shows with 3 counterexamples (E1, E2, and E3) that those conditions do not prevent new hidden cycles. Together with a coordinate-transformed copy of E1 and Examples 7 and 8 from Pastva and colleagues, the package contains 6 cases in total.</p>
+<p>The clearest case is counterexample E1, which has 4 switches (a, b, c, and d). Switches b and c form a mutually inhibiting loop, and d acts as a latch that stays at 1 once it turns on. The switch to eliminate, a, simply copies the value of b and passes it to d. It lies outside every feedback loop and also satisfies the mediation and monotonicity conditions.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-label="Without the relay delay, 3 states with d = 0 are stranded outside the box">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="450" fill="#ffffff"/>
+<defs>
+  <marker id="a-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker>
+  <marker id="a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#c2410c"/></marker>
+  <marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#0f766e"/></marker>
+</defs>
+<text x="28" y="36" class="title">Without the relay delay, 3 states with d = 0 are stranded outside the box</text>
+<text x="28" y="58" class="sub">State transitions in counterexample E1 (asynchronous updating: 1 switch flips per step)</text>
+<rect x="28" y="76" width="318" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="46" y="102" class="sec">Before: memory in a reaches d = 1</text>
+<text x="46" y="121" class="sm">State order: (a, b, c, d)</text>
+<rect x="48" y="133" width="64" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="80" y="152" text-anchor="middle" class="code" style="fill:#1e293b;">0000</text>
+<text x="124" y="152" class="sm" style="fill:#1e293b;">Start with all switches at 0</text>
+<line x1="80" y1="162" x2="80" y2="174" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="178" width="64" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="80" y="197" text-anchor="middle" class="code" style="fill:#1e293b;">0100</text>
+<text x="124" y="197" class="sm" style="fill:#1e293b;">b flips to 1</text>
+<line x1="80" y1="207" x2="80" y2="219" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="223" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="242" text-anchor="middle" class="code" style="fill:#c2410c;">1100</text>
+<text x="124" y="242" class="sm" style="fill:#c2410c;">a copies b (= 1)</text>
+<line x1="80" y1="252" x2="80" y2="264" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="268" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="287" text-anchor="middle" class="code" style="fill:#c2410c;">1000</text>
+<text x="124" y="287" class="sm" style="fill:#c2410c;">b drops to 0 (a keeps 1)</text>
+<line x1="80" y1="297" x2="80" y2="309" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="313" width="64" height="28" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="80" y="332" text-anchor="middle" class="code" style="fill:#c2410c;">1010</text>
+<text x="124" y="332" class="sm" style="fill:#c2410c;">c turns 1; now a = c = 1</text>
+<line x1="80" y1="342" x2="80" y2="354" stroke="#475569" stroke-width="1.5" marker-end="url(#a-gray)"/>
+<rect x="48" y="358" width="64" height="28" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+<text x="80" y="377" text-anchor="middle" class="code" style="fill:#0f766e;">1011</text>
+<text x="124" y="377" class="sm" style="fill:#0f766e;">d latches to 1 (box ***1)</text>
+<rect x="364" y="76" width="368" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="382" y="102" class="sec">After: all 8 states (order b, c, d)</text>
+<text x="382" y="121" class="sm">All 13 transitions plotted directly from expected.json</text>
+<path d="M 384 166 L 452 166 L 452 268 L 544 268 L 544 338 L 384 338 Z" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="558" y="166" width="160" height="172" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="464" y="152" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">d = 0 (outside box)</text>
+<text x="638" y="152" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">d = 1 (minimal box **1)</text>
+<line x1="423.5" y1="281.0" x2="423.5" y2="223.0" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="441.0" y1="309.5" x2="485.0" y2="309.5" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="689.5" y1="281.0" x2="689.5" y2="223.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="661.0" y1="298.5" x2="617.0" y2="298.5" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="412.5" y1="221.0" x2="412.5" y2="279.0" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="678.5" y1="221.0" x2="678.5" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="487.0" y1="298.5" x2="443.0" y2="298.5" stroke="#c2410c" stroke-width="2.0" marker-end="url(#a-red)"/>
+<line x1="615.0" y1="309.5" x2="659.0" y2="309.5" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="487.0" y1="198.0" x2="443.0" y2="198.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="510.0" y1="221.0" x2="510.0" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="533.0" y1="198.0" x2="567.0" y2="198.0" stroke="#0f766e" stroke-width="2.0" marker-end="url(#a-teal)"/>
+<line x1="615.0" y1="198.0" x2="659.0" y2="198.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<line x1="592.0" y1="221.0" x2="592.0" y2="279.0" stroke="#475569" stroke-width="1.4" marker-end="url(#a-gray)"/>
+<circle cx="418" cy="198" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="418" y="202.5" text-anchor="middle" class="code" style="fill:#c2410c;">010</text>
+<circle cx="510" cy="198" r="21" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="510" y="202.5" text-anchor="middle" class="code" style="fill:#475569;">110</text>
+<circle cx="418" cy="304" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="418" y="308.5" text-anchor="middle" class="code" style="fill:#c2410c;">000</text>
+<circle cx="510" cy="304" r="21" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="510" y="308.5" text-anchor="middle" class="code" style="fill:#c2410c;">100</text>
+<circle cx="592" cy="198" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="592" y="202.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">111</text>
+<circle cx="684" cy="198" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="684" y="202.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">011</text>
+<circle cx="592" cy="304" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="592" y="308.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">101</text>
+<circle cx="684" cy="304" r="21" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="684" y="308.5" text-anchor="middle" class="code" style="fill:#1d4ed8;">001</text>
+<text x="458" y="362" text-anchor="middle" class="sm" style="fill:#c2410c;font-weight:700;">New hidden cycle</text>
+<text x="458" y="380" text-anchor="middle" class="sm" style="fill:#c2410c;">Trapped in 000, 010, 100</text>
+<text x="644" y="362" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">Regular attractor</text>
+<text x="644" y="380" text-anchor="middle" class="sm" style="fill:#1d4ed8;">001, 011, 101 (inside box)</text>
+<text x="28" y="434" class="sm">Source: tkmt-lab, boolean-reduction-counterexamples v1.0.0 (E1 transitions from expected.json)</text>
+</svg>
+<figcaption>State transitions in counterexample E1. Before elimination, relay switch a temporarily holds the past value of b, allowing the system to reach the d=1 minimal box; removing a erases that delay and strands 3 states with d=0 outside the box.</figcaption>
+</figure>
+<p>Removing a switch that only copies b seems harmless, yet in a system where switches update 1 at a time, a acts as a 1-step memory of b. Before elimination, b can turn to 1, a copies that 1, and then b drops back to 0 while c turns to 1. Because a still holds 1 at that moment, a and c are 1 at the same time, pushing latch d to 1. From any starting state, the network eventually enters the minimal box with d = 1, leaving 0 hidden cycles.</p>
+<p>Removing a and wiring b directly to d erases that time lag. Turning d to 1 now requires b and c to be 1 simultaneously, yet while d remains 0, b and c only alternate and can never reach 1 together. As a result, 1 hidden cycle appears among 3 states (000, 010, and 100) that can never enter the d = 1 box.</p>
+<p>Counterexample E2 (4 switches) sits inside a feedback loop yet satisfies mediation and monotonicity, and removing that switch creates a 6-state hidden cycle. Counterexample E3 (5 switches) shifts the latch of E1 one step downstream, showing that the same phenomenon occurs even when the target of a has no self-loop.</p>
+<figure class="fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" width="760" height="422" role="img" aria-label="Counterexamples under C1 or C2 number 0 up to 3 variables and start at 4">
+<style>
+  text { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #475569; }
+  .sec { font-size: 15px; font-weight: 700; }
+  .lbl { font-size: 13px; }
+  .sm { font-size: 11.5px; fill: #475569; }
+  .node { font-size: 15px; font-weight: 700; }
+  .code { font-size: 12.5px; font-weight: 600; }
+</style>
+<rect width="760" height="422" fill="#ffffff"/>
+<text x="28" y="36" class="title">Counterexamples under C1 or C2 number 0 up to 3 variables and start at 4</text>
+<text x="28" y="58" class="sub">Comparison of the 5 distinct cases (isomorphic copy E1-canonical omitted)</text>
+<rect x="28" y="78" width="704" height="34" rx="6" fill="#e2e8f0"/>
+<text x="42" y="100" text-anchor="start" class="sm" style="fill:#1e293b;font-weight:700;">Case</text>
+<text x="338" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">Vars</text>
+<text x="398" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">Edges</text>
+<text x="482" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">C1 (loop-free)</text>
+<text x="600" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">C2 (med. + mon.)</text>
+<text x="694" y="100" text-anchor="middle" class="sm" style="fill:#1e293b;font-weight:700;">Hidden</text>
+<rect x="28" y="116" width="704" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-opacity="0.7"/>
+<text x="42" y="134" class="lbl" style="font-weight:700;fill:#1e293b;">Pastva-7</text>
+<text x="42" y="149" class="sm">Prior example (creates MAA)</text>
+<text x="338" y="141" text-anchor="middle" class="lbl" style="font-weight:700;">3</text>
+<text x="398" y="141" text-anchor="middle" class="lbl">5</text>
+<rect x="450" y="125" width="64" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="140" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">No</text>
+<rect x="568" y="125" width="64" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="600" y="140" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">No</text>
+<text x="694" y="141" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="160" width="704" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-opacity="0.7"/>
+<text x="42" y="178" class="lbl" style="font-weight:700;fill:#1e293b;">Pastva-8</text>
+<text x="42" y="193" class="sm">Prior example (removes MAA)</text>
+<text x="338" y="185" text-anchor="middle" class="lbl" style="font-weight:700;">3</text>
+<text x="398" y="185" text-anchor="middle" class="lbl">7</text>
+<rect x="450" y="169" width="64" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="184" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">No</text>
+<rect x="568" y="169" width="64" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="600" y="184" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">No</text>
+<text x="694" y="185" text-anchor="middle" class="lbl" style="font-weight:700;fill:#1d4ed8;">1 → 0</text>
+<rect x="28" y="204" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="222" class="lbl" style="font-weight:700;fill:#c2410c;">E1</text>
+<text x="42" y="237" class="sm">Loop-free + med. &amp; mon. (min.)</text>
+<text x="338" y="229" text-anchor="middle" class="lbl" style="font-weight:700;">4</text>
+<text x="398" y="229" text-anchor="middle" class="lbl">8</text>
+<rect x="450" y="213" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="482" y="228" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">Yes</text>
+<rect x="568" y="213" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="228" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">Yes</text>
+<text x="694" y="229" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="248" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="266" class="lbl" style="font-weight:700;fill:#c2410c;">E2</text>
+<text x="42" y="281" class="sm">Med. &amp; mon. on loop (min.)</text>
+<text x="338" y="273" text-anchor="middle" class="lbl" style="font-weight:700;">4</text>
+<text x="398" y="273" text-anchor="middle" class="lbl">7</text>
+<rect x="450" y="257" width="64" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-opacity="0.5"/>
+<text x="482" y="272" text-anchor="middle" class="sm" style="fill:#94a3b8;font-weight:700;">No</text>
+<rect x="568" y="257" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="272" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">Yes</text>
+<text x="694" y="273" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="292" width="704" height="40" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-opacity="0.45"/>
+<text x="42" y="310" class="lbl" style="font-weight:700;fill:#c2410c;">E3</text>
+<text x="42" y="325" class="sm">Loop-free + med. &amp; mon. (no target self-loop)</text>
+<text x="338" y="317" text-anchor="middle" class="lbl" style="font-weight:700;">5</text>
+<text x="398" y="317" text-anchor="middle" class="lbl">9</text>
+<rect x="450" y="301" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="482" y="316" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">Yes</text>
+<rect x="568" y="301" width="64" height="22" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-opacity="0.5"/>
+<text x="600" y="316" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">Yes</text>
+<text x="694" y="317" text-anchor="middle" class="lbl" style="font-weight:700;fill:#c2410c;">0 → 1</text>
+<rect x="28" y="342" width="704" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.5"/>
+<text x="44" y="364" class="lbl" style="fill:#1d4ed8;font-weight:700;">Exhaustive search for 1 to 3 vars (3,145,858 pairs): 0 under C1 or C2; minimum is 4</text>
+<text x="44" y="383" class="sm" style="fill:#1d4ed8;">(At 3 variables: all 415,488 C1 candidates and 143,784 C2 candidates checked)</text>
+<text x="28" y="412" class="sm">Source: tkmt-lab, boolean-reduction-counterexamples v1.0.0 (claims.json, evidence/n1..n3-full.json)</text>
+</svg>
+<figcaption>Comparison of the 5 distinct cases in the package and exhaustive search results for 1 to 3 variables. Counterexamples meeting conditions C1 or C2 number 0 for 3 variables or fewer, making the 4-variable cases E1 and E2 minimal.</figcaption>
+</figure>
+<p>Bundled exhaustive-search records covering every valid elimination candidate on 1 to 3 switches (3,145,728 pairs on 3 switches alone) found 0 counterexamples under the loop-free condition (C1) and 0 under the mediation-and-monotonicity condition (C2). Combined with the 4-switch cases E1 and E2, the minimum number of switches for a counterexample under either condition is 4.</p>
+<h2>What we now know, and what remains open</h2>
+<p>This collection provides reproducible evidence that Boolean-network reduction tools cannot assume an elimination is safe merely because the switch lies outside all feedback loops, or because it satisfies mediation and monotonicity.</p>
+<p>At the same time, these results do not contradict the theorem of Tonello and Paulevé. Their theorem guarantees that minimal boxes are preserved, and in E1, E2, and E3 the minimal boxes remain intact before and after elimination. What is not preserved is the absence of new cycles outside those boxes.</p>
+<p>The 2 conditions broken here were candidate criteria; the package does not establish a replacement general safety condition or measure how often this occurs in real biological models. The minimum of 4 also applies only to the number of switches, not to the minimum edge count or a full classification for 4 switches and above.</p>
+<p>Removing a relay switch outside every feedback loop can erase that time-lag memory and create a hidden cycle that was not in the original system.</p>
+<section class="notes">
+<h3>Data and notes</h3>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Dataset and verification package: Tatsuhiko Takimoto, <em>Counterexamples for Boolean-network variable elimination</em>, v1.0.0 (released October 25, 2026), <a href="https://doi.org/10.5281/zenodo.23636196" target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.23636196</a> (all-versions DOI: <code>10.5281/zenodo.23636195</code>). GitHub repository: <a href="https://github.com/tkmt-lab/boolean-reduction-counterexamples" target="_blank" rel="noopener noreferrer">tkmt-lab/boolean-reduction-counterexamples</a> (code under Apache-2.0; data, records, and text under CC BY 4.0).</li>
+<li>Paper posing the open problem: Samuel Pastva, Kyu Hyong Park, Ondřej Huvar, Jordan C. Rozum, and Réka Albert, <em>An open problem: Why are motif-avoidant attractors so rare in asynchronous Boolean networks?</em> (October 2024), <a href="https://arxiv.org/abs/2410.03976v1" target="_blank" rel="noopener noreferrer">arXiv:2410.03976v1</a> (Sections 2 and 6.1, Examples 7 and 8).</li>
+<li>Paper introducing the mediation condition: Elisa Tonello and Loïc Paulevé, <em>Phenotype control and elimination of variables in Boolean networks</em> (June 2024; v3 in August 2024), <a href="https://arxiv.org/abs/2406.02304v3" target="_blank" rel="noopener noreferrer">arXiv:2406.02304v3</a> (Section 3, Theorem 3.3 and Lemma 3.5).</li>
+</ul>
+<p><strong>Definitions and conditions</strong>: A Boolean network here is a finite system in which each variable takes value 0 or 1, evolving under asynchronous updating where 1 step flips a single variable whose current value differs from its update function. An eliminated variable must have no self-dependency (flipping its own value does not change its own update value), and the reduced network is formed by substituting its update function into the update functions of the remaining variables. Condition C1 (ACYC) requires that the eliminated variable does not belong to any directed cycle of the interaction graph. Condition C2 requires both the mediation condition (MED: no regulator of the eliminated variable directly regulates any of its targets) and input/output monotonicity (INMON and OUTMON).</p>
+<p><strong>Cases and exhaustive search</strong>: The package contains 6 cases, E1, E1-canonical (an isomorphic copy of E1 obtained by permuting and negating coordinates), E2, E3, Pastva-7, and Pastva-8, together with 16 self-tests. All 4 counterexamples have 0 motif-avoidant attractors before elimination and 1 afterward (satisfying both D1 and D2). For minimality across 1 to 3 variables, the package bundles prior exhaustive-search records over all self-loop-free elimination candidates (2 pairs for 1 variable, 128 pairs for 2 variables, and 3,145,728 pairs for 3 variables, including 415,488 C1 candidates and 143,784 C2 candidates at 3 variables).</p>
+</section>
+</main>
+</body>
+</html>

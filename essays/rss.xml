@@ -8,6 +8,13 @@
 <language>en</language>
 <atom:link href="https://tkmt-lab.github.io/essays/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
+<title>Removing a switch outside every feedback loop can still create a hidden cycle</title>
+<link>https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/</link>
+<guid isPermaLink="true">https://tkmt-lab.github.io/essays/boolean-reduction-counterexamples/</guid>
+<description>Three counterexamples in Boolean-network variable elimination where removing a loop-free or mediating monotonic switch still creates a motif-avoidant attractor.</description>
+<pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+</item>
+<item>
 <title>Exact minimum term counts for delicate chemical equilibria</title>
 <link>https://tkmt-lab.github.io/essays/minimal-terms-quadratic-mass-action/</link>
 <guid isPermaLink="true">https://tkmt-lab.github.io/essays/minimal-terms-quadratic-mass-action/</guid>
