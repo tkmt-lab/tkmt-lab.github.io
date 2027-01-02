@@ -160,4 +160,10 @@ summary:focus-visible {
     gap: 6px 12px;
     padding-top: 2px;
   }
+  /* スマートフォンでの誤タップを減らす（見た目の文字は変えず、上下の触れる範囲だけ広げる）。 */
+  .site-nav a,
+  .site-lang a {
+    display: inline-block;
+    padding: 4px 0;
+  }
 }
